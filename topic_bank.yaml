@@ -1,0 +1,37 @@
+# Categories rotate in this order; add or remove freely.
+categories:
+  - engineering trick
+  - military history
+  - crime and cons
+  - psychology and perception
+  - medicine and the body
+  - space and flight
+  - physics in everyday life
+  - money and markets
+  - sea and exploration
+  - inventions by accident
+setting_families:
+  - desert canyon
+  - medieval fortress
+  - industrial city
+  - prison
+  - mine or cave
+  - ship at sea
+  - spacecraft
+  - small town road
+  - palace or court
+  - laboratory
+  - battlefield camp at night
+  - frozen north
+lighting_moods: [low_side_sun, single_lamp_cone_with_dust, window_shafts, campfire_night, cold_interior, sunset, starlight]
+palette_pairs:
+  - "red-orange rock vs deep blue sky"
+  - "hot pink vs cold teal"
+  - "navy night vs orange firelight"
+  - "amber lamplight vs brown earth"
+  - "black space vs yellow-orange hull stripes"
+  - "fresh green fields vs bright sky blue"
+  - "icy white-blue vs warm lantern gold"
+  - "sandstone gold vs turquoise water"
+camera_signatures: [fly_through, pull_back_reveal, cross_section_cutaway, top_down_map, low_wide_angle, screen_ui]
+ending_types: [explosion, reveal_of_hidden_thing, punchline_face, disaster_for_the_skeptic, quiet_twist]

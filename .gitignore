@@ -1,0 +1,5 @@
+node_modules/
+episodes/*/out/
+episodes/*/voice.mp3
+client_secret*.json
+.env

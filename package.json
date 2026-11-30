@@ -1,0 +1,13 @@
+{
+  "name": "stick-through-time",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "voice": "node scripts/voice.mjs",
+    "stills": "node engine/render.mjs --scale 0.4 --stills",
+    "preview": "node engine/render.mjs --scale 0.5",
+    "render": "node engine/render.mjs"
+  },
+  "dependencies": { "three": "0.170.0", "playwright": "1.49.1" }
+}

@@ -1,0 +1,107 @@
+name: Daily Short
+
+on:
+  schedule:
+    - cron: "0 15 * * *"   # 15:00 UTC every day. Change to your post time (UTC).
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Make the video but don't upload it"
+        type: boolean
+        default: true
+      privacy:
+        description: "public, unlisted or private"
+        default: public
+
+permissions:
+  contents: write   # commits the new episode folder and history.json
+
+concurrency:
+  group: daily-short
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick today's folder
+        run: echo "EP=episodes/$(date -u +%F)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install
+          npx playwright install --with-deps chromium
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+
+      - name: 1. Brief (rotates category, setting, light, palette, camera, ending)
+        run: python scripts/daily_brief.py --dir . --date "$(date -u +%F)"
+
+      - name: 2. Claude picks a fresh topic and writes today's detailed prompt
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          sed "s#{{EPISODE_DIR}}#$EP#g" prompts/pick_topic.md > /tmp/pick.md
+          claude -p "$(cat /tmp/pick.md)" --model opus --max-turns 40 \
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+          test -s "$EP/prompt.md"
+
+      - name: 3. A fresh Claude session writes and checks the episode
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          claude -p "$(cat $EP/prompt.md)" --model opus --max-turns 120 \
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/check.mjs:*),Bash(node engine/render.mjs:*)"
+          node scripts/check.mjs "$EP"
+
+      - name: 4. Voice (ElevenLabs, with word timings)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: node scripts/voice.mjs "$EP"
+
+      - name: 5. Render 1080x1920, 30 FPS, -14 LUFS
+        run: node engine/render.mjs "$EP"
+
+      - name: Keep the video as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: ${{ env.EP }}/out/episode.mp4
+          retention-days: 14
+
+      - name: 6. Upload to YouTube
+        id: upload
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ inputs.privacy || 'public' }}
+        run: python scripts/upload.py "$EP"
+
+      - name: 7. Save the episode and history
+        run: |
+          git config user.name "stick-bot"
+          git config user.email "stick-bot@users.noreply.github.com"
+          git add history.json "$EP"
+          git commit -m "Episode $(date -u +%F)" && git push || echo "nothing to commit"
+
+      - name: 8. Notify (optional, needs NTFY_TOPIC)
+        if: always()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          URL: ${{ steps.upload.outputs.url }}
+          PRIV: ${{ steps.upload.outputs.privacy }}
+        run: |
+          [ -z "$NTFY_TOPIC" ] && exit 0
+          TITLE=$(python -c "import json;print(json.load(open('$EP/episode.json'))['title'])" 2>/dev/null || echo "today's Short")
+          if [ "${{ job.status }}" = "success" ]; then MSG="Stick Through Time posted: $TITLE ${URL:-(dry run)} ${PRIV}"; else MSG="Stick Through Time run FAILED: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
+          curl -s -d "$MSG" "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
