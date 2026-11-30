@@ -25,26 +25,35 @@ def channel_setting(key, default):
 def clean(w):
     return re.sub(r"[^\w']", "", w.lower())
 
-def align(script_words, timed):
-    """Map the script's words (with punctuation, for captions) onto the provider's timed tokens."""
-    out, j = [], 0
-    for w in script_words:
-        cw = clean(w)
-        k = j
-        while k < len(timed) and k < j + 4 and clean(timed[k]["word"]) != cw:
-            k += 1
-        if k < len(timed) and clean(timed[k]["word"]) == cw:
-            j = k
-        if j < len(timed):
-            out.append({"word": w, "start": timed[j]["start"], "end": timed[j]["end"]})
-            j += 1
-        else:  # ran out of timings: continue at about 215 wpm
-            t = out[-1]["end"] + 0.05 if out else 0.0
-            out.append({"word": w, "start": t, "end": t + 0.25})
-    for a, b in zip(out, out[1:]):  # keep starts increasing
-        if b["start"] < a["start"]:
-            b["start"] = a["start"] + 0.01
-            b["end"] = max(b["end"], b["start"] + 0.1)
+def align(script_words, timed, total=None):
+    """Map the script's words (with punctuation, for captions) onto the timed tokens the voice really said.
+    Words are matched by sequence alignment, so a split, missing or extra token never shifts the rest;
+    words without a match are spread evenly between their matched neighbours."""
+    import difflib
+    a = [clean(w) for w in script_words]; b = [clean(t["word"]) for t in timed]
+    at = [None] * len(a)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            at[blk.a + k] = (timed[blk.b + k]["start"], timed[blk.b + k]["end"])
+    end_all = max([t["end"] for t in timed] + [total or 0])
+    out, i = [], 0
+    while i < len(a):
+        if at[i]:
+            out.append({"word": script_words[i], "start": at[i][0], "end": at[i][1]}); i += 1; continue
+        j = i
+        while j < len(a) and not at[j]: j += 1
+        t0 = out[-1]["end"] if out else (timed[0]["start"] if timed else 0.0)
+        t1 = at[j][0] if j < len(a) else max(end_all, t0 + 0.3 * (j - i))
+        # weight by word length so long words get more time
+        ws = [max(2, len(x)) for x in a[i:j]]; tot = sum(ws); t = t0
+        for k, wt in enumerate(ws):
+            d = (t1 - t0) * wt / tot
+            out.append({"word": script_words[i + k], "start": t, "end": t + d * 0.9}); t += d
+        i = j
+    for x, y in zip(out, out[1:]):  # keep starts increasing
+        if y["start"] <= x["start"]:
+            y["start"] = x["start"] + 0.01
+            y["end"] = max(y["end"], y["start"] + 0.1)
     return out
 
 def kokoro_tts(text, voice, speed, wav_path):
@@ -90,11 +99,12 @@ def gemini_tts(text, voice, style, wav_path):
 
 def whisper_words(path):
     from faster_whisper import WhisperModel
-    m = WhisperModel(os.environ.get("WHISPER_MODEL", "base.en"), device="cpu", compute_type="int8")
+    m = WhisperModel(os.environ.get("WHISPER_MODEL", "small.en"), device="cpu", compute_type="int8")
     # decode with ffmpeg ourselves: newer PyAV releases break faster-whisper's own file decoding
     import numpy as np
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], check=True, capture_output=True).stdout
-    segs, _ = m.transcribe(np.frombuffer(raw, dtype=np.float32), word_timestamps=True, language="en", vad_filter=False)
+    segs, _ = m.transcribe(np.frombuffer(raw, dtype=np.float32), word_timestamps=True, language="en", vad_filter=False,
+                           condition_on_previous_text=False, initial_prompt=os.environ.get("WHISPER_PROMPT"))
     return [{"word": w.word.strip(), "start": w.start, "end": w.end} for seg in segs for w in (seg.words or [])]
 
 async def edge_tts_run(text, voice, rate, mp3_path):
@@ -118,6 +128,8 @@ def main():
     ep = json.load(open(os.path.join(a.dir, "episode.json")))
     text = re.sub(r"\s+", " ", ep["voiceover"]).strip()
     spoken = text.replace("“", "").replace("”", "").replace('"', "")
+    # names help Whisper spell (and so match) words like Hideyoshi
+    os.environ.setdefault("WHISPER_PROMPT", " ".join(dict.fromkeys(re.findall(r"\b[A-Z][a-z]{3,}\b", spoken))))
     mp3 = os.path.join(a.dir, "voice.mp3")
     if a.provider == "elevenlabs":
         sys.exit(subprocess.call(["node", "scripts/voice.mjs", a.dir]))
@@ -134,7 +146,10 @@ def main():
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ar", "44100", "-b:a", "160k", mp3]); os.remove(wav)
     if len(timed) < 20:
         sys.exit(f"{a.provider} returned only {len(timed)} word timings")
-    words = align(text.split(), timed)
+    dur0 = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True).stdout or 0)
+    words = align(text.split(), timed, dur0 - 0.15)
+    matched = sum(1 for w in words if any(abs(w["start"] - t["start"]) < 1e-6 for t in timed))
+    print(f"timing: {matched}/{len(words)} script words matched to the voice")
     # nudge toward the channel pace (target_wpm), but only a little: big speed-ups sound rushed and robotic
     wpm = len(words) / words[-1]["end"] * 60; target = float(channel_setting("target_wpm", "185"))
     if abs(wpm - target) > 8:
