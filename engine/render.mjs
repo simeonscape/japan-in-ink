@@ -11,7 +11,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok)); const port = server.address().port;
 const EPJ = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8')); const INK = EPJ.engine === 'ink'; const STAGE = INK ? 'ink.html' : 'stage.html';
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
+// ink is plain 2D canvas: Skia's CPU rasteriser is far faster than canvas on emulated GPU (SwiftShader), which GitHub's machines fall back to
+const browser = await chromium.launch({ args: INK ? ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
 const page = await browser.newPage({ viewport: { width: Math.round(1080 * SCALE), height: Math.round(1920 * SCALE) } });
 page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) console.error('[page]', m.text()); }); page.on('pageerror', e => { console.error('[page error]', e.message); });
 const URL_ = `http://127.0.0.1:${port}/engine/${STAGE}?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`;

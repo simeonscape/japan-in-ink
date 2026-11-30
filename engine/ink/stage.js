@@ -137,19 +137,31 @@ const POSES = { // facing right: arms [L upper, L lower, R upper, R lower], legs
 const FACES = { neutral: {}, worried: { brow: 'worried', mouth: 'o' }, sly: { brow: 'sly', mouth: 'smirk' }, shock: { brow: 'worried', mouth: 'o' }, happy: { mouth: 'smile' },
   angry: { brow: 'angry', mouth: 'grit' }, proud: { brow: 'sly', mouth: 'smile' }, bored: { mouth: 'flat' }, sad: { brow: 'worried', mouth: 'flat' } };
 const mirror = a => 180 - a;
+// Characters are painted once per (pose, face, boil drawing, walk phase) into a small sprite and reused:
+// rasterising thousands of bristle stamps every frame was 90% of the render time.
+const SPR = new Map(), SW = 760, SH = 1000, SFX = SW / 2, SFY = SH - 60;
 function drawPerson(g, c, t, shot, ph) {
   const def = CAST[c.id] || { ...TYPES[c.type || 'farmer'], robe: hex(null, (TYPES[c.type || 'farmer']).robe), obi: hex(null, '#b4302a') };
   const pose = POSES[c.pose] || POSES.stand; let arms = [...(pose.arms || POSES.stand.arms)], legs = [...(pose.legs || POSES.stand.legs)];
-  const lt = t - shot.start, bob = Math.sin(t * 7 + hash(c.id) % 7) * 3; let x = P(c.x ?? 0.5);
-  if (pose.cycle) { const sp = pose.cycle * 7, a = Math.sin(t * sp) * (pose.cycle > 1 ? 32 : 20); legs = [90 + a, 95 + a * 0.4, 90 - a, 95 - a * 0.4]; if (pose.cycle > 1) { arms[0] += a; arms[2] -= a; } x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110); }
-  arms[2] += Math.sin(t * 5) * 4; arms[0] += Math.sin(t * 4 + 1) * 3; // idle motion so nobody is ever frozen
+  const lt = t - shot.start, seed = hash(c.id) % 7; let x = P(c.x ?? 0.5); let cyc = 0;
+  if (pose.cycle) { const sp = pose.cycle * 7; cyc = Math.floor(((t * sp) / (2 * Math.PI)) * 8) % 8; const a = Math.sin(cyc / 8 * 2 * Math.PI) * (pose.cycle > 1 ? 32 : 20);
+    legs = [90 + a, 95 + a * 0.4, 90 - a, 95 - a * 0.4]; if (pose.cycle > 1) { arms[0] += a; arms[2] -= a; } x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110); }
+  // idle life: alternate between two arm settings with the boil drawing, plus a body bob and sway at blit time
+  const wob = ph === 1 ? 5 : ph === 2 ? -4 : 0; arms[2] += wob; arms[0] -= wob * 0.6;
   if (c.facing === 'left') { arms = [mirror(arms[2]), mirror(arms[3]), mirror(arms[0]), mirror(arms[1])]; legs = [mirror(legs[2]), mirror(legs[3]), mirror(legs[0]), mirror(legs[1])]; }
   const face = FACES[c.face] || {}; const sc = (c.scale || def.scale || 1) * 1.15;
-  const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
-    arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1) + bob * 0.4, ...face, dry: 0.3 };
-  if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
-  S.setSeed(hash(c.id) % 1000 + ph * 7919); S.person(g, x, GY + 5 + (c.y || 0) * PH, sc, o);
-  return { x, y: GY + 5 - 360 * sc };
+  const key = [c.id, c.pose, c.face, c.facing, c.holds, sc, ph, cyc].join('|');
+  let spr = SPR.get(key);
+  if (!spr) { spr = document.createElement('canvas'); spr.width = SW; spr.height = SH; const sg = spr.getContext('2d');
+    const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
+      arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
+    if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
+    S.setSeed(hash(c.id) % 1000 + ph * 7919); S.person(sg, SFX, SFY, sc, o);
+    sg.getImageData(0, 0, 1, 1); // force the raster now, once
+    SPR.set(key, spr); if (SPR.size > 90) SPR.delete(SPR.keys().next().value); }
+  const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = GY + 5 + (c.y || 0) * PH;
+  g.save(); g.translate(x, fy - Math.abs(bob)); g.rotate(sway); g.drawImage(spr, -SFX, -SFY); g.restore();
+  return { x, y: fy - 360 * sc };
 }
 function propInHand(g, type, e, s, dir) {
   if (type === 'sword') { const a = dir > 0 ? -18 : 198; const r = a * Math.PI / 180, t = [e[0] + Math.cos(r) * 190 * s, e[1] + Math.sin(r) * 190 * s]; S.stroke(g, [[e[0] - Math.cos(r) * 40 * s, e[1] - Math.sin(r) * 40 * s], e], { width: 13 * s, ink: 1, bristles: 10 }); S.stroke(g, [e, t], { width: 8 * s, ink: 0.75, bristles: 10, taper: [0.02, 0.6] }); }
@@ -174,7 +186,7 @@ function drawProp(g, p, t, shot) {
     for (let k = 0; k < 8; k++) S.stroke(g, [[x + (110 - k * 30) * s, y - 400 * s], [x + (110 - k * 30) * s, y - 250 * s - S.R(0, 40) * s]], { width: 6 * s, ink: 0.85, bristles: 5, dry: 0.5 }); }
   else if (p.type === 'coins') { for (let i = 0; i < 18; i++) { const cx = x + S.R(-110, 110) * s, cy = y - 20 * s - (i % 6) * 16 * s; g.fillStyle = 'rgba(214,170,60,.95)'; g.beginPath(); g.ellipse(cx, cy, 30 * s, 16 * s, 0, 0, 6.283); g.fill(); S.stroke(g, Array.from({ length: 14 }, (_, k) => [cx + Math.cos(k * 0.5) * 30 * s, cy + Math.sin(k * 0.5) * 16 * s]), { width: 3 * s, ink: 0.8, bristles: 3 }); } }
   else if (p.type === 'rice') { for (let i = 0; i < 6; i++) { const cx = x + ((i % 3) - 1) * 110 * s + (i > 2 ? 55 * s : 0), cy = y - 50 * s - (i > 2 ? 90 * s : 0); S.wash(g, Array.from({ length: 16 }, (_, k) => { const a = k / 16 * 6.283; return [cx + Math.cos(a) * 60 * s, cy + Math.sin(a) * 48 * s]; }), { alpha: 0.6, color: [170, 140, 80], blur: 1, layers: 1, mid: 0.9 }); S.stroke(g, Array.from({ length: 20 }, (_, k) => { const a = k / 19 * 6.283; return [cx + Math.cos(a) * 60 * s, cy + Math.sin(a) * 48 * s]; }), { width: 5 * s, ink: 0.85, bristles: 6, dry: 0.5 }); } }
-  else if (p.type === 'fire') { for (let k = 0; k < 9; k++) { const fx = x + (k - 4) * 26 * s, h = (140 + Math.sin(t * 13 + k * 2) * 40) * s; S.wash(g, [[fx - 30 * s, y], [fx + Math.sin(t * 9 + k) * 20 * s, y - h], [fx + 30 * s, y]], { alpha: 1.2, color: k % 2 ? [205, 70, 36] : [226, 150, 50], blur: 2, layers: 1, mid: 0.8 }); } }
+  else if (p.type === 'fire') { for (let k = 0; k < 9; k++) { const fx = x + (k - 4) * 26 * s, h = (140 + Math.sin(t * 13 + k * 2) * 40) * s; S.wash(g, [[fx - 30 * s, y], [fx + Math.sin(t * 9 + k) * 20 * s, y - h], [fx + 30 * s, y]], { alpha: 1.2, color: k % 2 ? [205, 70, 36] : [226, 150, 50], blur: 0, layers: 1, mid: 0.8 }); } }
   else if (p.type === 'buddha') { buddhaScaffold(g, x, y, s * 0.6, p.built ?? 1); }
   else if (p.type === 'castle') { castle(g, x, y, s * 0.6); }
   else if (p.type === 'boat') { S.wash(g, [[x - 220 * s, y - 60 * s], [x + 240 * s, y - 70 * s], [x + 170 * s, y], [x - 170 * s, y]], { alpha: 1.1, color: [70, 50, 34], blur: 1, layers: 2, mid: 0.9 }); S.stroke(g, [[x, y - 60 * s], [x, y - 420 * s]], { width: 9 * s, ink: 1, bristles: 8 }); S.wash(g, [[x + 10 * s, y - 400 * s], [x + 170 * s, y - 380 * s], [x + 160 * s, y - 130 * s], [x + 10 * s, y - 120 * s]], { alpha: 0.4, color: [200, 190, 160], blur: 1, layers: 1, mid: 0.9 }); }
@@ -229,15 +241,17 @@ window.frame = (t, q = 0.92) => {
   const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx];
   const ph = Math.floor(t * FPS / 2) % 3; const key = shot.i + ':' + Math.floor(t * FPS / 2); // characters re-inked on twos = living line
   const pl = plate(shot.scene || 'field'); const anchors = {};
+  const PR = window.PROF || (window.PROF = { layer: 0, comp: 0, enc: 0, n: 0 }); let tA = performance.now();
   if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH);
     for (const p of shot.props || []) { const a = drawProp(lctx, p, t, shot); anchors[p.id || p.type] = { x: a.x, y: a.y }; }
     for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: GY - 150, headY: a.y + 40, person: true }; }
     lastKey = key; layer.anchors = anchors; }
+  let tB = performance.now(); PR.layer += tB - tA;
   const cam = camera(shot, t, layer.anchors || anchors);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); ctx.drawImage(pl, 0, 0); ctx.drawImage(layer, 0, 0); ctx.restore();
-  fx(shot, t); drawStamp(t); drawCaption(t);
-  octx.drawImage(main, 0, 0, OW, OH); return out.toDataURL('image/jpeg', q).split(',')[1];
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); ctx.restore(); let q3 = performance.now();
+  fx(shot, t); let q4 = performance.now(); drawStamp(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
+  octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };
 for (const s of new Set(shots.map(s => s.scene || 'field'))) plate(s); // paint every plate up front
 window.READY = true;

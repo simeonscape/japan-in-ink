@@ -40,27 +40,29 @@
     const P = resample(pts), N = o.bristles || 28, W0 = o.width || 12, dark = o.ink ?? 0.92, dry = o.dry ?? 0.25, col = o.color || INK;
     const tin = o.taper?.[0] ?? 0.18, tout = o.taper?.[1] ?? 0.35;
     const br = Array.from({ length: N }, (_, i) => ({ off: (i / (N - 1)) * 2 - 1 + R(-0.04, 0.04), load: R(0.6, 1), ph: R(0, 1000), sz: R(0.7, 1.25) }));
-    const L = P.length; let prev = null;
+    const L = P.length; const paths = br.map(() => new Path2D()); let rsum = 0, rn = 0;
     for (let j = 0; j < L; j++) {
       const t = j / (L - 1), p = P[j], q = P[Math.min(L - 1, j + 1)], pp = P[Math.max(0, j - 1)];
       let nx = -(q[1] - pp[1]), ny = q[0] - pp[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
       let press = o.press ? o.press(t) : Math.min(1, t / tin, (1 - t) / tout); press = Math.max(0.05, Math.pow(Math.max(0, press), 0.6));
       const w = W0 * press * (1 + (fbm(j * 0.01 + 3) - 0.5) * 0.35);
-      for (const b of br) {
+      for (let bi = 0; bi < N; bi++) { const b = br[bi];
         const depletion = t * dry * 1.6 * (1.2 - b.load);
-        const gap = n1(b.ph + j * 0.045) < depletion + dry * 0.25 * (1 - press);
-        if (gap) continue;
-        const x = p[0] + nx * b.off * w * 0.5, y = p[1] + ny * b.off * w * 0.5;
-        ctx.fillStyle = ink(dark * b.load * (0.55 + 0.45 * (1 - Math.abs(b.off))) * 0.55, col);
-        ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, (w / N) * 1.5 * b.sz), 0, 6.283); ctx.fill();
+        if (n1(b.ph + j * 0.045) < depletion + dry * 0.25 * (1 - press)) continue;
+        const x = p[0] + nx * b.off * w * 0.5, y = p[1] + ny * b.off * w * 0.5, r = Math.max(0.5, (w / N) * 1.5 * b.sz);
+        paths[bi].moveTo(x + r, y); paths[bi].arc(x, y, r, 0, 6.283); rsum += r; rn++;
       }
     }
+    // one fill per bristle (was one per stamp): overlapping stamps used to stack alpha, so convert to the same visible density
+    const k = Math.max(1, Math.min(6, (2 * (rsum / Math.max(1, rn))) / 1.2));
+    for (let bi = 0; bi < N; bi++) { const b = br[bi], a = Math.min(1, dark * b.load * (0.55 + 0.45 * (1 - Math.abs(b.off))) * 0.55);
+      ctx.fillStyle = ink(1 - Math.pow(1 - a, k), col); ctx.fill(paths[bi]); }
   }
   // ink wash fill: polygon with vertical gradient, soft bled edges via layered blur
   function wash(ctx, poly, o = {}) {
     const top = Math.min(...poly.map(p => p[1])), bot = o.fadeTo ?? Math.max(...poly.map(p => p[1]));
     for (let k = 0; k < (o.layers || 3); k++) {
-      ctx.save(); ctx.filter = `blur(${(o.blur ?? 6) * (k + 1) * 0.7}px)`;
+      ctx.save(); const bl = (o.blur ?? 6) * (k + 1) * 0.7; if (bl > 0.3) ctx.filter = `blur(${bl}px)`;
       const g = ctx.createLinearGradient(0, top, 0, bot); const a = (o.alpha ?? 0.5) / (k + 1.4);
       g.addColorStop(0, ink(a, o.color)); g.addColorStop(o.mid ?? 0.35, ink(a * 0.55, o.color)); g.addColorStop(1, ink(0, o.color));
       ctx.fillStyle = g; ctx.beginPath(); poly.forEach((p, i) => i ? ctx.lineTo(p[0] + R(-2, 2), p[1] + R(-2, 2)) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore();
