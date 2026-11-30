@@ -1,5 +1,6 @@
 // Validate an episode before voicing/rendering: node scripts/check.mjs episodes/<date>
 import fs from 'node:fs'; import path from 'node:path';
+{ const _d = process.argv[2]; try { const _e = JSON.parse(fs.readFileSync(path.join(_d, 'episode.json'), 'utf8')); if (_e.engine === 'ink') { await import('./check_ink.mjs'); await new Promise(() => {}); } } catch (e) { if (e.code !== 'ENOENT' && !(e instanceof SyntaxError)) throw e; } }
 const dir = process.argv[2]; const ep = JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8'));
 const MOVES = ['push_in', 'orbit', 'pull_back_reveal', 'fly_through', 'low_wide_angle', 'insert_closeup', 'top_down_map', 'cross_section_cutaway', 'screen_ui', 'whip'];
 const POSES = ['stand', 'walk', 'run', 'point', 'shrug', 'cheer', 'cower', 'hold', 'hands_on_hips', 'think', 'sit', 'wave'];

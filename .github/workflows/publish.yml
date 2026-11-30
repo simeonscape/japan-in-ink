@@ -91,7 +91,9 @@ jobs:
 
       - name: Render 1080x1920, 30 FPS, -14 LUFS
         # renders at 720x1280 and upscales: GitHub's machines have no GPU, so full size takes over an hour
-        run: node engine/render.mjs "$EP" --scale 0.6667 --upscale
+        run: |
+          # ink episodes are flat 2D and render at full size in a few minutes; 3D episodes render at 720p and upscale
+          if grep -q '"engine": *"ink"' "$EP/episode.json"; then node engine/render.mjs "$EP"; else node engine/render.mjs "$EP" --scale 0.6667 --upscale; fi
 
       - name: Keep the video as a download
         uses: actions/upload-artifact@v4

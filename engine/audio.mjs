@@ -13,7 +13,20 @@ const MOODS = { // root notes (semitones from A3) per bar, tempo, brightness
   playful: { prog: [0, 5, 7, 5], bpm: 112, oct: 0 }, tense: { prog: [0, 1, 0, -2], bpm: 96, oct: -12 }, mystery: { prog: [0, 3, -2, -4], bpm: 90, oct: -5 },
   heroic: { prog: [0, 7, 5, 9], bpm: 120, oct: 0 }, calm: { prog: [0, -4, 5, 3], bpm: 84, oct: 0 },
 };
+// edo: koto-style plucked pentatonic (Karplus-Strong) over taiko and a shakuhachi-like drone
+function edo(dur) { const out = new Float32Array(Math.ceil(dur * SR)); const bpm = 128, beat = 60 / bpm; const scale = [0, 1, 5, 7, 8, 12, 13, 17, 19, 20]; // miyako-bushi (in) scale
+  const base = 146.83; let s = 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const pluck = (t0, f, g) => { const n = Math.round(SR / f), buf = Float32Array.from({ length: n }, () => r() * 2 - 1); let idx = 0; const len = Math.round(SR * 1.6), o = Math.round(t0 * SR);
+    for (let i = 0; i < len && o + i < out.length; i++) { const a = buf[idx], b = buf[(idx + 1) % n]; buf[idx] = (a + b) * 0.5 * 0.996; out[o + i] += a * g * Math.min(1, i / 40); idx = (idx + 1) % n; } };
+  const pattern = [0, 2, 4, 3, 5, 4, 2, 1, 0, 3, 4, 6, 5, 3, 4, 2];
+  for (let k = 0; k * beat / 2 < dur; k++) { const t = k * beat / 2, bar = Math.floor(k / 16); if (k % 2 === 0 || r() < 0.55) pluck(t, base * Math.pow(2, scale[(pattern[k % 16] + (bar % 2) * 2) % scale.length] / 12), k % 4 === 0 ? 0.22 : 0.13); }
+  for (let i = 0; i < out.length; i++) { const t = i / SR, tb = t % (beat * 2), kb = Math.floor(t / beat) % 8;
+    out[i] += Math.sin(2 * Math.PI * (70 - 30 * tb) * tb) * Math.exp(-tb * 7) * 0.32; // taiko on every other beat
+    if (kb === 3 || kb === 7) { const tt = t % beat; out[i] += Math.sin(2 * Math.PI * (110 - 40 * tt) * tt) * Math.exp(-tt * 14) * 0.12; }
+    out[i] += Math.sin(2 * Math.PI * base / 2 * t) * 0.025 * (0.7 + 0.3 * Math.sin(t * 0.7)); }
+  const fade = SR * 0.05; for (let i = 0; i < fade; i++) { out[i] *= i / fade; out[out.length - 1 - i] *= i / fade; } return out; }
 export function music(dur, moodName = 'playful') {
+  if (moodName === 'edo') return edo(dur);
   const m = MOODS[moodName] || MOODS.playful; const out = new Float32Array(Math.ceil(dur * SR)); const beat = 60 / m.bpm, bar = beat * 4;
   const f = (st) => 220 * Math.pow(2, (st + m.oct) / 12);
   for (let i = 0; i < out.length; i++) {
@@ -39,9 +52,12 @@ const SFX = {
   tick: (n) => Array.from({ length: n }, (_, i) => { const t = i / SR; return rnd() * Math.exp(-t * 400) * 0.6; }),
   roar: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const t = i / SR; lp += 0.08 * (rnd() - lp); return (lp * 4 + Math.sin(2 * Math.PI * (140 + 30 * Math.sin(t * 20)) * t) * 0.3) * Math.sin(Math.PI * Math.min(1, t / 1.2)); }); },
   sting: (n) => Array.from({ length: n }, (_, i) => { const t = i / SR; return [0, 4, 7].reduce((s, st) => s + Math.sin(2 * Math.PI * 440 * Math.pow(2, st / 12) * t), 0) * Math.exp(-t * 2) * 0.15; }),
+  taiko: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const t = i / SR; lp += 0.05 * (rnd() - lp); return (Math.sin(2 * Math.PI * (75 - 35 * t) * t) * 0.9 + lp * 2) * Math.exp(-t * 6); }); },
+  brush: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const x = i / n; lp += 0.12 * (rnd() - lp); return lp * Math.sin(Math.PI * x) * 1.2; }); },
+  gong: (n) => Array.from({ length: n }, (_, i) => { const t = i / SR; return (Math.sin(2 * Math.PI * 196 * t) + 0.6 * Math.sin(2 * Math.PI * 293 * t + Math.sin(t * 6)) + 0.3 * Math.sin(2 * Math.PI * 523 * t)) * Math.exp(-t * 1.4) * 0.25; }),
   splash: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const t = i / SR; lp += 0.3 * (rnd() - lp); return lp * Math.exp(-t * 5) * 0.8; }); },
 };
-const LEN = { whoosh: 0.35, pop: 0.15, ding: 0.9, boom: 2.2, thud: 0.3, sparkle: 0.8, tick: 0.05, roar: 1.2, sting: 1.2, splash: 0.9 };
+const LEN = { whoosh: 0.35, pop: 0.15, ding: 0.9, boom: 2.2, thud: 0.3, sparkle: 0.8, tick: 0.05, roar: 1.2, sting: 1.2, splash: 0.9, taiko: 0.6, brush: 0.18, gong: 2.5 };
 export function sfxTrack(dur, events) { // events: [{t, name, gain}]
   const out = new Float32Array(Math.ceil(dur * SR));
   for (const e of events) { const name = SFX[e.name] ? e.name : 'pop'; const n = Math.round(LEN[name] * SR); const s = SFX[name](n); const o = Math.round(e.t * SR);

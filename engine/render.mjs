@@ -1,19 +1,21 @@
 // Render an episode folder to MP4: node engine/render.mjs episodes/<date> [--scale 0.5] [--from 0 --to 10] [--preview]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn, execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module'; import { music, sfxTrack, writeWav } from './audio.mjs';
+import { createRequire } from 'node:module'; import os from 'node:os'; import { music, sfxTrack, writeWav } from './audio.mjs';
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = createRequire(import.meta.url)('playwright')); }
 const args = process.argv.slice(2); const ep = args.find(a => !a.startsWith('--')); if (!ep) { console.error('usage: render.mjs <episode-folder>'); process.exit(1); }
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const SCALE = parseFloat(opt('scale', '1')), FPS = 30, ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const epDir = path.resolve(ep), epRel = '/' + path.relative(ROOT, epDir).split(path.sep).join('/');
 if (epRel.startsWith('/..')) { console.error('episode folder must be inside', ROOT); process.exit(1); }
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok)); const port = server.address().port;
+const EPJ = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8')); const INK = EPJ.engine === 'ink'; const STAGE = INK ? 'ink.html' : 'stage.html';
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
 const page = await browser.newPage({ viewport: { width: Math.round(1080 * SCALE), height: Math.round(1920 * SCALE) } });
 page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) console.error('[page]', m.text()); }); page.on('pageerror', e => { console.error('[page error]', e.message); });
-await page.goto(`http://127.0.0.1:${port}/engine/stage.html?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`);
+const URL_ = `http://127.0.0.1:${port}/engine/${STAGE}?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`;
+await page.goto(`http://127.0.0.1:${port}/engine/${STAGE}?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`);
 await page.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
 const DUR = await page.evaluate(() => window.EPISODE_DURATION); const SHOTS = await page.evaluate(() => window.SHOTS);
 const from = parseFloat(opt('from', '0')), to = Math.min(DUR, parseFloat(opt('to', String(DUR))));
@@ -29,19 +31,22 @@ const UP = args.includes('--upscale'); // render smaller, upscale to 1080x1920 (
 const tag = !UP && (args.includes('--preview') || SCALE < 1) ? '_preview' : '';
 // ---- audio ----
 const meta = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
-const events = []; SHOTS.forEach((s, i) => { if (i > 0) events.push({ t: s.start - 0.1, name: 'whoosh', gain: 0.12 }); for (const x of s.sfx || []) { const o = typeof x === 'string' ? { name: x } : x; events.push({ t: s.start + (o.at || 0), name: o.name, gain: (o.gain ?? 0.8) * 0.45 }); } for (const e of s.effects) if (e === 'explosion') events.push({ t: s.start, name: 'boom', gain: 0.6 }); });
-writeWav(path.join(out, 'music.wav'), music(DUR, meta.music_mood || 'playful')); writeWav(path.join(out, 'sfx.wav'), sfxTrack(DUR, events));
+const events = []; SHOTS.forEach((s, i) => { if (i > 0) events.push({ t: s.start - (INK ? 0.05 : 0.1), name: INK ? 'brush' : 'whoosh', gain: INK ? 0.1 : 0.12 }); if (INK) for (const e of s.effects) { if (e === 'splash') events.push({ t: s.start, name: 'taiko', gain: 0.5 }); if (e === 'shake') events.push({ t: s.start, name: 'taiko', gain: 0.6 }); if (e === 'flash') events.push({ t: s.start, name: 'gong', gain: 0.35 }); } for (const x of s.sfx || []) { const o = typeof x === 'string' ? { name: x } : x; events.push({ t: s.start + (o.at || 0), name: o.name, gain: (o.gain ?? 0.8) * 0.45 }); } for (const e of s.effects) if (e === 'explosion') events.push({ t: s.start, name: 'boom', gain: 0.6 }); });
+writeWav(path.join(out, 'music.wav'), music(DUR, meta.music_mood || (INK ? 'edo' : 'playful'))); writeWav(path.join(out, 'sfx.wav'), sfxTrack(DUR, events));
 // ---- video frames ----
 const vid = path.join(out, 'video_only.mp4');
-const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', ...(UP ? ['-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.4'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', vid], { stdio: ['pipe', 'inherit', 'inherit'] });
 const n0 = Math.round(from * FPS), n1 = Math.round(to * FPS); const t0 = Date.now();
-for (let f = n0; f < n1; f++) {
-  const b64 = await page.evaluate((t) => window.frame(t, 0.92), f / FPS);
-  const buf = Buffer.from(b64, 'base64'); if (f === n0) fs.writeFileSync(path.join(out, 'cover' + tag + '.jpg'), buf);
-  if (!ff.stdin.write(buf)) await new Promise(ok => ff.stdin.once('drain', ok));
-  if ((f - n0) % 60 === 0) process.stdout.write(`\rframe ${f - n0}/${n1 - n0}  ${((Date.now() - t0) / Math.max(1, f - n0)).toFixed(0)} ms/frame   `);
-}
-ff.stdin.end(); await new Promise(ok => ff.on('close', ok)); await browser.close(); server.close(); console.log('');
+const WORKERS = Math.max(1, Math.min(parseInt(opt('workers', String(INK ? os.cpus().length : 1))), 8));
+const pages = [page]; for (let k = 1; k < WORKERS; k++) { const p = await browser.newPage({ viewport: { width: Math.round(1080 * SCALE), height: Math.round(1920 * SCALE) } }); p.on('pageerror', e => console.error('[page error]', e.message)); await p.goto(URL_); await p.waitForFunction(() => window.READY === true, null, { timeout: 120000 }); pages.push(p); }
+const per = Math.ceil((n1 - n0) / WORKERS); let done = 0;
+const segs = await Promise.all(pages.map(async (p, k) => { const a = n0 + k * per, b = Math.min(n1, a + per); const seg = path.join(out, `seg_${k}.mp4`); if (a >= b) return null;
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', ...(UP ? ['-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.4'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', seg], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = a; f < b; f++) { const b64 = await p.evaluate((t) => window.frame(t, 0.92), f / FPS); const buf = Buffer.from(b64, 'base64'); if (f === n0) fs.writeFileSync(path.join(out, 'cover' + tag + '.jpg'), buf);
+    if (!ff.stdin.write(buf)) await new Promise(ok => ff.stdin.once('drain', ok)); done++; if (k === 0 && (f - a) % 60 === 0) process.stdout.write(`\rframe ${done}/${n1 - n0}  ${((Date.now() - t0) / Math.max(1, done)).toFixed(0)} ms/frame (all workers)   `); }
+  ff.stdin.end(); await new Promise(ok => ff.on('close', ok)); return seg; }));
+const list = path.join(out, 'segs.txt'); fs.writeFileSync(list, segs.filter(Boolean).map(f => `file '${path.basename(f)}'`).join('\n'));
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', vid]); segs.filter(Boolean).forEach(f => fs.rmSync(f)); fs.rmSync(list);
+await browser.close(); server.close(); console.log(`\nrendered ${n1 - n0} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s with ${WORKERS} workers`);
 // ---- mix: voice + music bed (about 12 dB under) + sfx, loudness -14 LUFS ----
 const voice = path.join(epDir, 'voice.mp3'); const hasVoice = fs.existsSync(voice); const final = path.join(out, `episode${tag}.mp4`);
 const inputs = ['-i', vid, '-ss', String(from), '-t', String(to - from), '-i', path.join(out, 'music.wav'), '-ss', String(from), '-t', String(to - from), '-i', path.join(out, 'sfx.wav')];
