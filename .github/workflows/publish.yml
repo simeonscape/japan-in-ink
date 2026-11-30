@@ -59,7 +59,7 @@ jobs:
           npm install
           npx playwright install --with-deps chromium
           pip install -r requirements.txt
-          pip install --extra-index-url https://download.pytorch.org/whl/cpu "kokoro>=0.9.4" soundfile edge-tts
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu "kokoro>=0.9.4" soundfile edge-tts faster-whisper
 
       - name: Cache free 3D textures (Poly Haven, CC0)
         uses: actions/cache@v4
@@ -83,7 +83,11 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-        run: python scripts/voice.py "$EP" || python scripts/voice.py "$EP" --provider edge
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/voice.py "$EP" \
+            || python scripts/voice.py "$EP" --provider kokoro --voice am_puck \
+            || python scripts/voice.py "$EP" --provider edge --voice en-US-AndrewMultilingualNeural
 
       - name: Render 1080x1920, 30 FPS, -14 LUFS
         # renders at 720x1280 and upscales: GitHub's machines have no GPU, so full size takes over an hour

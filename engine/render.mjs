@@ -29,7 +29,7 @@ const UP = args.includes('--upscale'); // render smaller, upscale to 1080x1920 (
 const tag = !UP && (args.includes('--preview') || SCALE < 1) ? '_preview' : '';
 // ---- audio ----
 const meta = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
-const events = []; SHOTS.forEach((s, i) => { if (i > 0) events.push({ t: s.start - 0.12, name: 'whoosh', gain: 0.35 }); for (const x of s.sfx || []) { const o = typeof x === 'string' ? { name: x } : x; events.push({ t: s.start + (o.at || 0), name: o.name, gain: o.gain ?? 0.8 }); } for (const e of s.effects) if (e === 'explosion') events.push({ t: s.start, name: 'boom', gain: 1 }); });
+const events = []; SHOTS.forEach((s, i) => { if (i > 0) events.push({ t: s.start - 0.1, name: 'whoosh', gain: 0.12 }); for (const x of s.sfx || []) { const o = typeof x === 'string' ? { name: x } : x; events.push({ t: s.start + (o.at || 0), name: o.name, gain: (o.gain ?? 0.8) * 0.45 }); } for (const e of s.effects) if (e === 'explosion') events.push({ t: s.start, name: 'boom', gain: 0.6 }); });
 writeWav(path.join(out, 'music.wav'), music(DUR, meta.music_mood || 'playful')); writeWav(path.join(out, 'sfx.wav'), sfxTrack(DUR, events));
 // ---- video frames ----
 const vid = path.join(out, 'video_only.mp4');
@@ -46,8 +46,8 @@ ff.stdin.end(); await new Promise(ok => ff.on('close', ok)); await browser.close
 const voice = path.join(epDir, 'voice.mp3'); const hasVoice = fs.existsSync(voice); const final = path.join(out, `episode${tag}.mp4`);
 const inputs = ['-i', vid, '-ss', String(from), '-t', String(to - from), '-i', path.join(out, 'music.wav'), '-ss', String(from), '-t', String(to - from), '-i', path.join(out, 'sfx.wav')];
 if (hasVoice) inputs.push('-ss', String(from), '-t', String(to - from), '-i', voice);
-const mix = hasVoice ? '[1:a]volume=0.55[m];[2:a]volume=0.9[s];[3:a]volume=1.6[v];[v][m][s]amix=inputs=3:normalize=0:duration=first[a]'
-  : '[1:a]volume=1.0[m];[2:a]volume=0.9[s];[m][s]amix=inputs=2:normalize=0[a]';
+const mix = hasVoice ? '[1:a]volume=0.35[m];[2:a]volume=0.5[s];[3:a]volume=1.6[v];[v][m][s]amix=inputs=3:normalize=0:duration=first[a]'
+  : '[1:a]volume=1.0[m];[2:a]volume=0.5[s];[m][s]amix=inputs=2:normalize=0[a]';
 const raw = path.join(out, 'mix.wav');
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs.slice(2), '-filter_complex', mix.replace(/\[(\d)\:a\]/g, (m, d) => `[${d - 1}:a]`), '-map', '[a]', '-ar', '48000', raw]);
 // two-pass loudness: measure, then apply linearly, then limit peaks

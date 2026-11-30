@@ -44,6 +44,14 @@ let wi = 0; const shots = ep.shots.map((s) => {
 });
 shots.forEach((s, i) => { s.end = i + 1 < shots.length ? shots[i + 1].start : DURATION; });
 shots[0].start = 0;
+// pacing: split any shot longer than MAX_SHOT seconds into quicker angles on the same subject (the format cuts about every second)
+const MAX_SHOT = ep.max_shot_seconds || 1.15; const VARIANT = ['insert_closeup', 'orbit', 'low_wide_angle', 'push_in'];
+for (let i = 0; i < shots.length; i++) { const s = shots[i]; const d = s.end - s.start; if (d <= MAX_SHOT * 1.35 || ['top_down_map', 'screen_ui'].includes(s.camera?.move)) continue;
+  const parts = Math.ceil(d / MAX_SHOT), len = d / parts, out = [];
+  for (let k = 0; k < parts; k++) { const c = { ...s, start: s.start + k * len, end: s.start + (k + 1) * len, fxStart: s.fxStart ?? s.start, part: k };
+    if (k > 0) { const base = s.camera || {}; const mv = VARIANT[(hash(String(s.n)) + k) % VARIANT.length]; c.camera = { ...base, move: mv === base.move ? 'orbit' : mv, angle: (base.angle || 0) + (k % 2 ? 35 : -30), dist: Math.max(1.3, (base.dist || 4) * (mv === 'insert_closeup' ? 0.45 : 0.8)) }; c.sfx = []; c.cut = true; }
+    out.push(c); }
+  shots.splice(i, 1, ...out); i += parts - 1; }
 
 // ---------- renderer ----------
 const canvas = document.getElementById('gl');
@@ -395,7 +403,7 @@ function cameraFor(shot, k, setObj) {
   const at = (a, d, h) => new THREE.Vector3(T.x + Math.sin(a) * d, h, T.z + Math.cos(a) * d);
   switch (move) {
     case 'pull_back_reveal': from = at(ang, dist * 0.45, T.y + 0.1); to = at(ang, dist * 2.6, T.y + 2.8); break;
-    case 'orbit': from = at(ang - 0.45, dist, T.y + 0.5); to = at(ang + 0.45, dist, T.y + 0.7); break;
+    case 'orbit': from = at(ang - 0.7, dist * 1.1, T.y + 0.5); to = at(ang + 0.6, dist * 0.9, T.y + 0.7); break;
     case 'fly_through': { const dir = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)); from = T.clone().addScaledVector(dir, dist * 2.4).setY(c.height ?? 0.45); to = T.clone().addScaledVector(dir, -dist * 0.4).setY(c.height ?? 0.45); look = null; fov = 70; break; }
     case 'low_wide_angle': from = at(ang + 0.15, dist * 0.7, 0.35); to = at(ang - 0.1, dist * 0.6, 0.4); fov = 78; look = T.clone().setY(T.y + 0.4); break;
     case 'insert_closeup': from = at(ang, c.dist || 1.3, T.y + 0.15); to = at(ang + 0.12, (c.dist || 1.3) * 0.75, T.y + 0.05); fov = 42; break;
@@ -403,9 +411,9 @@ function cameraFor(shot, k, setObj) {
     case 'cross_section_cutaway': from = at(ang, dist * 1.3, T.y + 0.3); to = at(ang, dist * 1.05, T.y + 0.2); fov = 55; break;
     case 'screen_ui': from = at(ang, (c.dist || 4.4) * 1.15, T.y); to = at(ang, (c.dist || 4.4) * 0.9, T.y); fov = 50; break;
     case 'whip': from = at(ang + 1.2, dist, T.y + 0.5); to = at(ang, dist * 0.9, T.y + 0.4); break;
-    default: from = at(ang, dist * 1.25, T.y + 0.35); to = at(ang, dist * 0.8, T.y + 0.2);
+    default: from = at(ang, dist * 1.55, T.y + 0.45); to = at(ang, dist * 0.72, T.y + 0.15);
   }
-  const e = ease(k * 0.85 + 0.075); const p = from.clone().lerp(to, e);
+  const e = 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 2.6); const p = from.clone().lerp(to, e);
   if (!look) { const dir = to.clone().sub(from).normalize(); look = p.clone().addScaledVector(dir, 5); }
   return { p, look, fov, move, T };
 }
@@ -422,14 +430,15 @@ function applyShot(i, t) {
     scene.environment = setObj.env; scene.environmentIntensity = setObj.spec.env_intensity ?? 0.55;
     for (const ch of shot.characters || []) { const cd = cards[ch.id]; if (!cd) continue; scene.add(cd.mesh); cd.mesh.position.set(ch.x || 0, ch.y || 0, ch.z || 0); }
     for (const o of shot.props || []) scene.add(buildObject(o));
-    current.fx = []; for (const fx of shot.effects || []) { const typ = typeof fx === 'string' ? fx : fx.type; const at = typeof fx === 'object' && fx.at ? fx.at : (() => { const f = focusPoint(shot, setObj); return [f.x, (typ === 'rain' || typ === 'snow') ? 0 : f.y - 1.2, f.z]; })(); const delay = typeof fx === 'object' ? (fx.delay || 0) : 0; const m = makeFX(typ, at, shot.start + delay); if (m) { scene.add(m); current.fx.push(m); } }
+    current.fx = []; for (const fx of shot.effects || []) { const typ = typeof fx === 'string' ? fx : fx.type; const at = typeof fx === 'object' && fx.at ? fx.at : (() => { const f = focusPoint(shot, setObj); return [f.x, (typ === 'rain' || typ === 'snow') ? 0 : f.y - 1.2, f.z]; })(); const delay = typeof fx === 'object' ? (fx.delay || 0) : 0; const m = makeFX(typ, at, (shot.fxStart ?? shot.start) + delay); if (m) { scene.add(m); current.fx.push(m); } }
     const tf = setObj.grp.children; tf.forEach(o => o.traverse(x => { if (x.isMesh && x.material && x.userData.cuttable !== undefined) x.material.clippingPlanes = []; }));
     current.shot = i;
   }
   const cam = cameraFor(shot, k, setObj);
   // continuity: if the previous shot used the same set, glide from its last pose for 0.3 s
-  const prev = shots[i - 1]; const blend = 0.3;
-  if (prev && prev.set === shot.set && t - shot.start < blend && !(shot.cut)) { const pc = cameraFor(prev, 1, setObj); const b = ease((t - shot.start) / blend); cam.p = pc.p.clone().lerp(cam.p, b); cam.look = pc.look.clone().lerp(cam.look, b); cam.fov = lerp(pc.fov, cam.fov, b); }
+  const prev = shots[i - 1]; const blend = 0.12;
+  if (prev && prev.set === shot.set && t - shot.start < blend && !shot.cut && !shot.part) { const pc = cameraFor(prev, 1, setObj); const b = ease((t - shot.start) / blend); cam.p = pc.p.clone().lerp(cam.p, b); cam.look = pc.look.clone().lerp(cam.look, b); cam.fov = lerp(pc.fov, cam.fov, b); }
+  { const kt = (t - shot.start) / 0.2; if (kt < 1) cam.fov *= 1 + 0.12 * Math.pow(1 - kt, 2); } // punch-in on each new angle
   camera.position.copy(cam.p); camera.fov = cam.fov; camera.updateProjectionMatrix(); camera.lookAt(cam.look);
   if (shot.camera?.shake || (shot.effects || []).some(f => (f.type || f) === 'explosion')) { const s = 0.06 * Math.max(0, 1 - (t - shot.start)); camera.position.x += Math.sin(t * 61) * s; camera.position.y += Math.sin(t * 47) * s; }
   // cutaway: clip ground in front of the focus
@@ -470,6 +479,6 @@ window.draw = async (t) => {
 // composite 3D + captions into one JPEG (base64) for the renderer
 const outC = document.createElement('canvas'); outC.width = W; outC.height = H; const outG = outC.getContext('2d');
 window.frame = async (t, q = 0.9) => { await window.draw(t); outG.drawImage(canvas, 0, 0); outG.drawImage(ov, 0, 0); return outC.toDataURL('image/jpeg', q).split(',')[1]; };
-window.SHOTS = shots.map(s => ({ n: s.n, start: s.start, end: s.end, sfx: s.sfx || [], effects: (s.effects || []).map(e => e.type || e) }));
+window.SHOTS = shots.map(s => ({ n: s.n, start: s.start, end: s.end, sfx: s.sfx || [], effects: s.part ? [] : (s.effects || []).map(e => e.type || e) }));
 await document.fonts.load(`10px "Caption"`);
 window.READY = true;

@@ -2,6 +2,8 @@
 Writes voice.mp3 + words.json ([{word, start, end}] in seconds), which the renderer uses for captions and shot timing.
 
 Providers (set voice_provider / voice_name in channel.yaml):
+  gemini  Free tier, needs GEMINI_API_KEY (aistudio.google.com/apikey, no card). Expressive, real pauses; style set by voice_style.
+          Word timings come from faster-whisper run on the audio (pip install faster-whisper). Voices: Puck, Fenrir, Zephyr, Charon ...
   kokoro  Free, unlimited, no account, no key. Open-source model (Apache 2.0) that runs on the GitHub runner's CPU.
           pip install "kokoro>=0.9.4" soundfile  (+ apt install espeak-ng). Voices: am_puck, am_fenrir, am_michael, af_heart, bm_george ...
   edge    Free, no key. Uses Microsoft Edge's online read-aloud voices through the edge-tts package (unofficial, can change).
@@ -57,9 +59,38 @@ def kokoro_tts(text, voice, speed, wav_path):
                 continue
             timed.append({"word": tok.text, "start": offset + tok.start_ts, "end": offset + (tok.end_ts or tok.start_ts + 0.2)})
         audio.append(a); offset += len(a) / 24000
-        gap = np.zeros(int(24000 * 0.06), dtype=a.dtype); audio.append(gap); offset += len(gap) / 24000
+        gap = np.zeros(int(24000 * 0.16), dtype=a.dtype); audio.append(gap); offset += len(gap) / 24000
     sf.write(wav_path, np.concatenate(audio), 24000)
     return timed
+
+def gemini_tts(text, voice, style, wav_path):
+    import base64, urllib.request
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+    body = {"contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    err = None
+    for model in [m for m in [os.environ.get("GEMINI_TTS_MODEL"), "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-2.5-pro-preview-tts"] if m]:
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                     data=json.dumps(body).encode(), headers={"content-type": "application/json", "x-goog-api-key": key})
+        try:
+            j = json.load(urllib.request.urlopen(req, timeout=300))
+            pcm = base64.b64decode(j["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            with wave.open(wav_path, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+            print("gemini model:", model)
+            return whisper_words(wav_path)
+        except Exception as e:
+            err = e; print("gemini", model, "failed:", getattr(e, "read", lambda: b"")()[:300] or e)
+    raise RuntimeError(f"Gemini TTS failed: {err}")
+
+def whisper_words(path):
+    from faster_whisper import WhisperModel
+    m = WhisperModel(os.environ.get("WHISPER_MODEL", "base.en"), device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(path, word_timestamps=True, language="en", vad_filter=False)
+    return [{"word": w.word.strip(), "start": w.start, "end": w.end} for seg in segs for w in (seg.words or [])]
 
 async def edge_tts_run(text, voice, rate, mp3_path):
     import edge_tts
@@ -85,7 +116,12 @@ def main():
     mp3 = os.path.join(a.dir, "voice.mp3")
     if a.provider == "elevenlabs":
         sys.exit(subprocess.call(["node", "scripts/voice.mjs", a.dir]))
-    if a.provider == "edge":
+    if a.provider == "gemini":
+        wav = os.path.join(a.dir, "voice.wav")
+        style = channel_setting("voice_style", "Read this like an energetic, playful YouTube Shorts storyteller: fast and bright, with short natural pauses at commas and full stops, a little smirk on the jokes, and light character voices for the quoted lines:")
+        timed = gemini_tts(spoken, a.voice or "Puck", style, wav)
+        subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ar", "44100", "-b:a", "160k", mp3]); os.remove(wav)
+    elif a.provider == "edge":
         timed = asyncio.run(edge_tts_run(spoken, a.voice or "en-US-AndrewMultilingualNeural", "+12%", mp3))
     else:
         wav = os.path.join(a.dir, "voice.wav")
