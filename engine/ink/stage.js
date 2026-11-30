@@ -18,7 +18,7 @@ const DURATION = ep.duration || (words.length ? words[words.length - 1].end + 0.
 let wi = 0; let shots = ep.shots.map(s => { const n = Math.max(1, tokenize(s.words).length); const start = words[Math.min(wi, words.length - 1)]?.start ?? 0; wi += n; return { ...s, start }; });
 shots.forEach((s, i) => { s.end = i + 1 < shots.length ? shots[i + 1].start : DURATION; }); shots[0].start = 0;
 // pacing: no shot holds longer than ~1.2 s; long ones are split into new framings of the same moment
-const MAX = ep.max_shot_seconds || 1.2, NEXT = { wide: 'medium', medium: 'close', close: 'medium', insert: 'medium', title: 'medium' };
+const MAX = ep.max_shot_seconds || 1.6, NEXT = { wide: 'medium', medium: 'close', close: 'medium', insert: 'medium', title: 'medium' };
 for (let i = 0; i < shots.length; i++) { const s = shots[i], d = s.end - s.start; if (d <= MAX * 1.3) continue; const parts = Math.ceil(d / MAX), len = d / parts, out = [];
   for (let k = 0; k < parts; k++) { const c = { ...s, start: s.start + k * len, end: s.start + (k + 1) * len, part: k, fxStart: s.start };
     if (k > 0) { let sh = s.shot || 'medium'; for (let j = 0; j < k; j++) sh = NEXT[sh] || 'medium'; c.shot = sh; c.sfx = []; c.fx = []; if (sh === 'close' && !c.focus) c.focus = (s.cast || [])[k % Math.max(1, (s.cast || []).length)]?.id; } out.push(c); }
@@ -35,36 +35,90 @@ const layer = mk(), lctx = layer.getContext('2d');
 
 // ---------- scenes (painted once per name) ----------
 const P = (x) => x * PW;
+const B = (g, pts, close = true) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); if (close) g.closePath(); };
+const ring = (cx, cy, rx, ry, a0 = 0, a1 = 6.283, n = 28) => Array.from({ length: n }, (_, k) => { const a = a0 + (a1 - a0) * k / (n - 1); return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+const ST = (g, pts, w, o = {}) => S.stroke(g, pts, { width: w, ink: o.ink ?? 0.92, dry: o.dry ?? 0.35, bristles: o.b ?? Math.max(6, Math.min(22, Math.round(w * 1.3))), taper: o.taper || [0.12, 0.3] });
+// farmhouse (minka): plastered walls, posts, lattice window, deep thatched hip roof with a smoke gable
 function roofHouse(g, x, y, w, hgt, thatch) {
-  S.wash(g, [[x - w / 2, y], [x - w / 2, y - hgt], [x + w / 2, y - hgt], [x + w / 2, y]], { alpha: 0.25, blur: 1, layers: 1, mid: 0.9, color: [120, 100, 70] });
-  S.stroke(g, [[x - w / 2, y], [x - w / 2, y - hgt]], { width: 6, ink: 0.85, bristles: 8, dry: 0.4 }); S.stroke(g, [[x + w / 2, y], [x + w / 2, y - hgt]], { width: 6, ink: 0.85, bristles: 8, dry: 0.4 });
-  const rp = [[x - w / 2 - 40, y - hgt + 4], [x - w * 0.2, y - hgt - (thatch ? 120 : 70)], [x + w * 0.2, y - hgt - (thatch ? 120 : 70)], [x + w / 2 + 40, y - hgt + 4]];
-  S.wash(g, rp, { alpha: thatch ? 0.7 : 1.1, blur: 1.5, layers: 2, mid: 0.85, color: thatch ? [90, 74, 50] : [30, 30, 30] });
-  S.stroke(g, [rp[0], [x, y - hgt - 6], rp[3]], { width: 9, ink: 0.95, bristles: 12, dry: 0.3 }); S.stroke(g, [rp[1], rp[2]], { width: 7, ink: 0.95, bristles: 10, dry: 0.3 });
-  if (thatch) for (let k = 0; k < 14; k++) { const xx = S.R(rp[0][0] + 40, rp[3][0] - 40); S.stroke(g, [[xx, y - hgt - S.R(60, 100)], [xx + S.R(-8, 8), y - hgt]], { width: 2.5, ink: 0.5, bristles: 3, dry: 0.5 }); }
-  S.stroke(g, [[x - 18, y], [x - 18, y - hgt * 0.62], [x + 18, y - hgt * 0.62], [x + 18, y]], { width: 4, ink: 0.7, bristles: 5, dry: 0.4 });
+  const L = x - w / 2, R = x + w / 2, T = y - hgt;
+  S.wash(g, [[L, y], [L, T], [R, T], [R, y]], { alpha: 0.16, blur: 1, layers: 1, mid: 0.95, color: [150, 120, 80] });
+  [L, x - w * 0.18, x + w * 0.18, R].forEach((px, i) => ST(g, [[px, y + 2], [px, T + 6]], i === 0 || i === 3 ? 9 : 6));
+  ST(g, [[L - 6, T + 10], [R + 6, T + 10]], 7); ST(g, [[L - 10, y], [R + 10, y]], 8, { dry: 0.6 });
+  const wx = x + w * 0.24, wy = T + hgt * 0.3, ww = w * 0.16, wh = hgt * 0.32; S.wash(g, [[wx, wy], [wx + ww, wy], [wx + ww, wy + wh], [wx, wy + wh]], { alpha: 0.5, blur: 1, layers: 1, mid: 0.9 });
+  for (let k = 1; k < 4; k++) { ST(g, [[wx + ww * k / 4, wy], [wx + ww * k / 4, wy + wh]], 2.5, { b: 3 }); } ST(g, [[wx, wy + wh / 2], [wx + ww, wy + wh / 2]], 2.5, { b: 3 });
+  ST(g, [[x - w * 0.12, y], [x - w * 0.12, T + hgt * 0.35], [x + w * 0.06, T + hgt * 0.35], [x + w * 0.06, y]], 4, { b: 5 }); // doorway
+  const oh = w * 0.16, rh = thatch ? hgt * 1.05 : hgt * 0.6, top = T - rh;
+  const roofP = [[L - oh, T + 16], [x - w * 0.22, top + rh * 0.18], [x - w * 0.12, top], [x + w * 0.12, top], [x + w * 0.22, top + rh * 0.18], [R + oh, T + 16]];
+  S.wash(g, [...roofP, [x, T + 4]], { alpha: thatch ? 0.95 : 1.3, blur: 2, layers: 2, mid: 0.85, color: thatch ? [96, 78, 50] : [34, 32, 30], fadeTo: T + 40 });
+  if (thatch) { for (let k = 0; k < 26; k++) { const t = k / 25, xx = lerp(L - oh + 20, R + oh - 20, t), yy0 = lerp(top + rh * 0.12, top + rh * 0.06, Math.abs(t - 0.5) * 2); ST(g, [[xx + S.R(-4, 4), yy0 + S.R(0, 30)], [xx + (t - 0.5) * 30, T + 12]], 3, { ink: 0.5, dry: 0.6, b: 4 }); }
+    ST(g, [[L - oh, T + 16], [R + oh, T + 16]], 12, { dry: 0.5 }); S.wash(g, [[x - w * 0.1, top + 4], [x, top - 46], [x + w * 0.1, top + 4]], { alpha: 1.2, blur: 1, layers: 1, mid: 0.9, color: [40, 34, 28] });
+    ST(g, [[x - w * 0.14, top + 6], [x, top - 50], [x + w * 0.14, top + 6]], 8); }
+  ST(g, roofP, 9, { dry: 0.4, taper: [0.05, 0.1] });
+}
+// castle keep: curved stone base, white plastered tiers, black upturned roofs with triangular gables, fish ornaments
+function castle(g, x, y, s) {
+  const bw = 330 * s, bh = 230 * s, bt = y - bh;
+  const base = [[x - bw, y], ...Array.from({ length: 10 }, (_, k) => { const t = k / 9; return [x - bw + Math.pow(t, 3) * 50 * s + t * 60 * s, y - t * bh]; }), ...Array.from({ length: 10 }, (_, k) => { const t = 1 - k / 9; return [x + bw - Math.pow(t, 3) * 50 * s - t * 60 * s, y - t * bh]; }), [x + bw, y]];
+  S.wash(g, base, { alpha: 0.32, blur: 1, layers: 1, mid: 0.9, color: [70, 66, 60] }); ST(g, [[x - bw * 0.72, bt], [x + bw * 0.72, bt]], 6 * s);
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) { const yy = y - (r + 0.5) * bh / 6, xx = x - bw * 0.85 + c * bw * 0.21 + (r % 2) * bw * 0.1 + r * 6 * s; ST(g, [[xx, yy], [xx + bw * 0.13, yy + S.R(-3, 3)]], 2.5 * s, { ink: 0.45, b: 3, dry: 0.6 }); }
+  ST(g, base.slice(0, 11), 8 * s); ST(g, base.slice(11), 8 * s);
+  let yb = bt; [[250, 150], [190, 130], [140, 120], [95, 110]].forEach(([hw, hh], i) => {
+    hw *= s; hh *= s; const wt = yb - hh * 0.62;
+    S.wash(g, [[x - hw * 0.72, yb], [x - hw * 0.72, wt], [x + hw * 0.72, wt], [x + hw * 0.72, yb]], { alpha: 0.12, blur: 1, layers: 1, mid: 0.95, color: [120, 110, 90] });
+    for (let k = -2; k <= 2; k++) S.wash(g, [[x + k * hw * 0.26 - 9 * s, wt + hh * 0.2], [x + k * hw * 0.26 + 9 * s, wt + hh * 0.2], [x + k * hw * 0.26 + 9 * s, wt + hh * 0.42], [x + k * hw * 0.26 - 9 * s, wt + hh * 0.42]], { alpha: 1.3, blur: 0, layers: 1, mid: 0.95 });
+    ST(g, [[x - hw * 0.72, yb], [x - hw * 0.72, wt]], 5 * s); ST(g, [[x + hw * 0.72, yb], [x + hw * 0.72, wt]], 5 * s);
+    const eave = [[x - hw * 1.18, wt + hh * 0.02], [x - hw * 1.02, wt - hh * 0.1], [x - hw * 0.6, wt - hh * 0.36], [x + hw * 0.6, wt - hh * 0.36], [x + hw * 1.02, wt - hh * 0.1], [x + hw * 1.18, wt + hh * 0.02]];
+    S.wash(g, [...eave, [x + hw * 0.8, wt + hh * 0.06], [x - hw * 0.8, wt + hh * 0.06]], { alpha: 1.6, blur: 1, layers: 2, mid: 0.95, color: [26, 26, 28] });
+    ST(g, eave, 7 * s, { taper: [0.02, 0.05] });
+    if (i % 2 === 0) { const gx = x + (i ? -hw * 0.25 : hw * 0.3); S.wash(g, [[gx - hw * 0.28, wt - hh * 0.3], [gx, wt - hh * 0.62], [gx + hw * 0.28, wt - hh * 0.3]], { alpha: 1.5, blur: 1, layers: 1, mid: 0.95, color: [26, 26, 28] }); S.wash(g, [[gx - hw * 0.17, wt - hh * 0.33], [gx, wt - hh * 0.52], [gx + hw * 0.17, wt - hh * 0.33]], { alpha: 0.2, blur: 0, layers: 1, color: [230, 224, 210] }); }
+    yb = wt - hh * 0.36; });
+  [-1, 1].forEach(d => ST(g, [[x + d * 50 * s, yb], [x + d * 66 * s, yb - 30 * s], [x + d * 56 * s, yb - 46 * s]], 9 * s, { b: 8 }));
+}
+// war banners (nobori): L-shaped pole, hanging cloth with a white crest
+function nobori(g, x, y, h, col, crest) {
+  ST(g, [[x, y], [x, y - h]], 7, { b: 7 }); ST(g, [[x - 4, y - h + 6], [x + 92, y - h + 6]], 6, { b: 6 });
+  const wv = S.R(-8, 8); const cloth = [[x + 4, y - h + 8], [x + 92, y - h + 8], [x + 92 + wv, y - h * 0.55], [x + 88 - wv, y - h * 0.2], [x + 4, y - h * 0.2]];
+  S.wash(g, cloth, { alpha: 1.5, blur: 1, layers: 2, mid: 0.95, color: col });
+  const cx = x + 48, cy = y - h + 80; g.fillStyle = 'rgba(240,234,220,.95)'; g.beginPath(); g.arc(cx, cy, 26, 0, 6.283); g.fill();
+  if (crest === 0) { [0, 2.09, 4.19].forEach(a => { g.fillStyle = 'rgba(30,28,26,.95)'; g.beginPath(); g.arc(cx + Math.cos(a) * 11, cy + Math.sin(a) * 11, 7, 0, 6.283); g.fill(); }); }
+  else if (crest === 1) ST(g, ring(cx, cy, 14, 14, 0, 6.283, 20), 5, { b: 5 }); else { ST(g, [[cx - 14, cy], [cx + 14, cy]], 5, { b: 5 }); ST(g, [[cx, cy - 14], [cx, cy + 14]], 5, { b: 5 }); }
+  for (let k = 0; k < 4; k++) ST(g, [[x + 4, y - h + 40 + k * h * 0.15], [x + 10, y - h + 40 + k * h * 0.15]], 4, { b: 4 });
+}
+// seated Great Buddha: mandorla, lotus throne, crossed legs, robe folds, hands in lap, curls, long ears, calm closed eyes
+function greatBuddha(g, bx, by, s, built = 1) {
+  const bronze = [58, 54, 48];
+  S.wash(g, [...ring(bx, by - 420 * s, 330 * s, 440 * s, Math.PI * 0.95, Math.PI * 2.05, 30), [bx, by - 900 * s]], { alpha: 0.18, blur: 6, layers: 2, mid: 0.6, color: [140, 120, 80] });
+  ST(g, ring(bx, by - 420 * s, 330 * s, 440 * s, Math.PI * 0.95, Math.PI * 2.05, 30), 6 * s, { ink: 0.35, dry: 0.6 });
+  // lotus throne
+  S.wash(g, ring(bx, by - 10 * s, 330 * s, 60 * s, 0, 6.283, 30), { alpha: 0.6, blur: 2, layers: 2, mid: 0.6, color: bronze });
+  for (let k = -4; k <= 4; k++) ST(g, [...ring(bx + k * 72 * s, by - 40 * s, 40 * s, 46 * s, Math.PI * 0.95, Math.PI * 2.05, 10)], 5 * s, { ink: 0.7, b: 6 });
+  // legs and body
+  S.wash(g, [[bx - 300 * s, by - 60 * s], [bx - 290 * s, by - 150 * s], [bx - 170 * s, by - 190 * s], [bx + 170 * s, by - 190 * s], [bx + 290 * s, by - 150 * s], [bx + 300 * s, by - 60 * s]], { alpha: 1.0, blur: 2, layers: 2, mid: 0.8, color: bronze });
+  S.wash(g, [[bx - 220 * s, by - 160 * s], [bx - 225 * s, by - 380 * s], [bx - 190 * s, by - 470 * s], [bx - 80 * s, by - 520 * s], [bx + 80 * s, by - 520 * s], [bx + 190 * s, by - 470 * s], [bx + 225 * s, by - 380 * s], [bx + 220 * s, by - 160 * s]], { alpha: 0.95, blur: 2, layers: 2, mid: 0.8, color: bronze });
+  for (let k = 0; k < 5; k++) ST(g, [[bx - 160 * s + k * 18 * s, by - 470 * s + k * 8 * s], [bx - 60 * s + k * 30 * s, by - 300 * s], [bx + 120 * s - k * 6 * s, by - 170 * s]], 4 * s, { ink: 0.5, dry: 0.6, b: 5 });
+  ST(g, [[bx - 290 * s, by - 150 * s], [bx, by - 120 * s], [bx + 290 * s, by - 150 * s]], 7 * s, { ink: 0.8 });
+  S.wash(g, ring(bx, by - 205 * s, 95 * s, 38 * s), { alpha: 1.1, blur: 1, layers: 1, mid: 0.9, color: [40, 38, 34] }); // hands in lap
+  ST(g, [[bx - 225 * s, by - 380 * s], [bx - 210 * s, by - 250 * s], [bx - 95 * s, by - 205 * s]], 8 * s); ST(g, [[bx + 225 * s, by - 380 * s], [bx + 210 * s, by - 250 * s], [bx + 95 * s, by - 205 * s]], 8 * s);
+  ST(g, [[bx - 190 * s, by - 470 * s], [bx - 225 * s, by - 380 * s], [bx - 220 * s, by - 160 * s]], 9 * s); ST(g, [[bx + 190 * s, by - 470 * s], [bx + 225 * s, by - 380 * s], [bx + 220 * s, by - 160 * s]], 9 * s);
+  // head
+  const hy = by - 640 * s; S.wash(g, ring(bx, hy, 105 * s, 128 * s), { alpha: 0.9, blur: 1.5, layers: 2, mid: 0.7, color: [70, 64, 56] });
+  S.wash(g, [[bx - 38 * s, hy + 110 * s], [bx + 38 * s, hy + 110 * s], [bx + 50 * s, hy + 150 * s], [bx - 50 * s, hy + 150 * s]], { alpha: 0.9, blur: 1, layers: 1, mid: 0.9, color: bronze });
+  for (let r = 0; r < 4; r++) for (let c = -4; c <= 4; c++) { const px = bx + c * 22 * s + (r % 2) * 11 * s, py = hy - 100 * s + r * 20 * s - Math.abs(c) * 2 * s; if (Math.hypot((px - bx) / 105, (py - hy) / 128) < s * 1.0) { g.fillStyle = 'rgba(28,26,24,.85)'; g.beginPath(); g.arc(px, py, 7 * s, 0, 6.283); g.fill(); } }
+  S.wash(g, ring(bx, hy - 140 * s, 52 * s, 36 * s), { alpha: 1.2, blur: 1, layers: 1, mid: 0.9, color: [40, 36, 32] });
+  [-1, 1].forEach(d => { ST(g, [[bx + d * 100 * s, hy - 20 * s], [bx + d * 122 * s, hy + 40 * s], [bx + d * 108 * s, hy + 110 * s]], 10 * s); ST(g, [[bx + d * 62 * s, hy - 2 * s], [bx + d * 40 * s, hy + 8 * s], [bx + d * 16 * s, hy - 2 * s]], 6 * s, { b: 6, dry: 0.2 }); });
+  ST(g, [[bx, hy + 6 * s], [bx - 6 * s, hy + 44 * s], [bx + 8 * s, hy + 50 * s]], 5 * s, { b: 5 }); ST(g, [[bx - 20 * s, hy + 74 * s], [bx, hy + 80 * s], [bx + 20 * s, hy + 74 * s]], 5 * s, { b: 5 });
+  g.fillStyle = 'rgba(30,28,26,.9)'; g.beginPath(); g.arc(bx, hy - 36 * s, 6 * s, 0, 6.283); g.fill();
+  ST(g, ring(bx, hy, 105 * s, 128 * s, -1.2, 4.6, 30), 9 * s, { dry: 0.45 });
+  if (built < 1) { for (let i = -3; i <= 3; i++) ST(g, [[bx + i * 110 * s, by + 20], [bx + i * 104 * s, by - 820 * s + Math.abs(i) * 80 * s]], 6, { ink: 0.5, dry: 0.6, b: 6 });
+    for (let j = 1; j <= 8; j++) ST(g, [[bx - 360 * s, by - j * 100 * s], [bx + 360 * s, by - j * 100 * s + S.R(-6, 6)]], 5, { ink: 0.45, dry: 0.65, b: 6 }); }
 }
 function groundLine(g, w, y, n = 50) { S.stroke(g, [[-20, y], [w * 0.3, y - 6], [w * 0.7, y + 6], [w + 20, y - 2]], { width: 22, ink: 0.8, dry: 0.7, bristles: 30, taper: [0.05, 0.1] });
   for (let k = 0; k < n; k++) { const x = S.R(0, w), yy = y + S.R(-6, 30); S.stroke(g, [[x, yy], [x + S.R(-14, 14), yy - S.R(16, 44)]], { width: 4, ink: 0.7, dry: 0.4, bristles: 5, taper: [0.1, 0.9] }); } }
-function castle(g, x, y, s) { // stone base + three roof tiers
-  S.wash(g, [[x - 300 * s, y], [x - 230 * s, y - 220 * s], [x + 230 * s, y - 220 * s], [x + 300 * s, y]], { alpha: 0.7, blur: 2, layers: 2, mid: 0.8 });
-  for (let k = 0; k < 6; k++) S.stroke(g, [[x - 290 * s + k * 12 * s, y - k * 36 * s], [x + 290 * s - k * 12 * s, y - k * 36 * s]], { width: 3, ink: 0.4, bristles: 4, dry: 0.6 });
-  [[200, 220, 130], [150, 350, 120], [100, 470, 110]].forEach(([hw, by, hh]) => { const yb = y - by * s;
-    S.wash(g, [[x - hw * 0.7 * s, yb], [x - hw * 0.7 * s, yb - hh * 0.6 * s], [x + hw * 0.7 * s, yb - hh * 0.6 * s], [x + hw * 0.7 * s, yb]], { alpha: 0.15, blur: 1, layers: 1, mid: 0.9 });
-    const rp = [[x - hw * 1.1 * s, yb - hh * 0.5 * s], [x - hw * 0.5 * s, yb - hh * s], [x + hw * 0.5 * s, yb - hh * s], [x + hw * 1.1 * s, yb - hh * 0.5 * s]];
-    S.wash(g, [...rp, [x, yb - hh * 0.62 * s]], { alpha: 1.2, blur: 1.5, layers: 2, mid: 0.9 }); S.stroke(g, [rp[0], [x, yb - hh * 0.62 * s], rp[3]], { width: 8 * s, ink: 1, bristles: 10, dry: 0.3 });
-    for (let k = -1; k <= 1; k++) S.stroke(g, [[x + k * hw * 0.35 * s, yb - 10 * s], [x + k * hw * 0.35 * s, yb - hh * 0.42 * s]], { width: 5 * s, ink: 0.8, bristles: 5 }); });
-  S.stroke(g, [[x - 20 * s, y - 590 * s], [x, y - 620 * s], [x + 20 * s, y - 590 * s]], { width: 8 * s, ink: 1, bristles: 6 }); }
 function torii(g, x, y, s) { const red = [178, 46, 32];
   [[-150, 0], [150, 0]].forEach(([dx]) => S.wash(g, [[x + dx * s - 16 * s, y], [x + dx * s - 13 * s, y - 420 * s], [x + dx * s + 13 * s, y - 420 * s], [x + dx * s + 16 * s, y]], { alpha: 1.4, color: red, blur: 1, layers: 2, mid: 0.9 }));
   S.wash(g, [[x - 220 * s, y - 430 * s], [x - 230 * s, y - 470 * s], [x + 230 * s, y - 470 * s], [x + 220 * s, y - 430 * s]], { alpha: 1.5, color: [30, 26, 24], blur: 1, layers: 2, mid: 0.9 });
   S.wash(g, [[x - 190 * s, y - 360 * s], [x - 190 * s, y - 385 * s], [x + 190 * s, y - 385 * s], [x + 190 * s, y - 360 * s]], { alpha: 1.4, color: red, blur: 1, layers: 2, mid: 0.9 }); }
-function buddhaScaffold(g, bx, by, s, built = 1) {
-  S.wash(g, Array.from({ length: 40 }, (_, k) => { const a = Math.PI + (k / 39) * Math.PI; return [bx + Math.cos(a) * 250 * s, by - 230 * s + Math.sin(a) * 240 * s]; }).concat([[bx + 250 * s, by], [bx - 250 * s, by]]), { alpha: 0.42, blur: 5, fadeTo: by + 40, mid: 0.6 });
-  S.wash(g, Array.from({ length: 30 }, (_, k) => { const a = (k / 29) * 6.283; return [bx + Math.cos(a) * 78 * s, by - 520 * s + Math.sin(a) * 92 * s]; }), { alpha: 0.5, blur: 3, fadeTo: by - 420 * s });
-  S.wash(g, Array.from({ length: 20 }, (_, k) => { const a = (k / 19) * 6.283; return [bx + Math.cos(a) * 36 * s, by - 620 * s + Math.sin(a) * 34 * s]; }), { alpha: 0.5, blur: 2, fadeTo: by - 580 * s });
-  if (built < 1) { for (let i = -3; i <= 3; i++) S.stroke(g, [[bx + i * 95 * s, by + 20], [bx + i * 92 * s, by - 700 * s + Math.abs(i) * 70 * s]], { width: 5, ink: 0.42, dry: 0.6, bristles: 6 });
-    for (let j = 1; j <= 7; j++) S.stroke(g, [[bx - 320 * s, by - j * 90 * s], [bx + 320 * s, by - j * 90 * s + S.R(-6, 6)]], { width: 4, ink: 0.38, dry: 0.65, bristles: 6 }); } }
+function buddhaScaffold(g, bx, by, s, built = 1) { greatBuddha(g, bx, by, s * 0.82, built); }
 const SCENES = {
   valley(g) { S.sun(g, P(0.28), PH * 0.22, 120); S.mountains(g, PW, { y: PH * 0.42, amp: 300, freq: 0.0028, phase: 3, alpha: 0.28, blur: 9, fade: PH * 0.56, sharp: 1.6 }); S.mist(g, PW, PH * 0.46, 140, 0.85);
     S.mountains(g, PW, { y: PH * 0.56, amp: 160, freq: 0.0036, phase: 11, alpha: 0.7, blur: 3, fade: PH * 0.66, sharp: 1.3 }); S.mist(g, PW, PH * 0.62, 120, 0.9);
@@ -107,8 +161,7 @@ const SCENES = {
     for (let k = 0; k < 6; k++) { const y = GY - 200 - k * 70; S.stroke(g, [[tx - 10, y], [tx - 120 - S.R(0, 80), y - S.R(30, 90)]], { width: 9, ink: 0.85, dry: 0.6, bristles: 10, taper: [0.05, 0.9] }); }
     groundLine(g, PW, GY, 10); },
   battlefield(g) { S.mountains(g, PW, { y: PH * 0.44, amp: 240, freq: 0.0026, phase: 9, alpha: 0.24, blur: 9, fade: PH * 0.58, sharp: 1.6 }); S.mist(g, PW, PH * 0.5, 150, 0.9);
-    for (let k = 0; k < 9; k++) { const x = P(0.08 + k * 0.105) + S.R(-20, 20), y = GY - 60 + S.R(-20, 20), h = S.R(380, 520); S.stroke(g, [[x, y], [x, y - h]], { width: 6, ink: 0.9, bristles: 6 });
-      S.wash(g, [[x, y - h + 10], [x + 70, y - h + 10], [x + 70, y - h + 260], [x, y - h + 260]], { alpha: 1.2, color: k % 3 ? [30, 30, 30] : [176, 44, 32], blur: 1, layers: 2, mid: 0.9 }); }
+    for (let k = 0; k < 9; k++) nobori(g, P(0.06 + k * 0.105) + S.R(-20, 20), GY - 60 + S.R(-20, 20), S.R(420, 560), k % 3 ? [32, 30, 30] : [176, 44, 32], k % 3);
     S.mist(g, PW, GY - 120, 110, 0.65); groundLine(g, PW, GY); },
   market(g) { S.mountains(g, PW, { y: PH * 0.38, amp: 200, freq: 0.003, phase: 17, alpha: 0.2, blur: 9, fade: PH * 0.5, sharp: 1.6 }); S.mist(g, PW, PH * 0.48, 150, 0.9);
     [[0.2, 0.72], [0.8, 0.74], [0.5, 0.6]].forEach(([fx], i) => { roofHouse(g, P(fx), GY - (i === 2 ? 170 : 20), i === 2 ? 240 : 340, i === 2 ? 150 : 230, false);
@@ -191,7 +244,7 @@ function drawProp(g, p, t, shot) {
   else if (p.type === 'castle') { castle(g, x, y, s * 0.6); }
   else if (p.type === 'boat') { S.wash(g, [[x - 220 * s, y - 60 * s], [x + 240 * s, y - 70 * s], [x + 170 * s, y], [x - 170 * s, y]], { alpha: 1.1, color: [70, 50, 34], blur: 1, layers: 2, mid: 0.9 }); S.stroke(g, [[x, y - 60 * s], [x, y - 420 * s]], { width: 9 * s, ink: 1, bristles: 8 }); S.wash(g, [[x + 10 * s, y - 400 * s], [x + 170 * s, y - 380 * s], [x + 160 * s, y - 130 * s], [x + 10 * s, y - 120 * s]], { alpha: 0.4, color: [200, 190, 160], blur: 1, layers: 1, mid: 0.9 }); }
   else if (p.type === 'teahouse_table' || p.type === 'table') { S.wash(g, [[x - 160 * s, y - 120 * s], [x + 160 * s, y - 120 * s], [x + 160 * s, y - 96 * s], [x - 160 * s, y - 96 * s]], { alpha: 1.2, color: [60, 40, 28], blur: 1, layers: 1, mid: 0.9 }); S.stroke(g, [[x - 140 * s, y - 100 * s], [x - 140 * s, y]], { width: 9 * s, ink: 0.9, bristles: 8 }); S.stroke(g, [[x + 140 * s, y - 100 * s], [x + 140 * s, y]], { width: 9 * s, ink: 0.9, bristles: 8 }); }
-  else if (p.type === 'banner') { S.stroke(g, [[x, y], [x, y - 520 * s]], { width: 7 * s, ink: 0.95, bristles: 6 }); const wv = Math.sin(t * 4) * 10 * s; S.wash(g, [[x, y - 510 * s], [x + 90 * s + wv, y - 500 * s], [x + 90 * s - wv, y - 240 * s], [x, y - 250 * s]], { alpha: 1.3, color: hex(p.color, '#b02c20'), blur: 1, layers: 2, mid: 0.9 }); }
+  else if (p.type === 'banner') { nobori(g, x, y, 520 * s, hex(p.color, '#b02c20'), 0); }
   return { x, y: y - 160 * s };
 }
 

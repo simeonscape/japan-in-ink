@@ -128,5 +128,5 @@ jobs:
         run: |
           [ -z "$NTFY_TOPIC" ] && exit 0
           TITLE=$(python -c "import json;print(json.load(open('$EP/episode.json'))['title'])" 2>/dev/null || echo "today's Short")
-          if [ "${{ job.status }}" = "success" ]; then MSG="Stick Through Time: $TITLE ${URL:-(dry run, video in the Actions run)} ${PRIV}"; else MSG="Stick Through Time run FAILED: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
+          if [ "${{ job.status }}" = "success" ]; then MSG="Japan in Ink: $TITLE ${URL:-(dry run, video in the Actions run)} ${PRIV}"; else MSG="Japan in Ink run FAILED: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
           curl -s -d "$MSG" "https://ntfy.sh/$NTFY_TOPIC" > /dev/null

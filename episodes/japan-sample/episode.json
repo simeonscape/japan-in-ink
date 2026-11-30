@@ -1,12 +1,12 @@
 {
  "engine": "ink",
- "title": "How One Man Disarmed Japan With a Statue",
+ "title": "Why Japan's Farmers Gave Their Swords to Buddha",
  "place": "Kyoto",
  "year": 1588,
  "seal": "刀",
  "music_mood": "edo",
- "temple_built": 0.5,
- "voiceover": "In 1588, one man disarmed Japan's farmers. And they handed over the swords themselves. Japan had been at war for a hundred years. Farmers kept swords, spears, even guns, and when taxes got too high, they rose up against their lords. The new ruler, Toyotomi Hideyoshi, knew how dangerous farmers could be. He'd been born one. But if his soldiers just grabbed the weapons, he'd have a rebellion on his hands. So he did something sneakier. He announced a giant Buddha. A statue in Kyoto, bigger than the famous one in Nara. And a statue that big needs metal. Nails. Bolts. Clamps. Every sword you hand in, he said, gets melted into the Buddha. That's not losing your sword. That's a blessing, in this life and the next. The farmers lined up. Carts full of blades rolled toward Kyoto. The edict also said this. Farmers who keep only tools will prosper for generations. Three years later, a second edict: farmers stay farmers. Samurai stay samurai. The swords never came back. Hideyoshi didn't need a statue. He needed a country with no armed farmers. And he got the farmers to do it for him.",
+ "temple_built": 0.6,
+ "voiceover": "He collected Japan's swords to build a giant Buddha. You see, Japan has been at war for a hundred years, and the farmers aren't helpless. They've got swords, spears, even guns. And when a lord squeezes them too hard, whole villages rise up and fight back. The new ruler, Hideyoshi, knows this better than anyone. He grew up a peasant. Most rulers would just send soldiers to grab the weapons. But take a farmer's sword by force, and you get a rebellion. So instead, he announces a statue. A Buddha in Kyoto, bigger than the famous one in Nara. And a statue that big needs metal. Nails. Bolts. Clamps. So every sword you hand in, he says, gets melted into the Buddha. And that's not losing your sword. That's a blessing, in this life and the next. The farmers love it. “My sword, in the Buddha!” Weapons pour in from all over the country. Then the order adds one more line. Farmers who keep only their tools will prosper for generations. Three years later, a new law. Farmers stay farmers. Samurai stay samurai. You see, Hideyoshi never needed a statue. He needed a country where only samurai carry swords. And the farmers handed them over smiling.",
  "cast": {
   "farmer": {
    "type": "farmer"
@@ -44,60 +44,50 @@
   },
   "scribe": {
    "type": "scribe"
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#2a4a3a",
+   "obi": "#d8b04a"
   }
  },
  "shots": [
   {
    "n": 1,
-   "words": "In 1588, one man disarmed",
-   "scene": "valley",
+   "words": "He collected Japan's swords",
+   "scene": "temple",
    "shot": "wide",
    "fx": [
     "splash"
+   ],
+   "props": [
+    {
+     "type": "swords_pile",
+     "x": 0.42,
+     "size": 1.3,
+     "from": 10,
+     "to": 40
+    }
    ]
   },
   {
    "n": 2,
-   "words": "Japan's farmers.",
-   "scene": "field",
+   "words": "to build a giant Buddha.",
+   "scene": "temple",
    "shot": "medium",
    "cast": [
     {
-     "id": "farmer",
-     "x": 0.45,
-     "pose": "hold",
-     "face": "worried",
-     "facing": "right",
-     "holds": "sword"
+     "id": "hideyoshi",
+     "x": 0.3,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
     }
    ]
   },
   {
    "n": 3,
-   "words": "And they handed over the swords themselves.",
-   "scene": "field",
-   "shot": "medium",
-   "cast": [
-    {
-     "id": "farmer",
-     "x": 0.38,
-     "pose": "give",
-     "face": "worried",
-     "facing": "right",
-     "holds": "sword"
-    },
-    {
-     "id": "official",
-     "x": 0.66,
-     "pose": "stand",
-     "face": "sly",
-     "facing": "left"
-    }
-   ]
-  },
-  {
-   "n": 4,
-   "words": "Japan had been at war for a hundred years.",
+   "words": "You see, Japan has been at war for a hundred years,",
    "scene": "battlefield",
    "shot": "wide",
    "fx": [
@@ -106,14 +96,14 @@
    "cast": [
     {
      "id": "soldier",
-     "x": 0.3,
+     "x": 0.32,
      "pose": "run",
      "face": "angry",
      "facing": "right"
     },
     {
      "id": "soldier2",
-     "x": 0.7,
+     "x": 0.66,
      "pose": "run",
      "face": "angry",
      "facing": "left"
@@ -121,14 +111,29 @@
    ]
   },
   {
-   "n": 5,
-   "words": "Farmers kept swords, spears, even guns,",
+   "n": 4,
+   "words": "and the farmers aren't helpless.",
    "scene": "village",
    "shot": "medium",
    "cast": [
     {
      "id": "farmer",
-     "x": 0.3,
+     "x": 0.5,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "words": "They've got swords, spears, even guns.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.32,
      "pose": "hold",
      "face": "proud",
      "facing": "right",
@@ -136,9 +141,9 @@
     },
     {
      "id": "farmer2",
-     "x": 0.62,
+     "x": 0.64,
      "pose": "hold",
-     "face": "angry",
+     "face": "sly",
      "facing": "left",
      "holds": "gun"
     }
@@ -146,28 +151,28 @@
   },
   {
    "n": 6,
-   "words": "and when taxes got too high,",
-   "scene": "village",
+   "words": "And when a lord squeezes them too hard,",
+   "scene": "castle",
    "shot": "medium",
    "props": [
     {
      "type": "rice",
-     "x": 0.5
+     "x": 0.62
     }
    ],
    "cast": [
     {
-     "id": "farmer",
-     "x": 0.28,
-     "pose": "shrug",
-     "face": "sad",
+     "id": "lord",
+     "x": 0.32,
+     "pose": "point",
+     "face": "angry",
      "facing": "right"
     }
    ]
   },
   {
    "n": 7,
-   "words": "they rose up against their lords.",
+   "words": "whole villages rise up and fight back.",
    "scene": "castle",
    "shot": "wide",
    "fx": [
@@ -177,17 +182,17 @@
    "props": [
     {
      "type": "fire",
-     "x": 0.3
+     "x": 0.28
     },
     {
      "type": "fire",
-     "x": 0.72
+     "x": 0.74
     }
    ],
    "cast": [
     {
      "id": "farmer",
-     "x": 0.4,
+     "x": 0.42,
      "pose": "angry",
      "face": "angry",
      "facing": "right"
@@ -203,7 +208,7 @@
   },
   {
    "n": 8,
-   "words": "The new ruler, Toyotomi Hideyoshi,",
+   "words": "The new ruler, Hideyoshi,",
    "scene": "court",
    "shot": "medium",
    "fx": [
@@ -221,7 +226,7 @@
   },
   {
    "n": 9,
-   "words": "knew how dangerous farmers could be.",
+   "words": "knows this better than anyone.",
    "scene": "court",
    "shot": "close",
    "focus": "hideyoshi",
@@ -237,7 +242,7 @@
   },
   {
    "n": 10,
-   "words": "He'd been born one.",
+   "words": "He grew up a peasant.",
    "scene": "field",
    "shot": "medium",
    "cast": [
@@ -252,13 +257,13 @@
   },
   {
    "n": 11,
-   "words": "But if his soldiers just grabbed the weapons,",
+   "words": "Most rulers would just send soldiers to grab the weapons.",
    "scene": "village",
    "shot": "medium",
    "cast": [
     {
      "id": "soldier",
-     "x": 0.35,
+     "x": 0.34,
      "pose": "point",
      "face": "angry",
      "facing": "right"
@@ -274,7 +279,24 @@
   },
   {
    "n": 12,
-   "words": "he'd have a rebellion on his hands.",
+   "words": "But take a farmer's sword by force,",
+   "scene": "field",
+   "shot": "close",
+   "focus": "farmer",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.5,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "words": "and you get a rebellion.",
    "scene": "battlefield",
    "shot": "wide",
    "fx": [
@@ -283,11 +305,11 @@
    "props": [
     {
      "type": "banner",
-     "x": 0.3
+     "x": 0.2
     },
     {
      "type": "banner",
-     "x": 0.7
+     "x": 0.78
     }
    ],
    "cast": [
@@ -300,7 +322,7 @@
     },
     {
      "id": "farmer2",
-     "x": 0.6,
+     "x": 0.58,
      "pose": "run",
      "face": "angry",
      "facing": "right"
@@ -308,24 +330,24 @@
    ]
   },
   {
-   "n": 13,
-   "words": "So he did something sneakier.",
+   "n": 14,
+   "words": "So instead, he announces a statue.",
    "scene": "court",
-   "shot": "close",
-   "focus": "hideyoshi",
+   "shot": "medium",
    "cast": [
     {
      "id": "hideyoshi",
      "x": 0.5,
-     "pose": "stand",
+     "pose": "hold",
      "face": "sly",
-     "facing": "left"
+     "facing": "right",
+     "holds": "scroll"
     }
    ]
   },
   {
-   "n": 14,
-   "words": "He announced a giant Buddha.",
+   "n": 15,
+   "words": "A Buddha in Kyoto,",
    "scene": "temple",
    "shot": "wide",
    "fx": [
@@ -333,8 +355,8 @@
    ]
   },
   {
-   "n": 15,
-   "words": "A statue in Kyoto, bigger than the famous one in Nara.",
+   "n": 16,
+   "words": "bigger than the famous one in Nara.",
    "scene": "temple",
    "shot": "medium",
    "cast": [
@@ -348,14 +370,14 @@
    ]
   },
   {
-   "n": 16,
+   "n": 17,
    "words": "And a statue that big needs metal.",
    "scene": "temple",
    "shot": "medium",
    "cast": [
     {
      "id": "hideyoshi",
-     "x": 0.35,
+     "x": 0.32,
      "pose": "point",
      "face": "proud",
      "facing": "right"
@@ -363,7 +385,7 @@
    ]
   },
   {
-   "n": 17,
+   "n": 18,
    "words": "Nails. Bolts. Clamps.",
    "scene": "court",
    "shot": "insert",
@@ -373,7 +395,7 @@
      "type": "weapons_pile",
      "x": 0.5,
      "from": 4,
-     "to": 20
+     "to": 22
     }
    ],
    "fx": [
@@ -381,14 +403,14 @@
    ]
   },
   {
-   "n": 18,
-   "words": "Every sword you hand in, he said,",
+   "n": 19,
+   "words": "So every sword you hand in, he says,",
    "scene": "village",
    "shot": "medium",
    "props": [
     {
      "type": "notice",
-     "x": 0.55
+     "x": 0.6
     }
    ],
    "cast": [
@@ -402,7 +424,7 @@
    ]
   },
   {
-   "n": 19,
+   "n": 20,
    "words": "gets melted into the Buddha.",
    "scene": "temple",
    "shot": "medium",
@@ -415,7 +437,7 @@
    "cast": [
     {
      "id": "monk",
-     "x": 0.28,
+     "x": 0.26,
      "pose": "hold",
      "face": "happy",
      "facing": "right"
@@ -423,8 +445,8 @@
    ]
   },
   {
-   "n": 20,
-   "words": "That's not losing your sword.",
+   "n": 21,
+   "words": "And that's not losing your sword.",
    "scene": "field",
    "shot": "close",
    "focus": "farmer",
@@ -440,21 +462,21 @@
    ]
   },
   {
-   "n": 21,
+   "n": 22,
    "words": "That's a blessing, in this life and the next.",
    "scene": "temple",
    "shot": "medium",
    "cast": [
     {
      "id": "farmer",
-     "x": 0.4,
+     "x": 0.38,
      "pose": "bow",
      "face": "happy",
      "facing": "right"
     },
     {
      "id": "monk",
-     "x": 0.65,
+     "x": 0.66,
      "pose": "wave",
      "face": "happy",
      "facing": "left"
@@ -462,31 +484,38 @@
    ]
   },
   {
-   "n": 22,
-   "words": "The farmers lined up.",
-   "scene": "road",
-   "shot": "wide",
+   "n": 23,
+   "words": "The farmers love it.",
+   "scene": "village",
+   "shot": "medium",
    "cast": [
     {
      "id": "farmer",
-     "x": 0.3,
-     "pose": "walk",
+     "x": 0.36,
+     "pose": "cheer",
      "face": "happy",
-     "facing": "right",
-     "holds": "sword"
-    },
-    {
-     "id": "farmer2",
-     "x": 0.5,
-     "pose": "walk",
-     "face": "happy",
-     "facing": "right",
-     "holds": "sword"
+     "facing": "right"
     },
     {
      "id": "woman",
-     "x": 0.7,
-     "pose": "walk",
+     "x": 0.62,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "words": "“My sword, in the Buddha!”",
+   "scene": "village",
+   "shot": "close",
+   "focus": "farmer",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.5,
+     "pose": "hold",
      "face": "happy",
      "facing": "right",
      "holds": "sword"
@@ -494,14 +523,14 @@
    ]
   },
   {
-   "n": 23,
-   "words": "Carts full of blades rolled toward Kyoto.",
+   "n": 25,
+   "words": "Weapons pour in from all over the country.",
    "scene": "road",
    "shot": "medium",
    "props": [
     {
      "type": "cart_swords",
-     "x": 0.5,
+     "x": 0.52,
      "moving": true,
      "from": 6,
      "to": 16
@@ -510,16 +539,24 @@
    "cast": [
     {
      "id": "farmer",
-     "x": 0.28,
+     "x": 0.26,
      "pose": "walk",
      "face": "happy",
      "facing": "right"
+    },
+    {
+     "id": "farmer2",
+     "x": 0.78,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "left",
+     "holds": "sword"
     }
    ]
   },
   {
-   "n": 24,
-   "words": "The edict also said this.",
+   "n": 26,
+   "words": "Then the order adds one more line.",
    "scene": "village",
    "shot": "insert",
    "focus": "notice",
@@ -528,11 +565,14 @@
      "type": "notice",
      "x": 0.5
     }
+   ],
+   "fx": [
+    "flash"
    ]
   },
   {
-   "n": 25,
-   "words": "Farmers who keep only tools",
+   "n": 27,
+   "words": "Farmers who keep only their tools",
    "scene": "field",
    "shot": "medium",
    "cast": [
@@ -546,7 +586,7 @@
    ]
   },
   {
-   "n": 26,
+   "n": 28,
    "words": "will prosper for generations.",
    "scene": "field",
    "shot": "wide",
@@ -575,8 +615,8 @@
    ]
   },
   {
-   "n": 27,
-   "words": "Three years later, a second edict:",
+   "n": 29,
+   "words": "Three years later, a new law.",
    "scene": "court",
    "shot": "medium",
    "fx": [
@@ -594,8 +634,8 @@
    ]
   },
   {
-   "n": 28,
-   "words": "farmers stay farmers.",
+   "n": 30,
+   "words": "Farmers stay farmers.",
    "scene": "field",
    "shot": "close",
    "focus": "farmer",
@@ -610,7 +650,7 @@
    ]
   },
   {
-   "n": 29,
+   "n": 31,
    "words": "Samurai stay samurai.",
    "scene": "castle",
    "shot": "medium",
@@ -625,26 +665,8 @@
    ]
   },
   {
-   "n": 30,
-   "words": "The swords never came back.",
-   "scene": "village",
-   "shot": "medium",
-   "cast": [
-    {
-     "id": "farmer",
-     "x": 0.5,
-     "pose": "shrug",
-     "face": "sad",
-     "facing": "right"
-    }
-   ],
-   "fx": [
-    "splash"
-   ]
-  },
-  {
-   "n": 31,
-   "words": "Hideyoshi didn't need a statue.",
+   "n": 32,
+   "words": "You see, Hideyoshi never needed a statue.",
    "scene": "court",
    "shot": "close",
    "focus": "hideyoshi",
@@ -656,17 +678,36 @@
      "face": "proud",
      "facing": "left"
     }
+   ],
+   "fx": [
+    "splash"
    ]
   },
   {
-   "n": 32,
-   "words": "He needed a country with no armed farmers.",
-   "scene": "valley",
-   "shot": "wide"
+   "n": 33,
+   "words": "He needed a country where only samurai carry swords.",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "official",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "soldier",
+     "x": 0.62,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "left"
+    }
+   ]
   },
   {
-   "n": 33,
-   "words": "And he got the farmers to do it for him.",
+   "n": 34,
+   "words": "And the farmers handed them over smiling.",
    "scene": "road",
    "shot": "medium",
    "props": [
@@ -679,22 +720,19 @@
    ],
    "cast": [
     {
-     "id": "scribe",
+     "id": "farmer",
      "x": 0.3,
      "pose": "wave",
-     "face": "sly",
+     "face": "happy",
      "facing": "right"
     }
-   ],
-   "fx": [
-    "splash"
    ]
   }
  ],
  "title_options": [
-  "How One Man Disarmed Japan With a Statue",
-  "The Buddha That Stole Japan's Swords",
-  "Why Japan's Farmers Gave Up Their Swords"
+  "Why Japan's Farmers Gave Their Swords to Buddha",
+  "The Buddha Built to Steal Japan's Swords",
+  "How One Statue Disarmed Japan"
  ],
  "description": "In 1588 Toyotomi Hideyoshi ordered Japan's farmers to give up their swords, and told them the metal would become nails and bolts for a giant Buddha in Kyoto. #japan #history #samurai #shorts",
  "hashtags": [
@@ -710,6 +748,8 @@
   "Hoko-ji's Great Buddha was planned to be larger than the Nara (Todai-ji) Buddha.",
   "Hideyoshi came from a peasant / foot-soldier background in Owari.",
   "1591 Edict on Changing Status (mibun tōsei rei) froze the separation of samurai and farmers.",
-  "Ikki (peasant and religious uprisings) were a major threat in the Sengoku period, which lasted roughly a century."
+  "Ikki (peasant and religious uprisings) were a major threat in the Sengoku period, which lasted roughly a century.",
+  "Weapons were collected across the realm under the 1588 edict.",
+  "Hideyoshi's stated reason was religious merit; historians see the aim as preventing uprisings and separating warriors from farmers (heinō bunri)."
  ]
 }

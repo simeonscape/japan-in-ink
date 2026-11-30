@@ -135,10 +135,10 @@ def main():
     if len(timed) < 20:
         sys.exit(f"{a.provider} returned only {len(timed)} word timings")
     words = align(text.split(), timed)
-    # hit the format's pace (about 215 words a minute) whatever the voice's natural speed: tempo change keeps the pitch
-    wpm = len(words) / words[-1]["end"] * 60; target = float(channel_setting("target_wpm", "215"))
+    # nudge toward the channel pace (target_wpm), but only a little: big speed-ups sound rushed and robotic
+    wpm = len(words) / words[-1]["end"] * 60; target = float(channel_setting("target_wpm", "185"))
     if abs(wpm - target) > 8:
-        f = max(0.8, min(1.4, target / wpm)); tmp = mp3 + ".tmp.mp3"
+        f = max(0.92, min(1.12, target / wpm)); tmp = mp3 + ".tmp.mp3"
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-filter:a", f"atempo={f:.4f}", "-b:a", "160k", tmp]); os.replace(tmp, mp3)
         for w in words: w["start"] /= f; w["end"] /= f
         print(f"tempo x{f:.2f} ({wpm:.0f} -> {target:.0f} wpm)")
