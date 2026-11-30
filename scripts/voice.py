@@ -1,0 +1,104 @@
+"""Narrate an episode for free and save word timings: python scripts/voice.py episodes/<date> [--provider kokoro|edge|elevenlabs]
+Writes voice.mp3 + words.json ([{word, start, end}] in seconds), which the renderer uses for captions and shot timing.
+
+Providers (set voice_provider / voice_name in channel.yaml):
+  kokoro  Free, unlimited, no account, no key. Open-source model (Apache 2.0) that runs on the GitHub runner's CPU.
+          pip install "kokoro>=0.9.4" soundfile  (+ apt install espeak-ng). Voices: am_puck, am_fenrir, am_michael, af_heart, bm_george ...
+  edge    Free, no key. Uses Microsoft Edge's online read-aloud voices through the edge-tts package (unofficial, can change).
+          pip install edge-tts. Voices: en-US-AndrewMultilingualNeural, en-US-BrianMultilingualNeural, en-US-GuyNeural ...
+  elevenlabs  Paid. Needs ELEVENLABS_API_KEY (runs scripts/voice.mjs).
+"""
+import argparse, asyncio, json, os, re, subprocess, sys, wave
+
+def channel_setting(key, default):
+    try:
+        for line in open("channel.yaml"):
+            m = re.match(rf'^{key}:\s*"?([^"#\n]*)"?', line)
+            if m and m.group(1).strip():
+                return m.group(1).strip()
+    except FileNotFoundError:
+        pass
+    return default
+
+def clean(w):
+    return re.sub(r"[^\w']", "", w.lower())
+
+def align(script_words, timed):
+    """Map the script's words (with punctuation, for captions) onto the provider's timed tokens."""
+    out, j = [], 0
+    for w in script_words:
+        cw = clean(w)
+        k = j
+        while k < len(timed) and k < j + 4 and clean(timed[k]["word"]) != cw:
+            k += 1
+        if k < len(timed) and clean(timed[k]["word"]) == cw:
+            j = k
+        if j < len(timed):
+            out.append({"word": w, "start": timed[j]["start"], "end": timed[j]["end"]})
+            j += 1
+        else:  # ran out of timings: continue at about 215 wpm
+            t = out[-1]["end"] + 0.05 if out else 0.0
+            out.append({"word": w, "start": t, "end": t + 0.25})
+    for a, b in zip(out, out[1:]):  # keep starts increasing
+        if b["start"] < a["start"]:
+            b["start"] = a["start"] + 0.01
+            b["end"] = max(b["end"], b["start"] + 0.1)
+    return out
+
+def kokoro_tts(text, voice, speed, wav_path):
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code=voice[0] if voice[0] in "abefhijpz" else "a")
+    audio, timed, offset = [], [], 0.0
+    for r in pipe(text, voice=voice, speed=speed, split_pattern=r"(?<=[.!?])\s+"):
+        a = r.audio.numpy() if hasattr(r.audio, "numpy") else np.asarray(r.audio)
+        for tok in (r.tokens or []):
+            if tok.start_ts is None or not clean(tok.text):
+                continue
+            timed.append({"word": tok.text, "start": offset + tok.start_ts, "end": offset + (tok.end_ts or tok.start_ts + 0.2)})
+        audio.append(a); offset += len(a) / 24000
+        gap = np.zeros(int(24000 * 0.12), dtype=a.dtype); audio.append(gap); offset += len(gap) / 24000
+    sf.write(wav_path, np.concatenate(audio), 24000)
+    return timed
+
+async def edge_tts_run(text, voice, rate, mp3_path):
+    import edge_tts
+    com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    timed = []
+    with open(mp3_path, "wb") as f:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                s = ch["offset"] / 1e7
+                timed.append({"word": ch["text"], "start": s, "end": s + ch["duration"] / 1e7})
+    return timed
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("dir")
+    ap.add_argument("--provider", default=os.environ.get("VOICE_PROVIDER") or channel_setting("voice_provider", "kokoro"))
+    ap.add_argument("--voice", default=os.environ.get("VOICE_NAME") or channel_setting("voice_name", ""))
+    a = ap.parse_args()
+    ep = json.load(open(os.path.join(a.dir, "episode.json")))
+    text = re.sub(r"\s+", " ", ep["voiceover"]).strip()
+    spoken = text.replace("“", "").replace("”", "").replace('"', "")
+    mp3 = os.path.join(a.dir, "voice.mp3")
+    if a.provider == "elevenlabs":
+        sys.exit(subprocess.call(["node", "scripts/voice.mjs", a.dir]))
+    if a.provider == "edge":
+        timed = asyncio.run(edge_tts_run(spoken, a.voice or "en-US-AndrewMultilingualNeural", "+12%", mp3))
+    else:
+        wav = os.path.join(a.dir, "voice.wav")
+        timed = kokoro_tts(spoken, a.voice or "am_puck", 1.12, wav)
+        subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ar", "44100", "-b:a", "160k", mp3]); os.remove(wav)
+    if len(timed) < 20:
+        sys.exit(f"{a.provider} returned only {len(timed)} word timings")
+    words = align(text.split(), timed)
+    json.dump(words, open(os.path.join(a.dir, "words.json"), "w"), indent=1)
+    dur = words[-1]["end"]
+    print(f"{a.provider}: voice.mp3 + words.json, {len(words)} words, {dur:.1f} s, {len(words) / dur * 60:.0f} wpm")
+    if not 50 <= dur <= 68:
+        print("WARNING: length is outside 55-65 s; adjust the speed or the script")
+
+if __name__ == "__main__":
+    main()

@@ -2,7 +2,9 @@ channel_name: "Stick Through Time"
 channel_description: "Hey, welcome to Stick Through Time! ⏳🕴️\n\nEvery day, one true story about one clever person who did something that looked completely stupid… and turned out to be genius. 🧠✨\n\n🎨 Eyes painted on cows to scare off lions\n🚢 A ship built to get stuck in the Arctic ice on purpose\n🗼 A con man who \"sold\" the Eiffel Tower for scrap\n🌋 A town that fought a volcano with fire hoses\n\nEvery Short is 60 seconds: the crazy idea 🤪, the guy who laughed at it 😂, and the real science, history or psychology that proved him right 💡\n\n📅 A new Short every day\n✅ Every fact checked\n🖍️ Animated stickmen, made entirely in code\n\nSubscribe and learn something weird every day 🔔"
 post_time_utc: "17:00"      # the daily Claude task runs about 40 min before this
 narrator_notes: "one bright, fast, playful storyteller (about 215 words a minute); wide pitch range; light character voices for dialogue"
-elevenlabs_voice_id: ""     # paste your ElevenLabs voice ID here (or set the ELEVENLABS_VOICE_ID secret)
+voice_provider: "kokoro"    # kokoro (free, unlimited, no key) | edge (free, no key) | elevenlabs (paid)
+voice_name: "am_puck"       # kokoro: am_puck am_fenrir am_michael af_heart bm_george | edge: en-US-AndrewMultilingualNeural ...
+elevenlabs_voice_id: ""     # only for voice_provider elevenlabs
 character_roster:
   - id: hero
     look: "the clever one: white head, a strong body colour that changes per story, one signature hat or hairstyle"
