@@ -16,8 +16,8 @@ YouTube gives each Google Cloud project 10,000 API units a day. One upload costs
 
 ## 1. Create the Google Cloud project
 
-1. Go to https://console.cloud.google.com/ and sign in with the Google account that owns the Stick Through Time channel.
-2. Project picker at the top → **New project** → name it `stick-through-time` → **Create**, then select it.
+1. Go to https://console.cloud.google.com/ and sign in with the Google account that owns the Japan in Ink channel.
+2. Project picker at the top → **New project** → name it `japan-in-ink` → **Create**, then select it.
 
 ## 2. Turn on the YouTube API
 
@@ -29,12 +29,12 @@ Open **Google Auth Platform → Branding** (older consoles: **APIs & Services �
 
 | Field | What to enter |
 | --- | --- |
-| App name | `Stick Through Time Uploader` |
+| App name | `Japan in Ink Uploader` |
 | User support email | your Gmail address |
 | App logo | **leave empty**. Uploading a logo makes Google require a full brand review before the app can be used. Without one, nothing is blocked. |
-| Application home page | `https://github.com/simeonscape/stick-through-time` |
-| Application privacy policy link | `https://github.com/simeonscape/stick-through-time/blob/main/docs/PRIVACY.md` |
-| Application terms of service link | `https://github.com/simeonscape/stick-through-time/blob/main/docs/TERMS.md` |
+| Application home page | `https://github.com/simeonscape/japan-in-ink` |
+| Application privacy policy link | `https://github.com/simeonscape/japan-in-ink/blob/main/docs/PRIVACY.md` |
+| Application terms of service link | `https://github.com/simeonscape/japan-in-ink/blob/main/docs/TERMS.md` |
 | Authorized domains | `github.com` (if Google refuses it, remove it and clear the three links above; they are optional for an unverified app) |
 | Developer contact email | your Gmail address |
 
@@ -64,7 +64,7 @@ If the Publish button is still greyed out or asks for more, keep the app in Test
 3. In the left box **"Input your own scopes"** paste:
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
    and click **Authorize APIs**.
-4. Pick your Google account, then **pick the Stick Through Time channel** (not your personal one). On "Google hasn't verified this app", click **Advanced → Go to Stick Through Time Uploader (unsafe)**. It's your own app. Allow both permissions.
+4. Pick your Google account, then **pick the Japan in Ink channel** (not your personal one). On "Google hasn't verified this app", click **Advanced → Go to Japan in Ink Uploader (unsafe)**. It's your own app. Allow both permissions.
 5. Back in the Playground, click **Exchange authorization code for tokens**. Copy the **Refresh token** (starts with `1//`).
 
 ## 7. Add the secrets to GitHub (all in the browser)
@@ -76,7 +76,7 @@ Repo on GitHub → **Settings → Secrets and variables → Actions → New repo
 | `YT_CLIENT_ID` | Client ID from step 5 |
 | `YT_CLIENT_SECRET` | Client secret from step 5 |
 | `YT_REFRESH_TOKEN` | Refresh token from step 6 |
-| `NTFY_TOPIC` (optional) | any hard-to-guess name, e.g. `stick-through-time-8f3k2`. Install the free **ntfy** app on your phone and subscribe to the same name to get a notification after every upload or failure |
+| `NTFY_TOPIC` (optional) | any hard-to-guess name, e.g. `japan-in-ink-8f3k2`. Install the free **ntfy** app on your phone and subscribe to the same name to get a notification after every upload or failure |
 
 No Claude secret and no voice key are needed: the daily writing runs as a Claude task in your project, and the narration uses **Kokoro**, a free open-source voice that runs on GitHub's machine (backup: Edge TTS, also free). To change the voice, edit `voice_name` in `channel.yaml` on GitHub (Kokoro voices: `am_puck`, `am_fenrir`, `am_michael`, `af_heart`, `bm_george`). Paid ElevenLabs still works if you ever want it: set `voice_provider: "elevenlabs"` and add `ELEVENLABS_API_KEY` + `ELEVENLABS_VOICE_ID` secrets.
 
@@ -91,7 +91,7 @@ No Claude secret and no voice key are needed: the daily writing runs as a Claude
 Google keeps every video uploaded by an unaudited API project **private**, whatever privacy you ask for. The upload log warns you when that happens.
 
 1. Fill in the **YouTube API Services Audit and Quota Extension Form**: https://support.google.com/youtube/contact/yt_api_form
-2. Describe it as an internal tool that uploads your own channel's original animated videos, one a day, with no other users. Link the channel and https://github.com/simeonscape/stick-through-time.
+2. Describe it as an internal tool that uploads your own channel's original animated videos, one a day, with no other users. Link the channel and https://github.com/simeonscape/japan-in-ink.
 3. It usually takes a few days to a few weeks. Until then the videos still upload as private: open YouTube Studio and switch each to Public (one tap), or schedule them there.
 
 ## If something breaks

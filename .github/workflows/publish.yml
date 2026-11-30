@@ -55,45 +55,32 @@ jobs:
 
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright install --with-deps chromium
           pip install -r requirements.txt
-          pip install --extra-index-url https://download.pytorch.org/whl/cpu "kokoro>=0.9.4" soundfile edge-tts faster-whisper
-
-      - name: Cache free 3D textures (Poly Haven, CC0)
-        uses: actions/cache@v4
-        with:
-          path: assets/polyhaven
-          key: polyhaven-1k-v1
-
-      - name: Fetch free 3D textures
-        run: python scripts/fetch_assets.py || echo "texture download failed; using procedural textures"
+          pip install edge-tts faster-whisper
 
       - name: Check the episode
         run: node scripts/check.mjs "$EP"
 
-      - name: Cache the voice model
+      - name: Cache the word-timing model (Whisper)
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: kokoro-v1
+          key: whisper-base-en-v1
 
-      - name: Voice (free; provider set in channel.yaml), with word timings
+      - name: Voice (Gemini, free; Edge voice as backup), with word timings
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/voice.py "$EP" \
-            || python scripts/voice.py "$EP" --provider kokoro --voice am_puck \
             || python scripts/voice.py "$EP" --provider edge --voice en-US-AndrewMultilingualNeural
 
-      - name: Render 1080x1920, 30 FPS, -14 LUFS
-        # renders at 720x1280 and upscales: GitHub's machines have no GPU, so full size takes over an hour
-        run: |
-          # ink episodes are flat 2D and render at full size in a few minutes; 3D episodes render at 720p and upscale
-          if grep -q '"engine": *"ink"' "$EP/episode.json"; then node engine/render.mjs "$EP"; else node engine/render.mjs "$EP" --scale 0.6667 --upscale; fi
+      - name: Render 1080x1920, 30 FPS, -14 LUFS (2D ink, all CPU cores)
+        run: node engine/render.mjs "$EP"
 
       - name: Keep the video as a download
         uses: actions/upload-artifact@v4
@@ -105,10 +92,10 @@ jobs:
       - name: Save a preview to the previews branch (dry runs)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
-          node engine/render.mjs "$EP" --scale 0.4 --stills
+          node engine/render.mjs "$EP" --stills
           mkdir -p /tmp/pv && cp "$EP/out/contact_sheet.jpg" "$EP/out/cover.jpg" "$EP/voice.mp3" "$EP/words.json" /tmp/pv/ 2>/dev/null || true
           ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -vf scale=540:-2 -c:v libx264 -crf 26 -c:a aac -b:a 128k /tmp/pv/preview_540.mp4
-          git config user.name "stick-bot"; git config user.email "stick-bot@users.noreply.github.com"
+          git config user.name "ink-bot"; git config user.email "ink-bot@users.noreply.github.com"
           git fetch -q origin previews || true
           git switch --orphan pv-tmp && git rm -rq --cached . >/dev/null 2>&1 || true
           D="previews/$(basename $EP)"; mkdir -p "$D" && cp /tmp/pv/* "$D/"
@@ -127,8 +114,8 @@ jobs:
       - name: Save word timings and the upload record
         if: steps.upload.outcome == 'success'
         run: |
-          git config user.name "stick-bot"
-          git config user.email "stick-bot@users.noreply.github.com"
+          git config user.name "ink-bot"
+          git config user.email "ink-bot@users.noreply.github.com"
           git add "$EP/words.json" "$EP/upload.json"
           git commit -m "Uploaded $EP" && git pull --rebase -q && git push || echo "nothing to commit"
 

@@ -1,4 +1,4 @@
-// Render an episode folder to MP4: node engine/render.mjs episodes/<date> [--scale 0.5] [--from 0 --to 10] [--preview]
+// Render a Japan in Ink episode folder to MP4: node engine/render.mjs episodes/<date> [--scale 0.5] [--from 0 --to 10] [--stills] [--workers N]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module'; import os from 'node:os'; import { music, sfxTrack, writeWav } from './audio.mjs';
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = createRequire(import.meta.url)('playwright')); }
@@ -10,9 +10,9 @@ if (epRel.startsWith('/..')) { console.error('episode folder must be inside', RO
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok)); const port = server.address().port;
-const EPJ = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8')); const INK = EPJ.engine === 'ink'; const STAGE = INK ? 'ink.html' : 'stage.html';
-// ink is plain 2D canvas: Skia's CPU rasteriser is far faster than canvas on emulated GPU (SwiftShader), which GitHub's machines fall back to
-const browser = await chromium.launch({ args: INK ? ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
+const INK = true; const STAGE = 'ink.html'; // the ink (sumi-e 2D) stage is the only engine
+// plain 2D canvas on the CPU (GitHub's machines have no GPU)
+const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] });
 const page = await browser.newPage({ viewport: { width: Math.round(1080 * SCALE), height: Math.round(1920 * SCALE) } });
 page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) console.error('[page]', m.text()); }); page.on('pageerror', e => { console.error('[page error]', e.message); });
 const URL_ = `http://127.0.0.1:${port}/engine/${STAGE}?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`;
@@ -28,7 +28,7 @@ if (args.includes('--stills')) { // QC: one frame from the middle of every shot,
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-pattern_type', 'glob', '-i', path.join(sd, '*.jpg'), '-vf', `scale=180:-1,tile=${cols}x${rows}:padding=4`, '-frames:v', '1', path.join(out, 'contact_sheet.jpg')]);
   console.log('wrote', path.join(out, 'contact_sheet.jpg'), SHOTS.length, 'shots,', DUR.toFixed(1), 's'); process.exit(0);
 }
-const UP = args.includes('--upscale'); // render smaller, upscale to 1080x1920 (much faster on CPU-only machines)
+const UP = args.includes('--upscale'); // optional: render smaller and upscale to 1080x1920
 const tag = !UP && (args.includes('--preview') || SCALE < 1) ? '_preview' : '';
 // ---- audio ----
 const meta = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
