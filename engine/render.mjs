@@ -25,14 +25,15 @@ if (args.includes('--stills')) { // QC: one frame from the middle of every shot,
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-pattern_type', 'glob', '-i', path.join(sd, '*.jpg'), '-vf', `scale=180:-1,tile=${cols}x${rows}:padding=4`, '-frames:v', '1', path.join(out, 'contact_sheet.jpg')]);
   console.log('wrote', path.join(out, 'contact_sheet.jpg'), SHOTS.length, 'shots,', DUR.toFixed(1), 's'); process.exit(0);
 }
-const tag = args.includes('--preview') || SCALE < 1 ? '_preview' : '';
+const UP = args.includes('--upscale'); // render smaller, upscale to 1080x1920 (much faster on CPU-only machines)
+const tag = !UP && (args.includes('--preview') || SCALE < 1) ? '_preview' : '';
 // ---- audio ----
 const meta = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
 const events = []; SHOTS.forEach((s, i) => { if (i > 0) events.push({ t: s.start - 0.12, name: 'whoosh', gain: 0.35 }); for (const x of s.sfx || []) { const o = typeof x === 'string' ? { name: x } : x; events.push({ t: s.start + (o.at || 0), name: o.name, gain: o.gain ?? 0.8 }); } for (const e of s.effects) if (e === 'explosion') events.push({ t: s.start, name: 'boom', gain: 1 }); });
 writeWav(path.join(out, 'music.wav'), music(DUR, meta.music_mood || 'playful')); writeWav(path.join(out, 'sfx.wav'), sfxTrack(DUR, events));
 // ---- video frames ----
 const vid = path.join(out, 'video_only.mp4');
-const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', vid], { stdio: ['pipe', 'inherit', 'inherit'] });
+const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', ...(UP ? ['-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.4'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', vid], { stdio: ['pipe', 'inherit', 'inherit'] });
 const n0 = Math.round(from * FPS), n1 = Math.round(to * FPS); const t0 = Date.now();
 for (let f = n0; f < n1; f++) {
   const b64 = await page.evaluate((t) => window.frame(t, 0.92), f / FPS);

@@ -32,7 +32,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2, ref: main }
@@ -86,7 +86,8 @@ jobs:
         run: python scripts/voice.py "$EP" || python scripts/voice.py "$EP" --provider edge
 
       - name: Render 1080x1920, 30 FPS, -14 LUFS
-        run: node engine/render.mjs "$EP"
+        # renders at 720x1280 and upscales: GitHub's machines have no GPU, so full size takes over an hour
+        run: node engine/render.mjs "$EP" --scale 0.6667 --upscale
 
       - name: Keep the video as a download
         uses: actions/upload-artifact@v4
