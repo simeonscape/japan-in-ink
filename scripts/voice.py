@@ -81,15 +81,20 @@ def gemini_tts(text, voice, style, wav_path):
             with wave.open(wav_path, "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
             print("gemini model:", model)
-            return whisper_words(wav_path)
+            break
         except Exception as e:
             err = e; print("gemini", model, "failed:", getattr(e, "read", lambda: b"")()[:300] or e)
-    raise RuntimeError(f"Gemini TTS failed: {err}")
+    else:
+        raise RuntimeError(f"Gemini TTS failed: {err}")
+    return whisper_words(wav_path)  # outside the loop: a timing error must not burn more TTS quota
 
 def whisper_words(path):
     from faster_whisper import WhisperModel
     m = WhisperModel(os.environ.get("WHISPER_MODEL", "base.en"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(path, word_timestamps=True, language="en", vad_filter=False)
+    # decode with ffmpeg ourselves: newer PyAV releases break faster-whisper's own file decoding
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], check=True, capture_output=True).stdout
+    segs, _ = m.transcribe(np.frombuffer(raw, dtype=np.float32), word_timestamps=True, language="en", vad_filter=False)
     return [{"word": w.word.strip(), "start": w.start, "end": w.end} for seg in segs for w in (seg.words or [])]
 
 async def edge_tts_run(text, voice, rate, mp3_path):
