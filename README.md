@@ -10,7 +10,7 @@ Daily Claude task (your Claude project, prompts/daily_task.md)
  2. topic + prompt             picks a fresh true topic, fills prompts/master_prompt.md -> episodes/<date>/prompt.md, updates history.json
  3. episode writer             follows that prompt -> episodes/<date>/episode.json, checks it, looks at a contact sheet of every shot
  4. push to main               ...which starts GitHub Actions: Publish Short (.github/workflows/publish.yml)
- 5. scripts/voice.mjs          ElevenLabs narration + word timings
+ 5. scripts/voice.py           free narration (Kokoro, or Edge TTS) + word timings
  6. engine/render.mjs          1080x1920, 30 FPS, captions, music bed, sound effects, -14 LUFS -> out/episode.mp4
  7. scripts/upload.py          uploads to YouTube (1,600 quota units)
  8. ntfy                       phone notification with the link (or the failure)
@@ -19,7 +19,7 @@ Daily Claude task (your Claude project, prompts/daily_task.md)
 ## Set it up
 
 1. Push this folder to a new GitHub repo.
-2. Follow **[docs/YOUTUBE_SETUP.md](docs/YOUTUBE_SETUP.md)** to connect YouTube and ElevenLabs (browser only).
+2. Follow **[docs/YOUTUBE_SETUP.md](docs/YOUTUBE_SETUP.md)** to connect YouTube (browser only).
 3. Actions → Publish Short → Run workflow on `episodes/sample` (dry run) to test.
 4. Start the daily Claude task (it follows `prompts/daily_task.md`).
 
@@ -30,7 +30,7 @@ npm install && npx playwright install chromium     # plus ffmpeg on your PATH
 npm run check   -- episodes/sample                 # validate the episode
 npm run stills  -- episodes/sample                 # contact sheet of every shot (fast QC)
 npm run preview -- episodes/sample                 # half-size video in episodes/sample/out/
-ELEVENLABS_API_KEY=... npm run voice -- episodes/sample
+python scripts/voice.py episodes/sample          # free Kokoro voice (pip install kokoro soundfile; apt install espeak-ng)
 npm run render  -- episodes/sample                 # full 1080x1920
 ```
 

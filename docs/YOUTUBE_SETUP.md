@@ -5,7 +5,7 @@ About 30 to 40 minutes of clicking, done once, all in your browser. No terminal,
 How the daily run works once this is done:
 
 1. A **daily Claude task in your Claude project** (uses your Claude plan, no token needed) picks a fresh topic, writes the episode and pushes it to this repo.
-2. That push starts the **Publish Short** GitHub workflow: ElevenLabs voice, render, YouTube upload, phone notification.
+2. That push starts the **Publish Short** GitHub workflow: free voice (Kokoro), render, YouTube upload, phone notification.
 
 ## Before you start: one Google project or two?
 
@@ -76,11 +76,9 @@ Repo on GitHub → **Settings → Secrets and variables → Actions → New repo
 | `YT_CLIENT_ID` | Client ID from step 5 |
 | `YT_CLIENT_SECRET` | Client secret from step 5 |
 | `YT_REFRESH_TOKEN` | Refresh token from step 6 |
-| `ELEVENLABS_API_KEY` | elevenlabs.io → your profile → **API keys** → Create (Creator plan or higher for about 30 videos a month) |
-| `ELEVENLABS_VOICE_ID` | ElevenLabs → **Voices** → your narrator → copy its voice ID |
 | `NTFY_TOPIC` (optional) | any hard-to-guess name, e.g. `stick-through-time-8f3k2`. Install the free **ntfy** app on your phone and subscribe to the same name to get a notification after every upload or failure |
 
-No Claude secret is needed: the daily writing runs as a Claude task in your project.
+No Claude secret and no voice key are needed: the daily writing runs as a Claude task in your project, and the narration uses **Kokoro**, a free open-source voice that runs on GitHub's machine (backup: Edge TTS, also free). To change the voice, edit `voice_name` in `channel.yaml` on GitHub (Kokoro voices: `am_puck`, `am_fenrir`, `am_michael`, `af_heart`, `bm_george`). Paid ElevenLabs still works if you ever want it: set `voice_provider: "elevenlabs"` and add `ELEVENLABS_API_KEY` + `ELEVENLABS_VOICE_ID` secrets.
 
 ## 8. Test it
 
