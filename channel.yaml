@@ -1,18 +1,20 @@
-channel_name: "Stick Through Time"
-channel_description: "Hey, welcome to Stick Through Time! ⏳🕴️\n\nEvery day, one true story about one clever person who did something that looked completely stupid… and turned out to be genius. 🧠✨\n\n🎨 Eyes painted on cows to scare off lions\n🚢 A ship built to get stuck in the Arctic ice on purpose\n🗼 A con man who \"sold\" the Eiffel Tower for scrap\n🌋 A town that fought a volcano with fire hoses\n\nEvery Short is 60 seconds: the crazy idea 🤪, the guy who laughed at it 😂, and the real science, history or psychology that proved him right 💡\n\n📅 A new Short every day\n✅ Every fact checked\n🖍️ Animated stickmen, made entirely in code\n\nSubscribe and learn something weird every day 🔔"
+channel_name: "Japan in Ink"
+channel_description: "Japan in Ink 墨
+
+Real stories from Japanese history, painted in ink. Samurai, shoguns, monks, merchants and ninja who solved impossible problems in clever ways, and the true reason their tricks worked.
+
+🖌️ Every story is real. We change how it's told, never the facts.
+🗾 From the age of the samurai to the Edo period and beyond.
+⛩️ New Shorts every day.
+
+Your guide is the Scribe, a small monk with a red brush who writes down the stories history almost forgot.
+
+Subscribe and learn one secret of old Japan at a time."
 post_time_utc: "17:00"      # the daily Claude task runs about 40 min before this
-narrator_notes: "one bright, fast, playful storyteller (about 215 words a minute); wide pitch range; light character voices for dialogue"
+narrator_notes: "one warm, fast, playful storyteller (about 215 words a minute) with clear pauses at commas and full stops; light character voices for quoted lines"
 voice_provider: "gemini"    # gemini (free tier, GEMINI_API_KEY) | kokoro (free, unlimited, no key) | edge (free, no key) | elevenlabs (paid)
 voice_name: "Puck"          # gemini: Puck Fenrir Zephyr Charon | kokoro: am_puck am_fenrir af_heart | edge: en-US-AndrewMultilingualNeural
 elevenlabs_voice_id: ""     # only for voice_provider elevenlabs
-character_roster:
-  - id: hero
-    look: "the clever one: white head, a strong body colour that changes per story, one signature hat or hairstyle"
-  - id: skeptic
-    look: "the one who mocks him: contrasting body colour, a bigger hat (tophat, cowboy, helmet), smug or furious"
-  - id: extra
-    look: "witnesses, guards, rivals or animals: muted colours so the hero and skeptic pop"
-style_rules:
-  - "stickman cards: thick black outlines, stick limbs, dot eyes, one-line brows"
-  - "captions: Lilita One, white with a black outline, 1-2 words, 70% down"
-banned_topics: ["graphic violence", "suicide", "real tragedies played for laughs", "living private individuals"]
+engine: "ink"               # Japan in Ink: sumi-e 2D engine (docs/ink_reference.md). The old 3D engine is still there for "engine" missing.
+voice_style: "Read this like a warm, energetic YouTube Shorts storyteller telling a clever story from old Japan: fast and bright, with short natural pauses at commas and full stops, a little smirk on the twists, and light character voices for quoted lines:"
+banned_topics: ["graphic violence or gore", "suicide or seppuku shown or described in detail", "real tragedies played for laughs", "living private individuals", "the atomic bombings, Nanjing, comfort women and other modern atrocities (not this channel's tone)", "anything you cannot verify"]

@@ -5,7 +5,7 @@ name: Publish Short
 on:
   push:
     branches: [main]
-    paths: ["episodes/*/episode.json"]
+    paths: ["episodes/20*/episode.json"]   # only dated episodes publish by themselves; test folders never do
   workflow_dispatch:
     inputs:
       episode:
