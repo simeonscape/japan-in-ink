@@ -6,7 +6,7 @@
  "seal": "刀",
  "music_mood": "edo",
  "temple_built": 0.6,
- "voiceover": "He collected Japan's swords to build a giant Buddha. You see, Japan has been at war for a hundred years, and the farmers aren't helpless. They've got swords, spears, even guns. And when a lord squeezes them too hard, whole villages rise up and fight back. The new ruler, Hideyoshi, knows this better than anyone. He grew up a peasant. Most rulers would just send soldiers to grab the weapons. But take a farmer's sword by force, and you get a rebellion. So instead, he announces a statue. A Buddha in Kyoto, bigger than the famous one in Nara. And a statue that big needs metal. Nails. Bolts. Clamps. So every sword you hand in, he says, gets melted into the Buddha. And that's not losing your sword. That's a blessing, in this life and the next. The farmers love it. “My sword, in the Buddha!” Weapons pour in from all over the country. Then the order adds one more line. Farmers who keep only their tools will prosper for generations. Three years later, a new law. Farmers stay farmers. Samurai stay samurai. You see, Hideyoshi never needed a statue. He needed a country where only samurai carry swords. And the farmers handed them over smiling.",
+ "voiceover": "He collected Japan's swords to build a giant Buddha. You see, Japan has been at war for a hundred years, and the farmers aren't helpless. They've got swords, spears, even guns. And when a lord squeezes them too hard, whole villages rise up and fight back. The new ruler, Hideyoshi, knows this better than anyone. He grew up a peasant. But take a farmer's sword by force, and you get a rebellion. So instead, he announces a statue. A Buddha in Kyoto, bigger than the famous one in Nara. And a statue that big needs metal. Nails. Bolts. Clamps. So every sword you hand in, he says, gets melted into the Buddha. That's a blessing, in this life and the next. The farmers love it. “My sword, in the Buddha!” Weapons pour in from all over the country. Three years later, a new law. Farmers stay farmers. Samurai stay samurai. You see, Hideyoshi never needed a statue. He needed a country where only samurai carry swords. And the farmers handed them over smiling.",
  "cast": {
   "farmer": {
    "type": "farmer"
@@ -257,28 +257,6 @@
   },
   {
    "n": 11,
-   "words": "Most rulers would just send soldiers to grab the weapons.",
-   "scene": "village",
-   "shot": "medium",
-   "cast": [
-    {
-     "id": "soldier",
-     "x": 0.34,
-     "pose": "point",
-     "face": "angry",
-     "facing": "right"
-    },
-    {
-     "id": "farmer",
-     "x": 0.66,
-     "pose": "scared",
-     "face": "shock",
-     "facing": "left"
-    }
-   ]
-  },
-  {
-   "n": 12,
    "words": "But take a farmer's sword by force,",
    "scene": "field",
    "shot": "close",
@@ -295,7 +273,7 @@
    ]
   },
   {
-   "n": 13,
+   "n": 12,
    "words": "and you get a rebellion.",
    "scene": "battlefield",
    "shot": "wide",
@@ -330,7 +308,7 @@
    ]
   },
   {
-   "n": 14,
+   "n": 13,
    "words": "So instead, he announces a statue.",
    "scene": "court",
    "shot": "medium",
@@ -346,7 +324,7 @@
    ]
   },
   {
-   "n": 15,
+   "n": 14,
    "words": "A Buddha in Kyoto,",
    "scene": "temple",
    "shot": "wide",
@@ -355,7 +333,7 @@
    ]
   },
   {
-   "n": 16,
+   "n": 15,
    "words": "bigger than the famous one in Nara.",
    "scene": "temple",
    "shot": "medium",
@@ -370,7 +348,7 @@
    ]
   },
   {
-   "n": 17,
+   "n": 16,
    "words": "And a statue that big needs metal.",
    "scene": "temple",
    "shot": "medium",
@@ -385,7 +363,7 @@
    ]
   },
   {
-   "n": 18,
+   "n": 17,
    "words": "Nails. Bolts. Clamps.",
    "scene": "court",
    "shot": "insert",
@@ -403,7 +381,7 @@
    ]
   },
   {
-   "n": 19,
+   "n": 18,
    "words": "So every sword you hand in, he says,",
    "scene": "village",
    "shot": "medium",
@@ -424,7 +402,7 @@
    ]
   },
   {
-   "n": 20,
+   "n": 19,
    "words": "gets melted into the Buddha.",
    "scene": "temple",
    "shot": "medium",
@@ -445,24 +423,7 @@
    ]
   },
   {
-   "n": 21,
-   "words": "And that's not losing your sword.",
-   "scene": "field",
-   "shot": "close",
-   "focus": "farmer",
-   "cast": [
-    {
-     "id": "farmer",
-     "x": 0.5,
-     "pose": "think",
-     "face": "worried",
-     "facing": "right",
-     "holds": "sword"
-    }
-   ]
-  },
-  {
-   "n": 22,
+   "n": 20,
    "words": "That's a blessing, in this life and the next.",
    "scene": "temple",
    "shot": "medium",
@@ -484,7 +445,7 @@
    ]
   },
   {
-   "n": 23,
+   "n": 21,
    "words": "The farmers love it.",
    "scene": "village",
    "shot": "medium",
@@ -506,7 +467,7 @@
    ]
   },
   {
-   "n": 24,
+   "n": 22,
    "words": "“My sword, in the Buddha!”",
    "scene": "village",
    "shot": "close",
@@ -523,7 +484,7 @@
    ]
   },
   {
-   "n": 25,
+   "n": 23,
    "words": "Weapons pour in from all over the country.",
    "scene": "road",
    "shot": "medium",
@@ -555,67 +516,7 @@
    ]
   },
   {
-   "n": 26,
-   "words": "Then the order adds one more line.",
-   "scene": "village",
-   "shot": "insert",
-   "focus": "notice",
-   "props": [
-    {
-     "type": "notice",
-     "x": 0.5
-    }
-   ],
-   "fx": [
-    "flash"
-   ]
-  },
-  {
-   "n": 27,
-   "words": "Farmers who keep only their tools",
-   "scene": "field",
-   "shot": "medium",
-   "cast": [
-    {
-     "id": "farmer",
-     "x": 0.5,
-     "pose": "stand",
-     "face": "happy",
-     "facing": "right"
-    }
-   ]
-  },
-  {
-   "n": 28,
-   "words": "will prosper for generations.",
-   "scene": "field",
-   "shot": "wide",
-   "cast": [
-    {
-     "id": "farmer",
-     "x": 0.3,
-     "pose": "cheer",
-     "face": "happy",
-     "facing": "right"
-    },
-    {
-     "id": "woman",
-     "x": 0.5,
-     "pose": "cheer",
-     "face": "happy",
-     "facing": "right"
-    },
-    {
-     "id": "boy",
-     "x": 0.68,
-     "pose": "cheer",
-     "face": "happy",
-     "facing": "right"
-    }
-   ]
-  },
-  {
-   "n": 29,
+   "n": 24,
    "words": "Three years later, a new law.",
    "scene": "court",
    "shot": "medium",
@@ -634,7 +535,7 @@
    ]
   },
   {
-   "n": 30,
+   "n": 25,
    "words": "Farmers stay farmers.",
    "scene": "field",
    "shot": "close",
@@ -650,7 +551,7 @@
    ]
   },
   {
-   "n": 31,
+   "n": 26,
    "words": "Samurai stay samurai.",
    "scene": "castle",
    "shot": "medium",
@@ -665,7 +566,7 @@
    ]
   },
   {
-   "n": 32,
+   "n": 27,
    "words": "You see, Hideyoshi never needed a statue.",
    "scene": "court",
    "shot": "close",
@@ -684,7 +585,7 @@
    ]
   },
   {
-   "n": 33,
+   "n": 28,
    "words": "He needed a country where only samurai carry swords.",
    "scene": "castle",
    "shot": "wide",
@@ -706,7 +607,7 @@
    ]
   },
   {
-   "n": 34,
+   "n": 29,
    "words": "And the farmers handed them over smiling.",
    "scene": "road",
    "shot": "medium",

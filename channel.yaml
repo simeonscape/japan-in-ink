@@ -17,5 +17,5 @@ voice_name: "Puck"          # gemini: Puck Fenrir Zephyr Charon | kokoro: am_puc
 elevenlabs_voice_id: ""     # only for voice_provider elevenlabs
 target_wpm: 185             # natural storyteller pace; the voice is only nudged (at most 12% faster)
 engine: "ink"               # Japan in Ink: sumi-e 2D engine (docs/ink_reference.md). The old 3D engine is still there for "engine" missing.
-voice_style: "Read this like a warm, energetic YouTube Shorts storyteller telling a clever story from old Japan: lively but unhurried, with clear natural pauses at commas and full stops, a little smirk on the twists, and light character voices for quoted lines:"
+voice_style: "Read this like a warm, energetic YouTube Shorts storyteller telling a clever story from old Japan: brisk and confident like a friend telling a great story, never rushed, with clear natural pauses at commas and full stops, a little smirk on the twists, and light character voices for quoted lines:"
 banned_topics: ["graphic violence or gore", "suicide or seppuku shown or described in detail", "real tragedies played for laughs", "living private individuals", "the atomic bombings, Nanjing, comfort women and other modern atrocities (not this channel's tone)", "anything you cannot verify"]

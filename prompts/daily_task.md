@@ -1,6 +1,6 @@
 # Daily task: write today's Japan in Ink episode
 
-You are running unattended in the simeonscape/stick-through-time repo. Nobody is watching, so don't ask questions.
+You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watching, so don't ask questions.
 
 1. `git pull`. Let DATE be today's UTC date (YYYY-MM-DD) and EP be `episodes/DATE`. If `EP/episode.json` already exists on main, stop: today is done.
 2. **Pick a topic.** Read `topics_used.md` (never repeat a story, a person within 14 days, or a scene set within 3 days) and `prompts/japan_topic_bank.md` for the kind of story we want. Pick one true story from Japanese history (any era, from Jomon to the 1960s) that has:
@@ -8,7 +8,7 @@ You are running unattended in the simeonscape/stick-through-time repo. Nobody is
    * a hook you can say in under 14 words that makes people need the answer;
    * facts you are confident about. If you'd have to guess a number or a name, pick another story. You may use the bank or find a new topic; aim for a mix of famous and little-known stories.
 3. **Write `EP/episode.json`** in the format in `docs/ink_reference.md`, which is the only format the renderer understands. The script:
-   * 190-230 words, short spoken sentences, about 215 words a minute. Line 1 is the hook. Then the problem, the person, the clever move, the twist or the doubt, and the mechanism explained plainly. End with one dry closing line.
+   * 165-190 words, short spoken sentences (about 60 s at a natural pace). Line 1 is the hook. Then the problem, the person, the clever move, the twist or the doubt, and the mechanism explained plainly. End with one dry closing line.
    * third person past tense, simple words, numbers written as digits only for years;
    * true. Change how the story is told, never the facts. If a detail is legend, say "legend says" or leave it out. List every claim in `facts`.
    * your own words. Never copy another channel's script, story framing, characters or titles.

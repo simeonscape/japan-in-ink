@@ -11,7 +11,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | `place`, `year` | painted letter by letter in the top right for the first 3 s, e.g. `"Kyoto"`, `1588` |
 | `seal` | one kanji in the red seal under the place stamp (e.g. 刀 sword, 城 castle, 火 fire, 金 gold, 海 sea, 墨 ink) |
 | `music_mood` | `"edo"` (koto + taiko). The 3D moods also work: playful, tense, mystery, heroic, calm |
-| `voiceover` | the full narration, 190-230 words (about 60 s at 215 wpm). Hook sentence of 14 words or fewer |
+| `voiceover` | the full narration, 165-190 words (about 60 s at a natural 180 wpm). Hook sentence of 14 words or fewer |
 | `cast` | `{ id: { type, robe?, obi?, scale? } }`. Colours are hex. Give each person a distinct robe colour |
 | `shots` | list of shots, in order. Joined together, their `words` must equal `voiceover` exactly |
 | `title_options`, `description`, `hashtags`, `facts` | as before. `facts` lists every claim the script makes, each one checkable |
