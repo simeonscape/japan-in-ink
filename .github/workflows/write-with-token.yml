@@ -1,0 +1,75 @@
+name: Write with a Claude token (optional)
+
+# Optional alternative to the daily Claude task in your Claude project.
+# Needs a CLAUDE_CODE_OAUTH_TOKEN secret (made with `claude setup-token` in a terminal).
+# Writes today's episode, then hands it to the Publish Short workflow.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 14 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: write-episode
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick today's folder
+        run: echo "EP=episodes/$(date -u +%F)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install
+          npx playwright install --with-deps chromium
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+
+      - name: 1. Brief (rotates category, setting, light, palette, camera, ending)
+        run: python scripts/daily_brief.py --dir . --date "$(date -u +%F)"
+
+      - name: 2. Claude picks a fresh topic and writes today's detailed prompt
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          sed "s#{{EPISODE_DIR}}#$EP#g" prompts/pick_topic.md > /tmp/pick.md
+          claude -p "$(cat /tmp/pick.md)" --model opus --max-turns 40 \
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+          test -s "$EP/prompt.md"
+
+      - name: 3. A fresh Claude session writes and checks the episode
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: |
+          claude -p "$(cat $EP/prompt.md)" --model opus --max-turns 120 \
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/check.mjs:*),Bash(node engine/render.mjs:*)"
+          node scripts/check.mjs "$EP"
+
+      - name: 4. Save the episode
+        run: |
+          git config user.name "stick-bot"
+          git config user.email "stick-bot@users.noreply.github.com"
+          git add history.json "$EP"
+          git commit -m "Episode $(date -u +%F)" && git push
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"
+        id: save
+    outputs:
+      ep: ${{ steps.save.outputs.ep }}
+
+  publish:
+    needs: make
+    uses: ./.github/workflows/publish.yml
+    with:
+      episode: ${{ needs.make.outputs.ep }}
+    secrets: inherit

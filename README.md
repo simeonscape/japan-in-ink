@@ -5,23 +5,23 @@ A fully automated YouTube Shorts channel: every day GitHub Actions writes, anima
 ## How a day works
 
 ```
-cron (daily.yml)
+Daily Claude task (your Claude project, prompts/daily_task.md)
  1. scripts/daily_brief.py     rotates category, setting, light, palette, camera move, ending (never the same as the last 7)
- 2. Claude session 1           picks a fresh true topic, fills prompts/master_prompt.md -> episodes/<date>/prompt.md, updates history.json
- 3. Claude session 2           runs that prompt -> episodes/<date>/episode.json, then checks it and looks at a contact sheet of every shot
- 4. scripts/voice.mjs          ElevenLabs narration + word timings (voice.mp3, words.json)
- 5. engine/render.mjs          1080x1920, 30 FPS, captions, music bed, sound effects, -14 LUFS -> out/episode.mp4
- 6. scripts/upload.py          uploads to YouTube (1,600 quota units)
- 7. commit                     saves the episode and history so topics never repeat
+ 2. topic + prompt             picks a fresh true topic, fills prompts/master_prompt.md -> episodes/<date>/prompt.md, updates history.json
+ 3. episode writer             follows that prompt -> episodes/<date>/episode.json, checks it, looks at a contact sheet of every shot
+ 4. push to main               ...which starts GitHub Actions: Publish Short (.github/workflows/publish.yml)
+ 5. scripts/voice.mjs          ElevenLabs narration + word timings
+ 6. engine/render.mjs          1080x1920, 30 FPS, captions, music bed, sound effects, -14 LUFS -> out/episode.mp4
+ 7. scripts/upload.py          uploads to YouTube (1,600 quota units)
  8. ntfy                       phone notification with the link (or the failure)
 ```
 
 ## Set it up
 
 1. Push this folder to a new GitHub repo.
-2. Follow **[docs/YOUTUBE_SETUP.md](docs/YOUTUBE_SETUP.md)** to connect YouTube, ElevenLabs and Claude (secrets).
-3. Put your ElevenLabs voice ID in `channel.yaml` (or the `ELEVENLABS_VOICE_ID` secret) and your post time in `.github/workflows/daily.yml`.
-4. Actions → Daily Short → Run workflow (dry run) to test.
+2. Follow **[docs/YOUTUBE_SETUP.md](docs/YOUTUBE_SETUP.md)** to connect YouTube and ElevenLabs (browser only).
+3. Actions → Publish Short → Run workflow on `episodes/sample` (dry run) to test.
+4. Start the daily Claude task (it follows `prompts/daily_task.md`).
 
 ## Run it on your computer
 

@@ -1,10 +1,16 @@
-name: Daily Short
+name: Publish Short
 
+# Runs by itself when a new episodes/<date>/episode.json lands on main
+# (the daily Claude task pushes one), or by hand from the Actions tab.
 on:
-  schedule:
-    - cron: "0 15 * * *"   # 15:00 UTC every day. Change to your post time (UTC).
+  push:
+    branches: [main]
+    paths: ["episodes/*/episode.json"]
   workflow_dispatch:
     inputs:
+      episode:
+        description: "Episode folder, e.g. episodes/2026-12-01 (empty = newest)"
+        default: ""
       dry_run:
         description: "Make the video but don't upload it"
         type: boolean
@@ -12,23 +18,35 @@ on:
       privacy:
         description: "public, unlisted or private"
         default: public
+  workflow_call:
+    inputs:
+      episode: { type: string, default: "" }
 
 permissions:
-  contents: write   # commits the new episode folder and history.json
+  contents: write
 
 concurrency:
-  group: daily-short
+  group: publish-short
   cancel-in-progress: false
 
 jobs:
-  make:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2, ref: main }
 
-      - name: Pick today's folder
-        run: echo "EP=episodes/$(date -u +%F)" >> "$GITHUB_ENV"
+      - name: Find the episode
+        run: |
+          EP="${{ inputs.episode }}"
+          if [ -z "$EP" ] && [ "${{ github.event_name }}" = "push" ]; then
+            EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/*/episode.json' | tail -1 | xargs -r dirname)
+          fi
+          [ -z "$EP" ] && EP=$(ls -d episodes/20*/ 2>/dev/null | sort | tail -1 | sed 's#/$##')
+          [ -z "$EP" ] && { echo "No episode found"; exit 1; }
+          if [ -f "$EP/upload.json" ]; then echo "$EP was already uploaded"; exit 1; fi
+          echo "EP=$EP" >> "$GITHUB_ENV"; echo "Publishing $EP"
 
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
@@ -41,33 +59,17 @@ jobs:
           npm install
           npx playwright install --with-deps chromium
           pip install -r requirements.txt
-          npm install -g @anthropic-ai/claude-code
 
-      - name: 1. Brief (rotates category, setting, light, palette, camera, ending)
-        run: python scripts/daily_brief.py --dir . --date "$(date -u +%F)"
+      - name: Check the episode
+        run: node scripts/check.mjs "$EP"
 
-      - name: 2. Claude picks a fresh topic and writes today's detailed prompt
-        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
-        run: |
-          sed "s#{{EPISODE_DIR}}#$EP#g" prompts/pick_topic.md > /tmp/pick.md
-          claude -p "$(cat /tmp/pick.md)" --model opus --max-turns 40 \
-            --allowedTools "Read,Write,Edit,Glob,Grep"
-          test -s "$EP/prompt.md"
-
-      - name: 3. A fresh Claude session writes and checks the episode
-        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
-        run: |
-          claude -p "$(cat $EP/prompt.md)" --model opus --max-turns 120 \
-            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/check.mjs:*),Bash(node engine/render.mjs:*)"
-          node scripts/check.mjs "$EP"
-
-      - name: 4. Voice (ElevenLabs, with word timings)
+      - name: Voice (ElevenLabs, with word timings)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: node scripts/voice.mjs "$EP"
 
-      - name: 5. Render 1080x1920, 30 FPS, -14 LUFS
+      - name: Render 1080x1920, 30 FPS, -14 LUFS
         run: node engine/render.mjs "$EP"
 
       - name: Keep the video as a download
@@ -77,7 +79,7 @@ jobs:
           path: ${{ env.EP }}/out/episode.mp4
           retention-days: 14
 
-      - name: 6. Upload to YouTube
+      - name: Upload to YouTube
         id: upload
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         env:
@@ -87,14 +89,15 @@ jobs:
           YT_PRIVACY: ${{ inputs.privacy || 'public' }}
         run: python scripts/upload.py "$EP"
 
-      - name: 7. Save the episode and history
+      - name: Save word timings and the upload record
+        if: steps.upload.outcome == 'success'
         run: |
           git config user.name "stick-bot"
           git config user.email "stick-bot@users.noreply.github.com"
-          git add history.json "$EP"
-          git commit -m "Episode $(date -u +%F)" && git push || echo "nothing to commit"
+          git add "$EP/words.json" "$EP/upload.json"
+          git commit -m "Uploaded $EP" && git pull --rebase -q && git push || echo "nothing to commit"
 
-      - name: 8. Notify (optional, needs NTFY_TOPIC)
+      - name: Notify (optional, needs NTFY_TOPIC)
         if: always()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -103,5 +106,5 @@ jobs:
         run: |
           [ -z "$NTFY_TOPIC" ] && exit 0
           TITLE=$(python -c "import json;print(json.load(open('$EP/episode.json'))['title'])" 2>/dev/null || echo "today's Short")
-          if [ "${{ job.status }}" = "success" ]; then MSG="Stick Through Time posted: $TITLE ${URL:-(dry run)} ${PRIV}"; else MSG="Stick Through Time run FAILED: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
+          if [ "${{ job.status }}" = "success" ]; then MSG="Stick Through Time: $TITLE ${URL:-(dry run, video in the Actions run)} ${PRIV}"; else MSG="Stick Through Time run FAILED: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
           curl -s -d "$MSG" "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
