@@ -61,6 +61,15 @@ jobs:
           pip install -r requirements.txt
           pip install --extra-index-url https://download.pytorch.org/whl/cpu "kokoro>=0.9.4" soundfile edge-tts
 
+      - name: Cache free 3D textures (Poly Haven, CC0)
+        uses: actions/cache@v4
+        with:
+          path: assets/polyhaven
+          key: polyhaven-1k-v1
+
+      - name: Fetch free 3D textures
+        run: python scripts/fetch_assets.py || echo "texture download failed; using procedural textures"
+
       - name: Check the episode
         run: node scripts/check.mjs "$EP"
 

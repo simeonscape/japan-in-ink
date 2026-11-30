@@ -3,3 +3,6 @@ episodes/*/out/
 episodes/*/voice.mp3
 client_secret*.json
 .env
+assets/polyhaven/
+episodes/qa/
+episodes/*/voice.wav
