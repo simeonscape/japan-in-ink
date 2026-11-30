@@ -57,7 +57,7 @@ def kokoro_tts(text, voice, speed, wav_path):
                 continue
             timed.append({"word": tok.text, "start": offset + tok.start_ts, "end": offset + (tok.end_ts or tok.start_ts + 0.2)})
         audio.append(a); offset += len(a) / 24000
-        gap = np.zeros(int(24000 * 0.12), dtype=a.dtype); audio.append(gap); offset += len(gap) / 24000
+        gap = np.zeros(int(24000 * 0.06), dtype=a.dtype); audio.append(gap); offset += len(gap) / 24000
     sf.write(wav_path, np.concatenate(audio), 24000)
     return timed
 
@@ -94,6 +94,13 @@ def main():
     if len(timed) < 20:
         sys.exit(f"{a.provider} returned only {len(timed)} word timings")
     words = align(text.split(), timed)
+    # hit the format's pace (about 215 words a minute) whatever the voice's natural speed: tempo change keeps the pitch
+    wpm = len(words) / words[-1]["end"] * 60; target = float(channel_setting("target_wpm", "215"))
+    if abs(wpm - target) > 8:
+        f = max(0.8, min(1.4, target / wpm)); tmp = mp3 + ".tmp.mp3"
+        subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-filter:a", f"atempo={f:.4f}", "-b:a", "160k", tmp]); os.replace(tmp, mp3)
+        for w in words: w["start"] /= f; w["end"] /= f
+        print(f"tempo x{f:.2f} ({wpm:.0f} -> {target:.0f} wpm)")
     json.dump(words, open(os.path.join(a.dir, "words.json"), "w"), indent=1)
     dur = words[-1]["end"]
     print(f"{a.provider}: voice.mp3 + words.json, {len(words)} words, {dur:.1f} s, {len(words) / dur * 60:.0f} wpm")
