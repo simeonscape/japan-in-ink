@@ -1,0 +1,662 @@
+{
+ "engine": "ink",
+ "title": "Why Japan's Farmers Gave Their Swords to Buddha",
+ "place": "Kyoto",
+ "year": 1588,
+ "seal": "刀",
+ "music_mood": "edo",
+ "temple_built": 0.6,
+ "voiceover": "He collected Japan's swords to build a giant Buddha. You see, Japan has been at war for a hundred years, and the farmers aren't helpless. They've got swords, spears, even guns. And when a lord squeezes them too hard, whole villages rise up and fight back. The new ruler, Hideyoshi, knows this better than anyone. He grew up a peasant. But take a farmer's sword by force, and you get a rebellion. So instead, he announces a statue. A Buddha in Kyoto, bigger than the famous one in Nara. And a statue that big needs metal. Nails. Bolts. Clamps. So every sword you hand in, he says, gets melted into the Buddha. That's a blessing, in this life and the next. The farmers love it. “My sword, in the Buddha!” Weapons pour in from all over the country. Three years later, a new law. Farmers stay farmers. Samurai stay samurai. You see, Hideyoshi never needed a statue. He needed a country where only samurai carry swords. And the farmers handed them over smiling.",
+ "cast": {
+  "farmer": {
+   "type": "farmer"
+  },
+  "farmer2": {
+   "type": "farmer",
+   "robe": "#5a4a2a"
+  },
+  "woman": {
+   "type": "woman"
+  },
+  "boy": {
+   "type": "child"
+  },
+  "official": {
+   "type": "samurai",
+   "robe": "#7a2420",
+   "obi": "#2a2a2a"
+  },
+  "hideyoshi": {
+   "type": "lord",
+   "robe": "#5a2a6a",
+   "obi": "#d8b04a"
+  },
+  "soldier": {
+   "type": "soldier"
+  },
+  "soldier2": {
+   "type": "soldier",
+   "robe": "#3a2a2a"
+  },
+  "monk": {
+   "type": "monk",
+   "robe": "#a8602a"
+  },
+  "scribe": {
+   "type": "scribe"
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#2a4a3a",
+   "obi": "#d8b04a"
+  }
+ },
+ "shots": [
+  {
+   "n": 1,
+   "words": "He collected Japan's swords",
+   "scene": "temple",
+   "shot": "wide",
+   "fx": [
+    "splash"
+   ],
+   "props": [
+    {
+     "type": "swords_pile",
+     "x": 0.42,
+     "size": 1.3,
+     "from": 10,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "words": "to build a giant Buddha.",
+   "scene": "temple",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hideyoshi",
+     "x": 0.3,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "words": "You see, Japan has been at war for a hundred years,",
+   "scene": "battlefield",
+   "shot": "wide",
+   "fx": [
+    "shake"
+   ],
+   "cast": [
+    {
+     "id": "soldier",
+     "x": 0.32,
+     "pose": "run",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "soldier2",
+     "x": 0.66,
+     "pose": "run",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "callout": "100 Years of War"
+  },
+  {
+   "n": 4,
+   "words": "and the farmers aren't helpless.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.5,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "words": "They've got swords, spears, even guns.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.32,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right",
+     "holds": "sword"
+    },
+    {
+     "id": "farmer2",
+     "x": 0.64,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "left",
+     "holds": "gun"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "words": "And when a lord squeezes them too hard,",
+   "scene": "castle",
+   "shot": "medium",
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.62
+    }
+   ],
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.32,
+     "pose": "point",
+     "face": "angry",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "words": "whole villages rise up and fight back.",
+   "scene": "castle",
+   "shot": "wide",
+   "fx": [
+    "red",
+    "shake"
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.28
+    },
+    {
+     "type": "fire",
+     "x": 0.74
+    }
+   ],
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.42,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "farmer2",
+     "x": 0.6,
+     "pose": "cheer",
+     "face": "angry",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "words": "The new ruler, Hideyoshi,",
+   "scene": "court",
+   "shot": "medium",
+   "fx": [
+    "flash"
+   ],
+   "cast": [
+    {
+     "id": "hideyoshi",
+     "x": 0.5,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    }
+   ],
+   "callout": "Toyotomi Hideyoshi"
+  },
+  {
+   "n": 9,
+   "words": "knows this better than anyone.",
+   "scene": "court",
+   "shot": "close",
+   "focus": "hideyoshi",
+   "cast": [
+    {
+     "id": "hideyoshi",
+     "x": 0.5,
+     "pose": "think",
+     "face": "sly",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "words": "He grew up a peasant.",
+   "scene": "field",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "boy",
+     "x": 0.5,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "words": "But take a farmer's sword by force,",
+   "scene": "field",
+   "shot": "close",
+   "focus": "farmer",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.5,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "words": "and you get a rebellion.",
+   "scene": "battlefield",
+   "shot": "wide",
+   "fx": [
+    "shake"
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.2
+    },
+    {
+     "type": "banner",
+     "x": 0.78
+    }
+   ],
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.4,
+     "pose": "run",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "farmer2",
+     "x": 0.58,
+     "pose": "run",
+     "face": "angry",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "words": "So instead, he announces a statue.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hideyoshi",
+     "x": 0.5,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right",
+     "holds": "scroll"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "words": "A Buddha in Kyoto,",
+   "scene": "temple",
+   "shot": "wide",
+   "fx": [
+    "flash"
+   ],
+   "callout": "Great Buddha"
+  },
+  {
+   "n": 15,
+   "words": "bigger than the famous one in Nara.",
+   "scene": "temple",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "monk",
+     "x": 0.3,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "words": "And a statue that big needs metal.",
+   "scene": "temple",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hideyoshi",
+     "x": 0.32,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "words": "Nails. Bolts. Clamps.",
+   "scene": "court",
+   "shot": "insert",
+   "focus": "weapons_pile",
+   "props": [
+    {
+     "type": "weapons_pile",
+     "x": 0.5,
+     "from": 4,
+     "to": 22
+    }
+   ],
+   "fx": [
+    "splash"
+   ]
+  },
+  {
+   "n": 18,
+   "words": "So every sword you hand in, he says,",
+   "scene": "village",
+   "shot": "medium",
+   "props": [
+    {
+     "type": "notice",
+     "x": 0.6
+    }
+   ],
+   "cast": [
+    {
+     "id": "official",
+     "x": 0.3,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "words": "gets melted into the Buddha.",
+   "scene": "temple",
+   "shot": "medium",
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    }
+   ],
+   "cast": [
+    {
+     "id": "monk",
+     "x": 0.26,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "words": "That's a blessing, in this life and the next.",
+   "scene": "temple",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.38,
+     "pose": "bow",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "monk",
+     "x": 0.66,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "words": "The farmers love it.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.36,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.62,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "words": "“My sword, in the Buddha!”",
+   "scene": "village",
+   "shot": "close",
+   "focus": "farmer",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.5,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "words": "Weapons pour in from all over the country.",
+   "scene": "road",
+   "shot": "medium",
+   "props": [
+    {
+     "type": "cart_swords",
+     "x": 0.52,
+     "moving": true,
+     "from": 6,
+     "to": 16
+    }
+   ],
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.26,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "farmer2",
+     "x": 0.78,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "left",
+     "holds": "sword"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "words": "Three years later, a new law.",
+   "scene": "court",
+   "shot": "medium",
+   "fx": [
+    "flash"
+   ],
+   "cast": [
+    {
+     "id": "hideyoshi",
+     "x": 0.5,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right",
+     "holds": "scroll"
+    }
+   ],
+   "callout": "1591"
+  },
+  {
+   "n": 25,
+   "words": "Farmers stay farmers.",
+   "scene": "field",
+   "shot": "close",
+   "focus": "farmer",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.5,
+     "pose": "shrug",
+     "face": "sad",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "words": "Samurai stay samurai.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "official",
+     "x": 0.5,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "words": "You see, Hideyoshi never needed a statue.",
+   "scene": "court",
+   "shot": "close",
+   "focus": "hideyoshi",
+   "cast": [
+    {
+     "id": "hideyoshi",
+     "x": 0.5,
+     "pose": "laugh",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "fx": [
+    "splash"
+   ]
+  },
+  {
+   "n": 28,
+   "words": "He needed a country where only samurai carry swords.",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "official",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "soldier",
+     "x": 0.62,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "words": "And the farmers handed them over smiling.",
+   "scene": "road",
+   "shot": "medium",
+   "props": [
+    {
+     "type": "cart_swords",
+     "x": 0.5,
+     "from": 16,
+     "to": 16
+    }
+   ],
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.3,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "right"
+    }
+   ]
+  }
+ ],
+ "title_options": [
+  "Why Japan's Farmers Gave Their Swords to Buddha",
+  "The Buddha Built to Steal Japan's Swords",
+  "How One Statue Disarmed Japan"
+ ],
+ "description": "In 1588, Toyotomi Hideyoshi ordered every farmer in Japan to hand over their swords, spears and guns. The reason he gave? The metal would become nails and bolts for a giant Buddha in Kyoto, a blessing in this life and the next. Three years later, a new law locked farmers and samurai into their places.\n\n#japan #japanesehistory #samurai #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "1588 Sword Hunt edict (katanagari-rei) by Toyotomi Hideyoshi ordered farmers to surrender swords, bows, spears and firearms.",
+  "The edict said the weapons would be used for nails and clamps in the Great Buddha being built at Hoko-ji in Kyoto, bringing benefit in this life and the next.",
+  "The edict said farmers who kept only agricultural tools would prosper for generations.",
+  "Hoko-ji's Great Buddha was planned to be larger than the Nara (Todai-ji) Buddha.",
+  "Hideyoshi came from a peasant / foot-soldier background in Owari.",
+  "1591 Edict on Changing Status (mibun tōsei rei) froze the separation of samurai and farmers.",
+  "Ikki (peasant and religious uprisings) were a major threat in the Sengoku period, which lasted roughly a century.",
+  "Weapons were collected across the realm under the 1588 edict.",
+  "Hideyoshi's stated reason was religious merit; historians see the aim as preventing uprisings and separating warriors from farmers (heinō bunri)."
+ ],
+ "first_comment": "Would you have handed over your sword for a blessing? The real 1588 edict even promised farmers who kept only their tools would prosper for generations."
+}
