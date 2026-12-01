@@ -34,7 +34,12 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 * cast types: `farmer` (straw kasa hat), `samurai` (topknot, two swords), `lord` (tall black court cap, long robe, fan; use for shoguns, daimyo and Hideyoshi), `monk`, `merchant`, `woman` (hair bun, long robe), `soldier` (flat jingasa hat, spear), `ninja`, `child`, `scribe` (our narrator: a small monk with a red brush; use him in the first or last shot), `foreigner`.
 * `props[]`: `{ type, x, size?, from?, to?, moving? }`. Types: `cart` and `cart_swords` (`from`/`to` = how many blades pile up during the shot; `moving` spins the wheel), `swords_pile`/`weapons_pile` (`from`/`to`), `notice` (a posted edict board), `coins` (gold koban), `rice` (straw rice bales), `fire` (animated flames), `buddha`, `castle`, `boat`, `table`, `banner` (`color`). An `insert` shot focuses on a prop by its `type` (or by `id` if you give it one).
 * `fx`: `splash` (an ink splatter plus a taiko hit; use on twists), `flash` (a paper flash plus a gong; use on reveals and new chapters), `shake` (a camera shake plus a taiko hit), `red` (a red wash for danger or anger), `speed` (dry-brush speed lines), `snow`, `rain`.
+* `callout` (optional): 1-3 words or a number (e.g. `"1591"`, `"Great Buddha"`, `"100 Years of War"`) slammed onto the screen as a red brush stamp with a wooden-clapper clack. Use 3-5 per episode on key names, dates and numbers. Any digits spoken in the voiceover are stamped automatically.
 * `move` (optional): `push`, `pull` or `pan`. The default rotates between them.
+
+## Built in (nothing to write)
+
+Every scene has living details: drifting clouds and birds, falling petals or leaves, rising embers (battlefield, castle, market), fireflies (night), sea spray, light shafts indoors, a swaying branch or lanterns in a top corner, drifting foreground mist, paper grain and a scroll vignette. A scene change sweeps a big brush stroke across the frame with a whoosh, and each scene has a quiet ambience bed (wind, waves or fire crackle). `flash` and `shake` add ink focus lines; `splash` throws ink droplets.
 
 ## Rules that make it feel fast
 

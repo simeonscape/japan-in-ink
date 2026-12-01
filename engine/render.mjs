@@ -18,9 +18,12 @@ page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) con
 const URL_ = `http://127.0.0.1:${port}/engine/${STAGE}?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`;
 await page.goto(`http://127.0.0.1:${port}/engine/${STAGE}?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`);
 await page.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
-const DUR = await page.evaluate(() => window.EPISODE_DURATION); const SHOTS = await page.evaluate(() => window.SHOTS);
+const DUR = await page.evaluate(() => window.EPISODE_DURATION); const SHOTS = await page.evaluate(() => window.SHOTS); const CALLOUTS = await page.evaluate(() => window.CALLOUTS || []);
 const from = parseFloat(opt('from', '0')), to = Math.min(DUR, parseFloat(opt('to', String(DUR))));
 const out = path.join(epDir, 'out'); fs.mkdirSync(out, { recursive: true });
+if (opt('at', '')) { // QC: frames at given times, e.g. --at 0.2,5.1
+  for (const t of opt('at', '').split(',').map(Number)) { const b64 = await page.evaluate((t) => window.frame(t, 0.9), t); fs.writeFileSync(path.join(out, `at_${t.toFixed(2)}.jpg`), Buffer.from(b64, 'base64')); }
+  await browser.close(); server.close(); process.exit(0); }
 if (args.includes('--stills')) { // QC: one frame from the middle of every shot, tiled into a contact sheet
   const sd = path.join(out, 'stills'); fs.rmSync(sd, { recursive: true, force: true }); fs.mkdirSync(sd);
   for (const [i, s] of SHOTS.entries()) { const b64 = await page.evaluate((t) => window.frame(t, 0.85), (s.start + s.end) / 2); fs.writeFileSync(path.join(sd, String(i).padStart(3, '0') + '.jpg'), Buffer.from(b64, 'base64')); }
@@ -33,6 +36,12 @@ const tag = !UP && (args.includes('--preview') || SCALE < 1) ? '_preview' : '';
 // ---- audio ----
 const meta = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
 const events = []; SHOTS.forEach((s, i) => { if (i > 0) events.push({ t: s.start - (INK ? 0.05 : 0.1), name: INK ? 'brush' : 'whoosh', gain: INK ? 0.1 : 0.12 }); if (INK) for (const e of s.effects) { if (e === 'splash') events.push({ t: s.start, name: 'taiko', gain: 0.5 }); if (e === 'shake') events.push({ t: s.start, name: 'taiko', gain: 0.6 }); if (e === 'flash') events.push({ t: s.start, name: 'gong', gain: 0.35 }); } for (const x of s.sfx || []) { const o = typeof x === 'string' ? { name: x } : x; events.push({ t: s.start + (o.at || 0), name: o.name, gain: (o.gain ?? 0.8) * 0.45 }); } for (const e of s.effects) if (e === 'explosion') events.push({ t: s.start, name: 'boom', gain: 0.6 }); });
+if (INK) { // scene ambience beds, brush-wipe whooshes, hyoshigi clacks on number stamps
+  const AMBS = { valley: 'wind', field: 'wind', road: 'wind', snow: 'wind', temple: 'wind', village: 'wind', sea: 'waves', battlefield: 'crackle', castle: 'crackle', market: 'crackle' };
+  let a0 = 0; SHOTS.forEach((s, i) => { const nx = SHOTS[i + 1]; if (s.wipe) { events.push({ t: s.start - 0.04, name: 'whoosh', gain: 0.3 }); }
+    if (!nx || nx.scene !== s.scene) { const nm = AMBS[s.scene]; if (nm) events.push({ t: a0, name: nm, gain: nm === 'crackle' ? 0.12 : 0.1, len: Math.max(0.5, s.end - a0 + 0.3) }); a0 = nx ? nx.start : 0; } });
+  for (const t of CALLOUTS) { events.push({ t, name: 'clack', gain: 0.5 }); events.push({ t, name: 'taiko', gain: 0.35 }); }
+  SHOTS.forEach(s => { if (s.effects.includes('flash')) events.push({ t: s.start, name: 'chime', gain: 0.5 }); }); }
 writeWav(path.join(out, 'music.wav'), music(DUR, meta.music_mood || (INK ? 'edo' : 'playful'))); writeWav(path.join(out, 'sfx.wav'), sfxTrack(DUR, events));
 // ---- video frames ----
 const vid = path.join(out, 'video_only.mp4');

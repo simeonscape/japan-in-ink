@@ -108,7 +108,8 @@
      "face": "angry",
      "facing": "left"
     }
-   ]
+   ],
+   "callout": "100 Years of War"
   },
   {
    "n": 4,
@@ -222,7 +223,8 @@
      "face": "proud",
      "facing": "right"
     }
-   ]
+   ],
+   "callout": "Toyotomi Hideyoshi"
   },
   {
    "n": 9,
@@ -330,7 +332,8 @@
    "shot": "wide",
    "fx": [
     "flash"
-   ]
+   ],
+   "callout": "Great Buddha"
   },
   {
    "n": 15,
@@ -532,7 +535,8 @@
      "facing": "right",
      "holds": "scroll"
     }
-   ]
+   ],
+   "callout": "1591"
   },
   {
    "n": 25,

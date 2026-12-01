@@ -55,13 +55,19 @@ const SFX = {
   taiko: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const t = i / SR; lp += 0.05 * (rnd() - lp); return (Math.sin(2 * Math.PI * (75 - 35 * t) * t) * 0.9 + lp * 2) * Math.exp(-t * 6); }); },
   brush: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const x = i / n; lp += 0.12 * (rnd() - lp); return lp * Math.sin(Math.PI * x) * 1.2; }); },
   gong: (n) => Array.from({ length: n }, (_, i) => { const t = i / SR; return (Math.sin(2 * Math.PI * 196 * t) + 0.6 * Math.sin(2 * Math.PI * 293 * t + Math.sin(t * 6)) + 0.3 * Math.sin(2 * Math.PI * 523 * t)) * Math.exp(-t * 1.4) * 0.25; }),
+  clack: (n) => Array.from({ length: n }, (_, i) => { const t = i / SR; const a = Math.exp(-t * 90), b = t > 0.11 ? Math.exp(-(t - 0.11) * 90) : 0; // hyoshigi: two wooden clappers, struck twice
+    return (Math.sin(2 * Math.PI * 1180 * t) * 0.6 + Math.sin(2 * Math.PI * 2420 * t) * 0.3 + rnd() * 0.25) * (a + b * 0.8) * 0.8; }),
+  chime: (n) => Array.from({ length: n }, (_, i) => { const t = i / SR; return [2093, 2637, 3136, 3951].reduce((s, f, k) => s + Math.sin(2 * Math.PI * f * t) * Math.exp(-(t - k * 0.07) * 3) * (t > k * 0.07 ? 1 : 0), 0) * 0.07; }),
+  wind: (n) => { let lp = 0, lp2 = 0; return Array.from({ length: n }, (_, i) => { const t = i / SR; lp += 0.012 * (rnd() - lp); lp2 += 0.05 * (lp - lp2); return lp2 * 9 * (0.6 + 0.4 * Math.sin(t * 0.8)); }); },
+  waves: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const t = i / SR; lp += 0.04 * (rnd() - lp); return lp * 3.2 * (0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.9), 2)); }); },
+  crackle: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { lp += 0.02 * (rnd() - lp); const pop = Math.random() < 0.0009 ? rnd() * 0.9 : 0; return lp * 2.2 + pop; }); },
   splash: (n) => { let lp = 0; return Array.from({ length: n }, (_, i) => { const t = i / SR; lp += 0.3 * (rnd() - lp); return lp * Math.exp(-t * 5) * 0.8; }); },
 };
-const LEN = { whoosh: 0.35, pop: 0.15, ding: 0.9, boom: 2.2, thud: 0.3, sparkle: 0.8, tick: 0.05, roar: 1.2, sting: 1.2, splash: 0.9, taiko: 0.6, brush: 0.18, gong: 2.5 };
+const LEN = { whoosh: 0.35, pop: 0.15, ding: 0.9, boom: 2.2, thud: 0.3, sparkle: 0.8, tick: 0.05, roar: 1.2, sting: 1.2, splash: 0.9, taiko: 0.6, brush: 0.18, gong: 2.5, clack: 0.25, chime: 1.4, wind: 1, waves: 1, crackle: 1 };
 export function sfxTrack(dur, events) { // events: [{t, name, gain}]
   const out = new Float32Array(Math.ceil(dur * SR));
-  for (const e of events) { const name = SFX[e.name] ? e.name : 'pop'; const n = Math.round(LEN[name] * SR); const s = SFX[name](n); const o = Math.round(e.t * SR);
-    for (let i = 0; i < n && o + i < out.length; i++) if (o + i >= 0) out[o + i] += s[i] * (e.gain ?? 1); }
+  for (const e of events) { const name = SFX[e.name] ? e.name : 'pop'; const n = Math.round((e.len || LEN[name]) * SR); const s = SFX[name](n); const o = Math.round(e.t * SR), fd = e.len ? Math.min(n / 2, SR * 0.4) : 0;
+    for (let i = 0; i < n && o + i < out.length; i++) if (o + i >= 0) out[o + i] += s[i] * (e.gain ?? 1) * (fd ? Math.min(1, i / fd, (n - i) / fd) : 1); }
   return out;
 }
 export const SFX_NAMES = Object.keys(SFX);

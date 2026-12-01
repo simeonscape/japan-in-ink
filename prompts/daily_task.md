@@ -12,6 +12,7 @@ You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watch
    * third person past tense, simple words, numbers written as digits only for years;
    * true. Change how the story is told, never the facts. If a detail is legend, say "legend says" or leave it out. List every claim in `facts`.
    * your own words. Never copy another channel's script, story framing, characters or titles.
+   * 3-5 `callout` stamps on the key names, dates and numbers (see docs/ink_reference.md);
    * the content limits in `channel.yaml` (`banned_topics`). Violence is told, never shown in detail.
 4. `npm install` if `node_modules` is missing, and `npx playwright install chromium` if no browser is found. Run `node scripts/check.mjs EP` until it passes. Then run `node engine/render.mjs EP --scale 0.4 --stills` and look at `EP/out/contact_sheet.jpg`. Fix weak shots: empty frames, captions covering a face, two shots in a row that look the same, or a prop that doesn't match the words. Re-check after every change.
 5. Re-read `facts` once more. If one is shaky, fix the script.

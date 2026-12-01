@@ -23,8 +23,8 @@ for (let i = 0; i < shots.length; i++) { const s = shots[i], d = s.end - s.start
   for (let k = 0; k < parts; k++) { const c = { ...s, start: s.start + k * len, end: s.start + (k + 1) * len, part: k, fxStart: s.start };
     if (k > 0) { let sh = s.shot || 'medium'; for (let j = 0; j < k; j++) sh = NEXT[sh] || 'medium'; c.shot = sh; c.sfx = []; c.fx = []; if (sh === 'close' && !c.focus) c.focus = (s.cast || [])[k % Math.max(1, (s.cast || []).length)]?.id; } out.push(c); }
   shots.splice(i, 1, ...out); i += parts - 1; }
-shots.forEach((s, i) => { s.i = i; });
-window.SHOTS = shots.map(s => ({ n: s.n, start: s.start, end: s.end, sfx: s.part ? [] : (s.sfx || []), effects: s.part ? [] : (s.fx || []) }));
+shots.forEach((s, i) => { s.i = i; s.wipe = i > 0 && !s.part && (shots[i - 1].scene || 'field') !== (s.scene || 'field'); });
+window.SHOTS = shots.map(s => ({ n: s.n, start: s.start, end: s.end, scene: s.scene || 'field', wipe: s.wipe, sfx: s.part ? [] : (s.sfx || []), effects: s.part ? [] : (s.fx || []) }));
 
 // ---------- canvases ----------
 const out = document.getElementById('c'); out.width = OW; out.height = OH; const octx = out.getContext('2d');
@@ -265,10 +265,11 @@ function camera(shot, t, anchors) {
 }
 // ---------- captions (cached per chunk) ----------
 const chunks = []; for (let i = 0; i < words.length;) { const a = words[i], b = words[i + 1]; const cl = w => w.word.replace(/^["“(]|["”),]$/g, '').replace(/[.!?;:]$/, m => m === '?' || m === '!' ? m : '');
-  if (b && (cl(a) + cl(b)).length <= 10 && !/[.!?,;:]["”]?$/.test(a.word)) { chunks.push({ text: (cl(a) + ' ' + cl(b)).toUpperCase(), start: a.start, end: b.end }); i += 2; } else { chunks.push({ text: cl(a).toUpperCase(), start: a.start, end: a.end }); i += 1; } }
+  if (b && (cl(a) + cl(b)).length <= 10 && !/[.!?,;:]["”]?$/.test(a.word)) { chunks.push({ text: (cl(a) + ' ' + cl(b)), start: a.start, end: b.end }); i += 2; } else { chunks.push({ text: cl(a), start: a.start, end: a.end }); i += 1; } }
 const capCache = new Map();
-function captionCanvas(text) { if (capCache.has(text)) return capCache.get(text); const c = mk(W, 320), g = c.getContext('2d'); let size = 150; g.font = `${size}px Potta`; g.letterSpacing = '2px'; const w = g.measureText(text).width; if (w > 900) size = Math.floor(size * 900 / w);
-  S.setSeed(hash(text) % 9999 + 1); S.inkText(g, text, W / 2, 210, size, 'Potta', { dry: 500, halo: 0.9, spacing: 2 }); capCache.set(text, c); if (capCache.size > 60) capCache.delete(capCache.keys().next().value); return c; }
+function captionCanvas(text) { if (capCache.has(text)) return capCache.get(text); const c = mk(W, 320), g = c.getContext('2d'); let size = 112; g.font = `${size}px Potta`; g.letterSpacing = '3px'; const w = g.measureText(text).width; if (w > 860) size = Math.floor(size * 860 / w);
+  const hot = /\d|!$/.test(text); // numbers and exclamations in seal red, like the banner's sun
+  S.setSeed(hash(text) % 9999 + 1); S.inkText(g, text, W / 2, 210, size, 'Potta', { dry: 420, halo: 1, spacing: 3, color: hot ? 'rgba(178,38,28,0.97)' : 'rgba(18,16,14,0.97)' }); capCache.set(text, c); if (capCache.size > 60) capCache.delete(capCache.keys().next().value); return c; }
 function drawCaption(t) { let c = null; for (const ch of chunks) { if (ch.start <= t) c = ch; else break; } if (!c || t > c.end + 0.6) return;
   const cc = captionCanvas(c.text), since = t - c.start, pop = since < 0.1 ? 1.18 - since * 1.8 : 1; ctx.save(); ctx.translate(W / 2, 1520); ctx.scale(pop, pop); ctx.drawImage(cc, -W / 2, -210); ctx.restore(); }
 // place stamp in the first seconds: vertical KYOTO 1588 + seal, painted on letter by letter
@@ -281,12 +282,96 @@ const stampCache = {}; function drawStamp(t) { const txt = [...(ep.place || '').
 function fx(shot, t) { const since = t - (shot.fxStart ?? shot.start); const list = shot.part ? [] : (shot.fx || []);
   for (const f of list) {
     if (f === 'splash' && since < 0.5) { S.setSeed(shot.i + 11); ctx.save(); ctx.globalAlpha = 1 - since / 0.5; S.splatter(ctx, W * (0.2 + (shot.i % 3) * 0.3), H * 0.32, 1.1, 26); ctx.restore(); }
+    if (f === 'splash') droplets(shot, since);
+    if (f === 'flash' || f === 'shake') focusLines(since, shot.i * 7 + 3);
     if (f === 'flash' && since < 0.25) { ctx.fillStyle = `rgba(250,246,236,${1 - since / 0.25})`; ctx.fillRect(0, 0, W, H); }
     if (f === 'red' && since < 0.6) { ctx.save(); ctx.globalAlpha = 0.35 * (1 - since / 0.6); S.setSeed(7); S.wash(ctx, [[0, 0], [W, 0], [W, H], [0, H]], { alpha: 1, color: [180, 40, 30], blur: 0, layers: 1, mid: 0.5 }); ctx.restore(); }
     if (f === 'speed') { S.setSeed(Math.floor(t * 15)); ctx.save(); ctx.globalAlpha = 0.5; for (let k = 0; k < 12; k++) { const y = S.R(0, H); S.stroke(ctx, [[S.R(-200, 300), y], [S.R(600, 1300), y + S.R(-10, 10)]], { width: S.R(3, 8), ink: 0.6, dry: 0.7, bristles: 6 }); } ctx.restore(); }
     if (f === 'snow' || shot.scene === 'snow') { S.setSeed(3); for (let k = 0; k < 70; k++) { const x0 = S.R(0, W), sp = S.R(60, 160), y = (S.R(0, H) + t * sp) % H; ctx.fillStyle = 'rgba(250,248,244,.9)'; ctx.beginPath(); ctx.arc(x0 + Math.sin(t + k) * 12, y, S.R(3, 7), 0, 6.283); ctx.fill(); } }
     if (f === 'rain') { S.setSeed(4); ctx.strokeStyle = 'rgba(40,40,40,.35)'; ctx.lineWidth = 2; for (let k = 0; k < 90; k++) { const x0 = S.R(0, W), y = (S.R(0, H) + t * 1400) % H; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 - 10, y + 50); ctx.stroke(); } }
   } }
+
+// ---------- atmosphere: living backgrounds, foreground depth, particles, motion graphics ----------
+const AMB = { valley: 'petals', road: 'leaves', field: 'petals', village: 'leaves', temple: 'motes', court: 'shafts', castle: 'embers', battlefield: 'embers', night: 'fireflies', sea: 'spray', market: 'embers', snow: 'none' };
+const SKY = { valley: 1, road: 1, field: 1, village: 1, sea: 1, castle: 1, temple: 1, snow: 0.6, night: 0, battlefield: 0.5, market: 0.5, court: 0 };
+const FG_KIND = { valley: 'plum', road: 'bamboo', field: 'bamboo', village: 'plum', temple: 'pine', castle: 'pine', snow: 'pine', night: 'plum', market: 'lanterns' };
+const PRT = Array.from({ length: 40 }, (_, k) => { S.setSeed(900 + k); return { x: S.R(0, 1), y: S.R(0, 1), v: S.R(0.6, 1.4), s: S.R(0.6, 1.4), p: S.R(0, 6.283) }; });
+const wrap = (v, m) => ((v % m) + m) % m;
+// world-space sky life (drawn over the plate, under the cast): drifting ink clouds + a flock of birds
+let cloudC = null; function cloudCanvas() { if (cloudC) return cloudC; const c = mk(900, 260), g = c.getContext('2d'); S.setSeed(77);
+  for (let k = 0; k < 9; k++) { const x = S.R(120, 780), y = S.R(90, 170), rx = S.R(90, 200), ry = S.R(30, 60); S.wash(g, Array.from({ length: 20 }, (_, j) => { const a = j / 20 * 6.283; return [x + Math.cos(a) * rx, y + Math.sin(a) * ry * (a < 3.14 ? 0.5 : 1)]; }), { alpha: 0.16, color: [70, 66, 60], blur: 6, layers: 1, mid: 0.6 }); }
+  cloudC = c; return c; }
+function skyLife(scene, t) { const k = SKY[scene] ?? 0.5; if (!k) return;
+  const c = cloudCanvas(); for (let i = 0; i < 2; i++) { const x = wrap(i * PW * 0.6 + t * 22 * (i ? 1 : 0.6), PW + 900) - 900; ctx.globalAlpha = 0.8 * k; ctx.drawImage(c, x, PH * (0.08 + i * 0.1)); } ctx.globalAlpha = 1;
+  if (scene === 'night' || scene === 'court') return;
+  ctx.strokeStyle = 'rgba(22,20,18,.82)'; ctx.lineCap = 'round';
+  const fl = Math.floor(t / 9), ft = t % 9; const dir = fl % 2 ? -1 : 1; // a flock crosses every 9 s
+  for (let b = 0; b < 6; b++) { S.setSeed(400 + b + fl * 13); const bx = (dir > 0 ? -200 : PW + 200) + dir * ft * 210 + S.R(-90, 90) - b * 46 * dir, by = PH * 0.2 + S.R(-60, 60) + b * 14 + Math.sin(ft * 1.3 + b) * 12, s = S.R(0.8, 1.3), fl2 = Math.sin(t * 11 + b * 1.7) * 14 * s;
+    ctx.lineWidth = 4.5 * s; ctx.beginPath(); ctx.moveTo(bx - 24 * s, by - fl2); ctx.quadraticCurveTo(bx - 10 * s, by - 6 * s, bx, by); ctx.quadraticCurveTo(bx + 10 * s, by - 6 * s, bx + 24 * s, by - fl2); ctx.stroke(); } }
+// screen-space particles with parallax
+function ambient(scene, t, cam) { const kind = AMB[scene] || 'motes'; if (kind === 'none') return;
+  const px = -(cam.cx - PW / 2) * 0.35 * cam.z, py = -(cam.cy - PH / 2) * 0.2 * cam.z; ctx.save();
+  if (kind === 'shafts') { for (let k = 0; k < 3; k++) { const x = W * (0.12 + 0.36 * k) + Math.sin(t * 0.4 + k) * 50 + px * 0.3, a = 0.13 + 0.05 * Math.sin(t * 0.9 + k * 2);
+      const g = ctx.createLinearGradient(x, 0, x + 260, H); g.addColorStop(0, `rgba(255,250,236,${a})`); g.addColorStop(1, 'rgba(255,250,236,0)'); ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(x, -10); ctx.lineTo(x + 150, -10); ctx.lineTo(x + 560, H); ctx.lineTo(x + 330, H); ctx.closePath(); ctx.fill(); } }
+  PRT.forEach((p, k) => {
+    if (kind === 'petals' || kind === 'leaves') { if (k >= 22) return; const big = k % 5 === 0 ? 2.1 : 1, x = wrap(p.x * (W + 200) + px * big + t * 55 * p.v + Math.sin(t * 1.4 + p.p) * 34, W + 200) - 100, y = wrap(p.y * (H + 200) + t * 95 * p.v * big + py * big, H + 200) - 100, sz = 9 * p.s * big, rot = t * 2.2 * p.v + p.p;
+      ctx.fillStyle = kind === 'petals' ? `rgba(222,128,138,${big > 1 ? 0.75 : 0.88})` : `rgba(38,34,30,${big > 1 ? 0.55 : 0.7})`; ctx.beginPath(); ctx.ellipse(x, y, kind === 'petals' ? sz : sz * 1.7, sz * (0.35 + 0.25 * Math.abs(Math.sin(rot))), rot, 0, 6.283); ctx.fill(); }
+    else if (kind === 'embers') { if (k >= 30) return; const x = wrap(p.x * W + px + Math.sin(t * 2.2 + p.p) * 28, W), y = wrap(p.y * H * 1.2 - t * 150 * p.v + py, H * 1.2), fk = 0.55 + 0.45 * Math.sin(t * 13 + p.p * 5), r = 3.4 * p.s;
+      ctx.fillStyle = `rgba(255,150,60,${0.16 * fk})`; ctx.beginPath(); ctx.arc(x, y, r * 4.5, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = `rgba(214,84,30,${0.45 * fk})`; ctx.lineWidth = r * 0.8; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(t * 2.2 + p.p) * 10, y + r * 7); ctx.stroke();
+      ctx.fillStyle = `rgba(232,96,30,${0.95 * fk})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+    else if (kind === 'fireflies') { if (k >= 22) return; const x = wrap(p.x * W + Math.sin(t * 0.7 * p.v + p.p) * 70 + px, W), y = H * (0.3 + 0.45 * p.y) + Math.cos(t * 0.9 + p.p) * 50 + py, pu = Math.max(0, Math.sin(t * 2.1 * p.v + p.p));
+      ctx.fillStyle = `rgba(255,228,120,${0.35 * pu})`; ctx.beginPath(); ctx.arc(x, y, 16, 0, 6.283); ctx.fill(); ctx.fillStyle = `rgba(255,244,190,${0.95 * pu})`; ctx.beginPath(); ctx.arc(x, y, 4, 0, 6.283); ctx.fill(); }
+    else if (kind === 'spray') { if (k >= 30) return; const x = wrap(p.x * W + px + t * 30 * p.v, W), y = H * 0.62 + wrap(p.y * 600 - t * 80 * p.v, 600) + py, a = 0.8 * Math.sin(Math.PI * wrap(p.y * 600 - t * 80 * p.v, 600) / 600);
+      ctx.fillStyle = `rgba(252,250,245,${a})`; ctx.beginPath(); ctx.arc(x, y, 3.5 * p.s, 0, 6.283); ctx.fill(); }
+    else { if (k >= 28) return; const x = wrap(p.x * W + px * 0.6 + Math.sin(t * 0.5 + p.p) * 40 + t * 8, W), y = wrap(p.y * H + py * 0.6 - t * 14 * p.v, H);
+      ctx.fillStyle = 'rgba(70,58,46,.32)'; ctx.beginPath(); ctx.arc(x, y, 2.6 * p.s, 0, 6.283); ctx.fill(); } });
+  ctx.restore(); }
+// foreground decor: an overhanging branch or lanterns in one top corner, swaying, with parallax
+const fgCache = {}; function fgCanvas(kind) { if (fgCache[kind]) return fgCache[kind]; const c = mk(520, 400), g = c.getContext('2d'); S.setSeed(hash(kind) % 999 + 1);
+  if (kind === 'lanterns') { g.strokeStyle = 'rgba(30,26,22,.9)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 30); g.quadraticCurveTo(260, 90, 520, 40); g.stroke();
+    [[110, 62], [330, 70]].forEach(([x, y], i) => { const h = 150 - i * 20, w = 92 - i * 10; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 30); g.stroke();
+      S.wash(g, Array.from({ length: 24 }, (_, j) => { const a = j / 24 * 6.283; return [x + Math.cos(a) * w / 2, y + 30 + h / 2 + Math.sin(a) * h / 2]; }), { alpha: 1.6, color: [196, 52, 36], blur: 1, layers: 2, mid: 0.85 });
+      for (let r = 1; r < 5; r++) ST(g, [[x - w / 2 + 4, y + 30 + h * r / 5], [x, y + 34 + h * r / 5], [x + w / 2 - 4, y + 30 + h * r / 5]], 2.5, { ink: 0.5, b: 3 });
+      g.fillStyle = '#1c1a17'; g.fillRect(x - w / 4, y + 26, w / 2, 12); g.fillRect(x - w / 4, y + 26 + h, w / 2, 12); }); }
+  else { const main = [[-10, 30], [140, 70], [270, 60], [400, 120], [510, 110]]; ST(g, main, 30, { dry: 0.45, b: 24 }); ST(g, [[270, 62], [330, 10], [400, -10]], 14, { b: 12 }); ST(g, [[150, 72], [200, 160], [250, 200]], 12, { b: 10 });
+    const pts = [[90, 50], [180, 80], [240, 170], [290, 55], [350, 20], [380, 105], [460, 120], [500, 100], [220, 120], [330, 90]];
+    if (kind === 'plum') pts.forEach(([x, y], i) => { const r = S.R(12, 18); for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283 + i; S.wash(g, Array.from({ length: 12 }, (_, j) => { const b = j / 12 * 6.283; return [x + Math.cos(a) * r * 0.9 + Math.cos(b) * r * 0.62, y + Math.sin(a) * r * 0.9 + Math.sin(b) * r * 0.62]; }), { alpha: 1.1, color: [206, 70, 74], blur: 0.6, layers: 1, mid: 0.8 }); }
+      g.fillStyle = '#2a1a14'; for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; g.beginPath(); g.arc(x + Math.cos(a) * 5, y + Math.sin(a) * 5, 1.8, 0, 6.283); g.fill(); } });
+    if (kind === 'pine') pts.slice(0, 7).forEach(([x, y]) => { S.wash(g, Array.from({ length: 16 }, (_, j) => { const b = j / 16 * 6.283; return [x + Math.cos(b) * 70, y + 14 + Math.sin(b) * 26]; }), { alpha: 0.35, color: [40, 52, 40], blur: 4, layers: 1, mid: 0.6 });
+      for (let k = 0; k < 16; k++) { const a = Math.PI * (0.05 + 0.9 * k / 15); ST(g, [[x, y], [x - Math.cos(a) * 66, y + Math.sin(a) * 24 + 6]], 3, { ink: 0.85, b: 3, dry: 0.2 }); } });
+    if (kind === 'bamboo') pts.forEach(([x, y], i) => { for (let k = 0; k < 3; k++) { const a = 0.6 + k * 0.35 + (i % 2) * 0.2, l = S.R(110, 160); S.stroke(g, [[x, y], [x + Math.cos(a) * l * 0.5, y + Math.sin(a) * l * 0.5 + 6], [x + Math.cos(a) * l, y + Math.sin(a) * l]], { width: 20, ink: 0.88, dry: 0.3, bristles: 14, taper: [0.05, 0.9] }); } }); }
+  fgCache[kind] = c; return c; }
+let mistC = null; function mistCanvas() { if (mistC) return mistC; const c = mk(W * 2, 420), g = c.getContext('2d'); S.setSeed(31); S.mist(g, W * 2, 220, 190, 0.85); mistC = c; return c; }
+function foreground(shot, t, cam) { const scene = shot.scene || 'field', kind = FG_KIND[scene];
+  if (scene !== 'court' && shot.shot !== 'close') { const m = mistCanvas(), ox = -wrap(t * 26 + (cam.cx - PW / 2) * 0.5, W); ctx.globalAlpha = 0.4; ctx.drawImage(m, ox, H - 470); ctx.globalAlpha = 1; }
+  if (!kind || shot.shot === 'insert') return; const c = fgCanvas(kind), left = hash(scene + ep.title) % 2 === 0, ox = -(cam.cx - PW / 2) * 0.25, sway = Math.sin(t * 1.2 + (left ? 0 : 1)) * 0.022, sc = 1 + Math.min(0.35, (cam.z - 1) * 0.12);
+  ctx.save(); ctx.translate(left ? -30 + ox : W + 30 + ox, -20); ctx.rotate(left ? sway : -sway); ctx.scale(left ? sc : -sc, sc); ctx.drawImage(c, 0, 0); ctx.restore(); }
+// paper grain + scroll vignette
+let vigC = null, grainC = []; function finish(t) { if (!vigC) { vigC = mk(W, H); const g = vigC.getContext('2d'), rg = g.createRadialGradient(W / 2, H * 0.46, H * 0.28, W / 2, H / 2, H * 0.72); rg.addColorStop(0, 'rgba(60,44,30,0)'); rg.addColorStop(1, 'rgba(60,44,30,0.34)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    for (let k = 0; k < 3; k++) { const c = mk(W / 2, H / 2), gg = c.getContext('2d'), img = gg.createImageData(W / 2, H / 2), d = img.data; S.setSeed(50 + k); for (let i = 0; i < d.length; i += 4) { const v = S.rnd() < 0.5 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = S.rnd() * 22; } gg.putImageData(img, 0, 0); grainC.push(c); } }
+  ctx.drawImage(vigC, 0, 0); ctx.drawImage(grainC[Math.floor(t * FPS / 2) % 3], 0, 0, W, H); }
+// scene changes: a big brush stroke sweeps across the frame
+let wipeC = null; function wipeCanvas() { if (wipeC) return wipeC; const c = mk(1500, 900), g = c.getContext('2d'); S.setSeed(12); S.stroke(g, [[60, 520], [500, 430], [1000, 470], [1440, 380]], { width: 720, ink: 0.95, dry: 0.55, bristles: 60, taper: [0.08, 0.5] }); wipeC = c; return c; }
+function wipe(shot, t) { if (!shot.wipe) return; const k = (t - shot.start) / 0.34; if (k < 0 || k > 1) return; const c = wipeCanvas(), e = k * k * (3 - 2 * k);
+  ctx.save(); ctx.translate(lerp(-1700, W + 300, e), H / 2); ctx.rotate(-0.22); ctx.drawImage(c, 0, -450); ctx.restore(); }
+// numbers and callouts slam in as a red brush stamp
+const CALLOUTS = []; words.forEach(w => { if (/\d/.test(w.word)) CALLOUTS.push({ t: w.start, text: w.word.replace(/[^\d,]/g, '').replace(/,$/, '') }); });
+shots.forEach(s => { if (!s.part && s.callout) CALLOUTS.push({ t: s.start + 0.05, text: String(s.callout) }); }); CALLOUTS.sort((a, b) => a.t - b.t);
+window.CALLOUTS = CALLOUTS.map(c => c.t);
+const coCache = {}; function drawCallout(t) { let c = null; for (const x of CALLOUTS) if (x.t <= t && t < x.t + 1.15) c = x; if (!c) return; const since = t - c.t;
+  if (!coCache[c.text]) { const cv = mk(W, 440), g = cv.getContext('2d'); S.setSeed(hash(c.text) % 999 + 1); let size = /^[\d,]+$/.test(c.text) ? 230 : 150; g.font = `${size}px Mincho`; const w = g.measureText(c.text).width; if (w > 960) size = Math.floor(size * 960 / w);
+    S.splatter(g, W / 2 - 300, 250, 0.9, 18, [180, 40, 30]); S.splatter(g, W / 2 + 320, 170, 0.6, 12, [180, 40, 30]);
+    S.stroke(g, [[W / 2 - 330, 360], [W / 2, 345], [W / 2 + 340, 352]], { width: 26, ink: 0.9, dry: 0.5, bristles: 16, color: [180, 40, 30], taper: [0.05, 0.7] });
+    S.inkText(g, c.text, W / 2, 320, size, 'Mincho', { dry: 300, halo: 0.95, color: 'rgba(178,38,28,0.97)' }); coCache[c.text] = cv; }
+  const sc = since < 0.14 ? 1.7 - 0.7 * ease(since / 0.14) : 1, a = since > 0.9 ? 1 - (since - 0.9) / 0.25 : 1;
+  ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.translate(W / 2, 400); ctx.scale(sc, sc); ctx.rotate(-0.04); ctx.drawImage(coCache[c.text], -W / 2, -260); ctx.restore(); }
+// reveal focus lines (manga-style, in ink) and flying ink droplets
+function focusLines(since, seed) { if (since > 0.45) return; ctx.save(); ctx.globalAlpha = 0.6 * (1 - since / 0.45); ctx.fillStyle = 'rgb(20,18,16)'; S.setSeed(seed);
+  for (let k = 0; k < 40; k++) { const a = S.R(0, 6.283), da = S.R(0.006, 0.016), r0 = S.R(560, 760) + since * 260, r1 = 1300; ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a - da) * r1, H / 2 + Math.sin(a - da) * r1); ctx.lineTo(W / 2 + Math.cos(a + da) * r1, H / 2 + Math.sin(a + da) * r1); ctx.lineTo(W / 2 + Math.cos(a) * r0, H / 2 + Math.sin(a) * r0); ctx.fill(); } ctx.restore(); }
+function droplets(shot, since) { if (since > 0.75) return; const ox = W * (0.2 + (shot.i % 3) * 0.3), oy = H * 0.32; S.setSeed(shot.i + 31); ctx.fillStyle = 'rgb(18,16,14)';
+  for (let k = 0; k < 26; k++) { const a = S.R(0, 6.283), v = S.R(500, 1500), x = ox + Math.cos(a) * v * since, y = oy + Math.sin(a) * v * since + 1800 * since * since, r = S.R(3, 11) * (1 - since / 0.75); ctx.beginPath(); ctx.ellipse(x, y, r * 1.6, r, a, 0, 6.283); ctx.fill(); } }
 
 // ---------- frame ----------
 let lastKey = null;
@@ -302,8 +387,8 @@ window.frame = (t, q = 0.92) => {
   let tB = performance.now(); PR.layer += tB - tA;
   const cam = camera(shot, t, layer.anchors || anchors);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); ctx.restore(); let q3 = performance.now();
-  fx(shot, t); let q4 = performance.now(); drawStamp(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
+  fx(shot, t); finish(t); wipe(shot, t); let q4 = performance.now(); drawStamp(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
   octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };
 for (const s of new Set(shots.map(s => s.scene || 'field'))) plate(s); // paint every plate up front
