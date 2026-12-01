@@ -3,6 +3,7 @@
 (async () => {
 const Q = new URLSearchParams(location.search); const SCALE = parseFloat(Q.get('scale') || '1');
 const W = 1080, H = 1920, OW = Math.round(W * SCALE / 2) * 2, OH = Math.round(H * SCALE / 2) * 2;
+await Promise.all(['100px Mincho', '100px Potta'].map(f => document.fonts.load(f).catch(() => null))); // measure text with the real fonts
 const ep = await (await fetch(Q.get('ep') + '/episode.json')).json();
 let words = null; try { const r = await fetch(Q.get('ep') + '/words.json'); words = r.ok ? await r.json() : null; } catch (e) { words = null; }
 await document.fonts.load('100px Potta'); await document.fonts.load('100px Mincho');
@@ -361,7 +362,7 @@ const CALLOUTS = []; words.forEach(w => { if (/\d/.test(w.word)) CALLOUTS.push({
 shots.forEach(s => { if (!s.part && s.callout) CALLOUTS.push({ t: s.start + 0.05, text: String(s.callout) }); }); CALLOUTS.sort((a, b) => a.t - b.t);
 window.CALLOUTS = CALLOUTS.map(c => c.t);
 const coCache = {}; function drawCallout(t) { let c = null; for (const x of CALLOUTS) if (x.t <= t && t < x.t + 1.15) c = x; if (!c) return; const since = t - c.t;
-  if (!coCache[c.text]) { const cv = mk(W, 440), g = cv.getContext('2d'); S.setSeed(hash(c.text) % 999 + 1); let size = /^[\d,]+$/.test(c.text) ? 230 : 150; g.font = `${size}px Mincho`; const w = g.measureText(c.text).width; if (w > 960) size = Math.floor(size * 960 / w);
+  if (!coCache[c.text]) { const cv = mk(W, 440), g = cv.getContext('2d'); S.setSeed(hash(c.text) % 999 + 1); let size = /^[\d,]+$/.test(c.text) ? 230 : Math.min(150, Math.floor(900 / (0.56 * c.text.length))); g.font = `${size}px Mincho`; const w = g.measureText(c.text).width; if (w > 900) size = Math.floor(size * 900 / w);
     S.splatter(g, W / 2 - 300, 250, 0.9, 18, [180, 40, 30]); S.splatter(g, W / 2 + 320, 170, 0.6, 12, [180, 40, 30]);
     S.stroke(g, [[W / 2 - 330, 360], [W / 2, 345], [W / 2 + 340, 352]], { width: 26, ink: 0.9, dry: 0.5, bristles: 16, color: [180, 40, 30], taper: [0.05, 0.7] });
     S.inkText(g, c.text, W / 2, 320, size, 'Mincho', { dry: 300, halo: 0.95, color: 'rgba(178,38,28,0.97)' }); coCache[c.text] = cv; }
