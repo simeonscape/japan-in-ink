@@ -1,13 +1,13 @@
-# Daily task: write today's Japan in Ink episode
+# Daily task: write the next Japan in Ink episode
 
 You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watching, so don't ask questions.
 
-1. `git pull`. Let DATE be today's UTC date (YYYY-MM-DD) and EP be `episodes/DATE`. If `EP/episode.json` already exists on main, stop: today is done.
+1. `git pull`. We post twice a day, at 17:00 UTC and 00:00 UTC (noon and 7 PM in New York). Pick the slot this run is for from the current UTC time: between 12:00 and 19:59 UTC the slot is 17:00 today; otherwise it is the next 00:00 (if it is after 20:00, that is tomorrow's date). Let SLOT be the slot's UTC date and time as `YYYY-MM-DD-HHMM` (e.g. `2026-12-02-0000`) and EP be `episodes/SLOT`. If `EP/episode.json` already exists on main, stop: this slot is done.
 2. **Pick a topic.** Read `topics_used.md` (never repeat a story, a person within 14 days, or a scene set within 3 days) and `prompts/japan_topic_bank.md` for the kind of story we want. Pick one true story from Japanese history (any era, from Jomon to the 1960s) that has:
    * a clever person, or a strange decision, with a real mechanism behind it (a trick, a loophole, psychology, engineering, money, or a rule that backfired);
    * a hook you can say in under 14 words that makes people need the answer;
    * facts you are confident about. If you'd have to guess a number or a name, pick another story. You may use the bank or find a new topic; aim for a mix of famous and little-known stories.
-3. **Write `EP/episode.json`** in the format in `docs/ink_reference.md`, which is the only format the renderer understands. The script:
+3. **Write `EP/episode.json`** (including `description`, `hashtags` and `first_comment`) in the format in `docs/ink_reference.md`, which is the only format the renderer understands. The script:
    * 165-190 words, short spoken sentences (about 60 s at a natural pace). Line 1 is the hook. Then the problem, the person, the clever move, the twist or the doubt, and the mechanism explained plainly. End with one dry closing line.
    * third person past tense, simple words, numbers written as digits only for years;
    * true. Change how the story is told, never the facts. If a detail is legend, say "legend says" or leave it out. List every claim in `facts`.
@@ -16,6 +16,6 @@ You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watch
    * the content limits in `channel.yaml` (`banned_topics`). Violence is told, never shown in detail.
 4. `npm install` if `node_modules` is missing, and `npx playwright install chromium` if no browser is found. Run `node scripts/check.mjs EP` until it passes. Then run `node engine/render.mjs EP --scale 0.4 --stills` and look at `EP/out/contact_sheet.jpg`. Fix weak shots: empty frames, captions covering a face, two shots in a row that look the same, or a prop that doesn't match the words. Re-check after every change.
 5. Re-read `facts` once more. If one is shaky, fix the script.
-6. Add a line to `topics_used.md`: `DATE | title | main person | era | scenes used`.
-7. Commit `EP/episode.json` and `topics_used.md` (never `EP/out/`) with the message "Episode DATE: <title>", then push straight to `main`. The push starts the Publish Short workflow, which voices, renders and uploads the Short and sends the notification.
+6. Add a line to `topics_used.md`: `SLOT | title | main person | era | scenes used`.
+7. Commit `EP/episode.json` and `topics_used.md` (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main`. The push starts the Publish Short workflow, which voices, renders and uploads the Short and sends the notification.
 8. Finish with a 2-line summary: the title, and the clever move in one sentence.

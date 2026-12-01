@@ -14,7 +14,8 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | `voiceover` | the full narration, 165-190 words (about 60 s at a natural 180 wpm). Hook sentence of 14 words or fewer |
 | `cast` | `{ id: { type, robe?, obi?, scale? } }`. Colours are hex. Give each person a distinct robe colour |
 | `shots` | list of shots, in order. Joined together, their `words` must equal `voiceover` exactly |
-| `title_options`, `description`, `hashtags`, `facts` | as before. `facts` lists every claim the script makes, each one checkable |
+| `first_comment` | posted under the video right after upload: one short question or extra true detail that makes people reply, under 200 characters, no links |
+| `title_options`, `description`, `hashtags`, `facts` | as before. `description` is 2-3 sentences (what happened, who, when) ending with 3-5 hashtags. `facts` lists every claim the script makes, each one checkable |
 | `temple_built` | 0-1, how finished the Great Buddha in the `temple` scene is (below 1 shows scaffolding) |
 
 ## Shot

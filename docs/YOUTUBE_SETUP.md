@@ -42,7 +42,7 @@ Click **Save**.
 
 ## 4. Add the scopes and publish the app
 
-1. **Data access → Add or remove scopes** → tick `.../auth/youtube.upload` and `.../auth/youtube.readonly` (search "youtube" in the filter) → **Update** → **Save**.
+1. **Data access → Add or remove scopes** → tick `.../auth/youtube.upload`, `.../auth/youtube.readonly` and `.../auth/youtube.force-ssl` (needed to post the first comment) (search "youtube" in the filter) → **Update** → **Save**.
 2. **Audience** → under Test users, **Add users** → your own Gmail. (This is a backup: it lets you finish everything even if publishing waits.)
 3. **Audience → Publish app → Confirm.** Google will say the app "needs verification". You do **not** have to verify it: an unverified app in production works for up to 100 users, and you are the only one. It just shows a warning screen when you sign in.
 
@@ -62,7 +62,7 @@ If the Publish button is still greyed out or asks for more, keep the app in Test
 1. Open https://developers.google.com/oauthplayground
 2. Click the **gear icon** (top right). Tick **Use your own OAuth credentials**. Paste your Client ID and Client secret. Leave "Access type: Offline". Close the box.
 3. In the left box **"Input your own scopes"** paste:
-   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl`
    and click **Authorize APIs**.
 4. Pick your Google account, then **pick the Japan in Ink channel** (not your personal one). On "Google hasn't verified this app", click **Advanced → Go to Japan in Ink Uploader (unsafe)**. It's your own app. Allow both permissions.
 5. Back in the Playground, click **Exchange authorization code for tokens**. Copy the **Refresh token** (starts with `1//`).

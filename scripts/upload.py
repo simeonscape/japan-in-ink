@@ -25,7 +25,14 @@ url = f"https://youtube.com/shorts/{vid}"
 print(url, status)
 if a.privacy == "public" and status != "public":
     print("WARNING: YouTube kept the upload", status, "- the Google Cloud project is not audited yet (see docs/YOUTUBE_SETUP.md step 9).")
-with open(os.path.join(a.dir, "upload.json"), "w") as f: json.dump({"id": vid, "url": url, "privacy": status}, f)
+comment = (ep.get("first_comment") or "").strip(); commented = False
+if comment:  # needs the youtube.force-ssl scope on the refresh token; a failure here never fails the upload
+    try:
+        yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": comment}}}}).execute()
+        commented = True; print("first comment posted")
+    except Exception as e:
+        print("WARNING: first comment not posted:", str(e)[:300])
+with open(os.path.join(a.dir, "upload.json"), "w") as f: json.dump({"id": vid, "url": url, "privacy": status, "first_comment": commented}, f)
 gh = os.environ.get("GITHUB_OUTPUT")
 if gh:
     with open(gh, "a") as f: f.write(f"url={url}\nprivacy={status}\n")

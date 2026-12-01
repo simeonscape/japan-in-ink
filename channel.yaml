@@ -10,7 +10,7 @@ Real stories from Japanese history, painted in ink. Samurai, shoguns, monks, mer
 Your guide is the Scribe, a small monk with a red brush who writes down the stories history almost forgot.
 
 Subscribe and learn one secret of old Japan at a time."
-post_time_utc: "17:00"      # the daily Claude task runs about 40 min before this
+post_times_utc: ["17:00", "00:00"]   # noon and 7 PM New York; the Claude task runs about 50 min before each
 narrator_notes: "one warm, fast, playful storyteller (about 185 words a minute) with clear pauses at commas and full stops; light character voices for quoted lines"
 voice_provider: "gemini"    # gemini (free tier, GEMINI_API_KEY) | kokoro (free, unlimited, no key) | edge (free, no key) | elevenlabs (paid)
 voice_name: "Puck"          # gemini: Puck Fenrir Zephyr Charon | kokoro: am_puck am_fenrir af_heart | edge: en-US-AndrewMultilingualNeural

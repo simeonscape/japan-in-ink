@@ -16,7 +16,7 @@ if (sents[0].split(/\s+/).length > 14) err.push('first sentence (the hook) must 
 const shotWords = ep.shots.map(s => s.words.trim()).join(' ').split(/\s+/);
 if (shotWords.join(' ') !== words.join(' ')) err.push('shots[].words joined together must equal the voiceover exactly, in order');
 if (ep.shots.length < 25 || ep.shots.length > 60) warn.push(`${ep.shots.length} shots (want 25-60; long shots are split automatically)`);
-for (const k of ['title', 'place', 'year', 'description', 'facts']) if (!ep[k]) err.push(`missing ${k}`);
+for (const k of ['title', 'place', 'year', 'description', 'facts', 'hashtags', 'first_comment']) if (!ep[k]) err.push(`missing ${k}`);
 for (const [id, c] of Object.entries(ep.cast || {})) if (!TYPES.includes(c.type)) err.push(`cast ${id}: unknown type ${c.type}`);
 ep.shots.forEach((s, i) => { const n = `shot ${i + 1}`;
   if (!SCENES.includes(s.scene)) err.push(`${n}: unknown scene ${s.scene}`);

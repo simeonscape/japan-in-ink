@@ -38,7 +38,7 @@ const meta = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'
 const events = []; SHOTS.forEach((s, i) => { if (i > 0) events.push({ t: s.start - (INK ? 0.05 : 0.1), name: INK ? 'brush' : 'whoosh', gain: INK ? 0.1 : 0.12 }); if (INK) for (const e of s.effects) { if (e === 'splash') events.push({ t: s.start, name: 'taiko', gain: 0.5 }); if (e === 'shake') events.push({ t: s.start, name: 'taiko', gain: 0.6 }); if (e === 'flash') events.push({ t: s.start, name: 'gong', gain: 0.35 }); } for (const x of s.sfx || []) { const o = typeof x === 'string' ? { name: x } : x; events.push({ t: s.start + (o.at || 0), name: o.name, gain: (o.gain ?? 0.8) * 0.45 }); } for (const e of s.effects) if (e === 'explosion') events.push({ t: s.start, name: 'boom', gain: 0.6 }); });
 if (INK) { // scene ambience beds, brush-wipe whooshes, hyoshigi clacks on number stamps
   const AMBS = { valley: 'wind', field: 'wind', road: 'wind', snow: 'wind', temple: 'wind', village: 'wind', sea: 'waves', battlefield: 'crackle', castle: 'crackle', market: 'crackle' };
-  let a0 = 0; SHOTS.forEach((s, i) => { const nx = SHOTS[i + 1]; if (s.wipe) { events.push({ t: s.start - 0.04, name: 'whoosh', gain: 0.3 }); }
+  let a0 = 0; SHOTS.forEach((s, i) => { const nx = SHOTS[i + 1]; 
     if (!nx || nx.scene !== s.scene) { const nm = AMBS[s.scene]; if (nm) events.push({ t: a0, name: nm, gain: nm === 'crackle' ? 0.12 : 0.1, len: Math.max(0.5, s.end - a0 + 0.3) }); a0 = nx ? nx.start : 0; } });
   for (const t of CALLOUTS) { events.push({ t, name: 'clack', gain: 0.5 }); events.push({ t, name: 'taiko', gain: 0.35 }); }
   SHOTS.forEach(s => { if (s.effects.includes('flash')) events.push({ t: s.start, name: 'chime', gain: 0.5 }); }); }

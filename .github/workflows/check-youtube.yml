@@ -1,0 +1,18 @@
+name: Check YouTube setup
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the secrets, scopes and channel
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for v in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do [ -n "${!v}" ] && echo "$v: set" || echo "$v: MISSING"; done
+          [ -z "$YT_REFRESH_TOKEN" ] && exit 1
+          TOK=$(curl -s https://oauth2.googleapis.com/token -d client_id="$YT_CLIENT_ID" -d client_secret="$YT_CLIENT_SECRET" -d refresh_token="$YT_REFRESH_TOKEN" -d grant_type=refresh_token | python3 -c "import json,sys;j=json.load(sys.stdin);print(j.get('access_token') or 'ERR '+str(j))")
+          case "$TOK" in ERR*) echo "token refresh failed: $TOK"; exit 1;; esac
+          echo "scopes: $(curl -s "https://oauth2.googleapis.com/tokeninfo?access_token=$TOK" | python3 -c "import json,sys;print(json.load(sys.stdin).get('scope'))")"
+          echo "channel: $(curl -s -H "Authorization: Bearer $TOK" "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true" | python3 -c "import json,sys;j=json.load(sys.stdin);print([i['snippet']['title'] for i in j.get('items',[])] or j)")"
