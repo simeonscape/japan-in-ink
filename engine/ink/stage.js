@@ -130,7 +130,7 @@ const SCENES = {
     for (let k = 0; k < 60; k++) { const x = S.R(0, PW), y = PH * 0.6 + S.R(0, PH * 0.11); S.stroke(g, [[x, y], [x + S.R(-6, 6), y - S.R(10, 26)]], { width: 3, ink: 0.55, bristles: 4, taper: [0.1, 0.9] }); }
     groundLine(g, PW, GY); S.bamboo(g, PW * 0.92, GY + 20, 1200, 0.8, -0.02, { ink: 0.45 }); },
   village(g) { S.mountains(g, PW, { y: PH * 0.4, amp: 220, freq: 0.003, phase: 8, alpha: 0.22, blur: 9, fade: PH * 0.55, sharp: 1.6 }); S.mist(g, PW, PH * 0.5, 160, 0.9);
-    roofHouse(g, P(0.18), GY - 30, 300, 200, true); roofHouse(g, P(0.82), GY - 40, 320, 210, true); roofHouse(g, P(0.5), GY - 190, 220, 140, true); S.mist(g, PW, GY - 140, 60, 0.5); groundLine(g, PW, GY); },
+    roofHouse(g, P(0.18), GY - 30, 300, 200, true); roofHouse(g, P(0.82), GY - 40, 320, 210, true); roofHouse(g, P(0.5), GY - 190, 220, 140, true); crowd(g, PW / 2, GY - 150, 0.36, 9, 2600); S.mist(g, PW, GY - 140, 60, 0.5); groundLine(g, PW, GY); },
   castle(g) { S.sun(g, P(0.72), PH * 0.2, 110); S.mountains(g, PW, { y: PH * 0.5, amp: 180, freq: 0.003, phase: 2, alpha: 0.22, blur: 9, fade: PH * 0.6, sharp: 1.6 });
     castle(g, P(0.5), PH * 0.58, 1.1); S.mist(g, PW, PH * 0.6, 120, 0.95); groundLine(g, PW, GY); S.bamboo(g, 70, GY + 30, 1300, 0.9, 0.02, { ink: 0.5 }); },
   temple(g) { S.sun(g, P(0.26), PH * 0.2, 110); S.mountains(g, PW, { y: PH * 0.42, amp: 240, freq: 0.0028, phase: 3, alpha: 0.24, blur: 9, fade: PH * 0.56, sharp: 1.6 }); S.mist(g, PW, PH * 0.46, 120, 0.85);
@@ -164,7 +164,7 @@ const SCENES = {
   battlefield(g) { S.mountains(g, PW, { y: PH * 0.44, amp: 240, freq: 0.0026, phase: 9, alpha: 0.24, blur: 9, fade: PH * 0.58, sharp: 1.6 }); S.mist(g, PW, PH * 0.5, 150, 0.9);
     for (let k = 0; k < 9; k++) nobori(g, P(0.06 + k * 0.105) + S.R(-20, 20), GY - 60 + S.R(-20, 20), S.R(420, 560), k % 3 ? [32, 30, 30] : [176, 44, 32], k % 3);
     S.mist(g, PW, GY - 120, 110, 0.65); groundLine(g, PW, GY); },
-  market(g) { S.mountains(g, PW, { y: PH * 0.38, amp: 200, freq: 0.003, phase: 17, alpha: 0.2, blur: 9, fade: PH * 0.5, sharp: 1.6 }); S.mist(g, PW, PH * 0.48, 150, 0.9);
+  market(g) { S.mountains(g, PW, { y: PH * 0.38, amp: 200, freq: 0.003, phase: 17, alpha: 0.2, blur: 9, fade: PH * 0.5, sharp: 1.6 }); S.mist(g, PW, PH * 0.48, 150, 0.9); crowd(g, PW / 2, GY - 150, 0.55, 24, 2400);
     [[0.2, 0.72], [0.8, 0.74], [0.5, 0.6]].forEach(([fx], i) => { roofHouse(g, P(fx), GY - (i === 2 ? 170 : 20), i === 2 ? 240 : 340, i === 2 ? 150 : 230, false);
       const x = P(fx), y = GY - (i === 2 ? 170 : 20) - (i === 2 ? 150 : 230); for (let k = -1; k <= 1; k += 2) { const lx = x + k * 120; S.stroke(g, [[lx, y + 10], [lx, y + 50]], { width: 3, ink: 0.9, bristles: 3 }); S.wash(g, Array.from({ length: 16 }, (_, j) => { const a = j / 16 * 6.283; return [lx + Math.cos(a) * 26, y + 90 + Math.sin(a) * 38]; }), { alpha: 1.3, color: [190, 56, 36], blur: 1, layers: 1, mid: 0.9 }); } });
     groundLine(g, PW, GY); },
@@ -224,8 +224,32 @@ function propInHand(g, type, e, s, dir) {
   else if (type === 'cup') { S.wash(g, [[e[0] - 22 * s, e[1] - 34 * s], [e[0] + 22 * s, e[1] - 34 * s], [e[0] + 14 * s, e[1]], [e[0] - 14 * s, e[1]]], { alpha: 1.2, color: [60, 70, 60], blur: 1, layers: 1, mid: 0.9 }); }
   else if (type === 'gun') { S.stroke(g, [[e[0] - 50 * s * dir, e[1] + 20 * s], [e[0] + 200 * s * dir, e[1] - 40 * s]], { width: 10 * s, ink: 1, bristles: 8 }); }
   else if (type === 'letter') { S.wash(g, [[e[0], e[1] - 30 * s], [e[0] + 60 * s * dir, e[1] - 30 * s], [e[0] + 60 * s * dir, e[1] + 10 * s], [e[0], e[1] + 10 * s]], { alpha: 0.3, color: [200, 190, 160], blur: 1, layers: 1 }); }
+  else if (type === 'bucket') { pail(g, e[0] + 10 * s * dir, e[1] + 110 * s, 0.75 * s); S.stroke(g, [e, [e[0] + 10 * s * dir, e[1] + 30 * s]], { width: 4 * s, ink: 1, bristles: 3 }); }
+  else if (type === 'yoke') { const l = 230 * s; S.stroke(g, [[e[0] - l, e[1] - 6 * s], [e[0], e[1]], [e[0] + l, e[1] - 6 * s]], { width: 9 * s, ink: 0.95, bristles: 8 });
+    for (const k of [-1, 1]) { const px = e[0] + k * (l - 14 * s); S.stroke(g, [[px, e[1] - 4 * s], [px - 24 * s, e[1] + 90 * s]], { width: 3 * s, ink: 0.9, bristles: 3 }); S.stroke(g, [[px, e[1] - 4 * s], [px + 24 * s, e[1] + 90 * s]], { width: 3 * s, ink: 0.9, bristles: 3 }); pail(g, px, e[1] + 170 * s, 0.7 * s); } }
   else if (type === 'lantern') { S.stroke(g, [e, [e[0], e[1] + 40 * s]], { width: 3 * s, ink: 1, bristles: 3 }); S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [e[0] + Math.cos(a) * 24 * s, e[1] + 76 * s + Math.sin(a) * 34 * s]; }), { alpha: 1.3, color: [200, 60, 36], blur: 1, layers: 1, mid: 0.9 }); }
 }
+// ---------- prop helpers ----------
+function pail(g, x, y, s) { // wooden pail with bamboo hoops and a rope handle, base at (x, y)
+  S.wash(g, [[x - 52 * s, y - 120 * s], [x + 52 * s, y - 120 * s], [x + 44 * s, y], [x - 44 * s, y]], { alpha: 0.95, color: [122, 86, 52], blur: 1, layers: 2, mid: 0.85 });
+  for (let k = 1; k < 5; k++) S.stroke(g, [[x - 50 * s + k * 20 * s, y - 116 * s], [x - 43 * s + k * 17 * s, y - 4 * s]], { width: 2.5 * s, ink: 0.55, bristles: 3, dry: 0.5 });
+  for (const yy of [y - 98 * s, y - 22 * s]) S.stroke(g, [[x - 52 * s, yy], [x, yy + 5 * s], [x + 52 * s, yy]], { width: 8 * s, ink: 0.95, bristles: 8 });
+  S.stroke(g, Array.from({ length: 10 }, (_, k) => { const a = Math.PI + k / 9 * Math.PI; return [x + Math.cos(a) * 50 * s, y - 120 * s + Math.sin(a) * 60 * s]; }), { width: 4 * s, ink: 0.9, bristles: 4 });
+  S.stroke(g, Array.from({ length: 12 }, (_, k) => { const a = k / 11 * 6.283; return [x + Math.cos(a) * 52 * s, y - 120 * s + Math.sin(a) * 10 * s]; }), { width: 5 * s, ink: 0.95, bristles: 5 }); }
+function barrel(g, x, y, s) { // sake taru: straw-wrapped barrel with rope and a red label
+  S.wash(g, [[x - 85 * s, y - 190 * s], [x + 85 * s, y - 190 * s], [x + 92 * s, y - 95 * s], [x + 85 * s, y], [x - 85 * s, y], [x - 92 * s, y - 95 * s]], { alpha: 0.75, color: [190, 160, 104], blur: 1, layers: 2, mid: 0.85 });
+  for (let k = 0; k < 7; k++) S.stroke(g, [[x - 80 * s + k * 27 * s, y - 186 * s], [x - 84 * s + k * 28 * s, y - 4 * s]], { width: 2.5 * s, ink: 0.45, bristles: 3, dry: 0.6 });
+  for (const yy of [y - 160 * s, y - 30 * s]) S.stroke(g, [[x - 88 * s, yy], [x, yy + 8 * s], [x + 88 * s, yy]], { width: 7 * s, ink: 0.95, bristles: 7 });
+  S.wash(g, [[x - 34 * s, y - 140 * s], [x + 34 * s, y - 140 * s], [x + 34 * s, y - 60 * s], [x - 34 * s, y - 60 * s]], { alpha: 1.4, color: [190, 48, 34], blur: 0.6, layers: 1, mid: 0.9 });
+  S.stroke(g, [[x, y - 128 * s], [x, y - 72 * s]], { width: 7 * s, ink: 0.95, bristles: 5, dry: 0.4 });
+  S.stroke(g, Array.from({ length: 14 }, (_, k) => { const a = k / 13 * 6.283; return [x + Math.cos(a) * 85 * s, y - 190 * s + Math.sin(a) * 16 * s]; }), { width: 5 * s, ink: 0.9, bristles: 5 }); }
+function crowd(g, x, y, s, n, width) { // a busy street of small ink figures, back rows lighter
+  for (let r = 0; r < 3; r++) for (let k = 0; k < n; k++) { const px = x - width / 2 * s + (k + (r % 2) * 0.5) / n * width * s + S.R(-18, 18), sc = s * (0.42 - r * 0.07) * S.R(0.9, 1.1), py = y - r * 34 * s, ink = 0.75 - r * 0.2;
+    g.save(); g.globalAlpha = ink; const col = [[60, 70, 110], [120, 60, 50], [90, 90, 70], [150, 110, 60], [70, 90, 80]][(k + r) % 5];
+    S.wash(g, [[px - 28 * sc, py - 230 * sc], [px + 28 * sc, py - 230 * sc], [px + 44 * sc, py - 40 * sc], [px - 44 * sc, py - 40 * sc]], { alpha: 1, color: col, blur: 0.5, layers: 1, mid: 0.9 });
+    g.fillStyle = 'rgb(24,22,20)'; g.beginPath(); g.arc(px, py - 270 * sc, 34 * sc, 0, 6.283); g.fill();
+    if ((k + r) % 3 === 0) { g.beginPath(); g.moveTo(px - 70 * sc, py - 268 * sc); g.lineTo(px, py - 330 * sc); g.lineTo(px + 70 * sc, py - 268 * sc); g.closePath(); g.fillStyle = 'rgb(150,124,80)'; g.fill(); }
+    g.fillRect(px - 16 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.fillRect(px + 7 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.restore(); } }
 // ---------- props ----------
 function drawProp(g, p, t, shot) {
   const x = P(p.x ?? 0.5), y = GY + 5 + (p.y || 0) * PH, s = p.size || 1, lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
@@ -245,6 +269,14 @@ function drawProp(g, p, t, shot) {
   else if (p.type === 'castle') { castle(g, x, y, s * 0.6); }
   else if (p.type === 'boat') { S.wash(g, [[x - 220 * s, y - 60 * s], [x + 240 * s, y - 70 * s], [x + 170 * s, y], [x - 170 * s, y]], { alpha: 1.1, color: [70, 50, 34], blur: 1, layers: 2, mid: 0.9 }); S.stroke(g, [[x, y - 60 * s], [x, y - 420 * s]], { width: 9 * s, ink: 1, bristles: 8 }); S.wash(g, [[x + 10 * s, y - 400 * s], [x + 170 * s, y - 380 * s], [x + 160 * s, y - 130 * s], [x + 10 * s, y - 120 * s]], { alpha: 0.4, color: [200, 190, 160], blur: 1, layers: 1, mid: 0.9 }); }
   else if (p.type === 'teahouse_table' || p.type === 'table') { S.wash(g, [[x - 160 * s, y - 120 * s], [x + 160 * s, y - 120 * s], [x + 160 * s, y - 96 * s], [x - 160 * s, y - 96 * s]], { alpha: 1.2, color: [60, 40, 28], blur: 1, layers: 1, mid: 0.9 }); S.stroke(g, [[x - 140 * s, y - 100 * s], [x - 140 * s, y]], { width: 9 * s, ink: 0.9, bristles: 8 }); S.stroke(g, [[x + 140 * s, y - 100 * s], [x + 140 * s, y]], { width: 9 * s, ink: 0.9, bristles: 8 }); }
+  else if (p.type === 'bucket' || p.type === 'buckets') { const n = p.type === 'buckets' ? 3 : 1; for (let k = 0; k < n; k++) pail(g, x + (k - (n - 1) / 2) * 150 * s, y, s * (k === 1 ? 1.08 : 1)); }
+  else if (p.type === 'barrel' || p.type === 'barrels') { const n = p.type === 'barrels' ? 3 : 1; for (let k = 0; k < n; k++) { const bx = x + (k - (n - 1) / 2) * 190 * s - (n === 3 && k === 1 ? 0 : 0), by = y - (n === 3 && k === 1 ? 0 : 0); barrel(g, bx, by, s); } if (n === 3) barrel(g, x, y - 200 * s, s * 0.95); }
+  else if (p.type === 'crowd') { crowd(g, x, y, s, p.n || 14, p.width || 900); }
+  else if (p.type === 'scroll') { const w = 460 * s, h = 300 * s, top = y - 520 * s, u = Math.min(1, ease(lt / 0.5)); // unrolls in the first half second
+    S.wash(g, [[x - w / 2 * u, top], [x + w / 2 * u, top], [x + w / 2 * u, top + h], [x - w / 2 * u, top + h]], { alpha: 0.55, color: [226, 210, 170], blur: 1, layers: 1, mid: 0.95 });
+    for (const k of [-1, 1]) S.stroke(g, [[x + k * w / 2 * u, top - 16 * s], [x + k * w / 2 * u, top + h + 16 * s]], { width: 20 * s, ink: 0.95, bristles: 12 });
+    for (let k = 0; k < 9; k++) { const cx = x + (w / 2 - 50 * s - k * 45 * s) * u; if (Math.abs(cx - x) > w / 2 * u - 30 * s) continue; S.stroke(g, [[cx, top + 30 * s], [cx + 2, top + h - 40 * s - S.R(0, 90) * s]], { width: 9 * s, ink: 0.85, bristles: 6, dry: 0.55 }); }
+    if (u > 0.9) S.seal(g, x - w / 2 + 40 * s, top + h - 90 * s, 54 * s, ep.seal || '墨', 'Mincho'); }
   else if (p.type === 'banner') { nobori(g, x, y, 520 * s, hex(p.color, '#b02c20'), 0); }
   return { x, y: y - 160 * s };
 }
@@ -358,9 +390,11 @@ let wipeC = null; function wipeCanvas() { if (wipeC) return wipeC; const c = mk(
 function wipe(shot, t) { if (!shot.wipe) return; const k = (t - shot.start) / 0.34; if (k < 0 || k > 1) return; const c = wipeCanvas(), e = k * k * (3 - 2 * k);
   ctx.save(); ctx.translate(lerp(-1700, W + 300, e), H / 2); ctx.rotate(-0.22); ctx.drawImage(c, 0, -450); ctx.restore(); }
 // numbers and callouts slam in as a red brush stamp
-const CALLOUTS = []; words.forEach(w => { if (/\d/.test(w.word)) CALLOUTS.push({ t: w.start, text: w.word.replace(/[^\d,]/g, '').replace(/,$/, '') }); });
-shots.forEach(s => { if (!s.part && s.callout) CALLOUTS.push({ t: s.start + 0.05, text: String(s.callout) }); }); CALLOUTS.sort((a, b) => a.t - b.t);
-window.CALLOUTS = CALLOUTS.map(c => c.t);
+const CALLOUTS = []; shots.forEach(s => { if (!s.part && s.callout) CALLOUTS.push({ t: s.start + 0.05, text: String(s.callout) }); });
+const HOOK = shots.find(s => !s.part && s.hook_text); const HOOK_END = HOOK ? Math.max(...shots.filter(s => (s.fxStart ?? s.start) === HOOK.start).map(s => s.end)) : 0;
+words.forEach(w => { if (/\d/.test(w.word) && !CALLOUTS.some(c => Math.abs(c.t - w.start) < 1.3) && !(HOOK && w.start < HOOK_END)) CALLOUTS.push({ t: w.start, text: w.word.replace(/[^\w,]/g, '').replace(/,$/, '') }); });
+CALLOUTS.sort((a, b) => a.t - b.t);
+window.CALLOUTS = CALLOUTS.map(c => c.t); window.HOOK_T = HOOK ? HOOK.start : null;
 const coCache = {}; function drawCallout(t) { let c = null; for (const x of CALLOUTS) if (x.t <= t && t < x.t + 1.15) c = x; if (!c) return; const since = t - c.t;
   if (!coCache[c.text]) { const cv = mk(W, 440), g = cv.getContext('2d'); S.setSeed(hash(c.text) % 999 + 1); let size = /^[\d,]+$/.test(c.text) ? 230 : Math.min(150, Math.floor(900 / (0.56 * c.text.length))); g.font = `${size}px Mincho`; const w = g.measureText(c.text).width; if (w > 900) size = Math.floor(size * 900 / w);
     S.splatter(g, W / 2 - 300, 250, 0.9, 18, [180, 40, 30]); S.splatter(g, W / 2 + 320, 170, 0.6, 12, [180, 40, 30]);
@@ -368,6 +402,19 @@ const coCache = {}; function drawCallout(t) { let c = null; for (const x of CALL
     S.inkText(g, c.text, W / 2, 320, size, 'Mincho', { dry: 300, halo: 0.95, color: 'rgba(178,38,28,0.97)' }); coCache[c.text] = cv; }
   const sc = since < 0.14 ? 1.7 - 0.7 * ease(since / 0.14) : 1, a = since > 0.9 ? 1 - (since - 0.9) / 0.25 : 1;
   ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.translate(W / 2, 400); ctx.scale(sc, sc); ctx.rotate(-0.04); ctx.drawImage(coCache[c.text], -W / 2, -260); ctx.restore(); }
+// hook title: the hook's key words painted big over a red sun in the opening shot (*word* = red)
+let hookC = null; function hookCanvas() { if (hookC) return hookC; const c = mk(W, 640), g = c.getContext('2d'); S.setSeed(hash(HOOK.hook_text) % 999 + 1);
+  S.sun(g, W / 2, 300, 230); S.splatter(g, W / 2 + 250, 150, 0.8, 16, [180, 40, 30]); S.splatter(g, W / 2 - 280, 430, 0.7, 12, [20, 18, 16]);
+  const toks = String(HOOK.hook_text).split(/\s+/).map(w => ({ red: /^\*.*\*[!?.,]*$/.test(w), w: w.replace(/\*/g, '') })); const lines = [[]]; let len = 0;
+  for (const tk of toks) { if (len && len + tk.w.length > 15) { lines.push([]); len = 0; } lines[lines.length - 1].push(tk); len += tk.w.length + 1; }
+  let size = lines.length > 2 ? 128 : 156; g.font = `${size}px Potta`; const widest = Math.max(...lines.map(l => g.measureText(l.map(t => t.w).join(' ')).width)); if (widest > 980) size = Math.floor(size * 980 / widest);
+  g.font = `${size}px Potta`; const sp = g.measureText(' ').width, y0 = 300 - (lines.length - 1) * size * 0.55 + size * 0.36;
+  lines.forEach((l, i) => { const lw = g.measureText(l.map(t => t.w).join(' ')).width; let x = W / 2 - lw / 2;
+    for (const tk of l) { S.inkText(g, tk.w, x, y0 + i * size * 1.1, size, 'Potta', { align: 'left', dry: 260, halo: 1, color: tk.red ? 'rgba(178,38,28,0.98)' : 'rgba(18,16,14,0.97)' }); x += g.measureText(tk.w).width + sp; } });
+  hookC = c; return c; }
+function drawHook(t) { if (!HOOK || t < HOOK.start || t > HOOK_END + 0.2) return; const since = t - HOOK.start, u = 0.45 + 0.55 * ease(since / 0.25), c = hookCanvas();
+  const a = t > HOOK_END - 0.15 ? Math.max(0, 1 - (t - HOOK_END + 0.15) / 0.35) : 1, sc = (since < 0.18 ? 1.25 - 0.25 * ease(since / 0.18) : 1) * (1 + 0.03 * Math.sin(t * 2.4));
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, 470); ctx.scale(sc, sc); ctx.beginPath(); ctx.rect(-W / 2, -320, W * u, 640); ctx.clip(); ctx.drawImage(c, -W / 2, -320); ctx.restore(); }
 // reveal focus lines (manga-style, in ink) and flying ink droplets
 function focusLines(since, seed) { if (since > 0.45) return; ctx.save(); ctx.globalAlpha = 0.6 * (1 - since / 0.45); ctx.fillStyle = 'rgb(20,18,16)'; S.setSeed(seed);
   for (let k = 0; k < 40; k++) { const a = S.R(0, 6.283), da = S.R(0.006, 0.016), r0 = S.R(560, 760) + since * 260, r1 = 1300; ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a - da) * r1, H / 2 + Math.sin(a - da) * r1); ctx.lineTo(W / 2 + Math.cos(a + da) * r1, H / 2 + Math.sin(a + da) * r1); ctx.lineTo(W / 2 + Math.cos(a) * r0, H / 2 + Math.sin(a) * r0); ctx.fill(); } ctx.restore(); }
@@ -389,7 +436,7 @@ window.frame = (t, q = 0.92) => {
   const cam = camera(shot, t, layer.anchors || anchors);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
-  fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
+  fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
   octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };
 for (const s of new Set(shots.map(s => s.scene || 'field'))) plate(s); // paint every plate up front

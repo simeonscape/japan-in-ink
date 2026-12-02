@@ -1,0 +1,568 @@
+{
+ "engine": "ink",
+ "title": "Why Rich People's Poop Cost More in Old Tokyo",
+ "place": "Edo",
+ "year": 1720,
+ "seal": "金",
+ "music_mood": "edo",
+ "voiceover": "In old Tokyo, rich people's poop cost more. By the 1700s, Edo had about a million people. And no sewers. Outside the city, farmers needed fertiliser. Lots of it. So Edo sold its waste. Collectors walked house to house with buckets on a pole, then shipped it out by boat. Farmers paid in cash, or in crops. And in rented houses, the money went to the landlord. Then came the twist. Not all waste was equal. Waste from rich homes fetched the top price. Richer food, people said, made richer fertiliser. Waste from poor tenements sold for the least. Nobody paid to clean the city. The dirty work paid for itself. In 1858, London's river stank so badly they called it the Great Stink. Edo would have sold it.",
+ "cast": {
+  "rich": {
+   "type": "merchant",
+   "robe": "#5b3a8c",
+   "obi": "#d4a82c"
+  },
+  "collector": {
+   "type": "farmer",
+   "robe": "#6a5a3a",
+   "obi": "#b4302a"
+  },
+  "farmer": {
+   "type": "farmer",
+   "robe": "#2f4f7a"
+  },
+  "landlord": {
+   "type": "merchant",
+   "robe": "#2f6a4a"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "scribe": {
+   "type": "scribe"
+  },
+  "brit": {
+   "type": "foreigner",
+   "robe": "#33405a"
+  }
+ },
+ "shots": [
+  {
+   "words": "In old Tokyo, rich people's poop cost more.",
+   "scene": "market",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "rich",
+     "x": 0.3,
+     "pose": "laugh",
+     "face": "proud",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "collector",
+     "x": 0.7,
+     "pose": "give",
+     "face": "sly",
+     "facing": "left",
+     "holds": "yoke"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.5
+    }
+   ],
+   "hook_text": "Rich People's *Poop* Cost More",
+   "fx": [
+    "splash"
+   ],
+   "focus": "rich"
+  },
+  {
+   "words": "By the 1700s, Edo had about a million people.",
+   "scene": "valley",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "landlord",
+     "x": 0.66,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "callout": "1 Million People"
+  },
+  {
+   "words": "And no sewers.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.4,
+     "pose": "shrug",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.62,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "Outside the city, farmers needed fertiliser.",
+   "scene": "field",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.38,
+     "pose": "think",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "Lots of it.",
+   "scene": "field",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.45,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "shake"
+   ],
+   "focus": "farmer"
+  },
+  {
+   "words": "So Edo sold its waste.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "landlord",
+     "x": 0.35,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "buckets",
+     "x": 0.64
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "callout": "Waste for Sale"
+  },
+  {
+   "words": "Collectors walked house to house with buckets on a pole,",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "collector",
+     "x": 0.38,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "right",
+     "holds": "yoke"
+    },
+    {
+     "id": "woman",
+     "x": 0.7,
+     "pose": "give",
+     "face": "neutral",
+     "facing": "left",
+     "holds": "bucket"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "then shipped it out by boat.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "collector",
+     "x": 0.3,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right",
+     "holds": "bucket"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.62
+    }
+   ]
+  },
+  {
+   "words": "Farmers paid in cash,",
+   "scene": "field",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.36,
+     "pose": "give",
+     "face": "happy",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "collector",
+     "x": 0.66,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "left",
+     "holds": "yoke"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "or in crops.",
+   "scene": "field",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.5
+    }
+   ],
+   "focus": "rice"
+  },
+  {
+   "words": "And in rented houses,",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "landlord",
+     "x": 0.4,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "the money went to the landlord.",
+   "scene": "court",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "landlord",
+     "x": 0.45,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [],
+   "focus": "landlord",
+   "callout": "Landlord's Cut"
+  },
+  {
+   "words": "Then came the twist.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.32,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "collector",
+     "x": 0.66,
+     "pose": "think",
+     "face": "worried",
+     "facing": "left",
+     "holds": "bucket"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "Not all waste was equal.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "collector",
+     "x": 0.4,
+     "pose": "think",
+     "face": "sly",
+     "facing": "right",
+     "holds": "bucket"
+    }
+   ],
+   "props": [
+    {
+     "type": "buckets",
+     "x": 0.68
+    }
+   ]
+  },
+  {
+   "words": "Waste from rich homes fetched the top price.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "rich",
+     "x": 0.36,
+     "pose": "laugh",
+     "face": "proud",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.66
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "callout": "Top Price"
+  },
+  {
+   "words": "Richer food, people said, made richer fertiliser.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "rich",
+     "x": 0.4,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "right",
+     "holds": "cup"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.62
+    }
+   ]
+  },
+  {
+   "words": "Waste from poor tenements sold for the least.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.42,
+     "pose": "shrug",
+     "face": "sad",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "bucket",
+     "x": 0.66
+    }
+   ],
+   "callout": "Cheapest"
+  },
+  {
+   "words": "Nobody paid to clean the city.",
+   "scene": "market",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "landlord",
+     "x": 0.3,
+     "pose": "shrug",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.66,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.8
+    }
+   ]
+  },
+  {
+   "words": "The dirty work paid for itself.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "collector",
+     "x": 0.4,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right",
+     "holds": "yoke"
+    }
+   ],
+   "props": [
+    {
+     "type": "cart",
+     "x": 0.7,
+     "moving": true
+    }
+   ]
+  },
+  {
+   "words": "In 1858, London's river stank so badly",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "brit",
+     "x": 0.36,
+     "pose": "scared",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.68
+    }
+   ],
+   "fx": [
+    "red",
+    "shake"
+   ]
+  },
+  {
+   "words": "they called it the Great Stink.",
+   "scene": "sea",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "brit",
+     "x": 0.45,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "brit",
+   "callout": "Great Stink"
+  },
+  {
+   "words": "Edo would have sold it.",
+   "scene": "valley",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "collector",
+     "x": 0.64,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left",
+     "holds": "yoke"
+    }
+   ],
+   "props": []
+  }
+ ],
+ "title_options": [
+  "Why Rich People's Poop Cost More in Old Tokyo",
+  "The City That Sold Its Own Waste",
+  "How Edo Got Paid to Stay Clean"
+ ],
+ "description": "In 18th-century Edo, a city of about a million people with no sewers, human waste was collected house to house and sold to farmers as fertiliser. Landlords pocketed the money from their tenants, and waste from rich households sold for the most, because the rich ate better.\n\n#japan #japanesehistory #edo #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#edo",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Edo (old Tokyo, renamed in 1868) had about a million people by the 1700s, one of the largest cities in the world.",
+  "Edo had no sewer system for human waste.",
+  "Human waste (night soil, shimogoe) was collected from homes and sold to farmers around the city as fertiliser for rice and vegetables.",
+  "It was carried out of the city by cart and by boat along rivers and canals.",
+  "Farmers paid for it with money or with vegetables.",
+  "In rented tenements (nagaya), the landlord owned the right to sell the waste and kept the income.",
+  "Prices were graded by source; waste from wealthier households (such as daimyo mansions) sold for more because a richer diet was believed to make better fertiliser.",
+  "Waste from the poorest sources sold for the least.",
+  "Because the waste had value, collection paid for itself, keeping it largely out of Edo's rivers.",
+  "The Great Stink: in the summer of 1858 the River Thames in London smelled so bad from sewage that the period was called the Great Stink.",
+  "Collectors carried the waste in wooden pails, often slung from a carrying pole (tenbin-bō)."
+ ],
+ "first_comment": "Farmers often paid for it in vegetables, so the food went in and came right back out to the same fields. Would you have taken the landlord's job?"
+}
