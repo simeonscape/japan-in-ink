@@ -20,8 +20,8 @@ const lo = Math.ceil(words.length / 8), hi = Math.floor(words.length / 3.5); if 
 const s0 = ep.shots[0] || {};
 if (!(s0.fx || []).length) err.push('shot 1 needs an fx (splash or flash) so the opening hits');
 if ((s0.cast || []).length + (s0.props || []).length < 2) err.push('shot 1 must be busy: at least 2 people/props that show the hook');
-const fxN = ep.shots.reduce((n, s) => n + (s.fx || []).length, 0); if (fxN < 4 || fxN > 12) err.push(`${fxN} fx in total (want 4-12)`);
-const coN = ep.shots.filter(s => s.callout).length; if (coN < 2 || coN > 6) err.push(`${coN} callouts (want 2-6 on key names, dates and numbers)`);
+const fxN = ep.shots.reduce((n, s) => n + (s.fx || []).length, 0); if (fxN < 2 || fxN > 6) err.push(`${fxN} fx in total (want 2-6: restraint looks premium)`);
+const coN = ep.shots.filter(s => s.callout).length; if (coN < 1 || coN > 3) err.push(`${coN} callouts (want 1-3, only the single most important name, date or number)`);
 let run = 1; ep.shots.forEach((s, i) => { const p = ep.shots[i - 1]; if (!p) return; run = p.scene === s.scene ? run + 1 : 1; if (run === 4) err.push(`shots ${i - 2}-${i + 1}: 4 shots in a row in ${s.scene} (change the scene to keep it moving)`);
   const sig = x => [x.scene, x.shot || 'medium', (x.cast || []).map(c => c.id + c.pose + c.face).sort().join(), (x.props || []).map(q => q.type).sort().join()].join('|');
   if (sig(s) === sig(p)) err.push(`shots ${i}-${i + 1} look the same (change the framing, pose, face or scene)`); });

@@ -41,8 +41,8 @@ if (INK) { // scene ambience beds, brush-wipe whooshes, hyoshigi clacks on numbe
   let a0 = 0; SHOTS.forEach((s, i) => { const nx = SHOTS[i + 1]; 
     if (!nx || nx.scene !== s.scene) { const nm = AMBS[s.scene]; if (nm) events.push({ t: a0, name: nm, gain: nm === 'crackle' ? 0.12 : 0.1, len: Math.max(0.5, s.end - a0 + 0.3) }); a0 = nx ? nx.start : 0; } });
   const HOOK_T = await page.evaluate(() => window.HOOK_T); if (HOOK_T !== null && HOOK_T !== undefined) { events.push({ t: HOOK_T + 0.02, name: 'clack', gain: 0.6 }); events.push({ t: HOOK_T + 0.02, name: 'boom', gain: 0.35 }); }
-  for (const t of CALLOUTS) { events.push({ t, name: 'clack', gain: 0.5 }); events.push({ t, name: 'taiko', gain: 0.35 }); }
-  SHOTS.forEach(s => { if (s.effects.includes('flash')) events.push({ t: s.start, name: 'chime', gain: 0.5 }); }); }
+  for (const t of CALLOUTS) events.push({ t, name: 'clack', gain: 0.35 });
+  SHOTS.forEach(s => { if (s.effects.includes('flash')) events.push({ t: s.start, name: 'chime', gain: 0.35 }); }); }
 writeWav(path.join(out, 'music.wav'), music(DUR, meta.music_mood || (INK ? 'edo' : 'playful'))); writeWav(path.join(out, 'sfx.wav'), sfxTrack(DUR, events));
 // ---- video frames ----
 const vid = path.join(out, 'video_only.mp4');

@@ -291,9 +291,9 @@ function camera(shot, t, anchors) {
   else if (shot.cast?.length) { const xs = shot.cast.map(c => anchors[c.id]?.x ?? P(c.x ?? 0.5)).concat((shot.props || []).map(p => P(p.x ?? 0.5))); fx = (Math.min(...xs) + Math.max(...xs)) / 2; zFit = W * 0.92 / (Math.max(...xs) - Math.min(...xs) + 330); }
   const dir = (shot.i % 2 ? 1 : -1); const drift = shot.move || (['push', 'pan', 'push', 'pull'][shot.i % 4]);
   let z = Math.max(1.0, Math.min(z0, shot.shot === 'medium' || !shot.shot ? zFit : 99)) * (drift === 'push' ? lerp(1, 1.14, k) : drift === 'pull' ? lerp(1.14, 1, k) : 1.06); const pan = drift === 'pan' ? lerp(-60, 60, k) * dir : lerp(-14, 14, k) * dir;
-  const since = t - shot.start; if (!shot.part || shot.part % 2 === 0) z *= 1 + 0.1 * Math.pow(Math.max(0, 1 - since / 0.22), 2); // snap punch-in on every cut
+  const since = t - shot.start; if (!shot.part || shot.part % 2 === 0) z *= 1 + 0.045 * Math.pow(Math.max(0, 1 - since / 0.22), 2); // snap punch-in on every cut
   let cx, cy; if (shot.shot === 'close' || shot.shot === 'insert') { cx = fx + pan / z; cy = fy - (footScreen - H / 2) / z; } else { cx = fx + pan / z; cy = (GY + 5) - (footScreen - H / 2) / z; }
-  if (shot.shake || (shot.fx || []).includes('shake')) { const sk = Math.max(0, 1 - since / 0.5) * 18; cx += Math.sin(t * 90) * sk; cy += Math.cos(t * 77) * sk; }
+  if (shot.shake || (shot.fx || []).includes('shake')) { const sk = Math.max(0, 1 - since / 0.4) * 7; cx += Math.sin(t * 90) * sk; cy += Math.cos(t * 77) * sk; }
   const hw = W / 2 / z, hh = H / 2 / z; cx = clamp(cx, hw, PW - hw); cy = clamp(cy, hh, PH - hh); return { cx, cy, z };
 }
 // ---------- captions (cached per chunk) ----------
@@ -314,11 +314,9 @@ const stampCache = {}; function drawStamp(t) { const txt = [...(ep.place || '').
 // ---------- per-shot fx (screen space) ----------
 function fx(shot, t) { const since = t - (shot.fxStart ?? shot.start); const list = shot.part ? [] : (shot.fx || []);
   for (const f of list) {
-    if (f === 'splash' && since < 0.5) { S.setSeed(shot.i + 11); ctx.save(); ctx.globalAlpha = 1 - since / 0.5; S.splatter(ctx, W * (0.2 + (shot.i % 3) * 0.3), H * 0.32, 1.1, 26); ctx.restore(); }
-    if (f === 'splash') droplets(shot, since);
-    if (f === 'flash' || f === 'shake') focusLines(since, shot.i * 7 + 3);
-    if (f === 'flash' && since < 0.25) { ctx.fillStyle = `rgba(250,246,236,${1 - since / 0.25})`; ctx.fillRect(0, 0, W, H); }
-    if (f === 'red' && since < 0.6) { ctx.save(); ctx.globalAlpha = 0.35 * (1 - since / 0.6); S.setSeed(7); S.wash(ctx, [[0, 0], [W, 0], [W, H], [0, H]], { alpha: 1, color: [180, 40, 30], blur: 0, layers: 1, mid: 0.5 }); ctx.restore(); }
+    if (f === 'splash' && since < 0.5) { S.setSeed(shot.i + 11); ctx.save(); ctx.globalAlpha = 1 - since / 0.5; S.splatter(ctx, W * (0.2 + (shot.i % 3) * 0.3), H * 0.32, 0.7, 14); ctx.restore(); }
+    if (f === 'flash' && since < 0.25) { ctx.fillStyle = `rgba(250,246,236,${0.55 * (1 - since / 0.25)})`; ctx.fillRect(0, 0, W, H); }
+    if (f === 'red' && since < 0.6) { ctx.save(); ctx.globalAlpha = 0.16 * (1 - since / 0.6); S.setSeed(7); S.wash(ctx, [[0, 0], [W, 0], [W, H], [0, H]], { alpha: 1, color: [180, 40, 30], blur: 0, layers: 1, mid: 0.5 }); ctx.restore(); }
     if (f === 'speed') { S.setSeed(Math.floor(t * 15)); ctx.save(); ctx.globalAlpha = 0.5; for (let k = 0; k < 12; k++) { const y = S.R(0, H); S.stroke(ctx, [[S.R(-200, 300), y], [S.R(600, 1300), y + S.R(-10, 10)]], { width: S.R(3, 8), ink: 0.6, dry: 0.7, bristles: 6 }); } ctx.restore(); }
     if (f === 'snow' || shot.scene === 'snow') { S.setSeed(3); for (let k = 0; k < 70; k++) { const x0 = S.R(0, W), sp = S.R(60, 160), y = (S.R(0, H) + t * sp) % H; ctx.fillStyle = 'rgba(250,248,244,.9)'; ctx.beginPath(); ctx.arc(x0 + Math.sin(t + k) * 12, y, S.R(3, 7), 0, 6.283); ctx.fill(); } }
     if (f === 'rain') { S.setSeed(4); ctx.strokeStyle = 'rgba(40,40,40,.35)'; ctx.lineWidth = 2; for (let k = 0; k < 90; k++) { const x0 = S.R(0, W), y = (S.R(0, H) + t * 1400) % H; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 - 10, y + 50); ctx.stroke(); } }
@@ -348,17 +346,17 @@ function ambient(scene, t, cam) { const kind = AMB[scene] || 'motes'; if (kind =
       const g = ctx.createLinearGradient(x, 0, x + 260, H); g.addColorStop(0, `rgba(255,250,236,${a})`); g.addColorStop(1, 'rgba(255,250,236,0)'); ctx.fillStyle = g;
       ctx.beginPath(); ctx.moveTo(x, -10); ctx.lineTo(x + 150, -10); ctx.lineTo(x + 560, H); ctx.lineTo(x + 330, H); ctx.closePath(); ctx.fill(); } }
   PRT.forEach((p, k) => {
-    if (kind === 'petals' || kind === 'leaves') { if (k >= 22) return; const big = k % 5 === 0 ? 2.1 : 1, x = wrap(p.x * (W + 200) + px * big + t * 55 * p.v + Math.sin(t * 1.4 + p.p) * 34, W + 200) - 100, y = wrap(p.y * (H + 200) + t * 95 * p.v * big + py * big, H + 200) - 100, sz = 9 * p.s * big, rot = t * 2.2 * p.v + p.p;
+    if (kind === 'petals' || kind === 'leaves') { if (k >= 12) return; const big = k % 5 === 0 ? 2.1 : 1, x = wrap(p.x * (W + 200) + px * big + t * 55 * p.v + Math.sin(t * 1.4 + p.p) * 34, W + 200) - 100, y = wrap(p.y * (H + 200) + t * 95 * p.v * big + py * big, H + 200) - 100, sz = 9 * p.s * big, rot = t * 2.2 * p.v + p.p;
       ctx.fillStyle = kind === 'petals' ? `rgba(222,128,138,${big > 1 ? 0.75 : 0.88})` : `rgba(38,34,30,${big > 1 ? 0.55 : 0.7})`; ctx.beginPath(); ctx.ellipse(x, y, kind === 'petals' ? sz : sz * 1.7, sz * (0.35 + 0.25 * Math.abs(Math.sin(rot))), rot, 0, 6.283); ctx.fill(); }
-    else if (kind === 'embers') { if (k >= 30) return; const x = wrap(p.x * W + px + Math.sin(t * 2.2 + p.p) * 28, W), y = wrap(p.y * H * 1.2 - t * 150 * p.v + py, H * 1.2), fk = 0.55 + 0.45 * Math.sin(t * 13 + p.p * 5), r = 3.4 * p.s;
+    else if (kind === 'embers') { if (k >= 14) return; const x = wrap(p.x * W + px + Math.sin(t * 2.2 + p.p) * 28, W), y = wrap(p.y * H * 1.2 - t * 150 * p.v + py, H * 1.2), fk = 0.55 + 0.45 * Math.sin(t * 13 + p.p * 5), r = 3.4 * p.s;
       ctx.fillStyle = `rgba(255,150,60,${0.16 * fk})`; ctx.beginPath(); ctx.arc(x, y, r * 4.5, 0, 6.283); ctx.fill();
       ctx.strokeStyle = `rgba(214,84,30,${0.45 * fk})`; ctx.lineWidth = r * 0.8; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(t * 2.2 + p.p) * 10, y + r * 7); ctx.stroke();
       ctx.fillStyle = `rgba(232,96,30,${0.95 * fk})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
-    else if (kind === 'fireflies') { if (k >= 22) return; const x = wrap(p.x * W + Math.sin(t * 0.7 * p.v + p.p) * 70 + px, W), y = H * (0.3 + 0.45 * p.y) + Math.cos(t * 0.9 + p.p) * 50 + py, pu = Math.max(0, Math.sin(t * 2.1 * p.v + p.p));
+    else if (kind === 'fireflies') { if (k >= 14) return; const x = wrap(p.x * W + Math.sin(t * 0.7 * p.v + p.p) * 70 + px, W), y = H * (0.3 + 0.45 * p.y) + Math.cos(t * 0.9 + p.p) * 50 + py, pu = Math.max(0, Math.sin(t * 2.1 * p.v + p.p));
       ctx.fillStyle = `rgba(255,228,120,${0.35 * pu})`; ctx.beginPath(); ctx.arc(x, y, 16, 0, 6.283); ctx.fill(); ctx.fillStyle = `rgba(255,244,190,${0.95 * pu})`; ctx.beginPath(); ctx.arc(x, y, 4, 0, 6.283); ctx.fill(); }
     else if (kind === 'spray') { if (k >= 30) return; const x = wrap(p.x * W + px + t * 30 * p.v, W), y = H * 0.62 + wrap(p.y * 600 - t * 80 * p.v, 600) + py, a = 0.8 * Math.sin(Math.PI * wrap(p.y * 600 - t * 80 * p.v, 600) / 600);
       ctx.fillStyle = `rgba(252,250,245,${a})`; ctx.beginPath(); ctx.arc(x, y, 3.5 * p.s, 0, 6.283); ctx.fill(); }
-    else { if (k >= 28) return; const x = wrap(p.x * W + px * 0.6 + Math.sin(t * 0.5 + p.p) * 40 + t * 8, W), y = wrap(p.y * H + py * 0.6 - t * 14 * p.v, H);
+    else { if (k >= 14) return; const x = wrap(p.x * W + px * 0.6 + Math.sin(t * 0.5 + p.p) * 40 + t * 8, W), y = wrap(p.y * H + py * 0.6 - t * 14 * p.v, H);
       ctx.fillStyle = 'rgba(70,58,46,.32)'; ctx.beginPath(); ctx.arc(x, y, 2.6 * p.s, 0, 6.283); ctx.fill(); } });
   ctx.restore(); }
 // foreground decor: an overhanging branch or lanterns in one top corner, swaying, with parallax
@@ -382,8 +380,8 @@ function foreground(shot, t, cam) { const scene = shot.scene || 'field', kind = 
   if (!kind || shot.shot === 'insert') return; const c = fgCanvas(kind), left = hash(scene + ep.title) % 2 === 0, ox = -(cam.cx - PW / 2) * 0.25, sway = Math.sin(t * 1.2 + (left ? 0 : 1)) * 0.022, sc = 1 + Math.min(0.35, (cam.z - 1) * 0.12);
   ctx.save(); ctx.translate(left ? -30 + ox : W + 30 + ox, -20); ctx.rotate(left ? sway : -sway); ctx.scale(left ? sc : -sc, sc); ctx.drawImage(c, 0, 0); ctx.restore(); }
 // paper grain + scroll vignette
-let vigC = null, grainC = []; function finish(t) { if (!vigC) { vigC = mk(W, H); const g = vigC.getContext('2d'), rg = g.createRadialGradient(W / 2, H * 0.46, H * 0.28, W / 2, H / 2, H * 0.72); rg.addColorStop(0, 'rgba(60,44,30,0)'); rg.addColorStop(1, 'rgba(60,44,30,0.34)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
-    for (let k = 0; k < 3; k++) { const c = mk(W / 2, H / 2), gg = c.getContext('2d'), img = gg.createImageData(W / 2, H / 2), d = img.data; S.setSeed(50 + k); for (let i = 0; i < d.length; i += 4) { const v = S.rnd() < 0.5 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = S.rnd() * 22; } gg.putImageData(img, 0, 0); grainC.push(c); } }
+let vigC = null, grainC = []; function finish(t) { if (!vigC) { vigC = mk(W, H); const g = vigC.getContext('2d'), rg = g.createRadialGradient(W / 2, H * 0.46, H * 0.28, W / 2, H / 2, H * 0.72); rg.addColorStop(0, 'rgba(60,44,30,0)'); rg.addColorStop(1, 'rgba(60,44,30,0.24)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    for (let k = 0; k < 3; k++) { const c = mk(W / 2, H / 2), gg = c.getContext('2d'), img = gg.createImageData(W / 2, H / 2), d = img.data; S.setSeed(50 + k); for (let i = 0; i < d.length; i += 4) { const v = S.rnd() < 0.5 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = S.rnd() * 13; } gg.putImageData(img, 0, 0); grainC.push(c); } }
   ctx.drawImage(vigC, 0, 0); ctx.drawImage(grainC[Math.floor(t * FPS / 2) % 3], 0, 0, W, H); }
 // scene changes: a big brush stroke sweeps across the frame
 let wipeC = null; function wipeCanvas() { if (wipeC) return wipeC; const c = mk(1500, 900), g = c.getContext('2d'); S.setSeed(12); S.stroke(g, [[60, 520], [500, 430], [1000, 470], [1440, 380]], { width: 720, ink: 0.95, dry: 0.55, bristles: 60, taper: [0.08, 0.5] }); wipeC = c; return c; }

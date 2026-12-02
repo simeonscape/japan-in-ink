@@ -181,11 +181,7 @@
      "type": "buckets",
      "x": 0.64
     }
-   ],
-   "fx": [
-    "flash"
-   ],
-   "callout": "Waste for Sale"
+   ]
   },
   {
    "words": "Collectors walked house to house with buckets on a pole,",
@@ -305,8 +301,7 @@
     }
    ],
    "props": [],
-   "focus": "landlord",
-   "callout": "Landlord's Cut"
+   "focus": "landlord"
   },
   {
    "words": "Then came the twist.",
@@ -329,10 +324,7 @@
      "holds": "bucket"
     }
    ],
-   "props": [],
-   "fx": [
-    "flash"
-   ]
+   "props": []
   },
   {
    "words": "Not all waste was equal.",
@@ -419,8 +411,7 @@
      "type": "bucket",
      "x": 0.66
     }
-   ],
-   "callout": "Cheapest"
+   ]
   },
   {
    "words": "Nobody paid to clean the city.",
@@ -492,8 +483,7 @@
     }
    ],
    "fx": [
-    "red",
-    "shake"
+    "red"
    ]
   },
   {
