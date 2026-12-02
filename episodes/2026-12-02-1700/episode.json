@@ -1,0 +1,734 @@
+{
+ "engine": "ink",
+ "title": "How Japan's Shogun Bankrupted His Rivals With a Commute",
+ "place": "Edo",
+ "year": 1635,
+ "seal": "道",
+ "music_mood": "edo",
+ "voiceover": "Japan's shogun tamed his rivals with one weird rule: commute. In 1600, Tokugawa Ieyasu won the battle for Japan. But over two hundred lords still had castles, samurai and money. Any of them could raise an army. In 1635, the shogun Iemitsu made it law. Lords had to spend every other year in Edo. And their wives and heirs stayed in Edo for good. The lords didn't travel light. They marched with hundreds of men, sometimes thousands, in their finest gear. Inns, food, horses, gifts. Two homes to run. The bill was enormous. Checkpoints watched for guns going into Edo, and wives sneaking out. So the lords spent their money on the road, not on armies. And their families were hostages. For over two hundred years, no lord went to war with the shogun. In 1862, the rule was relaxed. Six years later, the shogunate fell.",
+ "cast": {
+  "shogun": {
+   "type": "lord",
+   "robe": "#2a2a2a",
+   "obi": "#b4302a"
+  },
+  "ieyasu": {
+   "type": "lord",
+   "robe": "#5b3a8c",
+   "obi": "#d4a82c"
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#2f6a4a",
+   "obi": "#d4a82c"
+  },
+  "lord2": {
+   "type": "samurai",
+   "robe": "#7a2420",
+   "obi": "#2a2a2a"
+  },
+  "samurai": {
+   "type": "samurai",
+   "robe": "#33405a"
+  },
+  "soldier": {
+   "type": "soldier",
+   "robe": "#6a5a3a"
+  },
+  "merchant": {
+   "type": "merchant",
+   "robe": "#8a6a2a"
+  },
+  "wife": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "heir": {
+   "type": "child",
+   "robe": "#2f4f7a"
+  },
+  "guard": {
+   "type": "soldier",
+   "robe": "#4a4a4a"
+  },
+  "farmer": {
+   "type": "farmer"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "Japan's shogun tamed his rivals with one weird rule: commute.",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "bored",
+     "facing": "right",
+     "holds": "scroll"
+    },
+    {
+     "id": "shogun",
+     "x": 0.7,
+     "pose": "point",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.7
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "focus": "lord"
+  },
+  {
+   "words": "In 1600, Tokugawa Ieyasu won the battle for Japan.",
+   "scene": "battlefield",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "ieyasu",
+     "x": 0.36,
+     "pose": "cheer",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "soldier",
+     "x": 0.66,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.5,
+     "color": "#2a2a2a"
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "But over two hundred lords still had castles,",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.32,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "lord2",
+     "x": 0.68,
+     "pose": "stand",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "samurai and money.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.36,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "samurai",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "neutral",
+     "facing": "left",
+     "holds": "sword"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.52
+    }
+   ]
+  },
+  {
+   "words": "Any of them could raise an army.",
+   "scene": "battlefield",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord2",
+     "x": 0.38,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right",
+     "holds": "sword"
+    },
+    {
+     "id": "soldier",
+     "x": 0.68,
+     "pose": "point",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.82,
+     "color": "#7a2420"
+    }
+   ],
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "words": "In 1635, the shogun Iemitsu made it law.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "shogun",
+     "x": 0.36,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "lord",
+     "x": 0.68,
+     "pose": "bow",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.52
+    }
+   ],
+   "callout": "1635"
+  },
+  {
+   "words": "Lords had to spend every other year in Edo.",
+   "scene": "market",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.32,
+     "pose": "walk",
+     "face": "bored",
+     "facing": "right"
+    },
+    {
+     "id": "merchant",
+     "x": 0.68,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.8
+    }
+   ]
+  },
+  {
+   "words": "And their wives and heirs stayed in Edo for good.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "wife",
+     "x": 0.38,
+     "pose": "bow",
+     "face": "sad",
+     "facing": "right"
+    },
+    {
+     "id": "heir",
+     "x": 0.62,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.8
+    }
+   ]
+  },
+  {
+   "words": "The lords didn't travel light.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.38,
+     "pose": "walk",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "samurai",
+     "x": 0.66,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "They marched with hundreds of men,",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "samurai",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "proud",
+     "facing": "right",
+     "holds": "sword"
+    },
+    {
+     "id": "soldier",
+     "x": 0.62,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.9
+    },
+    {
+     "type": "banner",
+     "x": 0.82,
+     "color": "#2f4f7a"
+    }
+   ],
+   "move": "pan"
+  },
+  {
+   "words": "sometimes thousands, in their finest gear.",
+   "scene": "snow",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.36,
+     "pose": "walk",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "soldier",
+     "x": 0.66,
+     "pose": "walk",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.9
+    }
+   ],
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "words": "Inns, food, horses, gifts.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "merchant",
+     "x": 0.36,
+     "pose": "give",
+     "face": "happy",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "lord",
+     "x": 0.66,
+     "pose": "shock",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.5
+    },
+    {
+     "type": "barrels",
+     "x": 0.82
+    }
+   ]
+  },
+  {
+   "words": "Two homes to run.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.4,
+     "pose": "shrug",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "x": 0.7
+    }
+   ]
+  },
+  {
+   "words": "The bill was enormous.",
+   "scene": "court",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.45,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right",
+     "holds": "scroll"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.7
+    }
+   ],
+   "focus": "lord"
+  },
+  {
+   "words": "Checkpoints watched for guns going into Edo,",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.36,
+     "pose": "point",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "merchant",
+     "x": 0.66,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left",
+     "holds": "gun"
+    }
+   ],
+   "props": [
+    {
+     "type": "notice",
+     "x": 0.84
+    }
+   ]
+  },
+  {
+   "words": "and wives sneaking out.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "wife",
+     "x": 0.4,
+     "pose": "sneak",
+     "face": "worried",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "guard",
+     "x": 0.7,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "So the lords spent their money on the road,",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.38,
+     "pose": "give",
+     "face": "sad",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "merchant",
+     "x": 0.66,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.52
+    }
+   ]
+  },
+  {
+   "words": "not on armies.",
+   "scene": "battlefield",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "soldier",
+     "x": 0.4,
+     "pose": "shrug",
+     "face": "bored",
+     "facing": "right"
+    },
+    {
+     "id": "samurai",
+     "x": 0.66,
+     "pose": "shrug",
+     "face": "sad",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.84,
+     "color": "#7a2420"
+    }
+   ]
+  },
+  {
+   "words": "And their families were hostages.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "wife",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "sad",
+     "facing": "right"
+    },
+    {
+     "id": "shogun",
+     "x": 0.68,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.52
+    }
+   ]
+  },
+  {
+   "words": "For over two hundred years,",
+   "scene": "valley",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.32,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "farmer",
+     "x": 0.66,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "no lord went to war with the shogun.",
+   "scene": "temple",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.36,
+     "pose": "bow",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "shogun",
+     "x": 0.66,
+     "pose": "laugh",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.84
+    }
+   ]
+  },
+  {
+   "words": "In 1862, the rule was relaxed.",
+   "scene": "snow",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.38,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "wife",
+     "x": 0.66,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.84
+    }
+   ]
+  },
+  {
+   "words": "Six years later, the shogunate fell.",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "shogun",
+     "x": 0.36,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "scribe",
+     "x": 0.66,
+     "pose": "shrug",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "callout": "Six Years"
+  }
+ ],
+ "title_options": [
+  "How Japan's Shogun Bankrupted His Rivals With a Commute",
+  "The Rule That Kept Japan's Lords Broke for 200 Years",
+  "Why Every Samurai Lord Had to Move to Edo"
+ ],
+ "description": "In 1635 the shogun Tokugawa Iemitsu made sankin-kotai law: daimyo lords had to spend every other year in Edo, and their wives and heirs had to live there permanently. The huge processions and two households drained their money, no daimyo went to war with the shogun for over two centuries, and the shogunate fell in 1868, six years after the rule was relaxed.\n\n#japan #japanesehistory #samurai #edo #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#edo",
+  "#shorts"
+ ],
+ "facts": [
+  "Tokugawa Ieyasu won the Battle of Sekigahara in 1600 and became shogun in 1603.",
+  "Japan had roughly 200-270 daimyo (lords) during the Edo period, each with a domain, retainers and revenue; many held castles.",
+  "The alternate attendance system (sankin-kotai) was made law in the 1635 revision of the Buke Shohatto under the third shogun, Tokugawa Iemitsu.",
+  "Most daimyo had to spend alternate years in Edo and in their home domain.",
+  "Daimyo wives and heirs were required to live permanently in Edo, effectively as hostages.",
+  "Daimyo processions (daimyo gyoretsu) numbered from hundreds to thousands of people; the Kaga domain's could reach several thousand.",
+  "Costs included travel, lodging at post-town inns, food, horses, gifts and maintaining residences in both Edo and the home domain; this consumed a large share of domain budgets.",
+  "Checkpoints such as Hakone watched for 'guns coming in and women going out' (iri-deppo ni de-onna).",
+  "No daimyo waged war against the Tokugawa shogunate from the end of the Osaka campaigns (1615) until the 1860s, over two centuries.",
+  "In 1862 (Bunkyu reforms) sankin-kotai was relaxed to once every three years and families were allowed to leave Edo.",
+  "The Tokugawa shogunate ended in 1867-1868 with the Meiji Restoration, about six years later."
+ ],
+ "first_comment": "The road from Kaga to Edo took about two weeks, and the Kaga procession could be thousands strong. Which part would you hate most: the walk or the bill?"
+}
