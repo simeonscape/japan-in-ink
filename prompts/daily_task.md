@@ -7,10 +7,10 @@ You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watch
    * a clever person, or a strange decision, with a real mechanism behind it (a trick, a loophole, psychology, engineering, money, or a rule that backfired);
    * a hook you can say in under 14 words that makes people need the answer;
    * facts you are confident about. If you'd have to guess a number or a name, pick another story. You may use the bank or find a new topic; aim for a mix of famous and little-known stories.
-3. **Write `EP/episode.json`** (including `description`, `hashtags` and `first_comment`) in the format in `docs/ink_reference.md`, which is the only format the renderer understands. The script:
+3. **Study the model first:** open `episodes/example-night-soil/episode.json`, the episode Sonny approved as the standard (48 s, a busy matching picture every 4-8 words, 2 people and a prop in most shots, 4 callouts, 8 fx). Match that quality and style with a new story; never reuse its story or publish it.
+   **Write `EP/episode.json`** (including `description`, `hashtags` and `first_comment`) in the format in `docs/ink_reference.md`, which is the only format the renderer understands. The script:
    * **as long as the story needs, never longer.** A one-trick story is 85-110 words (about 30 s); most stories are 110-150 (40-50 s); use 150-190 only when the story really has more turns. Never pad to reach a length: every sentence must add a new fact or a turn. Before you finish, try deleting each sentence; if the story still works without it, delete it. Viewers leave the moment it drags, and a tight 35 s Short beats a padded 60 s one.
    * structure (the same every time): line 1 is the hook (14 words or fewer, a strange true claim that makes people need the answer). Then the problem, the person, the clever move, the twist, and the mechanism said plainly. End with one dry closing line. Short spoken sentences.
-   * a `hook_text` on shot 1: 2-6 punchy words with the key word in *stars*, painted big over the opening. Shot 1 must show the hook with 2+ people or props and an `fx`.
    * pictures that match every line. Use the props (`buckets`, `barrels`, `crowd`, `scroll`, `coins`, `rice`, `cart`, `boat`, ...) and hand items (`yoke`, `bucket`, `coin`, `scroll`, ...) so each shot shows what the words say. Prefer 2 people per shot, facing each other, with a prop. Never leave a frame empty or one tiny person in a wide shot.
    * third person past tense, simple words, numbers written as digits only for years;
    * true. Change how the story is told, never the facts. If a detail is legend, say "legend says" or leave it out. List every claim in `facts`.
@@ -18,7 +18,7 @@ You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watch
    * 2-5 `callout` stamps on the key names, dates and numbers (see docs/ink_reference.md);
    * the content limits in `channel.yaml` (`banned_topics`). Violence is told, never shown in detail.
 4. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing, and `npx playwright install chromium` if no browser is found. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its quality gates exist because a weak episode went out). Then run `node engine/render.mjs EP --stills` and look at `EP/out/contact_sheet.jpg`, and run `node engine/render.mjs EP --at 0.6` and look at `EP/out/at_0.60.jpg` (the opening frame people see while scrolling). Score each of these 1-5 and fix anything below 4, then look again:
-   * **Hook:** would a stranger stop scrolling? The opening frame shows the hook title big and clear, with people and props that match it.
+   * **Hook:** would a stranger stop scrolling? The opening frame shows people and props that make the hook line visible at a glance.
    * **Every frame busy and matching:** no empty or near-empty frames; every shot shows what its words say (a prop or pose for the key noun or verb).
    * **Variety:** no two neighbouring frames look alike; scenes change often; poses and faces change.
    * **Pace:** no sentence that could be cut; the last 10 seconds still bring something new (the twist or the mechanism), not a recap.

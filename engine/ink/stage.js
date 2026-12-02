@@ -391,7 +391,7 @@ function wipe(shot, t) { if (!shot.wipe) return; const k = (t - shot.start) / 0.
   ctx.save(); ctx.translate(lerp(-1700, W + 300, e), H / 2); ctx.rotate(-0.22); ctx.drawImage(c, 0, -450); ctx.restore(); }
 // numbers and callouts slam in as a red brush stamp
 const CALLOUTS = []; shots.forEach(s => { if (!s.part && s.callout) CALLOUTS.push({ t: s.start + 0.05, text: String(s.callout) }); });
-const HOOK = shots.find(s => !s.part && s.hook_text); const HOOK_END = HOOK ? Math.max(...shots.filter(s => (s.fxStart ?? s.start) === HOOK.start).map(s => s.end)) : 0;
+const HOOK = null; /* the painted opening title was removed at Sonny's request (2026-12-02); hook_text is ignored */ const HOOK_END = HOOK ? Math.max(...shots.filter(s => (s.fxStart ?? s.start) === HOOK.start).map(s => s.end)) : 0;
 words.forEach(w => { if (/\d/.test(w.word) && !CALLOUTS.some(c => Math.abs(c.t - w.start) < 1.3) && !(HOOK && w.start < HOOK_END)) CALLOUTS.push({ t: w.start, text: w.word.replace(/[^\w,]/g, '').replace(/,$/, '') }); });
 CALLOUTS.sort((a, b) => a.t - b.t);
 window.CALLOUTS = CALLOUTS.map(c => c.t); window.HOOK_T = HOOK ? HOOK.start : null;

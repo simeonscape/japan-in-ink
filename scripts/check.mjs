@@ -17,9 +17,7 @@ const shotWords = ep.shots.map(s => s.words.trim()).join(' ').split(/\s+/);
 if (shotWords.join(' ') !== words.join(' ')) err.push('shots[].words joined together must equal the voiceover exactly, in order');
 const lo = Math.ceil(words.length / 8), hi = Math.floor(words.length / 3.5); if (ep.shots.length < lo || ep.shots.length > hi) err.push(`${ep.shots.length} shots for ${words.length} words (want ${lo}-${hi}: a new picture every 4-8 words)`);
 // ---- quality gates: these are the mistakes that made weak episodes ----
-const s0 = ep.shots[0] || {}, ht = String(s0.hook_text || '').replace(/\*/g, '');
-if (!s0.hook_text) err.push('shot 1 needs hook_text: 2-6 punchy words painted big over the opening (wrap the key word in *stars* to paint it red)');
-else if (ht.split(/\s+/).length > 6 || ht.length > 30) err.push(`hook_text "${ht}" is too long (2-6 words, 30 characters max)`);
+const s0 = ep.shots[0] || {};
 if (!(s0.fx || []).length) err.push('shot 1 needs an fx (splash or flash) so the opening hits');
 if ((s0.cast || []).length + (s0.props || []).length < 2) err.push('shot 1 must be busy: at least 2 people/props that show the hook');
 const fxN = ep.shots.reduce((n, s) => n + (s.fx || []).length, 0); if (fxN < 4 || fxN > 12) err.push(`${fxN} fx in total (want 4-12)`);

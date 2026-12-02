@@ -18,6 +18,10 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | `title_options`, `description`, `hashtags`, `facts` | as before. `description` is 2-3 sentences (what happened, who, when) ending with 3-5 hashtags. `facts` lists every claim the script makes, each one checkable |
 | `temple_built` | 0-1, how finished the Great Buddha in the `temple` scene is (below 1 shows scaffolding) |
 
+## The model episode
+
+`episodes/example-night-soil/episode.json` is the approved example (Sonny, 2026-12-02): copy its pacing, shot density, prop use, callouts and length logic. It is never published.
+
 ## Shot
 
 ```json
@@ -35,7 +39,6 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 * cast types: `farmer` (straw kasa hat), `samurai` (topknot, two swords), `lord` (tall black court cap, long robe, fan; use for shoguns, daimyo and Hideyoshi), `monk`, `merchant`, `woman` (hair bun, long robe), `soldier` (flat jingasa hat, spear), `ninja`, `child`, `scribe` (our narrator: a small monk with a red brush; use him in the first or last shot), `foreigner`.
 * `props[]`: `{ type, x, size?, from?, to?, moving? }`. Types: `bucket`/`buckets` (wooden pails), `barrel`/`barrels` (sake barrels), `crowd` (a busy street of small people; use for cities, armies of workers, "a million people"), `scroll` (a big scroll that unrolls, for laws, letters, contracts), `cart` and `cart_swords` (`from`/`to` = how many blades pile up during the shot; `moving` spins the wheel), `swords_pile`/`weapons_pile` (`from`/`to`), `notice` (a posted edict board), `coins` (gold koban), `rice` (straw rice bales), `fire` (animated flames), `buddha`, `castle`, `boat`, `table`, `banner` (`color`). An `insert` shot focuses on a prop by its `type` (or by `id` if you give it one).
 * `fx`: `splash` (an ink splatter plus a taiko hit; use on twists), `flash` (a paper flash plus a gong; use on reveals and new chapters), `shake` (a camera shake plus a taiko hit), `red` (a red wash for danger or anger), `speed` (dry-brush speed lines), `snow`, `rain`.
-* `hook_text` (required on shot 1): 2-6 punchy words painted huge over a red sun for the opening line, with a clap and a boom. Wrap the key word in stars to paint it red, e.g. `"Rich People's *Poop* Cost More"`, `"He Melted *Swords* For Buddha"`. It must make the viewer need the answer.
 * `callout` (optional): 1-3 words or a number (e.g. `"1591"`, `"Great Buddha"`, `"100 Years of War"`) slammed onto the screen as a red brush stamp with a wooden-clapper clack. Use 3-5 per episode on key names, dates and numbers. Any digits spoken in the voiceover are stamped automatically.
 * `move` (optional): `push`, `pull` or `pan`. The default rotates between them.
 
@@ -45,7 +48,7 @@ Every scene has living details: drifting clouds and birds, falling petals or lea
 
 ## Quality gates (scripts/check.mjs fails the episode otherwise)
 
-* Shot 1 has `hook_text`, an `fx`, and at least 2 people or props that show the hook.
+* Shot 1 has an `fx` and at least 2 people or props that show the hook.
 * No shot is empty, and a `wide` shot never holds just one person with no props.
 * No two shots in a row look the same, and never 4 shots in a row in one scene.
 * 4-12 `fx` and 2-6 `callout`s in total.
