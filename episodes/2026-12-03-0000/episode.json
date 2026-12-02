@@ -1,0 +1,593 @@
+{
+ "engine": "ink",
+ "title": "Why Edo's Firefighters Smashed Houses That Weren't Burning",
+ "place": "Edo",
+ "year": 1720,
+ "seal": "火",
+ "music_mood": "edo",
+ "voiceover": "Edo's firefighters fought fires by smashing houses that weren't even burning. Edo was built of wood and paper. Fires were so common, people called them the flowers of Edo. Buckets of water couldn't stop a wall of flame. In 1720, the city magistrate Ooka Tadasuke set up forty-seven town fire brigades. The best fighters were the men who built houses: scaffold climbers called tobi. Who could tear a house down faster? When fire broke out, they ran ahead of it. One man climbed a roof and waved the brigade's standard. That roof was the line. Below him, the crew ripped the houses apart with long hooks. The fire reached the gap, found nothing to burn, and died. Each brigade was named after a syllable. They skipped \"he\", which means fart. And \"hi\". That one means fire.",
+ "cast": {
+  "tobi": {
+   "type": "farmer",
+   "robe": "#2f4f7a",
+   "obi": "#b4302a"
+  },
+  "tobi2": {
+   "type": "farmer",
+   "robe": "#6a5a3a"
+  },
+  "bearer": {
+   "type": "farmer",
+   "robe": "#7a2420",
+   "obi": "#2a2a2a"
+  },
+  "ooka": {
+   "type": "samurai",
+   "robe": "#2a2a2a",
+   "obi": "#d4a82c"
+  },
+  "merchant": {
+   "type": "merchant",
+   "robe": "#2f6a4a"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "Edo's firefighters fought fires by smashing houses that weren't even burning.",
+   "scene": "village",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "tobi",
+     "x": 0.3,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.7,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "focus": "tobi"
+  },
+  {
+   "words": "Edo was built of wood and paper.",
+   "scene": "market",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "merchant",
+     "x": 0.3,
+     "pose": "point",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.68,
+     "pose": "stand",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.8
+    }
+   ]
+  },
+  {
+   "words": "Fires were so common,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "merchant",
+     "x": 0.4,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.68
+    }
+   ]
+  },
+  {
+   "words": "people called them the flowers of Edo.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "merchant",
+     "x": 0.36,
+     "pose": "shrug",
+     "face": "bored",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.66,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "callout": "Flowers of Edo"
+  },
+  {
+   "words": "Buckets of water couldn't stop a wall of flame.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "tobi2",
+     "x": 0.34,
+     "pose": "scared",
+     "face": "shock",
+     "facing": "right",
+     "holds": "bucket"
+    }
+   ],
+   "props": [
+    {
+     "type": "buckets",
+     "x": 0.2
+    },
+    {
+     "type": "fire",
+     "x": 0.7
+    }
+   ]
+  },
+  {
+   "words": "In 1720, the city magistrate Ooka Tadasuke",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ooka",
+     "x": 0.4,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.68
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "set up forty-seven town fire brigades.",
+   "scene": "court",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "ooka",
+     "x": 0.3,
+     "pose": "give",
+     "face": "proud",
+     "facing": "right",
+     "holds": "scroll"
+    },
+    {
+     "id": "tobi",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "notice",
+     "x": 0.5
+    }
+   ],
+   "callout": "47 Brigades"
+  },
+  {
+   "words": "The best fighters were the men who built houses:",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "tobi",
+     "x": 0.36,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "bearer",
+     "x": 0.64,
+     "pose": "think",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "scaffold climbers called tobi.",
+   "scene": "village",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "tobi",
+     "x": 0.45,
+     "pose": "cheer",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "tobi"
+  },
+  {
+   "words": "Who could tear a house down faster?",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "shrug",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "tobi2",
+     "x": 0.64,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "When fire broke out, they ran ahead of it.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "tobi",
+     "x": 0.32,
+     "pose": "run",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "bearer",
+     "x": 0.55,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.2
+    }
+   ],
+   "fx": [
+    "speed"
+   ]
+  },
+  {
+   "words": "One man climbed a roof",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "bearer",
+     "x": 0.4,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.66,
+     "color": "#b4302a"
+    }
+   ]
+  },
+  {
+   "words": "and waved the brigade's standard.",
+   "scene": "village",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "bearer",
+     "x": 0.45,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.7,
+     "color": "#b4302a"
+    }
+   ],
+   "focus": "bearer"
+  },
+  {
+   "words": "That roof was the line.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "bearer",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.5,
+     "color": "#b4302a"
+    },
+    {
+     "type": "fire",
+     "x": 0.74
+    }
+   ]
+  },
+  {
+   "words": "Below him, the crew ripped the houses apart with long hooks.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "tobi",
+     "x": 0.36,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "tobi2",
+     "x": 0.64,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "cart",
+     "x": 0.85
+    }
+   ],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "The fire reached the gap,",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "tobi",
+     "x": 0.25,
+     "pose": "shock",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "bearer",
+     "x": 0.4,
+     "pose": "hold",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.72
+    }
+   ]
+  },
+  {
+   "words": "found nothing to burn,",
+   "scene": "night",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    }
+   ],
+   "focus": "fire"
+  },
+  {
+   "words": "and died.",
+   "scene": "valley",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "tobi",
+     "x": 0.32,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "bearer",
+     "x": 0.66,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.5,
+     "color": "#b4302a"
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "Each brigade was named after a syllable.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ooka",
+     "x": 0.36,
+     "pose": "hold",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "scroll"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "They skipped \"he\", which means fart.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.64,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "And \"hi\".",
+   "scene": "court",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "ooka",
+     "x": 0.45,
+     "pose": "think",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "ooka"
+  },
+  {
+   "words": "That one means fire.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "tobi",
+     "x": 0.6,
+     "pose": "shrug",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.8
+    }
+   ]
+  }
+ ],
+ "title_options": [
+  "Why Edo's Firefighters Smashed Houses That Weren't Burning",
+  "The Firefighters Who Never Used Water",
+  "How Old Tokyo Fought Fire by Wrecking Houses"
+ ],
+ "description": "Edo (old Tokyo) was a city of wood and paper, and fires were so common they were called the flowers of Edo. In 1720, town magistrate Ooka Tadasuke set up 47 town fire brigades, which stopped fires by tearing down houses in their path, led by construction workers called tobi.\n\n#japan #japanesehistory #edo #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#edo",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Edo's houses were built mostly of wood and paper, and large fires broke out very often.",
+  "A common Edo saying was 'fires and fights are the flowers of Edo' (kaji to kenka wa Edo no hana).",
+  "Water from buckets and hand pumps could not put out large fires, so Edo firefighting relied on destruction firefighting (hakai shobo): pulling down buildings in the fire's path to make a firebreak.",
+  "Ooka Tadasuke was a town magistrate (machi-bugyo) of Edo under shogun Tokugawa Yoshimune.",
+  "In 1720, under Ooka, Edo's townsmen fire brigades (machi-bikeshi) were organised into 47 groups named after the syllables of the iroha poem (the iroha-gumi).",
+  "Many of the townsmen firefighters were tobi (tobi-shoku), construction and scaffolding workers who knew how buildings were put together.",
+  "Each brigade had a standard (matoi); the standard-bearer climbed onto a roof near the fire to mark where the brigade would stop it.",
+  "Firefighters used long fire hooks (tobiguchi) to pull buildings apart.",
+  "A firebreak works because the fire runs out of fuel when it reaches the cleared gap.",
+  "The iroha brigade names skipped the syllables he (屁, fart) and hi (火, fire), among others; they were replaced by hyaku, sen and man (百, 千, 万)."
+ ],
+ "first_comment": "Brigades were so proud of their standards that rival crews sometimes brawled over who got the roof. Would you have joined a brigade?"
+}

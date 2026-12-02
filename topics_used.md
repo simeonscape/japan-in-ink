@@ -4,3 +4,4 @@ DATE | title | main person | era | scenes used
 2026-12-01-1700 | Why Japan's Farmers Gave Their Swords to Buddha | Toyotomi Hideyoshi | Azuchi-Momoyama | valley field battlefield village castle court temple road
 2026-12-02-0000 | Why Rich People's Poop Cost More in Old Tokyo | Edo night-soil collectors and landlords | Edo | market valley village sea field court night road
 2026-12-02-1700 | How Japan's Shogun Bankrupted His Rivals With a Commute | Tokugawa Iemitsu (sankin-kotai) | Edo | road battlefield castle court market snow night valley temple
+2026-12-03-0000 | Why Edo's Firefighters Smashed Houses That Weren't Burning | Ooka Tadasuke and Edo's tobi fire brigades | Edo | village market night court valley
