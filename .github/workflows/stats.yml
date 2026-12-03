@@ -1,0 +1,47 @@
+name: Channel stats
+
+# Reads every Short's views, likes and comments from YouTube and saves them to
+# stats.json (latest) and stats_history.json (one snapshot per UTC day), which
+# the daily, weekly and monthly summaries read. Read-only, 3 quota units a run,
+# same secrets as the uploader. Runs at :35 on odd UTC hours, so a fresh
+# snapshot lands before the 10:05 Sofia (08:05 UTC) daily summary.
+on:
+  schedule:
+    - cron: "35 1-23/2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to save stats.json and stats_history.json
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Read the channel
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/stats.py
+      - name: Save the stats
+        run: |
+          git config user.name "ink-bot"
+          git config user.email "ink-bot@users.noreply.github.com"
+          git add stats.json stats_history.json
+          if ! git diff --cached --quiet; then
+            git commit -qm "Update channel stats"
+            for i in 1 2 3; do
+              git pull --rebase -q -X theirs origin main && git push -q && break
+              sleep 5
+            done
+          fi

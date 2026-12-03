@@ -5,7 +5,7 @@
  "year": 1720,
  "seal": "金",
  "music_mood": "edo",
- "voiceover": "In old Tokyo, rich people's poop cost more. By the 1700s, Edo had about a million people. And no sewers. Outside the city, farmers needed fertiliser. Lots of it. So Edo sold its waste. Collectors walked house to house with buckets on a pole, then shipped it out by boat. Farmers paid in cash, or in crops. And in rented houses, the money went to the landlord. Then came the twist. Not all waste was equal. Waste from rich homes fetched the top price. Richer food, people said, made richer fertiliser. Waste from poor tenements sold for the least. Nobody paid to clean the city. The dirty work paid for itself. In 1858, London's river stank so badly they called it the Great Stink. Edo would have sold it.",
+ "voiceover": "Old Tokyo's farmers paid extra for rich people's poop. By the 1700s, Edo had about a million people. And no sewers. Outside the city, farmers needed fertiliser. Lots of it. So Edo sold its waste. Collectors walked house to house with buckets on a pole, then shipped it out by boat. Farmers paid in cash, or in crops. And in rented houses, the money went to the landlord. Then came the twist. Not all waste was equal. Waste from rich homes fetched the top price. Richer food, people said, made richer fertiliser. Waste from poor tenements sold for the least. Nobody paid to clean the city. The dirty work paid for itself. In 1858, London's river stank so badly they called it the Great Stink. Edo would have sold it.",
  "cast": {
   "rich": {
    "type": "merchant",
@@ -39,7 +39,7 @@
  },
  "shots": [
   {
-   "words": "In old Tokyo, rich people's poop cost more.",
+   "words": "Old Tokyo's farmers paid extra for rich people's poop.",
    "scene": "market",
    "shot": "wide",
    "cast": [
