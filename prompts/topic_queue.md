@@ -16,7 +16,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - **Legend / one source**: the only source naming ninja here is the *Bansenshūkai*, a ninja manual compiled in 1676, which historians call error-filled. Frame it as "a ninja manual written over 100 years later claims". The same lantern trick is told of the Matsudaira at Kaminogō in 1562. [en.wikipedia.org/wiki/Tateoka_Doshun]
 - Scenes: night, castle, battlefield. Cast: ninja, samurai guard, lord. Holds: lantern.
 
-## [ ] 2. The samurai who hid swords in walking sticks
+## [x] 2026-12-04-0000 2. The samurai who hid swords in walking sticks
 *Adjusted: no good evidence for swords in umbrellas. Sword canes (shikomizue) are real.*
 - Hook idea: "When Japan banned swords, samurai started carrying very heavy walking sticks."
 - Facts: the Haitōrei edict, 28 March 1876, banned carrying swords in public (except the military, police and some officials); swords seen in public were confiscated. For samurai the two swords were the mark of their class. Shikomizue (blades hidden inside a plain wooden cane) existed, and Meiji-period ones survive in collections. [en.wikipedia.org/wiki/Haitorei_edict]

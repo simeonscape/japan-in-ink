@@ -227,6 +227,7 @@ function propInHand(g, type, e, s, dir) {
   else if (type === 'bucket') { pail(g, e[0] + 10 * s * dir, e[1] + 110 * s, 0.75 * s); S.stroke(g, [e, [e[0] + 10 * s * dir, e[1] + 30 * s]], { width: 4 * s, ink: 1, bristles: 3 }); }
   else if (type === 'yoke') { const l = 230 * s; S.stroke(g, [[e[0] - l, e[1] - 6 * s], [e[0], e[1]], [e[0] + l, e[1] - 6 * s]], { width: 9 * s, ink: 0.95, bristles: 8 });
     for (const k of [-1, 1]) { const px = e[0] + k * (l - 14 * s); S.stroke(g, [[px, e[1] - 4 * s], [px - 24 * s, e[1] + 90 * s]], { width: 3 * s, ink: 0.9, bristles: 3 }); S.stroke(g, [[px, e[1] - 4 * s], [px + 24 * s, e[1] + 90 * s]], { width: 3 * s, ink: 0.9, bristles: 3 }); pail(g, px, e[1] + 170 * s, 0.7 * s); } }
+  else if (type === 'cane') { const b = [e[0] + 60 * s * dir, e[1] + 230 * s]; S.stroke(g, [[e[0] - 22 * s * dir, e[1] - 26 * s], [e[0] - 4 * s * dir, e[1] - 34 * s], [e[0] + 6 * s * dir, e[1] - 10 * s], b], { width: 15 * s, ink: 1, bristles: 9, taper: [0.1, 0.95] }); S.stroke(g, [[e[0] - 2 * s * dir, e[1] + 30 * s], [e[0] + 2 * s * dir, e[1] + 36 * s]], { width: 12 * s, ink: 1, bristles: 4 }); }
   else if (type === 'lantern') { S.stroke(g, [e, [e[0], e[1] + 40 * s]], { width: 3 * s, ink: 1, bristles: 3 }); S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [e[0] + Math.cos(a) * 24 * s, e[1] + 76 * s + Math.sin(a) * 34 * s]; }), { alpha: 1.3, color: [200, 60, 36], blur: 1, layers: 1, mid: 0.9 }); }
 }
 // ---------- prop helpers ----------

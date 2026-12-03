@@ -7,7 +7,7 @@ const TYPES = ['farmer', 'samurai', 'lord', 'monk', 'merchant', 'woman', 'soldie
 const POSES = ['stand', 'point', 'shock', 'think', 'laugh', 'give', 'hold', 'shrug', 'angry', 'cheer', 'bow', 'wave', 'scared', 'sneak', 'walk', 'run'];
 const FACES = ['neutral', 'worried', 'sly', 'shock', 'happy', 'angry', 'proud', 'bored', 'sad'];
 const PROPS = ['cart', 'cart_swords', 'swords_pile', 'weapons_pile', 'notice', 'sign', 'coins', 'rice', 'fire', 'buddha', 'castle', 'boat', 'table', 'banner', 'bucket', 'buckets', 'barrel', 'barrels', 'crowd', 'scroll'];
-const HOLDS = ['sword', 'scroll', 'coin', 'cup', 'gun', 'letter', 'lantern', 'bucket', 'yoke'];
+const HOLDS = ['sword', 'scroll', 'coin', 'cup', 'gun', 'letter', 'lantern', 'bucket', 'yoke', 'cane'];
 const FX = ['splash', 'flash', 'red', 'speed', 'snow', 'rain', 'shake'];
 const err = [], warn = [];
 const words = ep.voiceover.trim().split(/\s+/); const sents = ep.voiceover.split(/(?<=[.!?])\s+/);

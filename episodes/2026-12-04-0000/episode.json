@@ -1,0 +1,521 @@
+{
+ "engine": "ink",
+ "title": "Why Samurai Started Carrying Heavy Walking Sticks",
+ "place": "Tokyo",
+ "year": 1876,
+ "seal": "刀",
+ "music_mood": "edo",
+ "voiceover": "Some samurai started carrying very heavy walking sticks after Japan banned swords. For centuries, two swords at the hip marked a samurai. Everyone could see his rank. Then, in 1876, the government banned carrying swords in public. Only soldiers, police and some officials were spared. Swords seen in public were taken away. Many samurai felt stripped of their pride. Some even rebelled. Others found a quieter answer. A plain wooden cane. Inside it, a hidden blade. It was called a shikomizue. The police hunted for swords. A cane just looked like a cane. Sword canes from that era still sit in museums today. The sword never left. It just learned to limp.",
+ "cast": {
+  "samurai": {
+   "type": "samurai",
+   "robe": "#2f4f7a",
+   "obi": "#b4302a"
+  },
+  "ronin": {
+   "type": "samurai",
+   "robe": "#2f4f7a",
+   "obi": "#b4302a",
+   "daisho": false
+  },
+  "rebel": {
+   "type": "samurai",
+   "robe": "#7a2420",
+   "obi": "#2a2a2a"
+  },
+  "police": {
+   "type": "soldier",
+   "robe": "#33405a"
+  },
+  "official": {
+   "type": "lord",
+   "robe": "#5b3a8c",
+   "obi": "#d4a82c",
+   "daisho": false
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#6a5a3a",
+   "obi": "#d4a82c"
+  },
+  "merchant": {
+   "type": "merchant",
+   "robe": "#2f6a4a"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "Some samurai started carrying very heavy walking sticks after Japan banned swords.",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.36,
+     "pose": "walk",
+     "face": "sly",
+     "facing": "right",
+     "holds": "cane"
+    },
+    {
+     "id": "police",
+     "x": 0.68,
+     "pose": "point",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "splash"
+   ],
+   "focus": "ronin"
+  },
+  {
+   "words": "For centuries, two swords at the hip",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "samurai",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right",
+     "holds": "sword"
+    },
+    {
+     "id": "lord",
+     "x": 0.66,
+     "pose": "point",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "marked a samurai.",
+   "scene": "castle",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "samurai",
+     "x": 0.45,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ],
+   "props": [],
+   "focus": "samurai"
+  },
+  {
+   "words": "Everyone could see his rank.",
+   "scene": "market",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "samurai",
+     "x": 0.34,
+     "pose": "walk",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "merchant",
+     "x": 0.68,
+     "pose": "bow",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.8
+    }
+   ]
+  },
+  {
+   "words": "Then, in 1876, the government banned carrying swords in public.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "official",
+     "x": 0.36,
+     "pose": "point",
+     "face": "angry",
+     "facing": "right",
+     "holds": "scroll"
+    },
+    {
+     "id": "samurai",
+     "x": 0.68,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.52
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "callout": "Sword Ban"
+  },
+  {
+   "words": "Only soldiers, police and some officials were spared.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "police",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "official",
+     "x": 0.66,
+     "pose": "laugh",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.84,
+     "color": "#b4302a"
+    }
+   ]
+  },
+  {
+   "words": "Swords seen in public were taken away.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "police",
+     "x": 0.36,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "ronin",
+     "x": 0.66,
+     "pose": "give",
+     "face": "sad",
+     "facing": "left",
+     "holds": "sword"
+    }
+   ],
+   "props": [
+    {
+     "type": "swords_pile",
+     "x": 0.18,
+     "from": 2,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "words": "Many samurai felt stripped of their pride.",
+   "scene": "village",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.45,
+     "pose": "think",
+     "face": "sad",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "ronin"
+  },
+  {
+   "words": "Some even rebelled.",
+   "scene": "battlefield",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "rebel",
+     "x": 0.34,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right",
+     "holds": "sword"
+    },
+    {
+     "id": "police",
+     "x": 0.68,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.5,
+     "color": "#2a2a2a"
+    }
+   ],
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "words": "Others found a quieter answer.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.38,
+     "pose": "sneak",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.66,
+     "pose": "think",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "A plain wooden cane.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.45,
+     "pose": "give",
+     "face": "sly",
+     "facing": "right",
+     "holds": "cane"
+    }
+   ],
+   "props": [],
+   "focus": "ronin"
+  },
+  {
+   "words": "Inside it, a hidden blade.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.38,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right",
+     "holds": "sword"
+    },
+    {
+     "id": "merchant",
+     "x": 0.68,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.55
+    }
+   ],
+   "fx": [
+    "splash"
+   ]
+  },
+  {
+   "words": "It was called a shikomizue.",
+   "scene": "court",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.45,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ],
+   "props": [],
+   "focus": "ronin",
+   "callout": "Shikomizue"
+  },
+  {
+   "words": "The police hunted for swords.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "police",
+     "x": 0.36,
+     "pose": "walk",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "merchant",
+     "x": 0.68,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "barrels",
+     "x": 0.84
+    }
+   ]
+  },
+  {
+   "words": "A cane just looked like a cane.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.34,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "right",
+     "holds": "cane"
+    },
+    {
+     "id": "police",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "bored",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "Sword canes from that era still sit in museums today.",
+   "scene": "temple",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.3,
+     "pose": "point",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.64,
+     "pose": "shock",
+     "face": "happy",
+     "facing": "left",
+     "holds": "cane"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "The sword never left.",
+   "scene": "valley",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ronin",
+     "x": 0.4,
+     "pose": "walk",
+     "face": "proud",
+     "facing": "right",
+     "holds": "cane"
+    },
+    {
+     "id": "scribe",
+     "x": 0.68,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "It just learned to limp.",
+   "scene": "valley",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.45,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "focus": "scribe"
+  }
+ ],
+ "title_options": [
+  "Why Samurai Started Carrying Heavy Walking Sticks",
+  "The Sword Ban Samurai Walked Around",
+  "How Samurai Kept Their Swords After the Ban"
+ ],
+ "description": "In 1876 Japan's Meiji government banned carrying swords in public with the Haitorei edict, ending the samurai's right to wear the two swords that marked their class. Some answered with shikomizue, sword blades hidden inside plain wooden walking sticks, and Meiji-era examples survive in museums today.\n\n#japan #japanesehistory #samurai #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "For centuries, wearing two swords (the daisho) was a privilege and visible mark of the samurai class.",
+  "The Haitorei edict of 28 March 1876 banned carrying swords in public in Japan.",
+  "Exceptions were made for the military, the police and certain officials (e.g. in uniform/ceremonial dress).",
+  "Swords carried in public in violation of the edict could be confiscated by police.",
+  "Many former samurai resented the edict as a loss of status; it helped provoke the Shinpuren Rebellion in Kumamoto in October 1876.",
+  "A shikomizue is a Japanese sword cane: a blade concealed in a plain-looking wooden walking stick.",
+  "Some people carried shikomizue after the ban; the script says 'some', with no number claimed.",
+  "Meiji-period shikomizue survive in museum collections (e.g. the Metropolitan Museum of Art).",
+  "A sword cane is heavier than an ordinary walking stick because of the steel blade inside."
+ ],
+ "first_comment": "Shikomizue blades are usually short and straight, with no hand guard, so the cane stays thin. Would you have spotted one on the street?"
+}
