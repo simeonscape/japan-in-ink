@@ -11,7 +11,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | `place`, `year` | painted letter by letter in the top right for the first 3 s, e.g. `"Kyoto"`, `1588` |
 | `seal` | one kanji in the red seal under the place stamp (e.g. 刀 sword, 城 castle, 火 fire, 金 gold, 海 sea, 墨 ink) |
 | `music_mood` | `"edo"` (koto + taiko). The 3D moods also work: playful, tense, mystery, heroic, calm |
-| `voiceover` | the full narration, as long as the story needs and no longer: 85-110 words (about 30 s) for a one-trick story, 110-150 (about 40-50 s) for most, 150-190 only when the story truly has more turns. Hook sentence of 14 words or fewer |
+| `voiceover` | the full narration, as long as the story needs and no longer: 85-110 words (about 30 s) for a one-trick story, 110-150 (about 40-50 s) for most, 150-190 only when the story truly has more turns. Hook sentence of 12 words or fewer (about 2 seconds), starting with the person and the strange action, never a setting, date or question (see prompts/daily_task.md) |
 | `cast` | `{ id: { type, robe?, obi?, scale? } }`. Colours are hex. Give each person a distinct robe colour |
 | `shots` | list of shots, in order. Joined together, their `words` must equal `voiceover` exactly |
 | `first_comment` | posted under the video right after upload: one short question or extra true detail that makes people reply, under 200 characters, no links |
