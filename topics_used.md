@@ -5,3 +5,4 @@ DATE | title | main person | era | scenes used
 2026-12-02-0000 | Why Rich People's Poop Cost More in Old Tokyo | Edo night-soil collectors and landlords | Edo | market valley village sea field court night road
 2026-12-02-1700 | How Japan's Shogun Bankrupted His Rivals With a Commute | Tokugawa Iemitsu (sankin-kotai) | Edo | road battlefield castle court market snow night valley temple
 2026-12-03-0000 | Why Edo's Firefighters Smashed Houses That Weren't Burning | Ooka Tadasuke and Edo's tobi fire brigades | Edo | village market night court valley
+2026-12-03-1700 | How 48 Ninja Walked Through the Enemy's Front Gate | Tateoka Doshun | Sengoku | night battlefield castle court market village temple valley

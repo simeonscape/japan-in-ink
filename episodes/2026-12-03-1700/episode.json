@@ -1,0 +1,648 @@
+{
+ "engine": "ink",
+ "title": "How 48 Ninja Walked Through the Enemy's Front Gate",
+ "place": "Omi",
+ "year": 1558,
+ "seal": "忍",
+ "music_mood": "edo",
+ "voiceover": "He walked 48 ninja through the enemy's front gate, carrying lanterns. In 1558, Lord Rokkaku Yoshikata was stuck outside Sawayama Castle. A rebel retainer held it, and the walls would not break. So Rokkaku hired a ninja from Iga, Tateoka Doshun. Every clan painted its crest on its lanterns. So Doshun had the castle's lanterns copied, crest and all. One night, his men walked straight up to the gate. The guards saw their own crest, and let them in. Inside, the ninja set fires everywhere. In the panic, the castle fell. The guards had checked the lantern, not the faces behind it. Or so says a ninja manual, written over a hundred years later. The same trick turns up at another castle in 1562. Good tricks get copied too.",
+ "cast": {
+  "doshun": {
+   "type": "ninja",
+   "robe": "#1e1e24",
+   "obi": "#b4302a"
+  },
+  "ninja2": {
+   "type": "ninja",
+   "robe": "#2f3b55"
+  },
+  "rokkaku": {
+   "type": "lord",
+   "robe": "#5b3a8c",
+   "obi": "#d4a82c"
+  },
+  "ashigaru": {
+   "type": "soldier",
+   "robe": "#6a5a3a"
+  },
+  "rebel": {
+   "type": "samurai",
+   "robe": "#7a2420",
+   "obi": "#2a2a2a"
+  },
+  "guard": {
+   "type": "soldier",
+   "robe": "#2f6a4a"
+  },
+  "merchant": {
+   "type": "merchant",
+   "robe": "#a8455a"
+  },
+  "monk": {
+   "type": "monk",
+   "robe": "#8a6a3a"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "He walked 48 ninja through the enemy's front gate,",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "doshun",
+     "x": 0.32,
+     "pose": "walk",
+     "face": "sly",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "guard",
+     "x": 0.7,
+     "pose": "stand",
+     "face": "bored",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.4,
+     "size": 0.6
+    },
+    {
+     "type": "castle",
+     "x": 0.86,
+     "size": 0.6
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "focus": "doshun"
+  },
+  {
+   "words": "carrying lanterns.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "doshun",
+     "x": 0.45,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right",
+     "holds": "lantern"
+    }
+   ],
+   "props": [],
+   "focus": "doshun"
+  },
+  {
+   "words": "In 1558, Lord Rokkaku Yoshikata",
+   "scene": "battlefield",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "rokkaku",
+     "x": 0.34,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "ashigaru",
+     "x": 0.66,
+     "pose": "stand",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.82,
+     "color": "#b4302a"
+    }
+   ]
+  },
+  {
+   "words": "was stuck outside Sawayama Castle.",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "rokkaku",
+     "x": 0.3,
+     "pose": "think",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "ashigaru",
+     "x": 0.55,
+     "pose": "shrug",
+     "face": "bored",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.15,
+     "color": "#b4302a"
+    }
+   ]
+  },
+  {
+   "words": "A rebel retainer held it,",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "rebel",
+     "x": 0.4,
+     "pose": "laugh",
+     "face": "proud",
+     "facing": "right",
+     "holds": "sword"
+    },
+    {
+     "id": "guard",
+     "x": 0.66,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "and the walls would not break.",
+   "scene": "battlefield",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ashigaru",
+     "x": 0.38,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "rokkaku",
+     "x": 0.66,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "weapons_pile",
+     "x": 0.52,
+     "size": 0.6
+    }
+   ]
+  },
+  {
+   "words": "So Rokkaku hired a ninja from Iga,",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "rokkaku",
+     "x": 0.34,
+     "pose": "give",
+     "face": "sly",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "doshun",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "Tateoka Doshun.",
+   "scene": "court",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "doshun",
+     "x": 0.45,
+     "pose": "stand",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "focus": "doshun",
+   "callout": "Tateoka Doshun"
+  },
+  {
+   "words": "Every clan painted its crest on its lanterns.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "merchant",
+     "x": 0.36,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "guard",
+     "x": 0.66,
+     "pose": "point",
+     "face": "neutral",
+     "facing": "left",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "banner",
+     "x": 0.85,
+     "color": "#2f4f7a"
+    }
+   ]
+  },
+  {
+   "words": "So Doshun had the castle's lanterns copied,",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "doshun",
+     "x": 0.36,
+     "pose": "think",
+     "face": "sly",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "ninja2",
+     "x": 0.66,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "left",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "crest and all.",
+   "scene": "village",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "ninja2",
+     "x": 0.45,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right",
+     "holds": "lantern"
+    }
+   ],
+   "props": [],
+   "focus": "ninja2"
+  },
+  {
+   "words": "One night, his men walked straight up to the gate.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "doshun",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "ninja2",
+     "x": 0.5,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.35,
+     "size": 0.6
+    },
+    {
+     "type": "castle",
+     "x": 0.8,
+     "size": 0.7
+    }
+   ],
+   "move": "pan"
+  },
+  {
+   "words": "The guards saw their own crest,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.62,
+     "pose": "point",
+     "face": "neutral",
+     "facing": "left"
+    },
+    {
+     "id": "doshun",
+     "x": 0.36,
+     "pose": "bow",
+     "face": "sly",
+     "facing": "right",
+     "holds": "lantern"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "and let them in.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.45,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "focus": "guard"
+  },
+  {
+   "words": "Inside, the ninja set fires everywhere.",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "ninja2",
+     "x": 0.3,
+     "pose": "run",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "doshun",
+     "x": 0.68,
+     "pose": "sneak",
+     "face": "sly",
+     "facing": "left",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "words": "In the panic, the castle fell.",
+   "scene": "battlefield",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.32,
+     "pose": "scared",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "rebel",
+     "x": 0.66,
+     "pose": "run",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    },
+    {
+     "type": "banner",
+     "x": 0.85,
+     "color": "#2a2a2a"
+    }
+   ],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "The guards had checked the lantern,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.38,
+     "pose": "think",
+     "face": "worried",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "doshun",
+     "x": 0.66,
+     "pose": "stand",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "callout": "The Lantern"
+  },
+  {
+   "words": "not the faces behind it.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "doshun",
+     "x": 0.45,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "left",
+     "holds": "lantern"
+    }
+   ],
+   "props": [],
+   "focus": "doshun",
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "Or so says a ninja manual,",
+   "scene": "temple",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.34,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "monk",
+     "x": 0.64,
+     "pose": "hold",
+     "face": "neutral",
+     "facing": "left",
+     "holds": "scroll"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "splash"
+   ]
+  },
+  {
+   "words": "written over a hundred years later.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.38,
+     "pose": "shrug",
+     "face": "bored",
+     "facing": "right"
+    },
+    {
+     "id": "monk",
+     "x": 0.64,
+     "pose": "think",
+     "face": "neutral",
+     "facing": "left",
+     "holds": "scroll"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "The same trick turns up at another castle in 1562.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "ninja2",
+     "x": 0.36,
+     "pose": "sneak",
+     "face": "sly",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "rebel",
+     "x": 0.66,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "Good tricks get copied too.",
+   "scene": "valley",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "doshun",
+     "x": 0.64,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left",
+     "holds": "lantern"
+    }
+   ],
+   "props": []
+  }
+ ],
+ "title_options": [
+  "How 48 Ninja Walked Through the Enemy's Front Gate",
+  "The Ninja Who Copied the Enemy's Lanterns",
+  "How a Fake Lantern Took a Castle"
+ ],
+ "description": "In 1558, Rokkaku Yoshikata could not take Sawayama Castle in Omi from a rebel retainer. According to the Bansenshukai, a ninja manual compiled in 1676, the Iga ninja Tateoka Doshun copied lanterns bearing the defenders' crest, walked his men in through the gate at night and set the castle on fire.\n\n#japan #japanesehistory #ninja #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#ninja",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "In 1558 Rokkaku Yoshikata besieged Sawayama Castle in Omi Province, held against him by a rebel retainer (Dodo Oki-no-kami), and could not take it.",
+  "Rokkaku employed the Iga ninja Tateoka Doshun.",
+  "Samurai families had family crests (mon), shown on lanterns and banners.",
+  "Doshun had copies made of lanterns bearing the defenders' (Dodo) family crest.",
+  "At night he and 48 ninja (44 from Iga, 4 from Koka) walked in through the main gate as if they belonged to the garrison.",
+  "Inside they set fires, and the castle fell.",
+  "The only source naming the ninja for this is the Bansenshukai, a ninja manual compiled in 1676, more than a century later; historians consider it unreliable on details.",
+  "A similar lantern trick is told of the Matsudaira attack on Kaminogo Castle in 1562."
+ ],
+ "first_comment": "The source is a ninja manual from 1676, written over a century later. Do you think the lantern trick really happened, or is it a ninja tall tale?"
+}

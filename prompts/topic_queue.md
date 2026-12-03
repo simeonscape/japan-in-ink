@@ -8,7 +8,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 
 ---
 
-## [ ] 1. The ninja who walked in the front gate
+## [x] 2026-12-03-1700 1. The ninja who walked in the front gate
 *Adjusted: no reliable "messenger" story exists. The real (legendary) trick is copied lanterns.*
 - Hook idea: "He walked 48 ninja through the enemy's front gate, carrying lanterns."
 - The story: siege of Sawayama Castle (Omi), told as 1558. Rokkaku Yoshikata couldn't take the castle. Iga ninja Tateoka Dōshun made copies of the lanterns bearing the defender Dodo's family crest (mon). With 44 Iga and 4 Kōka ninja he walked in through the gate as if they were the castle's own men, set fires inside, and the castle fell in the panic.
