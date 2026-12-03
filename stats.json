@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-03T16:03:20+00:00",
+  "updated": "2026-12-03T19:24:08+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
     "subscribers": 4,
-    "views": 2978,
+    "views": 3487,
     "views_youtube_counter": 1633,
-    "likes": 112,
-    "videos": 4
+    "likes": 136,
+    "videos": 5
   },
   "videos": [
+    {
+      "id": "NPi15yVw-gI",
+      "title": "How 48 Ninja Walked Through the Enemy's Front Gate",
+      "published": "2026-12-03T16:19:11Z",
+      "episode": "2026-12-03-1700",
+      "url": "https://youtube.com/shorts/NPi15yVw-gI",
+      "privacy": "public",
+      "views": 498,
+      "likes": 23,
+      "comments": 2
+    },
     {
       "id": "x9khNCtVAr4",
       "title": "Why Edo's Firefighters Smashed Houses That Weren't Burning",
@@ -18,7 +29,7 @@
       "episode": "2026-12-03-0000",
       "url": "https://youtube.com/shorts/x9khNCtVAr4",
       "privacy": "public",
-      "views": 1139,
+      "views": 1149,
       "likes": 37,
       "comments": 1
     },
@@ -29,7 +40,7 @@
       "episode": "2026-12-02-1700",
       "url": "https://youtube.com/shorts/E2uwUptsGqk",
       "privacy": "public",
-      "views": 32,
+      "views": 33,
       "likes": 2,
       "comments": 1
     },
@@ -40,8 +51,8 @@
       "episode": "2026-12-02-0000",
       "url": "https://youtube.com/shorts/RdkQumc8hdM",
       "privacy": "public",
-      "views": 939,
-      "likes": 34,
+      "views": 941,
+      "likes": 35,
       "comments": 2
     },
     {
@@ -51,7 +62,7 @@
       "episode": "2026-12-01-1700",
       "url": "https://youtube.com/shorts/k0EgluAAqjk",
       "privacy": "public",
-      "views": 868,
+      "views": 866,
       "likes": 39,
       "comments": 3
     }
