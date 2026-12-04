@@ -23,7 +23,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Careful: don't claim how many people carried them or that it was "everyone". Don't depict the rebellions that followed in detail; one line at most ("some samurai even rebelled").
 - Scenes: road, market, court. Cast: samurai, policeman (soldier type), merchant. Holds: sword.
 
-## [ ] 3. The thief who stole Nagoya Castle's golden fish
+## [x] 2026-12-04-1700 3. The thief who stole Nagoya Castle's golden fish
 *Adjusted: not the shogun's roof tiles. The real target was the golden shachihoko on Nagoya Castle, home of the Owari Tokugawa (the shogun's relatives).*
 - Hook idea: "A thief climbed Nagoya Castle and cut 58 gold scales off its fish."
 - Facts: two golden shachi (fish-tigers said to protect against fire) topped the keep from about 1612. On the night of 4 January 1937 a thief climbed the repair scaffolding and cut gold plates equal to 58 scales from the north (male) shachi. It was found on 7 January; he was arrested in Osaka on 27 January (a 40-year-old sewing-machine worker) after trying to melt and sell the gold, and got 10 years. [bunshun.jp/articles/-/996]

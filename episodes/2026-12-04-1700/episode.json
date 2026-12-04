@@ -1,0 +1,689 @@
+{
+ "engine": "ink",
+ "title": "Why Nagoya Castle's Golden Fish Was Robbed Twice",
+ "place": "Nagoya",
+ "year": 1937,
+ "seal": "金",
+ "music_mood": "edo",
+ "voiceover": "A thief climbed Nagoya Castle and skinned its golden fish. Two gold shachi sat on its roof, tiger-headed fish said to guard against fire. They belonged to the Owari Tokugawa, relatives of the shogun. One winter night in 1937, a man climbed scaffolding put up for an inspection. He cut through a wire net and pried off fifty-eight scales of gold. Workers found the bare patch three days later. Police caught him in Osaka, selling the gold, and he got ten years. But he wasn't the first to rob those fish. A century earlier, the Owari lords were deep in debt. So in 1827, and again in 1846, they melted the fish down and recast them with less gold. A fine wire net hid the change from below. The same net the thief cut through. He was late. The owners had robbed it first.",
+ "cast": {
+  "thief": {
+   "type": "ninja",
+   "robe": "#2a2a35"
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#5b3a8c",
+   "obi": "#d4a82c"
+  },
+  "retainer": {
+   "type": "samurai",
+   "robe": "#2f4f7a"
+  },
+  "inspector": {
+   "type": "merchant",
+   "robe": "#2f6a4a"
+  },
+  "police": {
+   "type": "soldier",
+   "robe": "#33405a"
+  },
+  "shop": {
+   "type": "merchant",
+   "robe": "#8a5a2a"
+  },
+  "judge": {
+   "type": "samurai",
+   "robe": "#6a2a2a"
+  },
+  "smith": {
+   "type": "farmer",
+   "robe": "#6a5a3a",
+   "obi": "#b4302a"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "A thief climbed Nagoya Castle",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.32,
+     "pose": "sneak",
+     "face": "sly",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "x": 0.66
+    },
+    {
+     "type": "coins",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "focus": "thief"
+  },
+  {
+   "words": "and skinned its golden fish.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.38,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "Two gold shachi sat on its roof,",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.3,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "lord",
+     "x": 0.66,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "tiger-headed fish said to guard against fire.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.36,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "They belonged to the Owari Tokugawa,",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "retainer",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "relatives of the shogun.",
+   "scene": "court",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.45,
+     "pose": "laugh",
+     "face": "proud",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "lord"
+  },
+  {
+   "words": "One winter night in 1937,",
+   "scene": "snow",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "x": 0.68
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "a man climbed scaffolding put up for an inspection.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.34,
+     "pose": "sneak",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "inspector",
+     "x": 0.68,
+     "pose": "hold",
+     "face": "bored",
+     "facing": "right",
+     "holds": "scroll"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "He cut through a wire net",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.4,
+     "pose": "sneak",
+     "face": "worried",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "x": 0.68
+    }
+   ]
+  },
+  {
+   "words": "and pried off fifty-eight scales of gold.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.45,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [],
+   "focus": "thief",
+   "callout": "58 Scales"
+  },
+  {
+   "words": "Workers found the bare patch",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "inspector",
+     "x": 0.36,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right",
+     "holds": "scroll"
+    },
+    {
+     "id": "smith",
+     "x": 0.66,
+     "pose": "point",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "three days later.",
+   "scene": "castle",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "inspector",
+     "x": 0.45,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "inspector"
+  },
+  {
+   "words": "Police caught him in Osaka,",
+   "scene": "market",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "police",
+     "x": 0.32,
+     "pose": "point",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "thief",
+     "x": 0.66,
+     "pose": "scared",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.8
+    }
+   ]
+  },
+  {
+   "words": "selling the gold,",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.36,
+     "pose": "give",
+     "face": "worried",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "shop",
+     "x": 0.66,
+     "pose": "think",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "and he got ten years.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "judge",
+     "x": 0.36,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right",
+     "holds": "scroll"
+    },
+    {
+     "id": "thief",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "sad",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "But he wasn't the first",
+   "scene": "valley",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.32,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "thief",
+     "x": 0.66,
+     "pose": "shrug",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "to rob those fish.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "think",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.64
+    }
+   ]
+  },
+  {
+   "words": "A century earlier,",
+   "scene": "court",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.32,
+     "pose": "think",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "retainer",
+     "x": 0.66,
+     "pose": "give",
+     "face": "worried",
+     "facing": "left",
+     "holds": "scroll"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "the Owari lords were deep in debt.",
+   "scene": "court",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.45,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "lord"
+  },
+  {
+   "words": "So in 1827,",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.36,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.64
+    },
+    {
+     "type": "coins",
+     "x": 0.8
+    }
+   ],
+   "fx": [
+    "splash"
+   ]
+  },
+  {
+   "words": "and again in 1846,",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "smith",
+     "x": 0.4,
+     "pose": "hold",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "they melted the fish down",
+   "scene": "village",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    }
+   ],
+   "focus": "fire"
+  },
+  {
+   "words": "and recast them with less gold.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "lord",
+     "x": 0.38,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.66
+    }
+   ],
+   "callout": "Less Gold"
+  },
+  {
+   "words": "A fine wire net hid the change from below.",
+   "scene": "castle",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.3,
+     "pose": "point",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "smith",
+     "x": 0.62,
+     "pose": "think",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.48,
+     "size": 0.6
+    }
+   ]
+  },
+  {
+   "words": "The same net the thief cut through.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.4,
+     "pose": "sneak",
+     "face": "shock",
+     "facing": "right",
+     "holds": "sword"
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "x": 0.68
+    }
+   ]
+  },
+  {
+   "words": "He was late.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "thief",
+     "x": 0.36,
+     "pose": "shrug",
+     "face": "sad",
+     "facing": "right"
+    },
+    {
+     "id": "scribe",
+     "x": 0.64,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "The owners had robbed it first.",
+   "scene": "valley",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.34,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "lord",
+     "x": 0.64,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "left",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.5,
+     "size": 0.6
+    }
+   ]
+  }
+ ],
+ "title_options": [
+  "Why Nagoya Castle's Golden Fish Was Robbed Twice",
+  "The Thief Who Robbed a Castle Too Late",
+  "Who Really Stole Nagoya Castle's Gold?"
+ ],
+ "description": "In January 1937 a thief climbed scaffolding on Nagoya Castle and cut gold equal to 58 scales off its golden shachi; he was caught in Osaka and got 10 years. But a century earlier the debt-ridden Owari Tokugawa had already melted the fish down twice, in 1827 and 1846, and recast them with less gold, hidden behind a wire net.\n\n#japan #japanesehistory #nagoya #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#nagoya",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Two golden shachihoko (shachi: mythical fish with a tiger's head, believed to protect buildings from fire) topped the keep of Nagoya Castle, completed around 1612.",
+  "Nagoya Castle was the seat of the Owari branch of the Tokugawa, one of the three senior branch houses related to the shogun.",
+  "On the night of 4 January 1937 a thief climbed the scaffolding set up for a survey/inspection of the keep, broke through the wire mesh around the north (male) shachi, and cut off gold plates equal to 58 scales (bunshun.jp/articles/-/996).",
+  "The theft was discovered by survey engineers on the morning of 7 January 1937, three days later.",
+  "The thief, a 40-year-old sewing-machine worker from Osaka, was arrested on 27 January 1937 after he sold some of the gold and a watch shop reported him; he was sentenced to 10 years in prison.",
+  "Wire mesh was first put on the shachi in 1730.",
+  "The Owari domain was deep in debt (215,000 ryo by 1788).",
+  "Because of these finances the shachi were melted down and recast with less gold in 1827, with a finer mesh hiding the change, and recast again in 1846; the purity of the gold fell greatly (en.wikipedia.org/wiki/Nagoya_Castle).",
+  "'A century earlier': 1827 is 110 years before 1937."
+ ],
+ "first_comment": "The originals burned in 1945, and today's golden fish were made in 1959. Legend says an Edo thief once tried to steal the scales riding a giant kite. Would you have tried?"
+}

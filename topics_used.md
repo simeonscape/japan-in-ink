@@ -7,3 +7,4 @@ DATE | title | main person | era | scenes used
 2026-12-03-0000 | Why Edo's Firefighters Smashed Houses That Weren't Burning | Ooka Tadasuke and Edo's tobi fire brigades | Edo | village market night court valley
 2026-12-03-1700 | How 48 Ninja Walked Through the Enemy's Front Gate | Tateoka Doshun | Sengoku | night battlefield castle court market village temple valley
 2026-12-04-0000 | Why Samurai Started Carrying Heavy Walking Sticks | Former samurai after the 1876 Haitorei sword ban | Meiji | road castle market court village battlefield night temple valley
+2026-12-04-1700 | Why Nagoya Castle's Golden Fish Was Robbed Twice | 1937 shachi thief and the Owari Tokugawa | Showa / Edo | night castle village court snow market valley road
