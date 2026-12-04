@@ -6,7 +6,7 @@ const SHOTS = ['wide', 'medium', 'close', 'insert'];
 const TYPES = ['farmer', 'samurai', 'lord', 'monk', 'merchant', 'woman', 'soldier', 'ninja', 'child', 'scribe', 'foreigner'];
 const POSES = ['stand', 'point', 'shock', 'think', 'laugh', 'give', 'hold', 'shrug', 'angry', 'cheer', 'bow', 'wave', 'scared', 'sneak', 'walk', 'run'];
 const FACES = ['neutral', 'worried', 'sly', 'shock', 'happy', 'angry', 'proud', 'bored', 'sad'];
-const PROPS = ['cart', 'cart_swords', 'swords_pile', 'weapons_pile', 'notice', 'sign', 'coins', 'rice', 'fire', 'buddha', 'castle', 'boat', 'table', 'banner', 'bucket', 'buckets', 'barrel', 'barrels', 'crowd', 'scroll'];
+const PROPS = ['cart', 'cart_swords', 'swords_pile', 'weapons_pile', 'notice', 'sign', 'coins', 'rice', 'fire', 'buddha', 'castle', 'boat', 'table', 'banner', 'bucket', 'buckets', 'barrel', 'barrels', 'crowd', 'scroll', 'cormorant', 'cormorants'];
 const HOLDS = ['sword', 'scroll', 'coin', 'cup', 'gun', 'letter', 'lantern', 'bucket', 'yoke', 'cane'];
 const FX = ['splash', 'flash', 'red', 'speed', 'snow', 'rain', 'shake'];
 const err = [], warn = [];

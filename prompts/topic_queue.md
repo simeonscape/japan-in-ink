@@ -32,7 +32,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - The originals burned in the 1945 air raid (say "burned in 1945", no detail); today's were made in 1959.
 - Scenes: castle, night, market, court. Props: coins, fire (for melting). Holds: coin.
 
-## [ ] 4. The fishermen who taught birds to fish for them
+## [x] 2026-12-05-0000 4. The fishermen who taught birds to fish for them
 - Hook idea: "These fishermen trained wild birds to catch fish they couldn't swallow."
 - Facts: cormorant fishing (ukai) on the Nagara River in Gifu, said to be about 1,300 years old (a tradition claim: say "for over a thousand years"). A ring tied at the bird's throat lets small fish go down but keeps big ones in its throat (up to about 6); the master (ushō) pulls the bird in and they're released into a basket. Fishing at night by the light of a fire basket hung off the boat bow. The Owari domain oversaw it from 1619. Since 1890 the masters are officials of the Imperial Household Agency; six hereditary masters in Gifu still fish today, May 11 to October 15, and send ayu (sweetfish) to the imperial family. [en.wikipedia.org/wiki/Cormorant_fishing_on_the_Nagara_River, mlit.go.jp/tagengo-db/en/R1-00914.html]
 - Careful: the claim that Oda Nobunaga named the masters "ushō" was NOT confirmed; leave it out.

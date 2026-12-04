@@ -1,0 +1,618 @@
+{
+ "engine": "ink",
+ "title": "Why Japan's Fishing Birds Can't Swallow Their Catch",
+ "place": "Nagara River",
+ "year": 1890,
+ "seal": "鵜",
+ "music_mood": "edo",
+ "voiceover": "He fished with birds that couldn't swallow the big fish they caught. On Japan's Nagara River, fishermen have done this for over a thousand years. The birds are cormorants. They dive and catch fish underwater. The fish are ayu, small sweet river fish. The fishing happens at night. A fire basket hangs off the front of the boat. The firelight draws the fish, and the birds dive in. Each bird is on a leash, held by the master. Here's the trick. A ring is tied around each bird's throat. Small fish slide down. Big ones stay in its throat, up to about six. The master pulls the bird back in and makes it spit them into a basket. In 1890, the masters became officials of the imperial household. Their families still fish today, and still send ayu to the imperial family. So the palace gets fish a bird wasn't allowed to swallow.",
+ "cast": {
+  "master": {
+   "type": "farmer",
+   "robe": "#2f3f5a",
+   "obi": "#b4302a"
+  },
+  "apprentice": {
+   "type": "farmer",
+   "robe": "#6a5a3a"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "official": {
+   "type": "lord",
+   "robe": "#5b3a8c",
+   "obi": "#d4a82c"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "He fished with birds",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.3,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.5
+    },
+    {
+     "type": "fire",
+     "x": 0.58,
+     "size": 0.5,
+     "y": -0.03
+    },
+    {
+     "type": "cormorant",
+     "x": 0.72,
+     "facing": "left",
+     "fish": true
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "focus": "master"
+  },
+  {
+   "words": "that couldn't swallow the big fish they caught.",
+   "scene": "sea",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.5,
+     "fish": true
+    },
+    {
+     "type": "boat",
+     "x": 0.5
+    }
+   ],
+   "focus": "cormorant"
+  },
+  {
+   "words": "On Japan's Nagara River,",
+   "scene": "valley",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.3,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "apprentice",
+     "x": 0.66,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.5
+    }
+   ],
+   "callout": "Nagara River"
+  },
+  {
+   "words": "fishermen have done this for over a thousand years.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.32,
+     "pose": "hold",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "apprentice",
+     "x": 0.66,
+     "pose": "point",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorants",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "The birds are cormorants.",
+   "scene": "sea",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "cormorants",
+     "x": 0.5
+    }
+   ],
+   "focus": "cormorants"
+  },
+  {
+   "words": "They dive and catch fish underwater.",
+   "scene": "sea",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "apprentice",
+     "x": 0.36,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.66,
+     "facing": "left",
+     "fish": true
+    }
+   ]
+  },
+  {
+   "words": "The fish are ayu, small sweet river fish.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.34,
+     "pose": "give",
+     "face": "happy",
+     "facing": "right",
+     "holds": "bucket"
+    },
+    {
+     "id": "apprentice",
+     "x": 0.66,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "buckets",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "The fishing happens at night.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.32,
+     "pose": "stand",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "apprentice",
+     "x": 0.68,
+     "pose": "hold",
+     "face": "neutral",
+     "facing": "left",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "A fire basket hangs off the front of the boat.",
+   "scene": "night",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.5
+    },
+    {
+     "type": "fire",
+     "x": 0.36,
+     "size": 0.7
+    }
+   ],
+   "focus": "fire"
+  },
+  {
+   "words": "The firelight draws the fish,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.36,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.62,
+     "size": 0.8
+    }
+   ]
+  },
+  {
+   "words": "and the birds dive in.",
+   "scene": "sea",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "apprentice",
+     "x": 0.34,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorants",
+     "x": 0.64
+    }
+   ],
+   "fx": [
+    "speed"
+   ]
+  },
+  {
+   "words": "Each bird is on a leash, held by the master.",
+   "scene": "sea",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.36,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.66,
+     "facing": "left"
+    }
+   ],
+   "focus": "master"
+  },
+  {
+   "words": "Here's the trick.",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "master",
+     "x": 0.64,
+     "pose": "think",
+     "face": "sly",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "A ring is tied around each bird's throat.",
+   "scene": "sea",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.5
+    }
+   ],
+   "focus": "cormorant",
+   "callout": "Throat Ring",
+   "fx": [
+    "splash"
+   ]
+  },
+  {
+   "words": "Small fish slide down.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "apprentice",
+     "x": 0.36,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.66,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "words": "Big ones stay in its throat,",
+   "scene": "night",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.5,
+     "fish": true
+    }
+   ],
+   "focus": "cormorant",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "up to about six.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "apprentice",
+     "x": 0.36,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.66,
+     "facing": "left",
+     "fish": true
+    }
+   ]
+  },
+  {
+   "words": "The master pulls the bird back in",
+   "scene": "sea",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.36,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.66,
+     "facing": "left",
+     "fish": true
+    },
+    {
+     "type": "boat",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "and makes it spit them into a basket.",
+   "scene": "sea",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.4,
+     "pose": "give",
+     "face": "happy",
+     "facing": "right",
+     "holds": "bucket"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.68,
+     "facing": "left"
+    }
+   ],
+   "focus": "master"
+  },
+  {
+   "words": "In 1890, the masters became officials of the imperial household.",
+   "scene": "court",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "official",
+     "x": 0.32,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right",
+     "holds": "scroll"
+    },
+    {
+     "id": "master",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "Their families still fish today,",
+   "scene": "valley",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.3,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "apprentice",
+     "x": 0.68,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorants",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "and still send ayu to the imperial family.",
+   "scene": "castle",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "master",
+     "x": 0.36,
+     "pose": "give",
+     "face": "happy",
+     "facing": "right",
+     "holds": "bucket"
+    },
+    {
+     "id": "official",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "So the palace gets fish",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "official",
+     "x": 0.4,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "right",
+     "holds": "cup"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.64
+    }
+   ]
+  },
+  {
+   "words": "a bird wasn't allowed to swallow.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "laugh",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "cormorant",
+     "x": 0.66,
+     "facing": "left",
+     "fish": true
+    }
+   ]
+  }
+ ],
+ "title_options": [
+  "Why Japan's Fishing Birds Can't Swallow Their Catch",
+  "The Fishermen Who Fish With Birds",
+  "The Bird That Catches the Emperor's Fish"
+ ],
+ "description": "On the Nagara River in Gifu, fishermen have fished with trained cormorants for over a thousand years. A ring around each bird's throat lets small fish go down but keeps the big ones, which the master takes into a basket. Since 1890 the masters have been officials of the imperial household, and they still send ayu to the imperial family.\n\n#japan #japanesehistory #gifu #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#gifu",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Cormorant fishing (ukai) on the Nagara River in Gifu is a tradition said to be about 1,300 years old (stated as 'over a thousand years').",
+  "The fishermen use trained cormorants, diving birds that catch fish underwater.",
+  "The main catch is ayu (sweetfish), a small river fish.",
+  "The fishing is done at night by the light of a fire basket hung off the front (bow) of the boat; the firelight attracts the fish.",
+  "Each bird is on a leash held by the cormorant master (usho).",
+  "A ring (cord) tied at the base of the bird's throat lets small fish be swallowed but keeps larger ones in its throat.",
+  "A bird can hold up to about six fish in its throat.",
+  "The master pulls the bird back to the boat and makes it release the fish into a basket.",
+  "Since 1890 the Nagara cormorant masters have been officials of the imperial household (today the Imperial Household Agency).",
+  "The masters' families (hereditary) still fish today, in season from May to October.",
+  "They send ayu to the imperial family (imperial-use fishing, goryo-ukai)."
+ ],
+ "first_comment": "Being a cormorant master is hereditary: the job passes from father to son in a handful of Gifu families. Would you trust a bird with your dinner?"
+}

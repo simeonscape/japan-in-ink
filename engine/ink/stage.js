@@ -231,6 +231,21 @@ function propInHand(g, type, e, s, dir) {
   else if (type === 'lantern') { S.stroke(g, [e, [e[0], e[1] + 40 * s]], { width: 3 * s, ink: 1, bristles: 3 }); S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [e[0] + Math.cos(a) * 24 * s, e[1] + 76 * s + Math.sin(a) * 34 * s]; }), { alpha: 1.3, color: [200, 60, 36], blur: 1, layers: 1, mid: 0.9 }); }
 }
 // ---------- prop helpers ----------
+function cormorant(g, x, y, s, d, t, ring, fish) { // ukai cormorant: black diving bird, long hooked beak, throat ring; base at (x, y), d = facing
+  const bob = Math.sin(t * 2.4) * 8 * s, X = v => x + v * s * d, hy = y - 300 * s + bob;
+  S.stroke(g, [[X(-30), y - 70 * s], [X(-34), y]], { width: 6 * s, ink: 1, bristles: 4 }); S.stroke(g, [[X(12), y - 70 * s], [X(16), y]], { width: 6 * s, ink: 1, bristles: 4 });
+  S.stroke(g, [[X(-50), y], [X(-10), y]], { width: 5 * s, ink: 1, bristles: 3 }); S.stroke(g, [[X(-4), y], [X(36), y]], { width: 5 * s, ink: 1, bristles: 3 });
+  S.wash(g, Array.from({ length: 18 }, (_, k) => { const a = k / 18 * 6.283; return [X(-10 + Math.cos(a) * 62 - Math.sin(a) * 10), y - 130 * s + Math.sin(a) * 64 * s]; }), { alpha: 1.6, color: [22, 24, 26], blur: 1, layers: 2, mid: 0.9 });
+  S.wash(g, [[X(-40), y - 100 * s], [X(-120), y - 30 * s], [X(-96), y - 18 * s], [X(-20), y - 80 * s]], { alpha: 1.4, color: [22, 24, 26], blur: 1, layers: 1, mid: 0.9 });
+  S.stroke(g, [[X(-50), y - 170 * s], [X(-10), y - 150 * s], [X(30), y - 110 * s]], { width: 6 * s, ink: 0.5, bristles: 6, dry: 0.6 });
+  S.stroke(g, [[X(30), y - 160 * s], [X(48), y - 210 * s], [X(36), y - 252 * s], [X(44), hy + 10 * s]], { width: 30 * s, ink: 1, bristles: 12, taper: [0.15, 0.2] });
+  g.fillStyle = 'rgb(20,22,24)'; g.beginPath(); g.ellipse(X(52), hy, 30 * s, 24 * s, 0, 0, 6.283); g.fill();
+  g.fillStyle = 'rgba(214,190,80,.95)'; g.beginPath(); g.arc(X(62), hy - 6 * s, 5 * s, 0, 6.283); g.fill();
+  S.stroke(g, [[X(70), hy + 4 * s], [X(140), hy + 6 * s], [X(150), hy + 16 * s]], { width: 8 * s, ink: 1, bristles: 5, taper: [0.1, 0.7] });
+  if (ring) S.stroke(g, Array.from({ length: 12 }, (_, k) => { const a = k / 11 * 6.283; return [X(42 + Math.cos(a) * 22), y - 222 * s + Math.sin(a) * 8 * s]; }), { width: 7 * s, ink: 1, bristles: 4, color: [190, 50, 34] });
+  if (fish) { S.wash(g, Array.from({ length: 12 }, (_, k) => { const a = k / 12 * 6.283; return [X(150 + Math.cos(a) * 40), hy + 18 * s + Math.sin(a) * 12 * s]; }), { alpha: 0.9, color: [150, 160, 160], blur: 0.5, layers: 1, mid: 0.9 });
+    S.wash(g, [[X(188), hy + 18 * s], [X(212), hy + 2 * s], [X(212), hy + 34 * s]], { alpha: 0.9, color: [130, 140, 140], blur: 0.5, layers: 1 }); }
+}
 function pail(g, x, y, s) { // wooden pail with bamboo hoops and a rope handle, base at (x, y)
   S.wash(g, [[x - 52 * s, y - 120 * s], [x + 52 * s, y - 120 * s], [x + 44 * s, y], [x - 44 * s, y]], { alpha: 0.95, color: [122, 86, 52], blur: 1, layers: 2, mid: 0.85 });
   for (let k = 1; k < 5; k++) S.stroke(g, [[x - 50 * s + k * 20 * s, y - 116 * s], [x - 43 * s + k * 17 * s, y - 4 * s]], { width: 2.5 * s, ink: 0.55, bristles: 3, dry: 0.5 });
@@ -279,6 +294,7 @@ function drawProp(g, p, t, shot) {
     for (let k = 0; k < 9; k++) { const cx = x + (w / 2 - 50 * s - k * 45 * s) * u; if (Math.abs(cx - x) > w / 2 * u - 30 * s) continue; S.stroke(g, [[cx, top + 30 * s], [cx + 2, top + h - 40 * s - S.R(0, 90) * s]], { width: 9 * s, ink: 0.85, bristles: 6, dry: 0.55 }); }
     if (u > 0.9) S.seal(g, x - w / 2 + 40 * s, top + h - 90 * s, 54 * s, ep.seal || '墨', 'Mincho'); }
   else if (p.type === 'banner') { nobori(g, x, y, 520 * s, hex(p.color, '#b02c20'), 0); }
+  else if (p.type === 'cormorant' || p.type === 'cormorants') { const n = p.type === 'cormorants' ? 3 : 1; for (let k = 0; k < n; k++) cormorant(g, x + (k - (n - 1) / 2) * 190 * s, y - (k % 2) * 30 * s, s * (k === 1 ? 1.06 : 0.95), p.facing === 'left' ? -1 : 1, t + k * 1.7, p.ring !== false, !!p.fish && k === (n === 3 ? 1 : 0)); }
   return { x, y: y - 160 * s };
 }
 
