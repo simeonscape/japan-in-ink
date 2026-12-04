@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-04T14:47:21+00:00",
+  "updated": "2026-12-04T16:35:20+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
     "subscribers": 5,
-    "views": 5521,
+    "views": 5893,
     "views_youtube_counter": 3701,
-    "likes": 204,
-    "videos": 6
+    "likes": 207,
+    "videos": 7
   },
   "videos": [
+    {
+      "id": "xun2Vvp1CCw",
+      "title": "Why Nagoya Castle's Golden Fish Was Robbed Twice",
+      "published": "2026-12-04T16:18:21Z",
+      "episode": "2026-12-04-1700",
+      "url": "https://youtube.com/shorts/xun2Vvp1CCw",
+      "privacy": "public",
+      "views": 132,
+      "likes": 2,
+      "comments": 1
+    },
     {
       "id": "xYtAhLVtEFM",
       "title": "Why Samurai Started Carrying Heavy Walking Sticks",
@@ -18,8 +29,8 @@
       "episode": "2026-12-04-0000",
       "url": "https://youtube.com/shorts/xYtAhLVtEFM",
       "privacy": "public",
-      "views": 1244,
-      "likes": 47,
+      "views": 1260,
+      "likes": 48,
       "comments": 2
     },
     {
@@ -29,7 +40,7 @@
       "episode": "2026-12-03-1700",
       "url": "https://youtube.com/shorts/NPi15yVw-gI",
       "privacy": "public",
-      "views": 1097,
+      "views": 1104,
       "likes": 36,
       "comments": 2
     },
@@ -40,7 +51,7 @@
       "episode": "2026-12-03-0000",
       "url": "https://youtube.com/shorts/x9khNCtVAr4",
       "privacy": "public",
-      "views": 1147,
+      "views": 1363,
       "likes": 41,
       "comments": 1
     },
@@ -73,7 +84,7 @@
       "episode": "2026-12-01-1700",
       "url": "https://youtube.com/shorts/k0EgluAAqjk",
       "privacy": "public",
-      "views": 914,
+      "views": 915,
       "likes": 39,
       "comments": 3
     }
