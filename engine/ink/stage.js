@@ -185,9 +185,9 @@ const TYPES = {
 };
 const CAST = {}; for (const [id, c] of Object.entries(ep.cast || {})) { const base = TYPES[c.type] || TYPES.farmer; CAST[id] = { ...base, ...c, robe: hex(c.robe, base.robe), obi: hex(c.obi, base.obi) }; }
 const POSES = { // facing right: arms [L upper, L lower, R upper, R lower], legs; degrees, 90 = straight down
-  stand: { arms: [115, 95, 65, 85], legs: [100, 92, 80, 88] }, point: { arms: [120, 100, -5, -10] }, shock: { arms: [-130, -100, -50, -80], legs: [110, 100, 70, 80] },
+  stand: { arms: [115, 95, 65, 85], legs: [100, 92, 80, 88] }, point: { arms: [120, 100, -5, -10] }, shock: { arms: [-145, -112, -35, -68], legs: [110, 100, 70, 80] },
   think: { arms: [115, 95, 40, -130] }, laugh: { arms: [160, 120, 20, 60] }, give: { arms: [130, 105, -15, -5] }, hold: { arms: [150, 115, -40, -60] },
-  shrug: { arms: [160, -150, 20, -30] }, angry: { arms: [115, 95, -60, -100] }, cheer: { arms: [-120, -100, -60, -80] }, bow: { arms: [100, 90, 80, 90], lean: 38 },
+  shrug: { arms: [160, -150, 20, -30] }, angry: { arms: [115, 95, -60, -100] }, cheer: { arms: [-140, -108, -40, -72] }, bow: { arms: [100, 90, 80, 90], lean: 38 },
   wave: { arms: [115, 95, -50, -95] }, scared: { arms: [150, -160, 30, -20], legs: [110, 100, 70, 80] }, sneak: { arms: [160, 130, 30, 10], lean: 20 },
   walk: { arms: [100, 90, 80, 90], cycle: 1 }, run: { arms: [130, 60, 40, -30], cycle: 2, lean: 16 },
 };
@@ -215,13 +215,14 @@ function drawPerson(g, c, t, shot, ph) {
     const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
       arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
     if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
-    S.setSeed(hash(c.id) % 1000 + ph * 7919); (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS, SFY * RS, sc * RS, { ...o, face: c.face });
+    S.setSeed(hash(c.id) % 1000 + ph * 7919); const res = (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS, SFY * RS, sc * RS, { ...o, face: c.face });
+    const hh = res && res.hand && (c.facing === 'left' ? res.hand.L : res.hand.R); spr.hold = hh ? [hh[0] / RS - SFX, hh[1] / RS - SFY] : null;
     sg.getImageData(0, 0, 1, 1); // force the raster now, once
     SPR.set(key, spr); if (SPR.size > 40) SPR.delete(SPR.keys().next().value); }
   const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = standY(shot.scene) + 5 + (c.y || 0) * PH;
   PEOPLE.push({ spr, x, y: fy - Math.abs(bob), sway }); // blitted later at camera resolution
-  ENT.push({ kind: 'person', id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
-  return { x, y: fy - 360 * sc };
+  ENT.push({ kind: 'person', holds: c.holds || null, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null, sc, id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
+  return { x, y: fy - 360 * sc, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null };
 }
 function propInHand(g, type, e, s, dir) {
   if (type === 'sword') { const a = dir > 0 ? -18 : 198; const r = a * Math.PI / 180, t = [e[0] + Math.cos(r) * 190 * s, e[1] + Math.sin(r) * 190 * s]; S.stroke(g, [[e[0] - Math.cos(r) * 40 * s, e[1] - Math.sin(r) * 40 * s], e], { width: 13 * s, ink: 1, bristles: 10 }); S.stroke(g, [e, t], { width: 8 * s, ink: 0.75, bristles: 10, taper: [0.02, 0.6] }); }
@@ -317,7 +318,8 @@ function camera(shot, t, anchors) {
   const z0 = SIZES[shot.shot] || 1.9; const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start));
   const G0 = standY(shot.scene); let fx = PW / 2, fy = G0 - 300, footScreen = shot.shot === 'wide' ? 1280 : 1360; let zFit = 99;
   const a = anchors[shot.focus] || (shot.shot === 'close' ? Object.values(anchors).find(v => v.person) : null);
-  if (a && shot.shot !== 'wide') { fx = a.x; if (shot.shot === 'close' && a.person) { fy = a.headY; footScreen = 820; } else if (shot.shot === 'insert') { fy = a.y; footScreen = 900; } }
+  // a person holding the story's object (torch, sword...) is framed so the object stays in the picture
+  if (a && shot.shot !== 'wide') { fx = a.hand ? a.x + (a.hand[0] - a.x) * 0.55 : a.x; if (shot.shot === 'close' && a.person) { fy = a.hand ? Math.min(a.headY, a.headY + (a.hand[1] - 120 - a.headY) * 0.45) : a.headY; footScreen = 820; } else if (shot.shot === 'insert') { fy = a.y; footScreen = 900; } }
   else if (shot.cast?.length) { const xs = shot.cast.map(c => anchors[c.id]?.x ?? P(c.x ?? 0.5)).concat((shot.props || []).map(p => P(p.x ?? 0.5))); fx = (Math.min(...xs) + Math.max(...xs)) / 2; zFit = W * 0.92 / (Math.max(...xs) - Math.min(...xs) + 330); }
   const dir = (shot.i % 2 ? 1 : -1); const drift = shot.move || (['push', 'pan', 'push', 'pull'][shot.i % 4]);
   let z = Math.max(1.0, Math.min(z0, shot.shot === 'medium' || !shot.shot ? zFit : 99)) * (drift === 'push' ? lerp(1, 1.14, k) : drift === 'pull' ? lerp(1.14, 1, k) : 1.06); const pan = drift === 'pan' ? lerp(-60, 60, k) * dir : lerp(-14, 14, k) * dir;
@@ -458,7 +460,7 @@ window.frame = (t, q = 0.92) => {
   const PR = window.PROF || (window.PROF = { layer: 0, comp: 0, enc: 0, n: 0 }); let tA = performance.now();
   if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = []; PEOPLE = [];
     for (const p of shot.props || []) { const a = drawProp(lctx, p, t, shot); anchors[p.id || p.type] = { x: a.x, y: a.y }; }
-    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: groundY(shot.scene) - 150, headY: a.y + 40, person: true }; }
+    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: groundY(shot.scene) - 150, headY: a.y + 40, person: true, hand: a.hand }; }
     lastKey = key; layer.anchors = anchors; layer.ents = ENT; layer.people = PEOPLE; }
   let tB = performance.now(); PR.layer += tB - tA;
   const cam = camera(shot, t, layer.anchors || anchors);

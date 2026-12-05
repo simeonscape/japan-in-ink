@@ -57,6 +57,9 @@ for (const t of times) {
   for (const f of props.filter(p => p.type === 'fire')) for (const a of people) { const ov = Math.min(a.sx1, f.sx1) - Math.max(a.sx0, f.sx0); if (ov > 0.45 * (a.sx1 - a.sx0)) add('ERROR', 'in_fire', t, label, `${a.id} is standing in the fire`, [box(a), box(f)]); }
   for (const a of people) for (const p of props.filter(p => p.grounded && p.type !== 'fire' && p.type !== 'crowd')) { const ov = Math.min(a.sx1, p.sx1) - Math.max(a.sx0, p.sx0); if (ov > 0.85 * (a.sx1 - a.sx0) && (p.sy1 - p.sy0) > 0.5 * (a.sy1 - a.sy0)) add('WARN', 'merged_prop', t, label, `${a.id} is drawn on top of the ${p.type}: move one of them`, [box(a), box(p)]); }
   // 4. two people facing away from each other in a talking shot
+  // a held item (torch, sword, scroll...) whose hand is off screen, or whose tip runs off the frame: the viewer can't see what he holds
+  for (const e of people) { if (!e.hand || onScreen(e) < 0.5) continue; const [hx, hy] = toS(e.hand[0], e.hand[1]), tipY = hy - (e.holds === 'torch' || e.holds === 'sword' ? 170 : 60) * e.sc * cam.z, pad = 30;
+    if (hx < pad || hx > W - pad || hy > H || (tipY < 0 && shot.shot !== 'close')) add('WARN', 'held_item_cut', t, label, `${e.id}'s ${e.holds} is cut off by the frame edge; move him toward the centre or use a pose that keeps the hand in`, [[Math.round(hx - 40), Math.round(Math.max(0, tipY)), 80, Math.round(Math.max(40, hy - Math.max(0, tipY)))]]); }
   if (people.length === 2 && shot.shot !== 'close') { const [l, r] = [...people].sort((a, b) => a.x - b.x); if (l.facing === 'left' && r.facing === 'right' && !l.moving && !r.moving) add('WARN', 'facing_away', t, label, `${l.id} and ${r.id} face away from each other`); }
   // 5. captions and stamps over faces
   for (const e of people) { if (onScreen(e) < 0.3) continue; const hy0 = e.sy0, hy1 = e.sy0 + (e.sy1 - e.sy0) * 0.3, hx0 = e.sx0 + (e.sx1 - e.sx0) * 0.2, hx1 = e.sx1 - (e.sx1 - e.sx0) * 0.2;
