@@ -38,7 +38,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Careful: the claim that Oda Nobunaga named the masters "ushō" was NOT confirmed; leave it out.
 - Scenes: sea (as river), night, court, village. Props: boat, fire, bucket(s). Cast: fisherman (farmer type), lord.
 
-## [ ] 5. The man who set his own harvest on fire to save a village
+## [x] 2026-12-05-1700 5. The man who set his own harvest on fire to save a village
 *Adjusted: "a bell that rang before earthquakes" isn't a real story. This is the true earthquake-warning story.*
 - Hook idea: "He set fire to his own rice harvest, and it saved his village."
 - Facts: Hamaguchi Goryō (Gihei), a soy-sauce maker from Hiro village (Kii Province, now Hirogawa, Wakayama). In the Ansei-Nankai earthquake of November 1854 a tsunami hit at night. He set fire to drying rice sheaves (inamura) on the hillside so villagers in the dark could find the way up to Hiro Hachiman Shrine on high ground; most of the villagers (over 90%) escaped. Then he paid with his own money for a sea wall (Hiromura embankment): built 1855-1858, about 600 m long and 5 m high, which also gave work to villagers who had lost everything. In 1946 another Nankai tsunami struck and the wall protected much of the village. The story became "Inamura no Hi" (The Fire of Rice Sheaves), taught in Japanese schools; Lafcadio Hearn also told it (with elaborations). Japan's tsunami day and World Tsunami Awareness Day are 5 November, from this story. [en.wikipedia.org/wiki/Hamaguchi_Goryō, en.wikipedia.org/wiki/Hiromura_Embankment]

@@ -1,0 +1,714 @@
+{
+ "engine": "ink",
+ "title": "Why He Burned His Own Harvest to Save a Village",
+ "place": "Hiro",
+ "year": 1854,
+ "seal": "火",
+ "music_mood": "edo",
+ "voiceover": "He burned his own rice harvest, and it saved his village. Hamaguchi Goryo made soy sauce in Hiro, a village by the sea. In 1854, a giant earthquake shook the coast. Then, after dark, a tsunami came. People ran, but in the black night they couldn't find the way to high ground. So Hamaguchi set fire to the rice sheaves drying on the hillside. A whole harvest, burning. The flames lit the path up to the shrine. Villagers climbed toward the fire as the waves smashed the houses below. More than nine in ten escaped. Then he did something stranger. With his own money, he paid villagers who had lost everything to build a sea wall. Over six hundred metres long, five metres high. The fire was a lamp to run toward. The wall was work for people with nothing left. In 1946, another tsunami hit. The wall protected much of the village. Japan's tsunami day is the date of his fire.",
+ "cast": {
+  "hamaguchi": {
+   "type": "merchant",
+   "robe": "#2f3f6a",
+   "obi": "#b4302a"
+  },
+  "villager": {
+   "type": "farmer",
+   "robe": "#6a5a3a"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "child": {
+   "type": "child",
+   "robe": "#3f7a5a"
+  },
+  "worker": {
+   "type": "farmer",
+   "robe": "#5a6a7a",
+   "obi": "#d4a82c"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "He burned his own rice harvest, and it saved his village.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.32,
+     "pose": "point",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "villager",
+     "x": 0.7,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.52
+    },
+    {
+     "type": "rice",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "focus": "hamaguchi"
+  },
+  {
+   "words": "Hamaguchi Goryo made soy sauce",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.38,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right",
+     "holds": "cup"
+    },
+    {
+     "id": "worker",
+     "x": 0.66,
+     "pose": "bow",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "barrels",
+     "x": 0.82
+    }
+   ],
+   "callout": "Hamaguchi Goryo"
+  },
+  {
+   "words": "in Hiro, a village by the sea.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "villager",
+     "x": 0.3,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.62,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.75
+    }
+   ]
+  },
+  {
+   "words": "In 1854, a giant earthquake shook the coast.",
+   "scene": "village",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.3,
+     "pose": "scared",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "buckets",
+     "x": 0.78
+    }
+   ],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "Then, after dark, a tsunami came.",
+   "scene": "sea",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "villager",
+     "x": 0.36,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.66
+    }
+   ],
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "words": "People ran,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.36,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "pose": "run",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "but in the black night",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "villager",
+     "x": 0.45,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "focus": "villager"
+  },
+  {
+   "words": "they couldn't find the way to high ground.",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.32,
+     "pose": "think",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "villager",
+     "x": 0.64,
+     "pose": "shrug",
+     "face": "sad",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.7
+    }
+   ]
+  },
+  {
+   "words": "So Hamaguchi set fire",
+   "scene": "field",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.38,
+     "pose": "point",
+     "face": "angry",
+     "facing": "right",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "to the rice sheaves drying on the hillside.",
+   "scene": "field",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.45
+    },
+    {
+     "type": "fire",
+     "x": 0.6
+    }
+   ],
+   "focus": "rice",
+   "callout": "Rice Sheaves"
+  },
+  {
+   "words": "A whole harvest, burning.",
+   "scene": "field",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.45,
+     "pose": "hold",
+     "face": "sad",
+     "facing": "right",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.7
+    }
+   ],
+   "focus": "hamaguchi"
+  },
+  {
+   "words": "The flames lit the path up to the shrine.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.36,
+     "pose": "wave",
+     "face": "worried",
+     "facing": "right",
+     "holds": "lantern"
+    },
+    {
+     "id": "woman",
+     "x": 0.66,
+     "pose": "walk",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.15
+    }
+   ]
+  },
+  {
+   "words": "Villagers climbed toward the fire",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "villager",
+     "x": 0.3,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.48,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.6
+    },
+    {
+     "type": "fire",
+     "x": 0.8
+    }
+   ]
+  },
+  {
+   "words": "as the waves smashed the houses below.",
+   "scene": "village",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.3,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "villager",
+     "x": 0.62,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "buckets",
+     "x": 0.82
+    },
+    {
+     "type": "boat",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "More than nine in ten escaped.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.36,
+     "pose": "bow",
+     "face": "sad",
+     "facing": "right"
+    },
+    {
+     "id": "hamaguchi",
+     "x": 0.64,
+     "pose": "stand",
+     "face": "sad",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.6
+    }
+   ]
+  },
+  {
+   "words": "Then he did something stranger.",
+   "scene": "valley",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.38,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "hamaguchi",
+     "x": 0.64,
+     "pose": "think",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "With his own money,",
+   "scene": "court",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.4,
+     "pose": "give",
+     "face": "proud",
+     "facing": "right",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "he paid villagers who had lost everything",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.36,
+     "pose": "give",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "coin"
+    },
+    {
+     "id": "villager",
+     "x": 0.64,
+     "pose": "bow",
+     "face": "sad",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "to build a sea wall.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "worker",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "happy",
+     "facing": "right",
+     "holds": "yoke"
+    },
+    {
+     "id": "villager",
+     "x": 0.62,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "left",
+     "holds": "bucket"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.6
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "callout": "Sea Wall"
+  },
+  {
+   "words": "Over six hundred metres long, five metres high.",
+   "scene": "sea",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.38,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right",
+     "holds": "scroll"
+    },
+    {
+     "id": "worker",
+     "x": 0.66,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "cart",
+     "x": 0.82
+    }
+   ]
+  },
+  {
+   "words": "The fire was a lamp to run toward.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.4,
+     "pose": "hold",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "lantern"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.68
+    }
+   ]
+  },
+  {
+   "words": "The wall was work for people with nothing left.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "worker",
+     "x": 0.36,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right",
+     "holds": "yoke"
+    },
+    {
+     "id": "woman",
+     "x": 0.64,
+     "pose": "laugh",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.85
+    }
+   ]
+  },
+  {
+   "words": "In 1946, another tsunami hit.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "villager",
+     "x": 0.32,
+     "pose": "scared",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.55,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.75
+    }
+   ]
+  },
+  {
+   "words": "The wall protected much of the village.",
+   "scene": "village",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.32,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "size": 0.6
+    }
+   ]
+  },
+  {
+   "words": "Japan's tsunami day is the date of his fire.",
+   "scene": "valley",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "bow",
+     "face": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "hamaguchi",
+     "x": 0.64,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.85
+    }
+   ]
+  }
+ ],
+ "title_options": [
+  "Why He Burned His Own Harvest to Save a Village",
+  "The Fire That Beat a Tsunami",
+  "He Set His Rice on Fire, and Saved Hundreds"
+ ],
+ "description": "When the Ansei-Nankai earthquake sent a tsunami into Hiro village in 1854, soy-sauce maker Hamaguchi Goryo set fire to his drying rice sheaves so villagers could find their way to high ground in the dark. Then he paid for a sea wall over 600 metres long with his own money, hiring villagers who had lost everything, and it protected the village from the 1946 tsunami.\n\n#japan #japanesehistory #tsunami #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#tsunami",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Hamaguchi Goryo (Gihei) came from a family of soy-sauce brewers and became the seventh head of Yamasa soy sauce.",
+  "He lived in Hiro village, Kii Province (now Hirogawa, Wakayama), on the coast.",
+  "The Ansei-Nankai earthquake struck in 1854 and was followed by a tsunami that reached Hiro after dark.",
+  "He set fire to stacked rice sheaves (inamura) drying after the harvest on the high ground.",
+  "Because it was night, the burning sheaves guided villagers up to Hiro Hachiman Shrine on the hill.",
+  "More than 90 percent of the villagers escaped the tsunami.",
+  "He then paid for the Hiromura embankment with his own money (4,667 ryo), built 1855-1858, giving work to villagers who had lost everything.",
+  "The embankment is over 600 m long (about 670 m when completed, 640 m surviving) and about 5 m high.",
+  "In 1946 the Nankai earthquake tsunami struck and the embankment protected much of the village.",
+  "5 November, the (lunar-calendar) date of the 1854 tsunami and the fire, is Japan's Tsunami Preparedness Day and, since 2015, the UN's World Tsunami Awareness Day, chosen because of this story (Inamura no Hi).",
+  "Sources: en.wikipedia.org/wiki/Hamaguchi_Goryō, en.wikipedia.org/wiki/Hiromura_Embankment"
+ ],
+ "first_comment": "Villagers called him \"a living god\" for the sea wall, and his story was taught in Japanese schools as \"The Fire of Rice Sheaves\". Did you learn it?"
+}
