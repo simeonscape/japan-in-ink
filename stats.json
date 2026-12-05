@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-04T22:30:14+00:00",
+  "updated": "2026-12-05T00:34:12+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
     "subscribers": 5,
-    "views": 6185,
-    "views_youtube_counter": 3701,
+    "views": 6398,
+    "views_youtube_counter": 5505,
     "likes": 210,
-    "videos": 7
+    "videos": 8
   },
   "videos": [
+    {
+      "id": "EYM9gA_4nnU",
+      "title": "Why Japan's Fishing Birds Can't Swallow Their Catch",
+      "published": "2026-12-04T23:17:54Z",
+      "episode": "2026-12-05-0000",
+      "url": "https://youtube.com/shorts/EYM9gA_4nnU",
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    },
     {
       "id": "xun2Vvp1CCw",
       "title": "Why Nagoya Castle's Golden Fish Was Robbed Twice",
@@ -18,7 +29,7 @@
       "episode": "2026-12-04-1700",
       "url": "https://youtube.com/shorts/xun2Vvp1CCw",
       "privacy": "public",
-      "views": 179,
+      "views": 196,
       "likes": 3,
       "comments": 1
     },
@@ -29,7 +40,7 @@
       "episode": "2026-12-04-0000",
       "url": "https://youtube.com/shorts/xYtAhLVtEFM",
       "privacy": "public",
-      "views": 1459,
+      "views": 1647,
       "likes": 48,
       "comments": 2
     },
@@ -40,7 +51,7 @@
       "episode": "2026-12-03-1700",
       "url": "https://youtube.com/shorts/NPi15yVw-gI",
       "privacy": "public",
-      "views": 1138,
+      "views": 1143,
       "likes": 37,
       "comments": 2
     },
@@ -51,7 +62,7 @@
       "episode": "2026-12-03-0000",
       "url": "https://youtube.com/shorts/x9khNCtVAr4",
       "privacy": "public",
-      "views": 1368,
+      "views": 1371,
       "likes": 42,
       "comments": 1
     },
