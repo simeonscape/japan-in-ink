@@ -2,34 +2,69 @@
 
 You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watching, so don't ask questions.
 
-1. `git pull`. We post twice a day, at 17:00 UTC and 00:00 UTC (noon and 7 PM in New York). Pick the slot this run is for from the current UTC time: between 12:00 and 19:59 UTC the slot is 17:00 today; otherwise it is the next 00:00 (if it is after 20:00, that is tomorrow's date). Let SLOT be the slot's UTC date and time as `YYYY-MM-DD-HHMM` (e.g. `2026-12-02-0000`) and EP be `episodes/SLOT`. If `EP/episode.json` already exists on main, stop: this slot is done.
-2. **Pick a topic.** First open `prompts/topic_queue.md`. If it has a topic marked `[ ]`, take the first one, use its checked facts and notes, and mark it `[x] SLOT` in the same commit as the episode (skip the rest of this step). Still check its facts yourself; if one doesn't hold up, fix the script, never invent. Only when the queue has no `[ ]` left, pick your own: read `topics_used.md` (never repeat a story, a person within 14 days, or a scene set within 3 days) and `prompts/japan_topic_bank.md` for the kind of story we want. Pick one true story from Japanese history (any era, from Jomon to the 1960s) that has:
-   * a clever person, or a strange decision, with a real mechanism behind it (a trick, a loophole, psychology, engineering, money, or a rule that backfired);
-   * a hook you can say in 12 words or fewer (about 2 seconds) that makes people need the answer;
-   * facts you are confident about. If you'd have to guess a number or a name, pick another story. You may use the bank or find a new topic; aim for a mix of famous and little-known stories.
-3. **Study the model first:** open `episodes/example-night-soil/episode.json`, the episode Sonny approved as the standard (48 s, a busy matching picture every 4-8 words, 2 people and a prop in most shots, calm and uncluttered). Match that quality and style with a new story; never reuse its story or publish it.
-   **Write `EP/episode.json`** (including `description`, `hashtags` and `first_comment`) in the format in `docs/ink_reference.md`, which is the only format the renderer understands. The script:
-   * **as long as the story needs, never longer.** A one-trick story is 85-110 words (about 30 s); most stories are 110-150 (40-50 s); use 150-190 only when the story really has more turns. Never pad to reach a length: every sentence must add a new fact or a turn. Before you finish, try deleting each sentence; if the story still works without it, delete it. Viewers leave the moment it drags, and a tight 35 s Short beats a padded 60 s one.
-   * **the hook: the first two seconds decide everything.** Line 1 is spoken in about 2 seconds, so it is 12 words at most and the strange part lands in the first 6. It has three parts in one sentence: **one clever person** (start with "He", "She", "They" or the person: never a setting, a date or "In old Japan"), **a specific, surprising action** that seems backwards or impossible (with a real number or object if you have one), and **a hidden reason** you don't explain yet. It's a real fact from the story, not a question and not a teaser like "you won't believe". Write 5 hooks, then pick the one where a stranger would most need to know *why*. Patterns that work:
-     * the backwards action: "He set fire to his own rice harvest, and it saved his village."
-     * the impossible number: "A thief climbed Nagoya Castle and cut 58 gold scales off its fish."
-     * the opposite result: "Edo's firefighters saved the city by smashing houses that weren't burning."
-     Weak hooks (never do these): "In 1854, Japan was hit by a tsunami." (a setting, no person, no mystery); "This is the story of a clever ninja." (a label, nothing strange); "Why did samurai carry heavy sticks?" (a question instead of a claim).
-     The second sentence starts paying it off right away (who, what was at stake), and the answer to the hook's *why* comes only with the mechanism near the end, so people stay.
-   * structure after the hook (the same every time): the problem, the person, the clever move, the twist, and the mechanism said plainly. End with one dry closing line. Short spoken sentences.
-   * pictures that match every line. Use the props (`buckets`, `barrels`, `crowd`, `scroll`, `coins`, `rice`, `cart`, `boat`, ...) and hand items (`yoke`, `bucket`, `coin`, `scroll`, ...) so each shot shows what the words say. Prefer 2 people per shot, facing each other, with a prop. Never leave a frame empty or one tiny person in a wide shot.
-   * third person past tense, simple words, numbers written as digits only for years;
-   * true. Change how the story is told, never the facts. If a detail is legend, say "legend says" or leave it out. List every claim in `facts`.
-   * your own words. Never copy another channel's script, story framing, characters or titles.
-   * 1-3 `callout` stamps on only the most important name, date or number, and 2-6 `fx` in total. Don't overload effects: it must feel premium, like an actual old Japanese ink painting (see docs/ink_reference.md);
-   * the content limits in `channel.yaml` (`banned_topics`). Violence is told, never shown in detail.
-4. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing, and `npx playwright install chromium` if no browser is found. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its quality gates exist because a weak episode went out). Then run `node engine/render.mjs EP --stills` and look at `EP/out/contact_sheet.jpg`, and run `node engine/render.mjs EP --at 0.6` and look at `EP/out/at_0.60.jpg` (the opening frame people see while scrolling). Score each of these 1-5 and fix anything below 4, then look again:
-   * **Hook:** read line 1 out loud. Is it 2 seconds, does it start with the person, and would a stranger stop scrolling to learn why? The opening frame shows that person doing the strange action, with the props that make it visible at a glance.
-   * **Every frame busy and matching:** no empty or near-empty frames; every shot shows what its words say (a prop or pose for the key noun or verb).
-   * **Variety:** no two neighbouring frames look alike; scenes change often; poses and faces change.
-   * **Pace:** no sentence that could be cut; the last 10 seconds still bring something new (the twist or the mechanism), not a recap.
+Goal: every Short must beat the swipe. People scroll past anything that looks like a history lesson. Every episode is **one story scene with one hero, told in the present tense, where the strange move is shown first and explained last.** The plan behind these rules (with the data) is Sonny's "Japan in Ink: the plan to 10k views a Short" (2026-12-05).
+
+1. `git pull`. We post **one Short a day, at 17:00 UTC** (noon in New York). If the current UTC time is not between 12:00 and 19:59, stop: there is nothing to do. Otherwise SLOT is today's date as `YYYY-MM-DD-1700` and EP is `episodes/SLOT`. If `EP/episode.json` already exists on main, stop: this slot is done.
+
+2. **Pick a topic.** First open `prompts/topic_queue.md`. If it has a topic marked `[ ]`, take the first one, use its checked facts and notes, and mark it `[x] SLOT` in the same commit as the episode. Still check its facts yourself; if one doesn't hold up, fix the script, never invent. Score it with the rubric below; if it scores under 6, mark it `[-] SLOT skipped: <reason>` and take the next one.
+   Only when the queue has no `[ ]` left, pick your own: read `topics_used.md` (never repeat a story, a person within 14 days) and `prompts/japan_topic_bank.md`. Write down 5 candidate true stories from Japanese history (any era, Jomon to the 1960s), score each, and make the best one. Make it only if it scores **8 or more**.
+
+   **Topic rubric (0-2 each, 10 max):**
+
+   | | 0 | 1 | 2 |
+   |---|---|---|---|
+   | Stakes | nothing at risk | money, status, a job | life, war, a city, ruin |
+   | One hero, one strange visible action | a group or a system | a person, but the action is abstract (a law) | one person doing something you can paint that looks wrong |
+   | Gut reaction | "huh, interesting" | a smile or a frown | shock, disgust, laughter or awe |
+   | Mechanism in one picture | needs a paragraph | needs 2-3 pictures | one close-up explains it (the hidden blade, the copied crest) |
+   | Payoff picture | the ending is a fact or a date | a small moment | a big moment we can paint (the gate opening, fire on the hill) |
+
+   Gates (any "no" kills the topic): every claim checkable; legend parts can be said as "legend says" without losing the payoff; not in `channel.yaml` `banned_topics`; still strong after the fact-check (if the true version loses the tension, drop it rather than tell a weaker version).
+
+3. **Study the model first:** open `episodes/example-inamura/episode.json`, the standard for the new formula (the same true story as `episodes/2026-12-05-1700`, retold). Compare the two to see the difference between a summary and a story. Never reuse its story or publish it.
+
+4. **Write `EP/episode.json`** (including `description`, `hashtags`, `title_options` and `first_comment`) in the format in `docs/ink_reference.md`, which is the only format the renderer understands.
+
+   **The story formula (the same six beats every time):**
+
+   1. **Hook (0-2 s, 8-12 words).** The hero in the middle of the strange action, **present tense**. It shows *what* he is doing and hides *why*. A stranger hearing only this line must not be able to guess the answer.
+   2. **Stakes and clock (2-10 s).** What happens if he fails, and when: an army at sunrise, a wave in minutes, an inspection tomorrow.
+   3. **Doubt (by about 12 s).** Someone in the scene says he's wrong, in one short quoted line ("That's our food for the winter!"). It gives the viewer a side to take.
+   4. **Escalation (12-40 s): three beats.** Each beat makes things worse or stranger: the plan looks more foolish, the danger gets closer, a second clue appears. Start each beat's first sentence with a turn word: "But", "Then", "So", "Until", "Now", "Still".
+   5. **The why (about 40-50 s).** One plain beat that starts "You see," or "It's called" or "Well," and explains the mechanism in everyday words.
+   6. **Payoff as the last line (50-60 s).** The moment the trick works, on the biggest picture of the video (big fx). **Nothing after it**: no quip, no "and that's why", no later history. The video then loops straight back to the hook. Extra history (what happened years later) goes in `first_comment` or becomes its own Short.
+
+   Rules for the words:
+   * **175-215 words** (about 50-60 s at 210 words a minute). The middle is where the escalation lives; if a story can't fill 50 s with rising stakes, it is the wrong story. Every sentence must move the story: try deleting each one, and if the story still works, delete it.
+   * Present tense from the hook to the payoff ("He grabs the torch. The sea is coming."). Short spoken sentences, simple words.
+   * **One hero.** Name him in the first 10 s. If the real story has no single named person, follow one representative person ("one guard", "a young runner") and say only what was true of people like him.
+   * **Quoted lines:** 1-3 short quoted reactions from people in the scene (a doubter, a guard, a crowd). They may be dramatized, but they must be something a person there could plausibly say, add no new fact (no names, numbers or events), and are **never put in the mouth of a named historical figure** unless the source records those words.
+   * **Hook patterns that work** (all present tense, all true): the backwards action ("He's setting fire to the village's whole rice harvest, on purpose."); the impossible number ("He sends 48 men through the enemy's front gate, holding lanterns."); the forbidden object ("He walks past the police carrying a sword, and nobody stops him."); self-sabotage ("The lords are melting down their own golden fish."); the weird order ("The shogun orders every lord in Japan to march to his city, and back, every other year."). Write 5 hooks, then pick the one where a stranger would most need to know *why*.
+   * **Never** in the hook: a date or place first, a question, "this is the story of", "you won't believe", or the answer.
+   * True. Change how the story is told, never the facts. If a detail is legend, say "legend says" once, early, lightly, and keep the payoff. List every factual claim in `facts` (quoted reactions are not facts; don't list them).
+   * Your own words. Never copy another channel's script, story framing, characters or titles.
+   * Violence is told, never shown in detail; the content limits in `channel.yaml` apply.
+
+   **Title:** under 50 characters, and it creates the question without giving the answer. "He Lit His Harvest on Fire, in the Dark" not "Why He Burned His Own Harvest to Save a Village"; "The Guards Opened the Gate Themselves" not "How 48 Ninja Walked Through the Enemy's Front Gate". Give 3 `title_options`.
+
+   **Pictures that act, not illustrate:**
+   * **Shot 1** is a `close` or `medium` shot of the hero already doing the strange action (an action pose, never `stand`), holding or next to the key object, with an fx. It is the frame people see while scrolling.
+   * Big faces on every emotional line: use `close` shots on the hero's reactions, and change his face with the story (at least 4 different faces on the hero). Faces must match the words: worried when danger comes, sly when he has a plan, shock on the reveal.
+   * At least one `insert` shot on the key object when the why is explained, so the mechanism is *seen*.
+   * The last shot is the payoff: a `wide` or `medium` shot of the moment it works, with the biggest fx (`splash`, `shake` or `flash`), crowded with the people and props of the climax.
+   * No more than 1 in 4 shots shows one person standing with nothing happening. Prefer 2 people per shot, facing each other, with a prop.
+   * One story scene means you can stay in the same `scene` plate for a while; change the framing, pose and face every shot instead. Use 3 or more scenes in total.
+   * 2-6 `fx` and 1-3 `callout`s in total. It must still feel premium, like a real old Japanese ink painting.
+
+5. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing, and `npx playwright install chromium` if no browser is found. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its gates exist because weak episodes went out). Then run `node engine/render.mjs EP --stills` and look at `EP/out/contact_sheet.jpg`, and run `node engine/render.mjs EP --at 0.6` and look at `EP/out/at_0.60.jpg`. Score each of these 1-5, fix anything below 4, then look again:
+   * **Hook:** read line 1 out loud. Present tense, about 2 seconds, starts with the hero doing something strange, and the answer is hidden? Would a stranger stop scrolling? Does frame 1 show that action at a glance on a phone?
+   * **Story:** a clock in the first 10 s, a doubter by 12 s, three escalation beats that each raise the stakes, the why in the last 15 s, and the payoff as the very last line?
+   * **Faces and action:** do the faces change with the story and match the words? Is the hero *doing* things, not standing?
+   * **Mechanism and payoff frames:** can you tell what is happening in the insert shot and the last shot from the contact sheet thumbnail alone?
+   * **Pace:** nothing to cut; no sentence repeats a point.
    * **Readability:** captions and callouts never cover a face.
-5. Re-read `facts` once more. If one is shaky, fix the script.
-6. Add a line to `topics_used.md`: `SLOT | title | main person | era | scenes used`.
-7. Commit `EP/episode.json`, `topics_used.md` and `prompts/topic_queue.md` if you took a queued topic (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main` (if the push is rejected because the stats bot pushed first, `git pull --rebase` and push again). The push starts the Publish Short workflow, which voices, renders and uploads the Short and sends the notification.
-8. Finish with a 2-line summary: the title, and the clever move in one sentence.
+
+6. Re-read `facts` once more. If one is shaky, fix the script.
+7. Add a line to `topics_used.md`: `SLOT | title | main person | era | scenes used | rubric score`.
+8. Commit `EP/episode.json`, `topics_used.md` and `prompts/topic_queue.md` if you took or skipped a queued topic (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main` (if the push is rejected because the stats bot pushed first, `git pull --rebase` and push again). The push starts the Publish Short workflow, which voices, renders and uploads the Short and sends the notification.
+9. Finish with a 2-line summary: the title and rubric score, and the hook line.
