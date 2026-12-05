@@ -196,7 +196,7 @@ const FACES = { neutral: {}, worried: { brow: 'worried', mouth: 'o' }, sly: { br
 const mirror = a => 180 - a;
 // Characters are painted once per (pose, face, boil drawing, walk phase) into a small sprite and reused:
 // rasterising thousands of bristle stamps every frame was 90% of the render time.
-const SPR = new Map(), SW = 760, SH = 1000, SFX = SW / 2, SFY = SH - 60;
+let PEOPLE = []; const SPR = new Map(), SW = 760, SH = 1000, SFX = SW / 2, SFY = SH - 60;
 function drawPerson(g, c, t, shot, ph) {
   const def = CAST[c.id] || { ...TYPES[c.type || 'farmer'], robe: hex(null, (TYPES[c.type || 'farmer']).robe), obi: hex(null, '#b4302a') };
   const pose = POSES[c.pose] || POSES.stand; let arms = [...(pose.arms || POSES.stand.arms)], legs = [...(pose.legs || POSES.stand.legs)];
@@ -207,17 +207,19 @@ function drawPerson(g, c, t, shot, ph) {
   const wob = ph === 1 ? 5 : ph === 2 ? -4 : 0; arms[2] += wob; arms[0] -= wob * 0.6;
   if (c.facing === 'left') { arms = [mirror(arms[2]), mirror(arms[3]), mirror(arms[0]), mirror(arms[1])]; legs = [mirror(legs[2]), mirror(legs[3]), mirror(legs[0]), mirror(legs[1])]; }
   const face = FACES[c.face] || {}; const sc = (c.scale || def.scale || 1) * 1.15;
-  const key = [c.id, c.pose, c.face, c.facing, c.holds, sc, ph, cyc].join('|');
+  // sprites are painted at the resolution the camera will show them (close shots zoom in up to ~3x), so they stay sharp
+  const RS = shot.shot === 'close' || shot.shot === 'insert' ? 3 : shot.shot === 'medium' ? 2 : 1.25;
+  const key = [c.id, c.pose, c.face, c.facing, c.holds, sc, ph, cyc, RS].join('|');
   let spr = SPR.get(key);
-  if (!spr) { spr = document.createElement('canvas'); spr.width = SW; spr.height = SH; const sg = spr.getContext('2d');
+  if (!spr) { spr = document.createElement('canvas'); spr.width = Math.round(SW * RS); spr.height = Math.round(SH * RS); const sg = spr.getContext('2d');
     const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
       arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
     if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
-    S.setSeed(hash(c.id) % 1000 + ph * 7919); (Q.get('oldfig') ? S.person : S.person2)(sg, SFX, SFY, sc, { ...o, face: c.face });
+    S.setSeed(hash(c.id) % 1000 + ph * 7919); (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS, SFY * RS, sc * RS, { ...o, face: c.face });
     sg.getImageData(0, 0, 1, 1); // force the raster now, once
-    SPR.set(key, spr); if (SPR.size > 90) SPR.delete(SPR.keys().next().value); }
+    SPR.set(key, spr); if (SPR.size > 40) SPR.delete(SPR.keys().next().value); }
   const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = standY(shot.scene) + 5 + (c.y || 0) * PH;
-  g.save(); g.translate(x, fy - Math.abs(bob)); g.rotate(sway); g.drawImage(spr, -SFX, -SFY); g.restore();
+  PEOPLE.push({ spr, x, y: fy - Math.abs(bob), sway }); // blitted later at camera resolution
   ENT.push({ kind: 'person', id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
   return { x, y: fy - 360 * sc };
 }
@@ -454,17 +456,17 @@ window.frame = (t, q = 0.92) => {
   const ph = Math.floor(t * FPS / 2) % 3; const key = shot.i + ':' + Math.floor(t * FPS / 2); // characters re-inked on twos = living line
   const pl = plate(shot.scene || 'field'); const anchors = {};
   const PR = window.PROF || (window.PROF = { layer: 0, comp: 0, enc: 0, n: 0 }); let tA = performance.now();
-  if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = [];
+  if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = []; PEOPLE = [];
     for (const p of shot.props || []) { const a = drawProp(lctx, p, t, shot); anchors[p.id || p.type] = { x: a.x, y: a.y }; }
     for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: groundY(shot.scene) - 150, headY: a.y + 40, person: true }; }
-    lastKey = key; layer.anchors = anchors; layer.ents = ENT; }
+    lastKey = key; layer.anchors = anchors; layer.ents = ENT; layer.people = PEOPLE; }
   let tB = performance.now(); PR.layer += tB - tA;
   const cam = camera(shot, t, layer.anchors || anchors);
   // what the post-render tester (engine/qa.mjs) inspects: the shot, the camera and every person and prop in world coordinates
   const cap = (() => { let c = null; for (const ch of chunks) { if (ch.start <= t) c = ch; else break; } return c && t <= c.end + 0.6 ? c.text : null; })();
   window.LAST = { t, shot: { i: shot.i, n: shot.wn, part: shot.part || 0, scene: shot.scene || 'field', shot: shot.shot || 'medium', focus: shot.focus || null, start: shot.start, end: shot.end, words: shot.words || '' }, cam, W, H, PW, PH, ground: groundY(shot.scene), ents: layer.ents || [], caption: cap ? { text: cap, cx: W / 2, cy: 1520, w: 900, h: 150 } : null, callout: CALLOUTS.some(x => x.t <= t && t < x.t + 1.15) ? { cx: W / 2, cy: 400, w: 900, h: 300 } : null };
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); for (const pp of layer.people || []) { ctx.save(); ctx.translate(pp.x, pp.y); ctx.rotate(pp.sway); ctx.drawImage(pp.spr, -SFX, -SFY, SW, SH); ctx.restore(); } ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
   fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
   octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };
