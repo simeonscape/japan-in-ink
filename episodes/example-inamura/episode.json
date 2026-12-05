@@ -37,8 +37,8 @@
    "cast": [
     {
      "id": "hamaguchi",
-     "x": 0.36,
-     "pose": "run",
+     "x": 0.3,
+     "pose": "give",
      "face": "sly",
      "facing": "right",
      "holds": "torch"
@@ -47,11 +47,11 @@
    "props": [
     {
      "type": "rice",
-     "x": 0.68
+     "x": 0.7
     },
     {
      "type": "fire",
-     "x": 0.72
+     "x": 0.74
     }
    ],
    "fx": [
@@ -393,7 +393,7 @@
     {
      "id": "hamaguchi",
      "x": 0.3,
-     "pose": "run",
+     "pose": "give",
      "face": "angry",
      "facing": "right",
      "holds": "torch"
@@ -420,17 +420,17 @@
    "cast": [
     {
      "id": "farmer",
-     "x": 0.35,
-     "pose": "run",
+     "x": 0.3,
+     "pose": "scared",
      "face": "shock",
      "facing": "right"
     },
     {
      "id": "child",
-     "x": 0.6,
+     "x": 0.62,
      "pose": "scared",
      "face": "worried",
-     "facing": "right"
+     "facing": "left"
     }
    ],
    "props": [
@@ -542,14 +542,14 @@
     {
      "id": "farmer",
      "x": 0.3,
-     "pose": "run",
+     "pose": "scared",
      "face": "worried",
      "facing": "right"
     },
     {
      "id": "woman",
-     "x": 0.6,
-     "pose": "run",
+     "x": 0.64,
+     "pose": "scared",
      "face": "worried",
      "facing": "left"
     }
@@ -702,17 +702,17 @@
    "cast": [
     {
      "id": "child",
-     "x": 0.4,
-     "pose": "run",
+     "x": 0.34,
+     "pose": "scared",
      "face": "shock",
      "facing": "right"
     },
     {
      "id": "woman",
-     "x": 0.64,
-     "pose": "run",
+     "x": 0.6,
+     "pose": "scared",
      "face": "worried",
-     "facing": "right"
+     "facing": "left"
     }
    ],
    "props": [
@@ -737,14 +737,14 @@
     },
     {
      "id": "farmer",
-     "x": 0.6,
+     "x": 0.5,
      "pose": "cheer",
      "face": "happy",
      "facing": "left"
     },
     {
      "id": "child",
-     "x": 0.78,
+     "x": 0.68,
      "pose": "cheer",
      "face": "happy",
      "facing": "left"

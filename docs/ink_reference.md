@@ -35,6 +35,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 * `scene`: `valley` (mountains, sun, village, bamboo; good for openings and endings), `field` (rice paddies), `village` (thatched houses), `castle` (castle keep), `temple` (Great Buddha), `court` (indoors: shoji screens, tatami, a hanging scroll), `road` (red torii gate, bamboo), `sea` (waves, islands), `night` (dark sky, moon), `snow` (falling snow, bare tree), `battlefield` (war banners, smoke), `market` (shops, red lanterns).
 * `shot`: `wide` (the whole scene), `medium` (default; frames the cast), `close` (the `focus` person's face), `insert` (the `focus` prop).
 * `cast[]`: `x` from 0.15 to 0.85 across the scene. `facing` is `right` or `left`; face people toward each other. `holds` can be `sword`, `scroll`, `coin`, `cup`, `gun`, `letter`, `lantern`, `bucket`, `yoke` (a carrying pole with two pails), `cane` (a plain wooden walking stick) or `torch` (a burning pine torch).
+* People are painted by engine/ink/figure.js (`Sumi.person2`): illustrated figures with real faces, kimono sleeves, obi, swords and hats, drawn in fine ink over watercolour washes. A raised forearm shows the bare arm and the sleeve falls to the elbow. Add `&oldfig=1` to the ink.html URL to compare with the old stick figures.
   * poses: `stand`, `point`, `shock`, `think`, `laugh`, `give`, `hold`, `shrug`, `angry`, `cheer`, `bow`, `wave`, `scared`, `sneak`, `walk`, `run` (walk and run move across the frame)
   * faces: `neutral`, `worried`, `sly`, `shock`, `happy`, `angry`, `proud`, `bored`, `sad`
 * cast types: `farmer` (straw kasa hat), `samurai` (topknot, two swords), `lord` (tall black court cap, long robe, fan; use for shoguns, daimyo and Hideyoshi), `monk`, `merchant`, `woman` (hair bun, long robe), `soldier` (flat jingasa hat, spear), `ninja`, `child`, `scribe` (our narrator: a small monk with a red brush; use him in the first or last shot), `foreigner`.
@@ -56,6 +57,10 @@ Every scene has living details: drifting clouds and birds, falling petals or lea
 * At most 1 in 4 shots is one person standing with nothing else; no shot is empty; a `wide` shot never holds just one person with no props.
 * No two shots in a row look the same, and never 7 shots in a row in one scene.
 * 2-6 `fx` and 1-3 `callout`s in total. Title over 60 characters fails (aim under 50).
+
+## Post-render tester (engine/qa.mjs)
+
+`node engine/qa.mjs <dir>` renders 3 frames of every shot and checks what a viewer would notice: people or props floating above or sunk into the ground, people cut off by the frame edge or walking out of it, two people standing inside each other or someone standing in a fire, empty shots, a close-up whose focus is off screen, captions or stamps over a face, blank frames. With `--video` (after rendering) it also checks the MP4's size, length, audio, loudness and long silences. It writes `out/qa_report.json` and `out/qa_issues.jpg` (problem frames boxed in red) and exits 1 on any ERROR; the publish workflow runs it and does not upload on errors. `walk` and `run` poses move the person about a quarter of the frame per second, so give them room in the direction they face.
 
 ## Rules that make it feel fast
 
