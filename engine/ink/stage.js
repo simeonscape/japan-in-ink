@@ -210,7 +210,7 @@ function drawPerson(g, c, t, shot, ph) {
     const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
       arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
     if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
-    S.setSeed(hash(c.id) % 1000 + ph * 7919); S.person(sg, SFX, SFY, sc, o);
+    S.setSeed(hash(c.id) % 1000 + ph * 7919); (Q.get('oldfig') ? S.person : S.person2)(sg, SFX, SFY, sc, { ...o, face: c.face });
     sg.getImageData(0, 0, 1, 1); // force the raster now, once
     SPR.set(key, spr); if (SPR.size > 90) SPR.delete(SPR.keys().next().value); }
   const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = GY + 5 + (c.y || 0) * PH;
