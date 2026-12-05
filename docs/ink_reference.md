@@ -58,6 +58,10 @@ Every scene has living details: drifting clouds and birds, falling petals or lea
 * No two shots in a row look the same, and never 7 shots in a row in one scene.
 * 2-6 `fx` and 1-3 `callout`s in total. Title over 60 characters fails (aim under 50).
 
+## Post-render tester (engine/qa.mjs)
+
+`node engine/qa.mjs <dir>` renders 3 frames of every shot and checks what a viewer would notice: people or props floating above or sunk into the ground, people cut off by the frame edge or walking out of it, two people standing inside each other or someone standing in a fire, empty shots, a close-up whose focus is off screen, captions or stamps over a face, blank frames. With `--video` (after rendering) it also checks the MP4's size, length, audio, loudness and long silences. It writes `out/qa_report.json` and `out/qa_issues.jpg` (problem frames boxed in red) and exits 1 on any ERROR; the publish workflow runs it and does not upload on errors. `walk` and `run` poses move the person about a quarter of the frame per second, so give them room in the direction they face.
+
 ## Rules that make it feel fast
 
 1. Change something every shot: the scene, the framing, the pose or the face. Never two identical shots in a row.

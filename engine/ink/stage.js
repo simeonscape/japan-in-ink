@@ -16,7 +16,7 @@ const hex = (c, d) => { c = c || d; if (Array.isArray(c)) return c; const n = pa
 const tokenize = s => String(s || '').replace(/[“”]/g, '"').split(/\s+/).filter(Boolean);
 if (!words) { words = []; let t = 0.05; for (const w of tokenize(ep.voiceover)) { const d = 0.11 + 0.034 * w.replace(/[^a-z0-9]/gi, '').length; words.push({ word: w, start: t, end: t + d }); t += d + (/[.!?]["”]?$/.test(w) ? 0.22 : /[,;:]$/.test(w) ? 0.08 : 0.01); } }
 const DURATION = ep.duration || (words.length ? words[words.length - 1].end + 0.8 : 10); window.EPISODE_DURATION = DURATION;
-let wi = 0; let shots = ep.shots.map(s => { const n = Math.max(1, tokenize(s.words).length); const start = words[Math.min(wi, words.length - 1)]?.start ?? 0; wi += n; return { ...s, start }; });
+let wi = 0; let shots = ep.shots.map((s, wn) => { const n = Math.max(1, tokenize(s.words).length); const start = words[Math.min(wi, words.length - 1)]?.start ?? 0; wi += n; return { ...s, start, wn }; });
 shots.forEach((s, i) => { s.end = i + 1 < shots.length ? shots[i + 1].start : DURATION; }); shots[0].start = 0;
 // pacing: no shot holds longer than ~1.2 s; long ones are split into new framings of the same moment
 const MAX = ep.max_shot_seconds || 1.6, NEXT = { wide: 'medium', medium: 'close', close: 'medium', insert: 'medium', title: 'medium' };
@@ -169,6 +169,9 @@ const SCENES = {
       const x = P(fx), y = GY - (i === 2 ? 170 : 20) - (i === 2 ? 150 : 230); for (let k = -1; k <= 1; k += 2) { const lx = x + k * 120; S.stroke(g, [[lx, y + 10], [lx, y + 50]], { width: 3, ink: 0.9, bristles: 3 }); S.wash(g, Array.from({ length: 16 }, (_, j) => { const a = j / 16 * 6.283; return [lx + Math.cos(a) * 26, y + 90 + Math.sin(a) * 38]; }), { alpha: 1.3, color: [190, 56, 36], blur: 1, layers: 1, mid: 0.9 }); } });
     groundLine(g, PW, GY); },
 };
+// where each plate's ground line is painted (people and props stand on it); valley and sea paint theirs lower
+const GROUND = { valley: GY + 140, sea: GY + 60 }; const groundY = (scene) => GROUND[scene] ?? GY;
+const standY = (scene) => Q.get('oldground') ? GY : groundY(scene); // ?oldground=1 reproduces the pre-2026-12-05 bug (people floated in valley and sea) so the tester can be checked against it window.GROUND_OF = (scene) => groundY(scene);
 const plates = {}; function plate(name) { if (!SCENES[name]) name = 'field'; if (plates[name]) return plates[name]; const c = mk(), g = c.getContext('2d'); S.setSeed(hash(name + (ep.title || '')) % 100000 + 1); S.paper(g, PW, PH); SCENES[name](g); plates[name] = c; return c; }
 
 // ---------- cast ----------
@@ -213,8 +216,9 @@ function drawPerson(g, c, t, shot, ph) {
     S.setSeed(hash(c.id) % 1000 + ph * 7919); (Q.get('oldfig') ? S.person : S.person2)(sg, SFX, SFY, sc, { ...o, face: c.face });
     sg.getImageData(0, 0, 1, 1); // force the raster now, once
     SPR.set(key, spr); if (SPR.size > 90) SPR.delete(SPR.keys().next().value); }
-  const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = GY + 5 + (c.y || 0) * PH;
+  const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = standY(shot.scene) + 5 + (c.y || 0) * PH;
   g.save(); g.translate(x, fy - Math.abs(bob)); g.rotate(sway); g.drawImage(spr, -SFX, -SFY); g.restore();
+  ENT.push({ kind: 'person', id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
   return { x, y: fy - 360 * sc };
 }
 function propInHand(g, type, e, s, dir) {
@@ -270,7 +274,7 @@ function crowd(g, x, y, s, n, width) { // a busy street of small ink figures, ba
     g.fillRect(px - 16 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.fillRect(px + 7 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.restore(); } }
 // ---------- props ----------
 function drawProp(g, p, t, shot) {
-  const x = P(p.x ?? 0.5), y = GY + 5 + (p.y || 0) * PH, s = p.size || 1, lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
+  const x = P(p.x ?? 0.5), y = standY(shot.scene) + 5 + (p.y || 0) * PH, s = p.size || 1, lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
   if (p.type === 'cart' || p.type === 'cart_swords') { S.wash(g, [[x - 170 * s, y - 120 * s], [x + 170 * s, y - 120 * s], [x + 150 * s, y - 60 * s], [x - 150 * s, y - 60 * s]], { alpha: 0.7, color: [92, 64, 40], blur: 1.5, layers: 1, mid: 0.8 });
     S.stroke(g, [[x - 172 * s, y - 120 * s], [x + 172 * s, y - 120 * s]], { width: 9 * s, ink: 0.95, bristles: 12, dry: 0.3 }); S.stroke(g, [[x - 150 * s, y - 60 * s], [x + 150 * s, y - 60 * s]], { width: 8 * s, ink: 0.95, bristles: 12 }); S.stroke(g, [[x + 165 * s, y - 100 * s], [x + 320 * s, y - 62 * s]], { width: 9 * s, ink: 0.95, bristles: 10 });
     if (p.type === 'cart_swords') { const n = Math.round(lerp(p.from ?? 14, p.to ?? 14, ease(lt / 1.2))); for (let i = 0; i < n; i++) { const x0 = x + S.R(-140, 140) * s, a = (S.rnd() < 0.5 ? S.R(-2.85, -2.4) : S.R(-0.75, -0.3)), l = S.R(150, 220) * s, y0 = y - 122 * s - S.R(0, 24) * s; S.stroke(g, [[x0, y0], [x0 + Math.cos(a) * l, y0 + Math.sin(a) * l]], { width: 7 * s, ink: 0.9, bristles: 8, taper: [0.03, 0.6] }); } }
@@ -297,21 +301,26 @@ function drawProp(g, p, t, shot) {
     if (u > 0.9) S.seal(g, x - w / 2 + 40 * s, top + h - 90 * s, 54 * s, ep.seal || '墨', 'Mincho'); }
   else if (p.type === 'banner') { nobori(g, x, y, 520 * s, hex(p.color, '#b02c20'), 0); }
   else if (p.type === 'cormorant' || p.type === 'cormorants') { const n = p.type === 'cormorants' ? 3 : 1; for (let k = 0; k < n; k++) cormorant(g, x + (k - (n - 1) / 2) * 190 * s, y - (k % 2) * 30 * s, s * (k === 1 ? 1.06 : 0.95), p.facing === 'left' ? -1 : 1, t + k * 1.7, p.ring !== false, !!p.fish && k === (n === 3 ? 1 : 0)); }
+  const PW_ = PROP_BOX[p.type] || [200, 200]; ENT.push({ kind: 'prop', id: p.id || p.type, type: p.type, x, footY: y, top: y - PW_[1] * s, w: PW_[0] * s, grounded: !NOT_GROUNDED.has(p.type) && !p.y });
   return { x, y: y - 160 * s };
 }
+// approximate footprint [width, height] of each prop at size 1, for the post-render tester (engine/qa.mjs)
+const PROP_BOX = { cart: [480, 300], cart_swords: [480, 380], swords_pile: [560, 260], weapons_pile: [560, 260], notice: [360, 470], sign: [360, 470], coins: [280, 120], rice: [400, 240], fire: [260, 180], buddha: [700, 900], castle: [700, 800], boat: [480, 420], table: [320, 120], teahouse_table: [320, 120], bucket: [130, 150], buckets: [430, 160], barrel: [170, 200], barrels: [560, 400], crowd: [900, 160], scroll: [480, 560], banner: [90, 520], cormorant: [160, 320], cormorants: [560, 330] };
+const NOT_GROUNDED = new Set(['scroll', 'crowd', 'buddha', 'castle']);
+let ENT = [];
 
 // ---------- camera ----------
 const SIZES = { wide: 1.12, medium: 1.9, close: 3.1, insert: 2.8, title: 1.0 };
 function camera(shot, t, anchors) {
   const z0 = SIZES[shot.shot] || 1.9; const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start));
-  let fx = PW / 2, fy = GY - 300, footScreen = shot.shot === 'wide' ? 1280 : 1360; let zFit = 99;
+  const G0 = standY(shot.scene); let fx = PW / 2, fy = G0 - 300, footScreen = shot.shot === 'wide' ? 1280 : 1360; let zFit = 99;
   const a = anchors[shot.focus] || (shot.shot === 'close' ? Object.values(anchors).find(v => v.person) : null);
   if (a && shot.shot !== 'wide') { fx = a.x; if (shot.shot === 'close' && a.person) { fy = a.headY; footScreen = 820; } else if (shot.shot === 'insert') { fy = a.y; footScreen = 900; } }
   else if (shot.cast?.length) { const xs = shot.cast.map(c => anchors[c.id]?.x ?? P(c.x ?? 0.5)).concat((shot.props || []).map(p => P(p.x ?? 0.5))); fx = (Math.min(...xs) + Math.max(...xs)) / 2; zFit = W * 0.92 / (Math.max(...xs) - Math.min(...xs) + 330); }
   const dir = (shot.i % 2 ? 1 : -1); const drift = shot.move || (['push', 'pan', 'push', 'pull'][shot.i % 4]);
   let z = Math.max(1.0, Math.min(z0, shot.shot === 'medium' || !shot.shot ? zFit : 99)) * (drift === 'push' ? lerp(1, 1.14, k) : drift === 'pull' ? lerp(1.14, 1, k) : 1.06); const pan = drift === 'pan' ? lerp(-60, 60, k) * dir : lerp(-14, 14, k) * dir;
   const since = t - shot.start; if (!shot.part || shot.part % 2 === 0) z *= 1 + 0.045 * Math.pow(Math.max(0, 1 - since / 0.22), 2); // snap punch-in on every cut
-  let cx, cy; if (shot.shot === 'close' || shot.shot === 'insert') { cx = fx + pan / z; cy = fy - (footScreen - H / 2) / z; } else { cx = fx + pan / z; cy = (GY + 5) - (footScreen - H / 2) / z; }
+  let cx, cy; if (shot.shot === 'close' || shot.shot === 'insert') { cx = fx + pan / z; cy = fy - (footScreen - H / 2) / z; } else { cx = fx + pan / z; cy = (G0 + 5) - (footScreen - H / 2) / z; }
   if (shot.shake || (shot.fx || []).includes('shake')) { const sk = Math.max(0, 1 - since / 0.4) * 7; cx += Math.sin(t * 90) * sk; cy += Math.cos(t * 77) * sk; }
   const hw = W / 2 / z, hh = H / 2 / z; cx = clamp(cx, hw, PW - hw); cy = clamp(cy, hh, PH - hh); return { cx, cy, z };
 }
@@ -445,12 +454,15 @@ window.frame = (t, q = 0.92) => {
   const ph = Math.floor(t * FPS / 2) % 3; const key = shot.i + ':' + Math.floor(t * FPS / 2); // characters re-inked on twos = living line
   const pl = plate(shot.scene || 'field'); const anchors = {};
   const PR = window.PROF || (window.PROF = { layer: 0, comp: 0, enc: 0, n: 0 }); let tA = performance.now();
-  if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH);
+  if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = [];
     for (const p of shot.props || []) { const a = drawProp(lctx, p, t, shot); anchors[p.id || p.type] = { x: a.x, y: a.y }; }
-    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: GY - 150, headY: a.y + 40, person: true }; }
-    lastKey = key; layer.anchors = anchors; }
+    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: groundY(shot.scene) - 150, headY: a.y + 40, person: true }; }
+    lastKey = key; layer.anchors = anchors; layer.ents = ENT; }
   let tB = performance.now(); PR.layer += tB - tA;
   const cam = camera(shot, t, layer.anchors || anchors);
+  // what the post-render tester (engine/qa.mjs) inspects: the shot, the camera and every person and prop in world coordinates
+  const cap = (() => { let c = null; for (const ch of chunks) { if (ch.start <= t) c = ch; else break; } return c && t <= c.end + 0.6 ? c.text : null; })();
+  window.LAST = { t, shot: { i: shot.i, n: shot.wn, part: shot.part || 0, scene: shot.scene || 'field', shot: shot.shot || 'medium', focus: shot.focus || null, start: shot.start, end: shot.end, words: shot.words || '' }, cam, W, H, PW, PH, ground: groundY(shot.scene), ents: layer.ents || [], caption: cap ? { text: cap, cx: W / 2, cy: 1520, w: 900, h: 150 } : null, callout: CALLOUTS.some(x => x.t <= t && t < x.t + 1.15) ? { cx: W / 2, cy: 400, w: 900, h: 300 } : null };
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
   fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;

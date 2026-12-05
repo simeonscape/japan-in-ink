@@ -82,6 +82,20 @@ jobs:
       - name: Render 1080x1920, 30 FPS, -14 LUFS (2D ink, all CPU cores)
         run: node engine/render.mjs "$EP"
 
+      - name: Test the video (floating or cut-off people, misplaced props, blank frames, broken audio)
+        run: node engine/qa.mjs "$EP" --video
+
+      - name: Keep the tester's report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ github.run_id }}
+          path: |
+            ${{ env.EP }}/out/qa_report.json
+            ${{ env.EP }}/out/qa_issues.jpg
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Keep the video as a download
         uses: actions/upload-artifact@v4
         with:
