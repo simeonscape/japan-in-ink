@@ -7,11 +7,12 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | key | meaning |
 |---|---|
 | `engine` | always `"ink"` |
-| `title` | YouTube title, under 60 characters, a question or a "How/Why" hook |
+| `title` | YouTube title, under 50 characters, that creates the question and never gives the answer ("He Set the Fields on Fire, in the Dark") |
 | `place`, `year` | painted letter by letter in the top right for the first 3 s, e.g. `"Kyoto"`, `1588` |
 | `seal` | one kanji in the red seal under the place stamp (e.g. 刀 sword, 城 castle, 火 fire, 金 gold, 海 sea, 墨 ink) |
 | `music_mood` | `"edo"` (koto + taiko). The 3D moods also work: playful, tense, mystery, heroic, calm |
-| `voiceover` | the full narration, as long as the story needs and no longer: 85-110 words (about 30 s) for a one-trick story, 110-150 (about 40-50 s) for most, 150-190 only when the story truly has more turns. Hook sentence of 12 words or fewer (about 2 seconds), starting with the person and the strange action, never a setting, date or question (see prompts/daily_task.md) |
+| `voiceover` | the full narration, 175-215 words (about 50-60 s at 210 words a minute), told as one present-tense scene in the six beats of prompts/daily_task.md: hook, stakes and clock, doubt (a quoted line), three escalation beats, the why ("You see,"), and the payoff as the very last line. Hook of 12 words or fewer, the hero doing the strange action, never a setting, date, question or the answer |
+| `hero` | the cast id of the one hero; the checker uses it for the shot-1 and face-variety gates |
 | `cast` | `{ id: { type, robe?, obi?, scale? } }`. Colours are hex. Give each person a distinct robe colour |
 | `shots` | list of shots, in order. Joined together, their `words` must equal `voiceover` exactly |
 | `first_comment` | posted under the video right after upload: one short question or extra true detail that makes people reply, under 200 characters, no links |
@@ -20,7 +21,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 
 ## The model episode
 
-`episodes/example-night-soil/episode.json` is the approved example (Sonny, 2026-12-02): copy its pacing, shot density, prop use, callouts and length logic. It is never published.
+`episodes/example-inamura/episode.json` is the standard for the story formula (2026-12-05): the same true story as `episodes/2026-12-05-1700`, retold as one present-tense scene. Copy its structure, shot density, hero framing and payoff ending. `episodes/example-night-soil` is the older example, kept for shot and prop technique only. Neither is ever published.
 
 ## Shot
 
@@ -33,7 +34,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 * `words`: the 2-10 words spoken during this shot. A shot lasts as long as its words. Shots longer than 1.2 s are split automatically into new framings of the same moment (medium → close → medium), so the video cuts about every second.
 * `scene`: `valley` (mountains, sun, village, bamboo; good for openings and endings), `field` (rice paddies), `village` (thatched houses), `castle` (castle keep), `temple` (Great Buddha), `court` (indoors: shoji screens, tatami, a hanging scroll), `road` (red torii gate, bamboo), `sea` (waves, islands), `night` (dark sky, moon), `snow` (falling snow, bare tree), `battlefield` (war banners, smoke), `market` (shops, red lanterns).
 * `shot`: `wide` (the whole scene), `medium` (default; frames the cast), `close` (the `focus` person's face), `insert` (the `focus` prop).
-* `cast[]`: `x` from 0.15 to 0.85 across the scene. `facing` is `right` or `left`; face people toward each other. `holds` can be `sword`, `scroll`, `coin`, `cup`, `gun`, `letter`, `lantern`, `bucket`, `yoke` (a carrying pole with two pails) or `cane` (a plain wooden walking stick).
+* `cast[]`: `x` from 0.15 to 0.85 across the scene. `facing` is `right` or `left`; face people toward each other. `holds` can be `sword`, `scroll`, `coin`, `cup`, `gun`, `letter`, `lantern`, `bucket`, `yoke` (a carrying pole with two pails), `cane` (a plain wooden walking stick) or `torch` (a burning pine torch).
   * poses: `stand`, `point`, `shock`, `think`, `laugh`, `give`, `hold`, `shrug`, `angry`, `cheer`, `bow`, `wave`, `scared`, `sneak`, `walk`, `run` (walk and run move across the frame)
   * faces: `neutral`, `worried`, `sly`, `shock`, `happy`, `angry`, `proud`, `bored`, `sad`
 * cast types: `farmer` (straw kasa hat), `samurai` (topknot, two swords), `lord` (tall black court cap, long robe, fan; use for shoguns, daimyo and Hideyoshi), `monk`, `merchant`, `woman` (hair bun, long robe), `soldier` (flat jingasa hat, spear), `ninja`, `child`, `scribe` (our narrator: a small monk with a red brush; use him in the first or last shot), `foreigner`.
@@ -48,15 +49,18 @@ Every scene has living details: drifting clouds and birds, falling petals or lea
 
 ## Quality gates (scripts/check.mjs fails the episode otherwise)
 
-* Shot 1 has an `fx` and at least 2 people or props that show the hook.
-* No shot is empty, and a `wide` shot never holds just one person with no props.
-* No two shots in a row look the same, and never 4 shots in a row in one scene.
-* 2-6 `fx` and 1-3 `callout`s in total. Restraint: it should feel like a calm, premium old Japanese ink painting, not a busy edit.
+* 170-220 words (aim 175-215). Hook of 12 words or fewer with no year and no question.
+* A quoted line (the doubter), at least 3 sentences that start with a turn word (But / Then / So / Until / Now / Still), and a "You see," / "It's called" / "Well," beat.
+* Shot 1 is close or medium, shows the hero in an action pose (not `stand`) with an fx and at least 2 people or props.
+* The hero shows at least 4 different faces; at least one `insert` shot; the last shot has an fx and is the payoff, not the Scribe.
+* At most 1 in 4 shots is one person standing with nothing else; no shot is empty; a `wide` shot never holds just one person with no props.
+* No two shots in a row look the same, and never 7 shots in a row in one scene.
+* 2-6 `fx` and 1-3 `callout`s in total. Title over 60 characters fails (aim under 50).
 
 ## Rules that make it feel fast
 
 1. Change something every shot: the scene, the framing, the pose or the face. Never two identical shots in a row.
-2. Use 4 or more scenes per episode and a new written shot every 4-8 words (about 15-40 shots).
+2. Use 3 or more scenes per episode and a new written shot every 4-8 words (about 25-45 shots). One story scene may hold the same plate for several shots if the framing, pose and face change.
 3. Show what the words say. If the line is about guns, someone holds a gun. If it's about a decree, show the notice board.
-4. Put `fx` only on the hook, the twist and the reveal, 2-6 per episode. Less is more: the look is a premium old ink painting.
-5. End on the mechanism said plainly, then one dry closing line. No "subscribe" lines.
+4. Put `fx` only on the hook, the turns and the payoff, 2-6 per episode. Less is more: the look is a premium old ink painting.
+5. Explain the mechanism plainly in the "You see" beat, then end on the payoff moment itself, with the biggest picture and fx. Nothing after it: no quip, no later history, no "subscribe" lines.

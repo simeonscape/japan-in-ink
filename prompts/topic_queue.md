@@ -1,6 +1,6 @@
 # Topic queue (Sonny's picks, 2026-12-03)
 
-The episode task takes the **first `[ ]` topic**, in order, and marks it `[x] SLOT` in the same commit as the episode. Two a day (17:00 and 00:00 UTC), so this covers about 5 days. When nothing is `[ ]`, the task picks its own topic as usual.
+The episode task takes the **first `[ ]` topic**, in order, and marks it `[x] SLOT` in the same commit as the episode. One a day (17:00 UTC). Topics are retold in the story formula of `prompts/daily_task.md`; a topic that scores under 6 on its rubric is marked `[-]` and skipped. When nothing is `[ ]`, the task picks its own topic as usual.
 
 Facts below were checked on 2026-12-03 (sources in brackets). Some of Sonny's premises didn't hold up, so those topics are adjusted: the note says what changed. Use only facts listed here or ones you verify yourself. Where a note says *legend* or *one source*, the script must say "legend says", "an old ninja manual claims" or similar.
 

@@ -10,12 +10,12 @@ Real stories from Japanese history, painted in ink. Samurai, shoguns, monks, mer
 Your guide is the Scribe, a small monk with a red brush who writes down the stories history almost forgot.
 
 Subscribe and learn one secret of old Japan at a time."
-post_times_utc: ["17:00", "00:00"]   # noon and 7 PM New York; the Claude task runs about 50 min before each
-narrator_notes: "one warm, fast, playful storyteller (about 185 words a minute) with clear pauses at commas and full stops; light character voices for quoted lines"
+post_times_utc: ["17:00"]   # one Short a day at noon New York (since 2026-12-06); the Claude task runs about 50 min before
+narrator_notes: "one warm, fast, playful storyteller (about 210 words a minute) with clear pauses at commas and full stops; light character voices for quoted lines"
 voice_provider: "gemini"    # gemini (free tier, GEMINI_API_KEY) | kokoro (free, unlimited, no key) | edge (free, no key) | elevenlabs (paid)
 voice_name: "Puck"          # gemini: Puck Fenrir Zephyr Charon | kokoro: am_puck am_fenrir af_heart | edge: en-US-AndrewMultilingualNeural
 elevenlabs_voice_id: ""     # only for voice_provider elevenlabs
-target_wpm: 185             # natural storyteller pace; the voice is only nudged (at most 12% faster)
+target_wpm: 210             # brisk storyteller pace for the 175-215 word story formula; the voice is only nudged (at most 12% faster)
 engine: "ink"               # Japan in Ink: sumi-e 2D engine (docs/ink_reference.md). The old 3D engine is still there for "engine" missing.
 voice_style: "Read this like a warm, energetic YouTube Shorts storyteller telling a clever story from old Japan: brisk and confident like a friend telling a great story, never rushed, with clear natural pauses at commas and full stops, a little smirk on the twists, and light character voices for quoted lines:"
 banned_topics: ["graphic violence or gore", "suicide or seppuku shown or described in detail", "real tragedies played for laughs", "living private individuals", "the atomic bombings, Nanjing, comfort women and other modern atrocities (not this channel's tone)", "anything you cannot verify"]

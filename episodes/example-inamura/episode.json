@@ -1,0 +1,791 @@
+{
+ "engine": "ink",
+ "hero": "hamaguchi",
+ "title": "He Set the Fields on Fire, in the Dark",
+ "place": "Hiro",
+ "year": 1854,
+ "seal": "火",
+ "music_mood": "edo",
+ "voiceover": "He's setting fire to the rice stacks, in the dark, on purpose. \"Are you mad?!\" It's 1854, in Hiro, a village by the sea. This evening, a huge earthquake shook the whole coast. And now the sea is coming. Hamaguchi isn't a samurai or a lord. He makes soy sauce. But tonight, the only safe ground is the shrine up on the hill. Then night falls, and the village goes black. People are running blind through the streets, and nobody can find the path up. So he grabs a torch. He lights the first stack. Then the next. Then the next. Now the big wave hits. Water smashes into the houses below. \"Up! Run up!\" Still, he keeps lighting, stack after stack. You see, in a black night, a running crowd can't see a path. But a burning field is a lamp the whole village can see, and it sits right on the way to high ground. Down in the streets, people look up and see one thing: fire. They run toward it, and as the sea swallows the streets behind them, more than nine in ten of them make it up the hill.",
+ "cast": {
+  "hamaguchi": {
+   "type": "merchant",
+   "robe": "#7a2f2a",
+   "obi": "#d4a82c"
+  },
+  "farmer": {
+   "type": "farmer",
+   "robe": "#2f4f7a"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "child": {
+   "type": "child",
+   "robe": "#4a7a4a"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "He's setting fire to the rice stacks,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.36,
+     "pose": "run",
+     "face": "sly",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.68
+    },
+    {
+     "type": "fire",
+     "x": 0.72
+    }
+   ],
+   "fx": [
+    "splash"
+   ],
+   "focus": "hamaguchi"
+  },
+  {
+   "words": "in the dark, on purpose.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.45,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [],
+   "focus": "hamaguchi"
+  },
+  {
+   "words": "\"Are you mad?!\"",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.34,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "hamaguchi",
+     "x": 0.64,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "left",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "rice",
+     "x": 0.86
+    }
+   ]
+  },
+  {
+   "words": "It's 1854, in Hiro, a village by the sea.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.62,
+     "pose": "wave",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.5
+    }
+   ],
+   "callout": "1854"
+  },
+  {
+   "words": "This evening, a huge earthquake shook the whole coast.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.34,
+     "pose": "scared",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.64,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "And now the sea is coming.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "child",
+     "x": 0.4,
+     "pose": "point",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.6,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "Hamaguchi isn't a samurai or a lord.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.4,
+     "pose": "shrug",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "farmer",
+     "x": 0.66,
+     "pose": "think",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "callout": "Hamaguchi"
+  },
+  {
+   "words": "He makes soy sauce.",
+   "scene": "market",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.38,
+     "pose": "hold",
+     "face": "happy",
+     "facing": "right",
+     "holds": "bucket"
+    }
+   ],
+   "props": [
+    {
+     "type": "barrels",
+     "x": 0.68
+    }
+   ]
+  },
+  {
+   "words": "But tonight, the only safe ground",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.34,
+     "pose": "point",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "farmer",
+     "x": 0.62,
+     "pose": "walk",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "is the shrine up on the hill.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.36,
+     "pose": "point",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.64,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "Then night falls, and the village goes black.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.32,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.62,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "People are running blind through the streets,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.35,
+     "pose": "run",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.62,
+     "pose": "run",
+     "face": "shock",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "fx": []
+  },
+  {
+   "words": "and nobody can find the path up.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.45,
+     "pose": "scared",
+     "face": "sad",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "woman"
+  },
+  {
+   "words": "So he grabs a torch.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.45,
+     "pose": "hold",
+     "face": "angry",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [],
+   "focus": "hamaguchi"
+  },
+  {
+   "words": "He lights the first stack.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.34,
+     "pose": "give",
+     "face": "proud",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.66
+    },
+    {
+     "type": "rice",
+     "x": 0.7
+    }
+   ]
+  },
+  {
+   "words": "Then the next. Then the next.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.3,
+     "pose": "run",
+     "face": "angry",
+     "facing": "right",
+     "holds": "torch"
+    },
+    {
+     "id": "farmer",
+     "x": 0.7,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "Now the big wave hits.",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.35,
+     "pose": "run",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "Water smashes into the houses below.",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "woman",
+     "x": 0.36,
+     "pose": "run",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "buckets",
+     "x": 0.8
+    }
+   ]
+  },
+  {
+   "words": "\"Up! Run up!\"",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.45,
+     "pose": "wave",
+     "face": "angry",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [],
+   "focus": "hamaguchi"
+  },
+  {
+   "words": "Still, he keeps lighting, stack after stack.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.35,
+     "pose": "give",
+     "face": "worried",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.6
+    },
+    {
+     "type": "rice",
+     "x": 0.78
+    }
+   ]
+  },
+  {
+   "words": "You see, in a black night,",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.35,
+     "pose": "think",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "farmer",
+     "x": 0.65,
+     "pose": "scared",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "a running crowd can't see a path.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.3,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.6,
+     "pose": "run",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "But a burning field is a lamp",
+   "scene": "field",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.5
+    },
+    {
+     "type": "rice",
+     "x": 0.6
+    }
+   ],
+   "focus": "fire"
+  },
+  {
+   "words": "the whole village can see,",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.36,
+     "pose": "point",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.62,
+     "pose": "point",
+     "face": "happy",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "and it sits right on the way to high ground.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.4,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.7
+    }
+   ]
+  },
+  {
+   "words": "Down in the streets, people look up",
+   "scene": "village",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "child",
+     "x": 0.35,
+     "pose": "point",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "farmer",
+     "x": 0.62,
+     "pose": "think",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "and see one thing: fire.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "child",
+     "x": 0.45,
+     "pose": "shock",
+     "face": "happy",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "x": 0.8
+    }
+   ],
+   "focus": "child"
+  },
+  {
+   "words": "They run toward it,",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "farmer",
+     "x": 0.34,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.6,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    }
+   ],
+   "fx": []
+  },
+  {
+   "words": "and as the sea swallows the streets behind them,",
+   "scene": "sea",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "child",
+     "x": 0.4,
+     "pose": "run",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "woman",
+     "x": 0.64,
+     "pose": "run",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "boat",
+     "x": 0.2
+    }
+   ]
+  },
+  {
+   "words": "more than nine in ten of them make it up the hill.",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "hamaguchi",
+     "x": 0.3,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "right",
+     "holds": "torch"
+    },
+    {
+     "id": "farmer",
+     "x": 0.6,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    },
+    {
+     "id": "child",
+     "x": 0.78,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5
+    },
+    {
+     "type": "fire",
+     "x": 0.15
+    }
+   ],
+   "fx": [
+    "splash"
+   ]
+  }
+ ],
+ "title_options": [
+  "He Set the Fields on Fire, in the Dark",
+  "Why He Lit the Rice on Fire as the Wave Came",
+  "The Fire That Beat a Tsunami"
+ ],
+ "description": "In 1854, after the Ansei-Nankai earthquake, a tsunami struck the village of Hiro at night. Soy-sauce maker Hamaguchi Goryo set fire to stacks of rice sheaves so villagers in the dark could find the way to high ground, and most of the village escaped.\n\n#japan #japanesehistory #tsunami #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#tsunami",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Hamaguchi Goryo (Gihei) was a soy-sauce maker (not a samurai or lord) from Hiro village in Kii Province, now Hirogawa, Wakayama.",
+  "In December 1854 (Ansei 1, Nov. 5 in the old calendar) the Ansei-Nankai earthquake struck in the late afternoon and shook the coast of Kii and Shikoku.",
+  "A tsunami hit Hiro that night and destroyed many houses in the lower village.",
+  "In the dark, villagers could not find the way to high ground at Hiro Hachiman Shrine on the hill.",
+  "Hamaguchi set fire to stacks of drying rice sheaves (inamura) so the fires would light and mark the way to high ground.",
+  "Villagers ran toward the fires and most of them (more than 90%) escaped; about 30 people died.",
+  "Quoted lines in the script are dramatized reactions, not recorded words."
+ ],
+ "first_comment": "Afterwards he paid for a sea wall 600 m long with his own money, giving work to people who had lost everything. In 1946 another tsunami hit, and the wall held. Would you have trusted the fire?"
+}
