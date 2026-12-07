@@ -1,0 +1,27 @@
+{
+ "note": "Higgsfield art made 2026-12-07 in one shared sumi-e style. scripts/fetch_art.py downloads these into art/ (run by .github/workflows/art.yml when this file changes). Plates are 9:16 with flat ground at 72% height.",
+ "plates": {
+  "field": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083516_385832d3-5a6b-43dd-9496-05f4e08e4472.png",
+  "village": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083455_a77106cb-8c15-4104-83d0-3697bd1d711d.png",
+  "sea": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083535_6c39f497-4d65-4c71-ab70-30a6088230da.png",
+  "road": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083603_ff366882-f4de-40e4-b326-a11705094a82.png",
+  "castle": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083624_575a82de-fbc2-4c70-abc8-39ebedcb89e3.png",
+  "shrine": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083645_3c59287e-db3a-48b1-bb04-cf124fe3cb2a.png",
+  "temple": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083706_5a0eef24-a39b-485d-b301-1bf1e6ecee17.png",
+  "room": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083731_14abb32f-97e2-4f5f-8e74-e6985ce029c1.png",
+  "night": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083756_57f89702-22ce-4cc5-8a46-5b6bde4434d9.png",
+  "bamboo": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083823_ba7e29ed-043f-428b-9816-5c81716c208a.png",
+  "market": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_105537_99461ccc-4400-44ad-885c-41ddbc4d6379.png",
+  "battlefield": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_105559_79f7dcb3-4db0-4ab4-9ce8-24f085f29666.png"
+ },
+ "sheets": {
+  "cast": {
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083424_f0c4a7ef-f85b-4050-b1b7-9cc78aa4e725.png",
+   "rows": 1
+  },
+  "poses": {
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083847_d2a5c3ec-b0a2-4479-8ec6-6b4ec1b9b053.png",
+   "rows": 2
+  }
+ }
+}
