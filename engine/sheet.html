@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:"Mincho";src:url("fonts/shippori-mincho-b1-latin-700-normal.woff2") format("woff2");} html,body{margin:0;background:#fff}</style></head>
+<body><canvas id="c"></canvas>
+<script src="ink/paint.js"></script><script src="ink/figure.js"></script>
+<script>
+// Character animation sheets from the engine's own figures (Sumi.person2). The pose/type/face tables are
+// copied in from ink/stage.js by scripts/char_sheets.mjs, so a sheet always matches what the renderer draws.
+window.drawSheet = async (type, TABLES) => {
+  const { TYPES, POSES, FACES } = TABLES; const S = Sumi; await document.fonts.load('40px Mincho');
+  const hex = c => { if (Array.isArray(c)) return c; const n = parseInt(c.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const def = TYPES[type]; const CW = 250, CH = 350, COLS = 8, M = 50, TOP = 200, LAB = 34;
+  const posesList = Object.keys(POSES).filter(p => !POSES[p].cycle && p !== 'kneel'); const faceList = Object.keys(FACES);
+  const rows = [{ title: 'Walk cycle (8 frames, loop)', cells: [...Array(8)].map((_, k) => ({ cyc: k, sp: 1, label: 'walk ' + (k + 1) })) },
+    { title: 'Run cycle (8 frames, loop)', cells: [...Array(8)].map((_, k) => ({ cyc: k, sp: 2, label: 'run ' + (k + 1) })) }];
+  for (let i = 0; i < posesList.length; i += COLS) rows.push({ title: i ? '' : 'Poses', cells: posesList.slice(i, i + COLS).map(p => ({ pose: p, label: p })) });
+  const FW = 210, FH = 230; const faceRows = Math.ceil(faceList.length / 9);
+  const c = document.getElementById('c'); c.width = M * 2 + CW * COLS; c.height = TOP + rows.length * (CH + LAB + 60) + 60 + faceRows * (FH + LAB) + M; const g = c.getContext('2d');
+  S.setSeed(7); S.paper(g, c.width, c.height);
+  const name = type[0].toUpperCase() + type.slice(1);
+  g.fillStyle = 'rgb(28,24,20)'; g.font = '64px Mincho'; g.fillText(name, M, 86); g.font = '26px Mincho'; g.fillStyle = 'rgba(28,24,20,.7)'; g.fillText('Japan in Ink · character animation sheet · facing right (the engine mirrors for left)', M, 126);
+  const sc = (def.scale || 1) * 0.62;
+  const opts = (arms, legs, lean, face) => ({ robe: hex(def.robe), obi: hex(def.obi), hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: def.fan, arms, legs, look: 'right', lean, ...(FACES[face] || {}), face, dry: 0.3 });
+  let y = TOP;
+  for (const row of rows) {
+    if (row.title) { g.font = '30px Mincho'; g.fillStyle = 'rgb(160,40,30)'; g.fillText(row.title, M, y); } y += 20;
+    row.cells.forEach((cell, i) => { const x0 = M + i * CW, gy = y + CH - 30; g.strokeStyle = 'rgba(28,24,20,.12)'; g.lineWidth = 2; g.strokeRect(x0 + 6, y, CW - 12, CH + LAB);
+      g.strokeStyle = 'rgba(28,24,20,.25)'; g.beginPath(); g.moveTo(x0 + 20, gy); g.lineTo(x0 + CW - 20, gy); g.stroke();
+      let arms, legs, lean = 0, bob = 0;
+      if (cell.cyc != null) { const P0 = POSES[cell.sp > 1 ? 'run' : 'walk']; arms = [...P0.arms]; const a = Math.sin(cell.cyc / 8 * 2 * Math.PI) * (cell.sp > 1 ? 32 : 20);
+        legs = [90 + a, 95 + a * 0.4, 90 - a, 95 - a * 0.4]; if (cell.sp > 1) { arms[0] += a; arms[2] -= a; } lean = P0.lean || 0; bob = Math.abs(Math.cos(cell.cyc / 8 * 2 * Math.PI)) * (cell.sp > 1 ? 10 : 5); }
+      else { const P0 = POSES[cell.pose]; arms = [...(P0.arms || POSES.stand.arms)]; legs = [...(P0.legs || POSES.stand.legs)]; lean = P0.lean || 0; }
+      S.setSeed(11 + i); S.person2(g, x0 + CW / 2, gy - bob, sc, opts(arms, legs, lean, cell.cyc != null ? 'neutral' : ({ shock: 'shock', scared: 'worried', angry: 'angry', laugh: 'happy', cheer: 'happy', think: 'sly', sneak: 'sly' })[cell.pose] || 'neutral'));
+      g.font = '24px Mincho'; g.fillStyle = 'rgb(28,24,20)'; g.textAlign = 'center'; g.fillText(cell.label, x0 + CW / 2, y + CH + 24); g.textAlign = 'left'; });
+    y += CH + LAB + 60; }
+  g.font = '30px Mincho'; g.fillStyle = 'rgb(160,40,30)'; g.fillText('Faces', M, y + 10); y += 30;
+  const big = document.createElement('canvas'); big.width = 700; big.height = 1000; const bg = big.getContext('2d'); const fs = 1.9 * (def.scale ? 1 : 1);
+  const FC = Math.floor((c.width - 2 * M) / FW);
+  faceList.forEach((f, i) => { bg.clearRect(0, 0, 700, 1000); S.setSeed(5); S.person2(bg, 350, 980, fs, opts(POSES.stand.arms, POSES.stand.legs, 0, f));
+    const hy = 980 - 360 * fs, col = i % FC, rowi = Math.floor(i / FC), x0 = M + col * FW, y0 = y + rowi * (FH + LAB);
+    g.save(); g.beginPath(); g.rect(x0 + 6, y0, FW - 12, FH); g.clip(); g.drawImage(big, 350 - 110, hy - 215, 300, 330, x0 + 6 - 5, y0, 220, 242); g.restore();
+    g.strokeStyle = 'rgba(28,24,20,.12)'; g.strokeRect(x0 + 6, y0, FW - 12, FH + LAB); g.font = '24px Mincho'; g.fillStyle = 'rgb(28,24,20)'; g.textAlign = 'center'; g.fillText(f, x0 + FW / 2, y0 + FH + 26); g.textAlign = 'left'; });
+  return c.toDataURL('image/png');
+};
+window.READY = true;
+</script></body></html>
