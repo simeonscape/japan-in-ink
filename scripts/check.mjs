@@ -1,12 +1,12 @@
 // Validate a Japan in Ink episode: node scripts/check.mjs <episode-dir>. Exit 1 on errors.
 import fs from 'node:fs'; import path from 'node:path';
 const dir = process.argv[2]; const ep = JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8'));
-const SCENES = ['valley', 'field', 'village', 'castle', 'temple', 'court', 'road', 'sea', 'night', 'snow', 'battlefield', 'market'];
+const SCENES = ['valley', 'field', 'village', 'castle', 'temple', 'court', 'road', 'sea', 'night', 'snow', 'battlefield', 'market', 'shrine', 'room', 'bamboo'];
 const SHOTS = ['wide', 'medium', 'close', 'insert'];
 const TYPES = ['farmer', 'samurai', 'lord', 'monk', 'merchant', 'woman', 'soldier', 'ninja', 'child', 'scribe', 'foreigner'];
-const POSES = ['stand', 'point', 'shock', 'think', 'laugh', 'give', 'hold', 'shrug', 'angry', 'cheer', 'bow', 'wave', 'scared', 'sneak', 'walk', 'run'];
+const POSES = ['stand', 'point', 'shock', 'think', 'laugh', 'give', 'hold', 'shrug', 'angry', 'cheer', 'bow', 'wave', 'scared', 'sneak', 'walk', 'run', 'kneel'];
 const FACES = ['neutral', 'worried', 'sly', 'shock', 'happy', 'angry', 'proud', 'bored', 'sad'];
-const PROPS = ['cart', 'cart_swords', 'swords_pile', 'weapons_pile', 'notice', 'sign', 'coins', 'rice', 'fire', 'buddha', 'castle', 'boat', 'table', 'banner', 'bucket', 'buckets', 'barrel', 'barrels', 'crowd', 'scroll', 'cormorant', 'cormorants'];
+const PROPS = ['cart', 'cart_swords', 'swords_pile', 'weapons_pile', 'notice', 'sign', 'coins', 'rice', 'fire', 'buddha', 'castle', 'boat', 'table', 'banner', 'bucket', 'buckets', 'barrel', 'barrels', 'crowd', 'scroll', 'cormorant', 'cormorants', 'dummy', 'dummies', 'rocks'];
 const HOLDS = ['sword', 'scroll', 'coin', 'cup', 'gun', 'letter', 'lantern', 'bucket', 'yoke', 'cane', 'torch'];
 const FX = ['splash', 'flash', 'red', 'speed', 'snow', 'rain', 'shake'];
 const err = [], warn = [];

@@ -70,10 +70,8 @@ def main():
         out = os.path.join(ART, 'plates', name + '.jpg')
         if os.path.exists(out) and '--force' not in sys.argv: continue
         cover(get(url), PW, PH).save(out, quality=90); print('plate', name)
-    index = []
     for name, sh in lib['sheets'].items():
-        im = get(sh['url']); im.save(os.path.join(ART, 'sprites', name + '_sheet.jpg'), quality=92)
-        index += cut(im, sh.get('rows', 1), name, os.path.join(ART, 'sprites')); print('sheet', name, len(index))
-    json.dump(index, open(os.path.join(ART, 'sprites', 'index.json'), 'w'), indent=1)
+        get(sh['url']).save(os.path.join(ART, 'sprites', name + '_sheet.jpg'), quality=92); print('sheet', name)
+    import cut_sprites; cut_sprites.main()  # named cut-outs from the "cuts" boxes in art/library.json
 
 if __name__ == '__main__': main()

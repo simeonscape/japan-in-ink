@@ -1,128 +1,288 @@
 [
  {
-  "file": "cast_0_0.png",
+  "name": "farmer",
+  "file": "farmer.png",
   "sheet": "cast",
-  "row": 0,
-  "col": 0,
-  "w": 1369,
-  "h": 790,
-  "box": [
-   29,
-   0,
-   1398,
-   790
-  ]
- },
- {
-  "file": "poses_0_0.png",
-  "sheet": "poses",
-  "row": 0,
-  "col": 0,
-  "w": 180,
-  "h": 298,
-  "box": [
-   57,
-   125,
-   237,
-   423
-  ]
- },
- {
-  "file": "poses_0_1.png",
-  "sheet": "poses",
-  "row": 0,
-  "col": 1,
-  "w": 201,
-  "h": 262,
-  "box": [
-   292,
-   155,
-   493,
-   417
-  ]
- },
- {
-  "file": "poses_0_2.png",
-  "sheet": "poses",
-  "row": 0,
-  "col": 2,
-  "w": 170,
-  "h": 252,
-  "box": [
-   517,
-   166,
-   687,
-   418
-  ]
- },
- {
-  "file": "poses_0_3.png",
-  "sheet": "poses",
-  "row": 0,
-  "col": 3,
   "w": 197,
-  "h": 300,
+  "h": 505,
   "box": [
-   719,
-   122,
-   916,
-   422
+   15,
+   200,
+   212,
+   705
   ]
  },
  {
-  "file": "poses_0_4.png",
-  "sheet": "poses",
-  "row": 0,
-  "col": 4,
-  "w": 360,
-  "h": 424,
+  "name": "samurai",
+  "file": "samurai.png",
+  "sheet": "cast",
+  "w": 202,
+  "h": 514,
   "box": [
-   938,
+   151,
+   194,
+   353,
+   708
+  ]
+ },
+ {
+  "name": "lord",
+  "file": "lord.png",
+  "sheet": "cast",
+  "w": 211,
+  "h": 595,
+  "box": [
+   307,
+   114,
+   518,
+   709
+  ]
+ },
+ {
+  "name": "woman",
+  "file": "woman.png",
+  "sheet": "cast",
+  "w": 172,
+  "h": 505,
+  "box": [
+   454,
+   207,
+   626,
+   712
+  ]
+ },
+ {
+  "name": "soldier",
+  "file": "soldier.png",
+  "sheet": "cast",
+  "w": 160,
+  "h": 582,
+  "box": [
+   593,
+   125,
+   753,
+   707
+  ]
+ },
+ {
+  "name": "ninja",
+  "file": "ninja.png",
+  "sheet": "cast",
+  "w": 181,
+  "h": 510,
+  "box": [
+   715,
+   199,
+   896,
+   709
+  ]
+ },
+ {
+  "name": "monk",
+  "file": "monk.png",
+  "sheet": "cast",
+  "w": 173,
+  "h": 496,
+  "box": [
+   856,
+   210,
+   1029,
+   706
+  ]
+ },
+ {
+  "name": "merchant",
+  "file": "merchant.png",
+  "sheet": "cast",
+  "w": 169,
+  "h": 508,
+  "box": [
+   991,
+   200,
+   1160,
+   708
+  ]
+ },
+ {
+  "name": "child",
+  "file": "child.png",
+  "sheet": "cast",
+  "w": 157,
+  "h": 329,
+  "box": [
+   1096,
+   383,
+   1253,
+   712
+  ]
+ },
+ {
+  "name": "scribe",
+  "file": "scribe.png",
+  "sheet": "cast",
+  "w": 208,
+  "h": 512,
+  "box": [
+   1201,
+   199,
+   1409,
+   711
+  ]
+ },
+ {
+  "name": "samurai_walk",
+  "file": "samurai_walk.png",
+  "sheet": "poses",
+  "w": 204,
+  "h": 316,
+  "box": [
+   45,
+   114,
+   249,
+   430
+  ]
+ },
+ {
+  "name": "samurai_run",
+  "file": "samurai_run.png",
+  "sheet": "poses",
+  "w": 224,
+  "h": 285,
+  "box": [
+   281,
+   144,
+   505,
+   429
+  ]
+ },
+ {
+  "name": "samurai_point",
+  "file": "samurai_point.png",
+  "sheet": "poses",
+  "w": 192,
+  "h": 276,
+  "box": [
+   505,
+   154,
+   697,
+   430
+  ]
+ },
+ {
+  "name": "farmer_shock",
+  "file": "farmer_shock.png",
+  "sheet": "poses",
+  "w": 214,
+  "h": 319,
+  "box": [
+   708,
+   111,
+   922,
+   430
+  ]
+ },
+ {
+  "name": "samurai_bow",
+  "file": "samurai_bow.png",
+  "sheet": "poses",
+  "w": 194,
+  "h": 206,
+  "box": [
+   926,
+   224,
+   1120,
+   430
+  ]
+ },
+ {
+  "name": "samurai_torch",
+  "file": "samurai_torch.png",
+  "sheet": "poses",
+  "w": 230,
+  "h": 430,
+  "box": [
+   1079,
    0,
-   1298,
-   424
+   1309,
+   430
   ]
  },
  {
-  "file": "poses_1_0.png",
+  "name": "farmer_face_worried",
+  "file": "farmer_face_worried.png",
   "sheet": "poses",
-  "row": 1,
-  "col": 0,
-  "w": 962,
-  "h": 334,
+  "w": 281,
+  "h": 335,
   "box": [
    0,
-   436,
-   962,
-   770
+   444,
+   281,
+   779
   ]
  },
  {
-  "file": "poses_1_1.png",
+  "name": "farmer_face_angry",
+  "file": "farmer_face_angry.png",
   "sheet": "poses",
-  "row": 1,
-  "col": 1,
-  "w": 154,
-  "h": 256,
+  "w": 249,
+  "h": 325,
   "box": [
-   982,
-   514,
-   1136,
-   770
+   249,
+   451,
+   498,
+   776
   ]
  },
  {
-  "file": "poses_1_2.png",
+  "name": "farmer_face_laugh",
+  "file": "farmer_face_laugh.png",
   "sheet": "poses",
-  "row": 1,
-  "col": 2,
-  "w": 256,
-  "h": 341,
+  "w": 295,
+  "h": 321,
   "box": [
-   1141,
-   429,
-   1397,
-   770
+   459,
+   456,
+   754,
+   777
+  ]
+ },
+ {
+  "name": "farmer_carry",
+  "file": "farmer_carry.png",
+  "sheet": "poses",
+  "w": 251,
+  "h": 339,
+  "box": [
+   722,
+   438,
+   973,
+   777
+  ]
+ },
+ {
+  "name": "samurai_kneel",
+  "file": "samurai_kneel.png",
+  "sheet": "poses",
+  "w": 175,
+  "h": 278,
+  "box": [
+   971,
+   503,
+   1146,
+   781
+  ]
+ },
+ {
+  "name": "farmer_cheer",
+  "file": "farmer_cheer.png",
+  "sheet": "poses",
+  "w": 265,
+  "h": 351,
+  "box": [
+   1143,
+   430,
+   1408,
+   781
   ]
  }
 ]

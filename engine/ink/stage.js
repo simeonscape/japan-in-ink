@@ -8,6 +8,11 @@ const ep = await (await fetch(Q.get('ep') + '/episode.json')).json();
 let words = null; try { const r = await fetch(Q.get('ep') + '/words.json'); words = r.ok ? await r.json() : null; } catch (e) { words = null; }
 await document.fonts.load('100px Potta'); await document.fonts.load('100px Mincho');
 const S = Sumi; const FPS = 30;
+// "art": "higgsfield" paints the scenes with the AI plates in art/plates and the people with the cut-outs in art/sprites
+const ART = ep.art === 'higgsfield' && !Q.get('noart'); const IMG = {}; const loadImg = (src) => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+let SPRITES = {}; if (ART) { try { for (const e of await (await fetch('../art/sprites/index.json')).json()) SPRITES[e.name] = e; } catch (e) { SPRITES = {}; }
+  await Promise.all(Object.keys(SPRITES).map(async n => { IMG['spr:' + n] = await loadImg('../art/sprites/' + SPRITES[n].file); }));
+  await Promise.all([...new Set(ep.shots.map(x => x.scene || 'field'))].map(async n => { IMG['plate:' + n] = await loadImg('../art/plates/' + (n === 'court' ? 'room' : n) + '.jpg'); })); }
 const ease = k => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3), lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const hash = (str) => { let h = 2166136261; for (const ch of String(str)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
 const hex = (c, d) => { c = c || d; if (Array.isArray(c)) return c; const n = parseInt(c.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -170,9 +175,12 @@ const SCENES = {
     groundLine(g, PW, GY); },
 };
 // where each plate's ground line is painted (people and props stand on it); valley and sea paint theirs lower
-const GROUND = { valley: GY + 140, sea: GY + 60 }; const groundY = (scene) => GROUND[scene] ?? GY;
+const GROUND = { valley: GY + 140, sea: GY + 60 }; const groundY = (scene) => (ART && IMG['plate:' + scene]) ? GY : (GROUND[scene] ?? GY);
 const standY = (scene) => Q.get('oldground') ? GY : groundY(scene); // ?oldground=1 reproduces the pre-2026-12-05 bug (people floated in valley and sea) so the tester can be checked against it window.GROUND_OF = (scene) => groundY(scene);
-const plates = {}; function plate(name) { if (!SCENES[name]) name = 'field'; if (plates[name]) return plates[name]; const c = mk(), g = c.getContext('2d'); S.setSeed(hash(name + (ep.title || '')) % 100000 + 1); S.paper(g, PW, PH); SCENES[name](g); plates[name] = c; return c; }
+const SCENE_FALLBACK = { shrine: 'road', room: 'court', bamboo: 'road' };
+const plates = {}; function plate(name) { const im = ART && IMG['plate:' + name];
+  if (im) { if (plates[name]) return plates[name]; const c = mk(), g = c.getContext('2d'); g.drawImage(im, 0, 0, PW, PH); plates[name] = c; return c; }
+  if (!SCENES[name]) name = SCENE_FALLBACK[name] || 'field'; if (plates[name]) return plates[name]; const c = mk(), g = c.getContext('2d'); S.setSeed(hash(name + (ep.title || '')) % 100000 + 1); S.paper(g, PW, PH); SCENES[name](g); plates[name] = c; return c; }
 
 // ---------- cast ----------
 const TYPES = {
@@ -189,7 +197,7 @@ const POSES = { // facing right: arms [L upper, L lower, R upper, R lower], legs
   think: { arms: [115, 95, 40, -130] }, laugh: { arms: [160, 120, 20, 60] }, give: { arms: [130, 105, -15, -5] }, hold: { arms: [150, 115, -40, -60] },
   shrug: { arms: [160, -150, 20, -30] }, angry: { arms: [115, 95, -60, -100] }, cheer: { arms: [-140, -108, -40, -72] }, bow: { arms: [100, 90, 80, 90], lean: 38 },
   wave: { arms: [115, 95, -50, -95] }, scared: { arms: [150, -160, 30, -20], legs: [110, 100, 70, 80] }, sneak: { arms: [160, 130, 30, 10], lean: 20 },
-  walk: { arms: [100, 90, 80, 90], cycle: 1 }, run: { arms: [130, 60, 40, -30], cycle: 2, lean: 16 },
+  walk: { arms: [100, 90, 80, 90], cycle: 1 }, kneel: { arms: [115, 95, 65, 85], lean: 10 }, run: { arms: [130, 60, 40, -30], cycle: 2, lean: 16 },
 };
 const FACES = { neutral: {}, worried: { brow: 'worried', mouth: 'o' }, sly: { brow: 'sly', mouth: 'smirk' }, shock: { brow: 'worried', mouth: 'o' }, happy: { mouth: 'smile' },
   angry: { brow: 'angry', mouth: 'grit' }, proud: { brow: 'sly', mouth: 'smile' }, bored: { mouth: 'flat' }, sad: { brow: 'worried', mouth: 'flat' } };
@@ -197,8 +205,35 @@ const mirror = a => 180 - a;
 // Characters are painted once per (pose, face, boil drawing, walk phase) into a small sprite and reused:
 // rasterising thousands of bristle stamps every frame was 90% of the render time.
 let PEOPLE = []; const SPR = new Map(), SW = 760, SH = 1000, SFX = SW / 2, SFY = SH - 60;
+// which cut-out to use for a cast type, pose and held object; 'k' converts sheet pixels to world pixels,
+// 'dir' is the way the drawing faces (0 = to the viewer, never flipped)
+const SPRITE_FOR = (type, c, close) => {
+  const p = c.pose || 'stand', h = c.holds;
+  if (type === 'farmer') { if (close && ['worried', 'sad', 'shock', 'scared'].includes(c.face)) return 'farmer_face_worried'; if (close && c.face === 'angry') return 'farmer_face_angry'; if (close && ['happy', 'proud', 'sly'].includes(c.face)) return 'farmer_face_laugh';
+    if (['shock', 'scared', 'angry', 'wave'].includes(p)) return 'farmer_shock'; if (['cheer', 'laugh'].includes(p)) return 'farmer_cheer'; if (h === 'yoke' || h === 'bucket') return 'farmer_carry'; return 'farmer'; }
+  if (type === 'samurai') { if (h === 'torch') return 'samurai_torch'; if (p === 'walk') return 'samurai_walk'; if (p === 'run' || p === 'sneak') return 'samurai_run';
+    if (['point', 'give', 'wave', 'angry'].includes(p)) return 'samurai_point'; if (p === 'bow') return 'samurai_bow'; if (p === 'kneel' || p === 'think') return 'samurai_kneel'; return 'samurai'; }
+  return type; };
+const SPRITE_FIT = { samurai_walk: [1.6, 1], samurai_run: [1.6, -1], samurai_point: [1.6, 1], farmer_shock: [1.6, 0], samurai_bow: [1.6, 1], samurai_torch: [1.6, 0],
+  farmer_carry: [1.5, 0], samurai_kneel: [1.3, 0], farmer_cheer: [1.5, 0], farmer_face_worried: [0, 0], farmer_face_angry: [0, 0], farmer_face_laugh: [0, 0] };
+function drawSpritePerson(c, t, shot, def) {
+  const type = def.type || c.type || ep.cast?.[c.id]?.type || 'farmer', close = shot.shot === 'close' && (shot.focus === c.id);
+  let name = SPRITE_FOR(type, c, close); if (!IMG['spr:' + name]) name = type; const im = IMG['spr:' + name]; if (!im) return null;
+  const pose = POSES[c.pose] || POSES.stand, lt = t - shot.start, seed = hash(c.id) % 7, sc = (c.scale || def.scale || 1) * 1.15;
+  let x = P(c.x ?? 0.5); if (pose.cycle) x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110);
+  const [k0, dir] = SPRITE_FIT[name] || [0.98, 0], fy = standY(shot.scene) + 5 + (c.y || 0) * PH;
+  let w, h; if (k0 === 0) { h = 440 * sc; w = h * im.width / im.height; } else { h = im.height * k0 * sc; w = im.width * k0 * sc; }
+  const flip = dir !== 0 && ((c.facing === 'left') !== (dir < 0));
+  const bob = pose.cycle ? Math.abs(Math.sin(t * (pose.cycle > 1 ? 14 : 8))) * 10 : Math.sin(t * 2.2 + seed) * 2, sway = pose.cycle ? Math.sin(t * (pose.cycle > 1 ? 14 : 8)) * 0.025 : Math.sin(t * 1.6 + seed) * 0.008;
+  PEOPLE.push({ img: im, x, y: fy - bob, w, h, flip, sway, shadow: k0 !== 0 });
+  const headY = k0 === 0 ? fy - h * 0.62 : fy - h * (name === 'samurai_torch' ? 0.6 : name === 'samurai_kneel' ? 0.8 : 0.86), top = fy - h;
+  const held = name === 'samurai_torch' ? [x - w * 0.36 * (flip ? -1 : 1), fy - h * 0.7] : null;
+  ENT.push({ kind: 'person', holds: held ? 'torch' : null, hand: held, sc, id: c.id, type, x, footY: fy, top, headY, w: Math.min(w, 260 * sc), pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle, sprite: name });
+  return { x, y: headY, hand: held };
+}
 function drawPerson(g, c, t, shot, ph) {
   const def = CAST[c.id] || { ...TYPES[c.type || 'farmer'], robe: hex(null, (TYPES[c.type || 'farmer']).robe), obi: hex(null, '#b4302a') };
+  if (ART) { const r = drawSpritePerson(c, t, shot, { ...def, type: ep.cast?.[c.id]?.type || c.type }); if (r) return r; }
   const pose = POSES[c.pose] || POSES.stand; let arms = [...(pose.arms || POSES.stand.arms)], legs = [...(pose.legs || POSES.stand.legs)];
   const lt = t - shot.start, seed = hash(c.id) % 7; let x = P(c.x ?? 0.5); let cyc = 0;
   if (pose.cycle) { const sp = pose.cycle * 7; cyc = Math.floor(((t * sp) / (2 * Math.PI)) * 8) % 8; const a = Math.sin(cyc / 8 * 2 * Math.PI) * (pose.cycle > 1 ? 32 : 20);
@@ -275,6 +310,42 @@ function crowd(g, x, y, s, n, width) { // a busy street of small ink figures, ba
     g.fillStyle = 'rgb(24,22,20)'; g.beginPath(); g.arc(px, py - 270 * sc, 34 * sc, 0, 6.283); g.fill();
     if ((k + r) % 3 === 0) { g.beginPath(); g.moveTo(px - 70 * sc, py - 268 * sc); g.lineTo(px, py - 330 * sc); g.lineTo(px + 70 * sc, py - 268 * sc); g.closePath(); g.fillStyle = 'rgb(150,124,80)'; g.fill(); }
     g.fillRect(px - 16 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.fillRect(px + 7 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.restore(); } }
+// clean filled shape with a closed ink outline (matches the painted cut-outs)
+function inkShape(g, pts, fill, lw, close = true) { g.save(); g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); if (close) g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = lw; g.strokeStyle = 'rgba(24,22,20,0.92)'; g.stroke(); } g.restore(); }
+// a straw man dressed in armour: straw body on a stake, lacquered cuirass with lacing, shoulder guards, helmet with a crescent
+function strawSoldier(g, x, y, s, t, seed) {
+  const X = v => x + v * s, Y = v => y - v * s, sway = Math.sin(t * 1.3 + seed) * 3 * s, LW = 2.6 * s;
+  const W_ = (pts, col, alpha = 1.1) => S.wash(g, pts, { alpha, color: col, blur: 1, layers: 2, mid: 0.88 });
+  const line = (pts, col, w) => { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) g.lineTo(q[0], q[1]); g.stroke(); g.restore(); };
+  g.save(); g.translate(x, y); g.rotate(Math.sin(t * 1.3 + seed) * 0.01); g.translate(-x, -y); S.setSeed(seed * 97 + 3);
+  inkShape(g, [[X(-5), Y(0)], [X(5), Y(0)], [X(4), Y(240)], [X(-4), Y(240)]], 'rgb(110,84,56)', LW); // stake
+  // straw skirt: loose, uneven strands
+  for (let k = 0; k < 30; k++) { const xx = X(-62 + k * 4.3 + S.R(-2, 2)), len = 120 + S.R(0, 50); line([[xx, Y(232)], [xx + S.R(-6, 6) * s, Y(170)], [xx + S.R(-12, 12) * s + sway, Y(232 - len)]], k % 4 ? 'rgba(186,154,92,0.85)' : 'rgba(132,104,58,0.85)', S.R(2.2, 3.6) * s); }
+  // straw arms on the cross-bar
+  for (const d of [-1, 1]) { W_([[X(d * 70), Y(420)], [X(d * 146), Y(414)], [X(d * 146), Y(398)], [X(d * 70), Y(402)]], [196, 164, 100]);
+    for (let k = 0; k < 6; k++) line([[X(d * 140), Y(406)], [X(d * (152 + k * 3)), Y(384 + k * 6)]], 'rgba(150,120,66,0.8)', 2 * s); }
+  // cuirass (do): lacquered dark plates with thin silk lacing, tassets below
+  const body = [[X(-70), Y(420)], [X(70), Y(420)], [X(62), Y(252)], [X(-62), Y(252)]]; W_(body, [44, 46, 58], 1.35); inkShape(g, body, null, LW);
+  for (let r = 1; r < 6; r++) line([[X(-66 + r * 1.5), Y(420 - r * 28)], [X(66 - r * 1.5), Y(420 - r * 28)]], 'rgba(20,20,24,0.6)', 1.6 * s);
+  for (let r = 0; r < 6; r++) for (let k = -4; k <= 4; k++) line([[X(k * 14), Y(416 - r * 28)], [X(k * 14), Y(402 - r * 28)]], r % 3 === 1 ? 'rgba(170,70,52,0.85)' : 'rgba(120,130,160,0.7)', 2 * s);
+  for (let k = -2; k <= 2; k++) { const tp = [[X(k * 28 - 14), Y(252)], [X(k * 28 + 14), Y(252)], [X(k * 31 + 15), Y(182)], [X(k * 31 - 15), Y(182)]]; W_(tp, [52, 54, 64], 1.2); inkShape(g, tp, null, 2 * s);
+    line([[X(k * 29 - 12), Y(222)], [X(k * 29 + 12), Y(222)]], 'rgba(170,70,52,0.8)', 2 * s); }
+  for (const d of [-1, 1]) { const sd = [[X(d * 68), Y(428)], [X(d * 126), Y(420)], [X(d * 134), Y(336)], [X(d * 80), Y(342)]]; W_(sd, [50, 52, 62], 1.25); inkShape(g, sd, null, LW);
+    for (let r = 1; r < 4; r++) line([[X(d * (72 + r)), Y(428 - r * 22)], [X(d * (128 + r * 2)), Y(420 - r * 22)]], 'rgba(170,70,52,0.75)', 1.8 * s); }
+  // straw face: bound straw, no features
+  const fc = Array.from({ length: 20 }, (_, k) => { const a = k / 20 * 6.283; return [X(Math.cos(a) * 32), Y(468 + Math.sin(a) * 40)]; }); W_(fc, [208, 178, 112], 1.0); inkShape(g, fc, null, LW);
+  for (let k = -3; k <= 3; k++) line([[X(k * 8), Y(502)], [X(k * 9), Y(434)]], 'rgba(150,118,62,0.7)', 1.8 * s);
+  line([[X(-31), Y(448)], [X(31), Y(448)]], 'rgba(110,70,44,0.85)', 3 * s);
+  // helmet: bowl, flared neck guard, small gilt crest
+  const ng = [[X(-88), Y(474)], [X(-54), Y(510)], [X(54), Y(510)], [X(88), Y(474)], [X(66), Y(484)], [X(-66), Y(484)]]; W_(ng, [40, 42, 52], 1.4); inkShape(g, ng, null, LW);
+  const bowl = Array.from({ length: 16 }, (_, k) => { const a = Math.PI + k / 15 * Math.PI; return [X(Math.cos(a) * 50), Y(508 - Math.sin(a) * 46)]; }); W_(bowl, [46, 48, 58], 1.4); inkShape(g, bowl, null, LW);
+  for (let k = -3; k <= 3; k++) line([[X(k * 12), Y(510)], [X(k * 6), Y(550)]], 'rgba(20,20,24,0.5)', 1.4 * s);
+  inkShape(g, [[X(-7), Y(552)], [X(-40), Y(592)], [X(-30), Y(594)], [X(0), Y(562)], [X(30), Y(594)], [X(40), Y(592)], [X(7), Y(552)]], 'rgba(196,160,74,0.95)', 2 * s);
+  g.restore(); }
+function boulder(g, x, y, s, seed) { S.setSeed(seed); const n = 11, pts = Array.from({ length: n }, (_, k) => { const a = k / n * 6.283, r = (1 + S.R(-0.16, 0.12)) * 90 * s; return [x + Math.cos(a) * r * 1.15, y - 86 * s + Math.sin(a) * r * 0.92]; });
+  inkShape(g, pts, 'rgb(128,124,116)', 5 * s); inkShape(g, pts.slice(5, 10).map(([px, py]) => [px * 0.7 + x * 0.3, py * 0.7 + (y - 86 * s) * 0.3 + 14 * s]), 'rgba(92,88,82,0.7)', 0);
+  g.strokeStyle = 'rgba(30,28,26,0.7)'; g.lineWidth = 3 * s; g.beginPath(); g.moveTo(x - 30 * s, y - 130 * s); g.lineTo(x - 6 * s, y - 96 * s); g.lineTo(x + 22 * s, y - 104 * s); g.stroke(); }
 // ---------- props ----------
 function drawProp(g, p, t, shot) {
   const x = P(p.x ?? 0.5), y = standY(shot.scene) + 5 + (p.y || 0) * PH, s = p.size || 1, lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
@@ -304,18 +375,22 @@ function drawProp(g, p, t, shot) {
     if (u > 0.9) S.seal(g, x - w / 2 + 40 * s, top + h - 90 * s, 54 * s, ep.seal || '墨', 'Mincho'); }
   else if (p.type === 'banner') { nobori(g, x, y, 520 * s, hex(p.color, '#b02c20'), 0); }
   else if (p.type === 'cormorant' || p.type === 'cormorants') { const n = p.type === 'cormorants' ? 3 : 1; for (let k = 0; k < n; k++) cormorant(g, x + (k - (n - 1) / 2) * 190 * s, y - (k % 2) * 30 * s, s * (k === 1 ? 1.06 : 0.95), p.facing === 'left' ? -1 : 1, t + k * 1.7, p.ring !== false, !!p.fish && k === (n === 3 ? 1 : 0)); }
+  else if (p.type === 'dummy' || p.type === 'dummies') { const n = p.type === 'dummies' ? 3 : 1; for (let k = 0; k < n; k++) strawSoldier(g, x + (k - (n - 1) / 2) * 210 * s, y - (k === 1 ? 0 : 6 * s), s * (k === 1 ? 1.0 : 0.94) * 0.95, t, k + 1); }
+  else if (p.type === 'rocks') { const n = p.n || 5; for (let k = 0; k < n; k++) { const bx = x + (k - (n - 1) / 2) * 170 * s + ((k * 37) % 50 - 25) * s, delay = k * 0.12, u = p.moving ? Math.min(1, Math.max(0, (lt - delay) / 0.55)) : 1, fall = (1 - u * u) * 950 * s;
+      boulder(g, bx, y - fall - (k % 2) * 20 * s, s * (0.8 + (k % 3) * 0.18), k * 13 + 5);
+      if (p.moving && u >= 1 && lt - delay < 0.9) { const d = (lt - delay - 0.55) / 0.35; S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [bx + Math.cos(a) * (90 + d * 80) * s, y - 20 * s + Math.sin(a) * (24 + d * 20) * s]; }), { alpha: 0.35 * (1 - d), color: [150, 140, 120], blur: 4, layers: 1, mid: 0.7 }); } } }
   const PW_ = PROP_BOX[p.type] || [200, 200]; ENT.push({ kind: 'prop', id: p.id || p.type, type: p.type, x, footY: y, top: y - PW_[1] * s, w: PW_[0] * s, grounded: !NOT_GROUNDED.has(p.type) && !p.y });
   return { x, y: y - 160 * s };
 }
 // approximate footprint [width, height] of each prop at size 1, for the post-render tester (engine/qa.mjs)
-const PROP_BOX = { cart: [480, 300], cart_swords: [480, 380], swords_pile: [560, 260], weapons_pile: [560, 260], notice: [360, 470], sign: [360, 470], coins: [280, 120], rice: [400, 240], fire: [260, 180], buddha: [700, 900], castle: [700, 800], boat: [480, 420], table: [320, 120], teahouse_table: [320, 120], bucket: [130, 150], buckets: [430, 160], barrel: [170, 200], barrels: [560, 400], crowd: [900, 160], scroll: [480, 560], banner: [90, 520], cormorant: [160, 320], cormorants: [560, 330] };
-const NOT_GROUNDED = new Set(['scroll', 'crowd', 'buddha', 'castle']);
+const PROP_BOX = { dummy: [300, 640], dummies: [760, 640], rocks: [900, 220], cart: [480, 300], cart_swords: [480, 380], swords_pile: [560, 260], weapons_pile: [560, 260], notice: [360, 470], sign: [360, 470], coins: [280, 120], rice: [400, 240], fire: [260, 180], buddha: [700, 900], castle: [700, 800], boat: [480, 420], table: [320, 120], teahouse_table: [320, 120], bucket: [130, 150], buckets: [430, 160], barrel: [170, 200], barrels: [560, 400], crowd: [900, 160], scroll: [480, 560], banner: [90, 520], cormorant: [160, 320], cormorants: [560, 330] };
+const NOT_GROUNDED = new Set(['scroll', 'crowd', 'buddha', 'castle', 'rocks']);
 let ENT = [];
 
 // ---------- camera ----------
-const SIZES = { wide: 1.12, medium: 1.9, close: 3.1, insert: 2.8, title: 1.0 };
+const SIZES = { wide: 1.12, medium: 1.9, close: 3.1, insert: 2.8, title: 1.0 }, ART_SIZES = { wide: 1.12, medium: 1.7, close: 2.3, insert: 2.4, title: 1.0 };
 function camera(shot, t, anchors) {
-  const z0 = SIZES[shot.shot] || 1.9; const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start));
+  const z0 = (ART ? ART_SIZES : SIZES)[shot.shot] || 1.9; const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start));
   const G0 = standY(shot.scene); let fx = PW / 2, fy = G0 - 300, footScreen = shot.shot === 'wide' ? 1280 : 1360; let zFit = 99;
   const a = anchors[shot.focus] || (shot.shot === 'close' ? Object.values(anchors).find(v => v.person) : null);
   // a person holding the story's object (torch, sword...) is framed so the object stays in the picture
@@ -407,7 +482,7 @@ const fgCache = {}; function fgCanvas(kind) { if (fgCache[kind]) return fgCache[
     if (kind === 'bamboo') pts.forEach(([x, y], i) => { for (let k = 0; k < 3; k++) { const a = 0.6 + k * 0.35 + (i % 2) * 0.2, l = S.R(110, 160); S.stroke(g, [[x, y], [x + Math.cos(a) * l * 0.5, y + Math.sin(a) * l * 0.5 + 6], [x + Math.cos(a) * l, y + Math.sin(a) * l]], { width: 20, ink: 0.88, dry: 0.3, bristles: 14, taper: [0.05, 0.9] }); } }); }
   fgCache[kind] = c; return c; }
 let mistC = null; function mistCanvas() { if (mistC) return mistC; const c = mk(W * 2, 420), g = c.getContext('2d'); S.setSeed(31); S.mist(g, W * 2, 220, 190, 0.85); mistC = c; return c; }
-function foreground(shot, t, cam) { const scene = shot.scene || 'field', kind = FG_KIND[scene];
+function foreground(shot, t, cam) { const scene = shot.scene || 'field', kind = (ART && IMG['plate:' + scene]) ? null : FG_KIND[scene]; // the painted plates bring their own trees
   if (scene !== 'court' && shot.shot !== 'close') { const m = mistCanvas(), ox = -wrap(t * 26 + (cam.cx - PW / 2) * 0.5, W); ctx.globalAlpha = 0.4; ctx.drawImage(m, ox, H - 470); ctx.globalAlpha = 1; }
   if (!kind || shot.shot === 'insert') return; const c = fgCanvas(kind), left = hash(scene + ep.title) % 2 === 0, ox = -(cam.cx - PW / 2) * 0.25, sway = Math.sin(t * 1.2 + (left ? 0 : 1)) * 0.022, sc = 1 + Math.min(0.35, (cam.z - 1) * 0.12);
   ctx.save(); ctx.translate(left ? -30 + ox : W + 30 + ox, -20); ctx.rotate(left ? sway : -sway); ctx.scale(left ? sc : -sc, sc); ctx.drawImage(c, 0, 0); ctx.restore(); }
@@ -468,7 +543,10 @@ window.frame = (t, q = 0.92) => {
   const cap = (() => { let c = null; for (const ch of chunks) { if (ch.start <= t) c = ch; else break; } return c && t <= c.end + 0.6 ? c.text : null; })();
   window.LAST = { t, shot: { i: shot.i, n: shot.wn, part: shot.part || 0, scene: shot.scene || 'field', shot: shot.shot || 'medium', focus: shot.focus || null, start: shot.start, end: shot.end, words: shot.words || '' }, cam, W, H, PW, PH, ground: groundY(shot.scene), ents: layer.ents || [], caption: cap ? { text: cap, cx: W / 2, cy: 1520, w: 900, h: 150 } : null, callout: CALLOUTS.some(x => x.t <= t && t < x.t + 1.15) ? { cx: W / 2, cy: 400, w: 900, h: 300 } : null };
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); for (const pp of layer.people || []) { ctx.save(); ctx.translate(pp.x, pp.y); ctx.rotate(pp.sway); ctx.drawImage(pp.spr, -SFX, -SFY, SW, SH); ctx.restore(); } ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); for (const pp of layer.people || []) { ctx.save(); ctx.translate(pp.x, pp.y); ctx.rotate(pp.sway);
+    if (pp.img) { if (pp.shadow) { ctx.save(); ctx.fillStyle = 'rgba(70,60,48,0.16)'; ctx.filter = 'blur(6px)'; ctx.beginPath(); ctx.ellipse(0, -4, pp.w * 0.42, 16, 0, 0, 6.283); ctx.fill(); ctx.restore(); }
+      if (pp.flip) ctx.scale(-1, 1); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pp.img, -pp.w / 2, -pp.h, pp.w, pp.h); }
+    else ctx.drawImage(pp.spr, -SFX, -SFY, SW, SH); ctx.restore(); } ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
   fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
   octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };

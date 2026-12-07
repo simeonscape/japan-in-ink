@@ -23,5 +23,143 @@
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3M5wdZ7ponWFccCnMVmuZ58QMjC/hf_20261207_083847_d2a5c3ec-b0a2-4479-8ec6-6b4ec1b9b053.png",
    "rows": 2
   }
+ },
+ "cuts": {
+  "cast": {
+   "rows": [
+    {
+     "y": [
+      100,
+      720
+     ],
+     "seams": [
+      [
+       160,
+       215
+      ],
+      [
+       300,
+       345
+      ],
+      [
+       470,
+       520
+      ],
+      [
+       590,
+       625
+      ],
+      [
+       700,
+       760
+      ],
+      [
+       860,
+       900
+      ],
+      [
+       990,
+       1030
+      ],
+      [
+       1100,
+       1150
+      ],
+      [
+       1195,
+       1240
+      ]
+     ],
+     "names": [
+      "farmer",
+      "samurai",
+      "lord",
+      "woman",
+      "soldier",
+      "ninja",
+      "monk",
+      "merchant",
+      "child",
+      "scribe"
+     ]
+    }
+   ]
+  },
+  "poses": {
+   "rows": [
+    {
+     "y": [
+      0,
+      430
+     ],
+     "seams": [
+      [
+       240,
+       300
+      ],
+      [
+       485,
+       525
+      ],
+      [
+       680,
+       725
+      ],
+      [
+       905,
+       945
+      ],
+      [
+       1095,
+       1150
+      ]
+     ],
+     "names": [
+      "samurai_walk",
+      "samurai_run",
+      "samurai_point",
+      "farmer_shock",
+      "samurai_bow",
+      "samurai_torch"
+     ]
+    },
+    {
+     "y": [
+      430,
+      800
+     ],
+     "seams": [
+      [
+       240,
+       290
+      ],
+      [
+       450,
+       500
+      ],
+      [
+       715,
+       760
+      ],
+      [
+       955,
+       990
+      ],
+      [
+       1125,
+       1160
+      ]
+     ],
+     "names": [
+      "farmer_face_worried",
+      "farmer_face_angry",
+      "farmer_face_laugh",
+      "farmer_carry",
+      "samurai_kneel",
+      "farmer_cheer"
+     ]
+    }
+   ]
+  }
  }
 }

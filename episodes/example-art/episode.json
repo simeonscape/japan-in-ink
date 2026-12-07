@@ -1,0 +1,784 @@
+{
+ "engine": "ink",
+ "art": "higgsfield",
+ "hero": "kusunoki",
+ "title": "He Dressed Straw Dolls for War",
+ "place": "Chihaya",
+ "year": 1333,
+ "seal": "藁",
+ "music_mood": "edo",
+ "voiceover": "He's dressing straw dolls in real armor, in the dark. \"We need men, not dolls!\" It's 1333, and Kusunoki Masashige holds Chihaya, a tiny fort on a mountain. He has fewer than a thousand men. Below him, the shogun's army fills the valley, tens of thousands strong. If this fort falls, the emperor's rebellion dies with it. And by dawn, the dolls must be ready. The old chronicle says he makes twenty or thirty of them. Then he carries them down and stands them at the foot of the walls, half hidden in the trees. But that's not all. Behind them, he hides five hundred real men. So at first light, those men roar a war cry and loose their arrows. The enemy looks up and sees a line of armored warriors outside the fort. \"They're coming out! Attack!\" Now thousands charge up the slope. Kusunoki's men slip back inside the walls. Still, the armored figures don't move an inch. You see, in the grey light of dawn, a straw man in armor looks just like a warrior standing his ground. So the attackers crowd around them, swinging at straw, packed together right under the walls. Exactly where Kusunoki wants them. Then he gives the signal, and fifty giant rocks come crashing down.",
+ "cast": {
+  "kusunoki": {
+   "type": "samurai"
+  },
+  "guard": {
+   "type": "farmer"
+  },
+  "porter": {
+   "type": "farmer"
+  },
+  "enemy": {
+   "type": "soldier"
+  },
+  "general": {
+   "type": "lord"
+  },
+  "scribe": {
+   "type": "scribe"
+  }
+ },
+ "shots": [
+  {
+   "words": "He's dressing straw dolls in real armor,",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.42,
+     "pose": "hold",
+     "face": "sly",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.72
+    }
+   ],
+   "fx": [
+    "splash"
+   ]
+  },
+  {
+   "words": "in the dark.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.42,
+     "pose": "kneel",
+     "face": "proud",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.68
+    }
+   ],
+   "focus": "kusunoki"
+  },
+  {
+   "words": "\"We need men, not dolls!\"",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.45,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "focus": "guard"
+  },
+  {
+   "words": "It's 1333, and Kusunoki Masashige holds Chihaya,",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.36,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "guard",
+     "x": 0.66,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "callout": "1333"
+  },
+  {
+   "words": "a tiny fort on a mountain.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.38,
+     "pose": "point",
+     "face": "proud",
+     "facing": "right"
+    },
+    {
+     "id": "guard",
+     "x": 0.66,
+     "pose": "stand",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "He has fewer than a thousand men.",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.36,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "porter",
+     "x": 0.64,
+     "pose": "hold",
+     "face": "neutral",
+     "facing": "left",
+     "holds": "yoke"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "Below him, the shogun's army fills the valley,",
+   "scene": "battlefield",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "enemy",
+     "x": 0.3,
+     "pose": "stand",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "general",
+     "x": 0.68,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "n": 16,
+     "y": -0.035
+    }
+   ]
+  },
+  {
+   "words": "tens of thousands strong.",
+   "scene": "battlefield",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "general",
+     "x": 0.4,
+     "pose": "stand",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "enemy",
+     "x": 0.66,
+     "pose": "stand",
+     "face": "neutral",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "y": -0.035
+    }
+   ]
+  },
+  {
+   "words": "If this fort falls,",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.42,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.78
+    }
+   ],
+   "focus": "kusunoki"
+  },
+  {
+   "words": "the emperor's rebellion dies with it.",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.36,
+     "pose": "bow",
+     "face": "worried",
+     "facing": "right"
+    },
+    {
+     "id": "guard",
+     "x": 0.66,
+     "pose": "shock",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "And by dawn, the dolls must be ready.",
+   "scene": "night",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.34,
+     "pose": "hold",
+     "face": "angry",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.7
+    }
+   ]
+  },
+  {
+   "words": "The old chronicle says he makes twenty or thirty of them.",
+   "scene": "night",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.32,
+     "pose": "hold",
+     "face": "proud",
+     "facing": "right",
+     "holds": "torch"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.64,
+     "size": 0.85
+    }
+   ]
+  },
+  {
+   "words": "Then he carries them down",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.3,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right"
+    },
+    {
+     "id": "porter",
+     "x": 0.56,
+     "pose": "walk",
+     "face": "neutral",
+     "facing": "right",
+     "holds": "yoke"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.8
+    }
+   ]
+  },
+  {
+   "words": "and stands them at the foot of the walls,",
+   "scene": "bamboo",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.18,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.6
+    }
+   ]
+  },
+  {
+   "words": "half hidden in the trees.",
+   "scene": "bamboo",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.5
+    }
+   ],
+   "focus": "dummy"
+  },
+  {
+   "words": "But that's not all.",
+   "scene": "night",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.42,
+     "pose": "point",
+     "face": "sly",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "kusunoki"
+  },
+  {
+   "words": "Behind them, he hides five hundred real men.",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.78,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.4
+    }
+   ]
+  },
+  {
+   "words": "So at first light, those men roar a war cry",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.7,
+     "pose": "cheer",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.34
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "and loose their arrows.",
+   "scene": "bamboo",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "guard",
+     "x": 0.5,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "left"
+    }
+   ],
+   "props": [],
+   "focus": "guard"
+  },
+  {
+   "words": "The enemy looks up",
+   "scene": "battlefield",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "enemy",
+     "x": 0.38,
+     "pose": "stand",
+     "face": "shock",
+     "facing": "right"
+    },
+    {
+     "id": "general",
+     "x": 0.64,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "y": -0.035
+    }
+   ]
+  },
+  {
+   "words": "and sees a line of armored warriors outside the fort.",
+   "scene": "bamboo",
+   "shot": "wide",
+   "cast": [],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "\"They're coming out! Attack!\"",
+   "scene": "battlefield",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "general",
+     "x": 0.45,
+     "pose": "point",
+     "face": "angry",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "general"
+  },
+  {
+   "words": "Now thousands charge up the slope.",
+   "scene": "road",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "enemy",
+     "x": 0.3,
+     "pose": "run",
+     "face": "angry",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "n": 18,
+     "y": -0.035
+    }
+   ],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "Kusunoki's men slip back inside the walls.",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.45,
+     "pose": "run",
+     "face": "worried",
+     "facing": "left"
+    },
+    {
+     "id": "guard",
+     "x": 0.72,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "Still, the armored figures don't move an inch.",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "words": "You see, in the grey light of dawn,",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "scribe",
+     "x": 0.36,
+     "pose": "think",
+     "face": "sly",
+     "facing": "right"
+    },
+    {
+     "id": "guard",
+     "x": 0.66,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "a straw man in armor",
+   "scene": "bamboo",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.5
+    }
+   ],
+   "focus": "dummy"
+  },
+  {
+   "words": "looks just like a warrior standing his ground.",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.68,
+     "pose": "stand",
+     "face": "proud",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.34
+    }
+   ]
+  },
+  {
+   "words": "So the attackers crowd around them,",
+   "scene": "bamboo",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "enemy",
+     "x": 0.22,
+     "pose": "walk",
+     "face": "angry",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.6
+    },
+    {
+     "type": "crowd",
+     "x": 0.5,
+     "n": 14,
+     "y": -0.035
+    }
+   ]
+  },
+  {
+   "words": "swinging at straw,",
+   "scene": "bamboo",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "enemy",
+     "x": 0.32,
+     "pose": "angry",
+     "face": "angry",
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummy",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "words": "packed together right under the walls.",
+   "scene": "bamboo",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "enemy",
+     "x": 0.8,
+     "pose": "stand",
+     "face": "worried",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "crowd",
+     "x": 0.45,
+     "n": 20,
+     "y": -0.035
+    },
+    {
+     "type": "dummies",
+     "x": 0.45
+    }
+   ]
+  },
+  {
+   "words": "Exactly where Kusunoki wants them.",
+   "scene": "road",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.42,
+     "pose": "point",
+     "face": "happy",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "focus": "kusunoki"
+  },
+  {
+   "words": "Then he gives the signal,",
+   "scene": "road",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "kusunoki",
+     "x": 0.36,
+     "pose": "point",
+     "face": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "guard",
+     "x": 0.66,
+     "pose": "cheer",
+     "face": "happy",
+     "facing": "left"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "and fifty giant rocks come crashing down.",
+   "scene": "bamboo",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "enemy",
+     "x": 0.82,
+     "pose": "stand",
+     "face": "shock",
+     "facing": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "dummies",
+     "x": 0.46
+    },
+    {
+     "type": "crowd",
+     "x": 0.46,
+     "n": 16,
+     "y": -0.035
+    },
+    {
+     "type": "rocks",
+     "x": 0.46,
+     "moving": true,
+     "n": 6,
+     "size": 1.35
+    }
+   ],
+   "fx": [
+    "shake",
+    "splash"
+   ],
+   "callout": "50 Rocks"
+  }
+ ],
+ "title_options": [
+  "He Dressed Straw Dolls for War",
+  "The Army That Charged at Straw",
+  "Why He Put Armor on Scarecrows"
+ ],
+ "description": "In 1333 Kusunoki Masashige held the mountain fort of Chihaya for Emperor Go-Daigo against the Kamakura shogunate's huge army. The Taiheiki chronicle says he dressed straw figures in armor, set them below the walls, and lured the attackers into a rockfall.\n\n#japan #japanesehistory #samurai #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "In 1333 Kusunoki Masashige defended Chihaya, a small fortress high on Mount Kongo, for Emperor Go-Daigo against the Kamakura shogunate (siege of Chihaya, Genko War).",
+  "The garrison had fewer than 1,000 men; the besieging shogunate army was tens of thousands strong (the Taiheiki claims far more).",
+  "The fort's fall would have been a heavy blow to Go-Daigo's rebellion against the shogunate.",
+  "The straw-figure ruse comes from the Taiheiki chronicle (c. 1370), which is why the script says 'the old chronicle says'.",
+  "Taiheiki: Kusunoki had 20 or 30 life-size figures made, dressed in armor and helmets, and set them at night at the foot of the fort, partly hidden by trees.",
+  "Taiheiki: 500 men hidden behind the figures raised a war cry at dawn and shot a few arrows, then withdrew inside.",
+  "Taiheiki: the attackers, thinking the defenders had come out to fight, rushed up and crowded around the figures.",
+  "Taiheiki: the defenders then dropped about 50 large rocks onto them.",
+  "Quoted lines in the script are dramatized reactions, not recorded words."
+ ],
+ "first_comment": "The old chronicle says the rocks killed 300 and wounded 500, and the attackers were mocked by their own side for fighting straw. The fort never fell. Would you have charged?"
+}

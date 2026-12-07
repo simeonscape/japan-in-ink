@@ -17,6 +17,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | `shots` | list of shots, in order. Joined together, their `words` must equal `voiceover` exactly |
 | `first_comment` | posted under the video right after upload: one short question or extra true detail that makes people reply, under 200 characters, no links |
 | `title_options`, `description`, `hashtags`, `facts` | as before. `description` is 2-3 sentences (what happened, who, when) ending with 3-5 hashtags. `facts` lists every claim the script makes, each one checkable |
+| `art` | optional. `"higgsfield"` paints every scene with the Higgsfield plates in `art/plates/` and the people with the cut-outs in `art/sprites/` (see below). Leave it out for the code-painted look |
 | `temple_built` | 0-1, how finished the Great Buddha in the `temple` scene is (below 1 shows scaffolding) |
 
 ## The model episode
@@ -43,6 +44,10 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 * `fx`: `splash` (an ink splatter plus a taiko hit; use on twists), `flash` (a paper flash plus a gong; use on reveals and new chapters), `shake` (a camera shake plus a taiko hit), `red` (a red wash for danger or anger), `speed` (dry-brush speed lines), `snow`, `rain`.
 * `callout` (optional): 1-3 words or a number (e.g. `"1591"`, `"Great Buddha"`, `"100 Years of War"`) slammed onto the screen as a red brush stamp with a wooden-clapper clack. Use 1-3 per episode, only on the most important name, date or number. Any digits spoken in the voiceover are stamped automatically.
 * `move` (optional): `push`, `pull` or `pan`. The default rotates between them.
+
+## Higgsfield art (`"art": "higgsfield"`, test stage)
+
+Plates: `field`, `village`, `sea`, `road` (mountain path), `castle`, `shrine`, `temple`, `room` (also used for `court`), `night`, `bamboo`, `market`, `battlefield`. People are cut-outs chosen by type, pose and held object: samurai `stand`, `walk`, `run`, `point`/`give`/`wave`/`angry`, `bow`, `kneel`/`think`, and `holds: "torch"`; farmer `stand`, `shock`/`scared`/`angry`/`wave`, `cheer`/`laugh`, `holds: "yoke"`, and in a `close` shot on the farmer the face follows `face` (worried, angry, happy); every other type has one standing drawing. Faces of other types and robe colours don't change yet. Props `dummy`/`dummies` (straw men in armour) and `rocks` (`moving: true` drops them) work in both looks. `scripts/cut_sprites.py` cuts the sheets (boxes in `art/library.json` "cuts").
 
 ## Built in (nothing to write)
 
