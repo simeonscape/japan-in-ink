@@ -248,7 +248,7 @@ function drawPerson(g, c, t, shot, ph) {
   let spr = SPR.get(key);
   if (!spr) { spr = document.createElement('canvas'); spr.width = Math.round(SW * RS); spr.height = Math.round(SH * RS); const sg = spr.getContext('2d');
     const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
-      kneel: c.pose === 'kneel', arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
+      kneel: c.pose === 'kneel', cycle: pose.cycle && !Q.get('oldfig') ? { kind: pose.cycle > 1 ? 'run' : 'walk', phase: cyc / 8 } : null, arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
     if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
     S.setSeed(hash(c.id) % 1000 + ph * 7919); const res = (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS, SFY * RS, sc * RS, { ...o, face: c.face });
     const hh = res && res.hand && (c.facing === 'left' ? res.hand.L : res.hand.R); spr.hold = hh ? [hh[0] / RS - SFX, hh[1] / RS - SFY] : null;

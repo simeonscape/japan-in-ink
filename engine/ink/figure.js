@@ -74,6 +74,7 @@
         ...(lip[0] > mid ? [bag[3], bag[2], bag[1], bag[0]] : [bag[0], bag[1], bag[2], bag[3]]), add(sh, n1, -26 * s)];
       if (raised) { const skin = [add(open, n2, 9 * s), add(wr, n2, 8 * s), add(wr, n2, -8 * s), add(open, n2, -9 * s)]; form(ctx, rounded(skin, 4 * s), SKIN, s, { lw: 2.4, shade: false }); }
       form(ctx, rounded(poly, [10, 10, 4, 4, 14, 14, 14, 14, 10].map(v => v * s)), col, s, { shadeDir: -dir });
+      { const c0 = add(el, n1, -6 * s); line(ctx, [c0, [c0[0] + (mid - c0[0]) * 0.5, c0[1] + (low - c0[1]) * 0.55], [mid - 4 * s, low - 14 * s]], 1.5 * s, 0.32); line(ctx, [add(open, n2, -10 * s), [(open[0] + mid) / 2 + 6 * s, low - 22 * s]], 1.3 * s, 0.26); }
     } else { // arm hanging down: the sleeve falls straight beside it, a little wider behind the arm
       const bk = -dir, poly = [add(sh, [dir, 0], 16 * s), [el[0] + 16 * s * dir, el[1]], [wr[0] + 15 * s * dir, wr[1] - 2 * s], [wr[0] - 10 * s * dir, wr[1] + 6 * s], [wr[0] + bk * 30 * s, wr[1] + (long ? 26 : 10) * s], [el[0] + bk * 30 * s, el[1] + 10 * s], add(sh, [bk, 0.4], 22 * s)];
       form(ctx, rounded(poly, [12, 8, 4, 6, 14, 12, 12].map(v => v * s)), col, s, { shadeDir: -dir });
@@ -167,10 +168,22 @@
     if (hat === 'child') shape(ctx, [[hx - 6 * s * dir, hy - 40 * s], [hx + 10 * s * dir, hy - 52 * s], [hx + 18 * s * dir, hy - 38 * s]], HAIR, { s, shade: false, lw: 2 });
   }
 
+  // walk and run cycles (phase 0-1, facing right): bent knees on the swinging leg, arms swing against the legs,
+  // the body leans into a run. Angles in degrees, 90 = straight down, smaller = forward.
+  function cyclePose(kind, phase) { const T = phase * 2 * Math.PI, run = kind === 'run';
+    const legAt = (f) => { const th = 90 - (run ? 38 : 22) * Math.sin(f), swing = Math.max(0, Math.cos(f)); // cos > 0 while the leg swings forward
+      const bend = run ? 14 + 70 * Math.pow(swing, 1.2) : 3 + 34 * Math.pow(swing, 1.6); return [th, th + bend]; };
+    const armAt = (f) => { const up = 90 + (run ? 46 : 18) * Math.sin(f), bendF = run ? 84 : 14 + 10 * Math.max(0, -Math.sin(f)); return [up, up - bendF]; };
+    const [l1, l2] = legAt(T), [r1, r2] = legAt(T + Math.PI), [a1, a2] = armAt(T), [b1, b2] = armAt(T + Math.PI);
+    return { legs: [l1, l2, r1, r2], arms: [a1, a2, b1, b2], lean: run ? 14 : 3, lift: run ? 14 * Math.max(0, Math.cos(2 * T)) : 0 }; }
   function person2(ctx, x, y, s, o = {}) {
+    if (o.cycle) { const c = cyclePose(o.cycle.kind, o.cycle.phase), m = a => 180 - a; o = { ...o, lean: c.lean * (o.look === 'left' ? -1 : 1) };
+      o.arms = o.look === 'left' ? [m(c.arms[2]), m(c.arms[3]), m(c.arms[0]), m(c.arms[1])] : c.arms; o.legs = o.look === 'left' ? [m(c.legs[2]), m(c.legs[3]), m(c.legs[0]), m(c.legs[1])] : c.legs; o.lift = c.lift; }
     const dir = o.look === 'left' ? -1 : 1, kneel = !!o.kneel;
     const wear = o.long ? 'long' : (o.legwear || (o.daisho ? 'hakama' : o.spear ? 'gaiters' : (o.hat === 'hood' || o.hat === 'none') ? 'pants' : 'bare'));
-    const hip = [x, y - (kneel ? 96 : 190) * s];
+    const LG = o.legs || [100, 92, 80, 88], reach = (a, b) => 94 * Math.sin(a * Math.PI / 180) + 90 * Math.sin(b * Math.PI / 180);
+    const hipH = kneel ? 96 : Math.min(190, Math.max(reach(LG[0], LG[1]), reach(LG[2], LG[3])) + 6) + (o.lift || 0);
+    const hip = [x, y - hipH * s];
     // the upper body bends at the hip (bows, running, sneaking); everything above the waist goes through W()
     const rot = Math.max(-50, Math.min(50, o.lean || 0)) * Math.PI / 180, cr = Math.cos(rot), sr = Math.sin(rot);
     const W = (u, v) => { const px = u * s, py = -v * s; return [hip[0] + px * cr - py * sr, hip[1] + px * sr + py * cr]; }; // u: screen x offset, v: up from the hip
@@ -215,10 +228,12 @@
     else if (wear !== 'hakama') { const hemY = kneel ? y - 30 * s : y - 104 * s;
       const sk = kneel ? [waistL, waistR, [x + F(70) * s, hemY], [x - F(40) * s, hemY + 6 * s]] : [waistL, waistR, [x + 50 * s, hemY], [x + F(6) * s, hemY + 4 * s], [x - 50 * s, hemY]];
       form(ctx, rounded(sk, 9 * s), robe, s, { shadeDir: -dir });
-      line(ctx, [W(F(12), 36), [x + F(14) * s, hemY - 2 * s]], 2.4 * s, 0.55); }
+      line(ctx, [W(F(12), 36), [x + F(14) * s, hemY - 2 * s]], 2.4 * s, 0.55); for (const k of [-30, 34]) line(ctx, [W(F(k * 0.8), 30), [x + F(k) * s, hemY - 6 * s]], 1.4 * s, 0.25); }
     // torso: shoulders, chest, waist
     const torso = [W(-40, 38), W(-44, 98), W(-48, 116), W(-30, 128), W(30, 128), W(48, 116), W(44, 98), W(40, 38)];
     form(ctx, rounded(torso, [8, 14, 12, 10, 10, 12, 14, 8].map(v => v * s)), robe, s, { shadeDir: -dir });
+    line(ctx, [W(F(-30), 112), W(F(-26), 80), W(F(-30), 46)], 1.6 * s, 0.3); line(ctx, [W(F(32), 108), W(F(26), 76), W(F(30), 44)], 1.6 * s, 0.28);
+    line(ctx, [W(F(-14), 92), W(F(-4), 70), W(F(-8), 48)], 1.3 * s, 0.22);
     // crossed collar, left over right: white under-collar inside a darker collar band
     const nk = W(F(2), 128), cTop1 = W(F(-14), 130), cTop2 = W(F(16), 130), cBot = W(F(12), 62);
     form(ctx, rounded([cTop1, cTop2, W(F(6), 100), cBot, W(F(-4), 100)], 3 * s), WHITE, s, { lw: 2.2, shade: false });
