@@ -13,6 +13,10 @@ Each set is built empty and has named camera angles, so one set serves many Shor
 | Merchant street | `sets/street.py` | crossroads, corner_reveal, shopfront, eaves_low, rooftops, gate_end |
 | Tatami reception room | `sets/room.py` | wide_room, meeting, tokonoma, garden_view, from_garden, overhead |
 | Fishing harbour | `sets/harbour.py` | shore, pier, boats_low, nets, sea_out, from_sea |
+| Temple with five-storey pagoda | `sets/temple.py` | courtyard, pagoda_up, bell, incense, hall_front, gate_frame |
+| War camp (curtain enclosure, banners) | `sets/camp.py` | plain, gate, command, banners_low, drum, aerial |
+| Bamboo grove path and tea house | `sets/bamboo.py` | path, in_grove, fence, teahouse, basin, grove_high |
+| Mountain pass road | `sets/pass.py` | road, tea_stall, waterfall, bridge, jizo, vista |
 
 Every angle is a slow 3 s camera move by default (`--frames` changes the length; the move stretches to fit).
 
@@ -53,3 +57,13 @@ About 3 s a frame in Blender plus about 1.3 s for the ink pass on 4 CPU cores.
 walk('sam', 'samurai', x0=-3.4, y=-7.2, f0=1, f1=NF)                  # walks right; dirn=-1 walks left
 sprite('lord', 'lord', [(1, (0.0, 3.85))], anim='kneel', mirror=True)  # any pose exported in cast.json
 ```
+
+## One Blender project with every set
+
+```
+for s in castle shrine village street room harbour temple camp bamboo pass; do .venv/bin/python blender/export_blend.py $s blender/out/project; done
+cp -r blender/sprites blender/out/project/sprites; cp -r art/plates blender/out/project/plates
+.venv/bin/python blender/merge_blend.py blender/out/project      # -> blender/out/project/japan_in_ink_sets.blend
+```
+Each set is a scene; 6 cameras per scene switched by timeline markers (72 frames each); models sorted into collections
+named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.py instead).
