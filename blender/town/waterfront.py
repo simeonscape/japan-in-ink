@@ -169,8 +169,82 @@ def build(T, lib):
     ns = 0
     for _ in range(400):
         if ns >= 14: break
-        x, y = rnd.uniform(60, 760), rnd.uniform(-1000, -640)
-        if T.hz(x, y) > -3.0 or T.hz(x + 30, y) > -3.0 or T.hz(x - 30, y) > -3.0 or T.hz(x, y + 30) > -3.0: continue
-        if any(math.hypot(x - o.location[0], y - o.location[1]) < 55 for o in col.objects if o.name.startswith('bezaisen')): continue
+        near = ns < 7  # half the fleet rides close in off the harbour quay, the rest further out
+        x, y = (rnd.uniform(200, 470), rnd.uniform(-650, -770)) if near else (rnd.uniform(60, 760), rnd.uniform(-1000, -700))
+        deep = -0.8 if near else -3.0
+        if T.hz(x, y) > deep or T.hz(x + 20, y) > deep or T.hz(x - 20, y) > deep or T.hz(x, y + 20) > deep: continue
+        if any(math.hypot(x - o.location[0], y - o.location[1]) < (38 if near else 55) for o in col.objects if o.name.startswith('bezaisen')): continue
         ob = T.place(lib, f'bezaisen_{ns % 3}', x, y, rnd.uniform(0, 6.283) if ns % 3 == 2 else rnd.uniform(-0.6, 0.6) + math.pi * rnd.choice((0, 1)), col, z=-0.9, scale=rnd.uniform(0.9, 1.15)); ns += 1
     print('waterfront piles', len(piles), 'steps', len(steps) // 5, 'boats', nb, 'ships', ns, flush=True)
+
+QUAY = (200.0, 492.0, -600.0, -617.0)   # x0, x1, y land edge, y sea edge of the stone quay of the port
+PIERS = (250.0, 330.0, 410.0)
+
+def port(T, lib):
+    """The port in front of the harbour warehouses: a stone quay with mooring posts and steps, wooden piers running out
+    to the ships, cargo boats tied up along them, rice bales and barrels stacked on the quay, porters and sailors at work."""
+    import crowd
+    rnd = random.Random(53); m = M(); col = bpy.data.collections['Waterfront']; cams = T.cam_clear(); crw = bpy.data.collections['Crowds']
+    x0, x1, yl, ys = QUAY; top = -0.02
+    stone = ink('t_quay', (0.63, 0.62, 0.59), shade=0.4, grain='stone'); paving = ink('noline_t_quaytop', (0.70, 0.67, 0.60), shade=0.3, grain='stone')
+    merged_boxes('quay_wall', [(((x0 + x1) / 2, ys + 1.0, -1.6), (x1 - x0, 2.0, 3.2), 0.0)] +
+                 [((x, ys + 0.05, -1.0), (0.05, 0.06, 2.0), 0.0) for x in np.arange(x0 + 1.4, x1, 1.4)], stone)  # dressed block joints
+    merged_boxes('noline_quay_top', [(((x0 + x1) / 2, (yl + ys) / 2, top - 0.6), (x1 - x0, yl - ys, 1.2), 0.0)], paving)
+    posts, planks, piles, bales, steps = [], [], [], [], []
+    for x in np.arange(x0 + 4, x1 - 2, 9.0):  # mooring posts along the edge
+        posts.append(((x, ys + 0.5, top + 0.35), (0.3, 0.3, 0.7), 0.0))
+    for x in (x0 + 30, x0 + 150, x0 + 270):  # stairs down to the water
+        for st in range(5): steps.append(((x, ys - 0.25 - st * 0.45, top - 0.2 - st * 0.22), (3.4, 0.45, 0.25), 0.0))
+    for px in PIERS:  # wooden piers on piles out into the anchorage
+        L = 38.0; yy0 = ys; yy1 = ys - L
+        planks.append(((px, (yy0 + yy1) / 2, top - 0.05), (3.2, L, 0.16), 0.0))
+        for y in np.arange(yy0 - 1.5, yy1, -3.0):
+            for sx in (-1, 1): piles.append(((px + sx * 1.45, y, -1.8), (0.24, 0.24, 3.6), rnd.uniform(-0.1, 0.1)))
+        for y in np.arange(yy0 - 3.0, yy1 + 2, -4.0):  # cross planks so the deck reads as boards
+            planks.append(((px, y, top + 0.04), (3.3, 0.08, 0.03), 0.0))
+        for k, y in enumerate(np.arange(yy0 - 7, yy1 + 3, -8.5)):  # boats tied up on both sides
+            for sx in (-1, 1):
+                if rnd.random() < 0.75:
+                    T.place(lib, rnd.choice(['cargo_boat_0', 'cargo_boat_1', 'cargo_boat_2', 'boat_0', 'boat_1']), px + sx * 3.6, y, math.pi / 2 + rnd.uniform(-0.08, 0.08), col, z=-1.05)
+        for j in range(rnd.randint(4, 8)):  # porters carrying cargo along the pier, sailors standing about
+            y = rnd.uniform(yy1 + 2, yy0 - 2); d = rnd.choice((-1, 1))
+            if rnd.random() < 0.6:
+                k = rnd.choice([c for c in ('porter_boxes', 'wood_porter', 'peddler', 'craftsman', 'woman_bundle') if c in crowd.POSES] or ['craftsman'])
+                crowd.spawn(k, 'walk', px + rnd.uniform(-0.8, 0.8), y, top, (0, d), rnd.uniform(1.55, 1.66), crw, (0, d * crowd.SPEED), rnd)
+            else:
+                crowd.spawn(rnd.choice(['boatman', 'craftsman', 'merchant_grey']), 'stand', px + rnd.uniform(-0.8, 0.8), y, top, (rnd.choice((-1, 1)), 0), 1.62, crw, rnd=rnd)
+    for x in np.arange(x0 + 8, x1 - 6, 16.0):  # cargo on the quay: stacked rice bales, barrels, crates
+        if any(abs(x - px) < 6 for px in PIERS) or T.near_cam((x, (yl + ys) / 2), cams, 6): continue
+        y = rnd.uniform(ys + 4, yl - 4); r_ = rnd.random()
+        if r_ < 0.6:
+            nx, ny, nz = rnd.randint(3, 5), 2, rnd.randint(2, 3)
+            for iz in range(nz):
+                for ix in range(nx - iz):
+                    for iy in range(ny):
+                        bales.append(((x + (ix + iz * 0.5 - nx / 2) * 0.95, y + iy * 0.62, top + 0.3 + iz * 0.55), (0.9, 0.58, 0.58), 0.0))
+        else:
+            T.place(lib, 'barrels', x, y, rnd.uniform(0, 6.28), col, z=top)
+        for j in range(rnd.randint(1, 3)):  # someone tallying the cargo, a porter resting
+            crowd.spawn(rnd.choice(['merchant', 'merchant_grey', 'craftsman', 'wood_porter', 'scribe']), 'stand', x + rnd.uniform(-3, 3), y + rnd.uniform(-2.5, -1.2), top, (rnd.uniform(-1, 1), rnd.uniform(-1, 1)), 1.62, crw, rnd=rnd)
+    for _ in range(60):  # traffic along the quay
+        x = rnd.uniform(x0 + 3, x1 - 3); y = rnd.uniform(ys + 1.5, yl - 1.0)
+        if T.near_cam((x, y), cams, 2.5): continue
+        k = crowd.pick(rnd, crowd.MIX['harbour'][0]); d = rnd.choice((-1, 1))
+        if crowd.has(k, 'walk') and rnd.random() < 0.7: crowd.spawn(k, 'walk', x, y, top, (d, 0), crowd.height_of(k, rnd), crw, (d * crowd.SPEED, 0), rnd)
+        else: crowd.spawn(k, 'stand', x, y, top, (d, 0), crowd.height_of(k, rnd), crw, rnd=rnd)
+    for name, items, mat in (('quay_posts', posts, m['pile']), ('pier_deck', planks, m['wood'] if 'wood' in m else m['pile']), ('pier_piles', piles, m['pile']),
+                             ('quay_bales', bales, m['straw']), ('quay_steps', steps, m['step'])):
+        if items: merged_boxes(name, items, mat)
+    # the fishing beach west of the port: boats drawn up on the sand, nets hung to dry on poles, fishermen mending them
+    net = ink('noline_t_net', (0.30, 0.29, 0.27), shade=0.1, wash=0.2); racks = []
+    for x in np.arange(-385, -215, 11.0):
+        if rnd.random() < 0.5:
+            y = rnd.uniform(-606, -611); T.place(lib, rnd.choice(['boat_0', 'boat_1']), x, y, math.pi / 2 + rnd.uniform(-0.3, 0.3), col, z=T.hz(x, y) + 0.25)
+            crowd.spawn(rnd.choice(['boatman', 'craftsman', 'farmer']), rnd.choice(['stand', 'kneel']) if crowd.has('craftsman', 'kneel') else 'stand', x + 2.2, y + 1.0, T.hz(x + 2.2, y + 1.0), (-1, 0), 1.6, crw, rnd=rnd)
+        else:
+            y = rnd.uniform(-598, -603)
+            for sx in (-1, 1): racks.append(((x + sx * 2.5, y, T.hz(x, y) + 1.1), (0.12, 0.12, 2.2), 0.0))
+            racks.append(((x, y, T.hz(x, y) + 2.15), (5.0, 0.06, 0.06), 0.0)); merged_boxes(f'noline_net{int(x)}', [((x, y, T.hz(x, y) + 1.45), (4.8, 0.02, 1.35), 0.0)], net)
+            if rnd.random() < 0.6: crowd.spawn(rnd.choice(['woman', 'woman_brown', 'old_man']), 'stand', x + rnd.uniform(-1.5, 1.5), y - 1.2, T.hz(x, y - 1.2), (0, 1), 1.55, crw, rnd=rnd)
+    if racks: merged_boxes('net_racks', racks, m['pile'])
+    print('port: piers', len(PIERS), 'bale stacks', len(bales), flush=True)

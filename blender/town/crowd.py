@@ -292,7 +292,8 @@ def populate(T):
     # rice planting: rows of bent figures in straw hats out in the flooded paddies, people walking the dikes
     planters = [k for k in ('rice_planter', 'rice_planter_w') if k in POSES]
     for (x, y, pw, ph) in getattr(T, 'PADDIES', []):
-        if not planters or rnd.random() > 0.3: continue
+        hero = math.hypot(x + pw / 2 + 930, y + ph / 2 - 350) < 90  # every paddy planted in front of the print_paddies camera
+        if not planters or rnd.random() > (1.0 if hero else 0.3): continue
         row_y = y + rnd.uniform(2, ph - 2); d = rnd.choice((-1, 1)); x0 = x + rnd.uniform(3, pw / 2)
         for j in range(rnd.randint(2, 6)):
             put(rnd.choice(planters), 'plant', x0 + j * 1.3, row_y + rnd.uniform(-0.3, 0.3), (d, 0), z=0.0)

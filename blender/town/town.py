@@ -32,7 +32,7 @@ PLACES = {  # set: world position, turn (degrees), backdrop objects to drop, hei
     'village': dict(pos=(-700, 420), rot=0, drop=['ground', 'near_grass', 'hills', 'mt_']),
     'camp':    dict(pos=(-760, -330), rot=0, drop=['ground', 'hills', 'rise', 'mt_']),
     'bamboo':  dict(pos=(620, 360), rot=0, drop=['ground', 'mt_']),
-    'harbour': dict(pos=(300, -620), rot=180, drop=['far', 'sea', 'foam'], bbox_fix=(-100, 100, -26, 6)),  # the town's own sea, not the set's
+    'harbour': dict(pos=(-300, -620), rot=180, drop=['far', 'sea', 'foam'], bbox_fix=(-100, 100, -26, 6)),  # the town's own sea, not the set's
     'pass':    dict(pos=(1150, 820), rot=0, drop=['mt_'], hill=True),
 }
 RIVER = [(-1700, -140), (-1000, -150), (-600, -170), (-250, -205), (0, -230), (280, -290), (480, -400), (560, -560), (600, -760)]
@@ -67,7 +67,8 @@ ROADS = [  # (name, points, width, kind)  kind: town / samurai / harbour / rural
     ('bailey_n', [(-89, 443), (89, 443)], 6.0, 'bailey'),
     ('bailey_west_gate', [(-136, 380), (-95, 380)], 6.0, 'none'),
     ('teramachi', [(-428, -300), (-470, -300), (-470, -545), (-428, -545)], 6.0, 'none'),
-    ('harbour_link', [(190, -592), (236, -598)], 6.0, 'none'),
+    ('harbour_quay', [(190, -592), (236, -596.5), (490, -596.5)], 7.0, 'harbour'),   # warehouses behind the stone quay of the port
+    ('fishing_beach_road', [(-6, -560), (-300, -592)], 5.0, 'rural'),
     ('north_moat_road', [(-420, 506), (420, 506)], 7.0, 'samurai'),   # samurai quarter behind the castle
     ('north_avenue', [(0, 506), (0, 780)], 7.0, 'samurai'),
     ('north_lane', [(-420, 640), (420, 640)], 6.0, 'samurai'),
@@ -459,7 +460,7 @@ def line_houses(lib, taken):
             return rnd.choice(shops) if rnd.random() < 0.72 else rnd.choice(homes + ['kura'])
         if kind == 'monzen':  # shops and teahouses lining a temple or shrine approach
             return rnd.choice(['teahouse_a', 'teahouse_b', 'shop_dango', 'shop_sweets', 'shop_tea', 'shop_soba', 'shop_prints', 'shop_books', 'shop_tobacco', 'shop_umbrella'])
-        return rnd.choice({'harbour': ['shed', 'machiya_c', 'shed', 'kura', 'shop_fish', 'shop_rice_b', 'shop_sake'],
+        return rnd.choice({'harbour': ['kura', 'kura', 'shed', 'machiya2_a', 'kura', 'shop_fish', 'shop_rice_b', 'shop_sake', 'machiya_c'],
                            'samurai': ['samurai_wall', 'samurai_wall', 'samurai_gate'], 'bailey': ['mansion', 'samurai_gate', 'samurai_wall', 'samurai_gate'],
                            'rural': ['farmhouse_a', 'farmhouse_b', 'shed']}[kind])
     for name, pts, w, kind in ROADS:
@@ -477,6 +478,8 @@ def line_houses(lib, taken):
                 r = math.hypot(vw, vd) / 2
                 circ = [(*(c + n * vd / 4), vw / 2), (*(c - n * vd / 4), vw / 2)]
                 if kind == 'rural' and rnd.random() < 0.35: i = j + int(gap); continue
+                back = c + n * vd / 2
+                if float(height(np.array([back[0]]), np.array([back[1]]))[0]) < -0.3: i = j + int(gap); continue
                 if not blocked(c, r, taken, r_road=vd / 2 * 0.9, circles=circ):
                     ang = math.atan2(-n[0], n[1])  # turns the model's front (-y) toward the road
                     z = float(height(np.array([c[0]]), np.array([c[1]]))[0]) + 0.08
@@ -498,8 +501,10 @@ def scatter(lib, taken):
     for _ in range(1600):
         x, y = rnd.uniform(-650, 650), rnd.uniform(-560, 320)
         put(['pine_0', 'pine_1', 'pine_2', 'pine_3', 'maple_0', 'maple_1', 'sakura_0', 'leaf_0', 'ume_0', 'ume_1', 'bamboo_0', 'keyaki_1'], x, y, r=3.5)
-    for _ in range(700):  # gardens of the samurai quarter behind the castle
-        put(['pine_0', 'pine_1', 'pine_3', 'maple_0', 'keyaki_0', 'ume_0', 'bamboo_1', 'sakura_2', 'sugi_1'], rnd.uniform(-420, 420), rnd.uniform(515, 790), r=3.5)
+    for _ in range(2600):  # gardens of the samurai quarter behind the castle: every compound full of old trees
+        put(['pine_0', 'pine_1', 'pine_3', 'pine_0', 'maple_0', 'keyaki_0', 'keyaki_1', 'ume_0', 'bamboo_1', 'sakura_2', 'sugi_1', 'maple_1'], rnd.uniform(-420, 420), rnd.uniform(515, 790), r=2.6, smin=1.0, smax=1.7)
+    for _ in range(900):  # and the older samurai quarter west of the castle
+        put(['pine_0', 'pine_1', 'pine_3', 'maple_0', 'keyaki_0', 'ume_0', 'sakura_2', 'maple_1'], rnd.uniform(-450, -170), rnd.uniform(-60, 225), r=2.6, smin=1.0, smax=1.6)
     # temple and shrine groves
     for name in ('temple', 'shrine', 'room', 'castle'):
         pl = PLACES[name]; x0, x1, y0, y1 = pl['bbox']
@@ -759,6 +764,16 @@ POSES = {'samurai': ['stand', 'bow', 'point'], 'woman': ['stand', 'bow'], 'farme
          'lord': ['stand'], 'monk': ['stand'], 'child': ['stand'], 'soldier': ['stand']}
 TOWNFOLK = ['merchant', 'woman', 'farmer', 'monk', 'samurai', 'child', 'woman', 'merchant', 'woman', 'farmer']
 
+def festival_lanterns(x=250.0, y0=-96.0, y1=46.0, step=7.0):
+    """Strings of paper lanterns across the shrine lane for the festival, red and white in turn."""
+    rope = ink('fest_rope', (0.24, 0.20, 0.16), shade=0.2); n = 0
+    for k, y in enumerate(np.arange(y0, y1, step)):
+        z = float(height(np.array([x]), np.array([y]))[0]) + 4.5
+        seg(f'noline_fest_rope{k}', (x - 3.6, y, z + 0.15), (x + 3.6, y, z + 0.15), 0.015, rope, segs=4)
+        for j in range(5):
+            lantern(x - 2.4 + j * 1.2, y, z - 0.45 - 0.12 * (1 - abs(j - 2) / 2), red=(j + k) % 2 == 0, hang=True, s=0.75); n += 1
+    print('festival lanterns', n, flush=True)
+
 def town_bookmarks(shots):
     def g(x, y, dz): return (x, y, float(height(np.array([x]), np.array([y]))[0]) + dz)
     B = {
@@ -771,8 +786,9 @@ def town_bookmarks(shots):
         'town/east_west_road': [(0, g(-480, -111.5, 1.7), (0, -110, 3), 26), (1, g(-472, -111.5, 1.7), (0, -110, 3), 26)],
         'town/samurai_row': [(0, g(-430, 231.0, 1.7), (0, 230, 3), 26), (1, g(-422, 231.0, 1.7), (0, 230, 3), 26)],
         'town/rice_fields': [(0, g(-980, 300, 7), (-700, 460, 0), 26), (1, g(-975, 306, 7), (-700, 460, 0), 26)],
+        'town/print_paddies': [(0, g(-990, 318, 1.9), (-900, 352, 0.4), 30), (1, g(-986, 319, 1.9), (-896, 353, 0.4), 30)],
         'town/highway_hills': [(0, g(760, 450, 3), (1150, 820, 20), 26), (1, g(766, 456, 3), (1150, 820, 20), 26)],
-        'town/coast': [(0, g(-120, -575, 2.5), (300, -660, 0), 26), (1, g(-114, -577, 2.5), (300, -660, 0), 26)],
+        'town/coast': [(0, (330, -652, 3.2), (300, -560, 3), 26), (1, (330, -648, 3.2), (300, -560, 3), 26)],
         'town/castle_gate': [(0, g(0.5, 212, 1.7), (0, 300, 14), 24), (1, g(0.5, 218, 1.7), (0, 300, 14), 24)],
         'town/castle_moat': [(0, (128, 247, 1.6), (-60, 253, 4.5), 24), (1, (120, 247, 1.6), (-60, 253, 4.5), 24)],
         'town/river_walk': [(0, g(-150, -197, 1.6), (-400, -184, 2), 26), (1, g(-156, -197, 1.6), (-400, -184, 2), 26)],
@@ -791,7 +807,7 @@ def town_bookmarks(shots):
         'town/print_nihonbashi': [(0, g(0.5, -196, 1.9), (0, -262, 4.5), 24), (1, g(0.5, -199, 1.9), (0, -262, 4.5), 24)],
         'town/print_ferry': [(0, (154.0, -260.6, 0.3), (215, -283, 2.2), 24), (1, (157.0, -261.2, 0.3), (217, -283.5, 2.2), 24)],
         'town/print_procession': [(0, (-122, -106.5, 9), (-45, -110, 1), 30), (1, (-118, -106.5, 9), (-41, -110, 1), 30)],
-        'town/print_harbour': [(0, (230, -585, 16), (330, -760, 0), 26), (1, (234, -589, 16), (334, -764, 0), 26)],
+        'town/print_harbour': [(0, (470, -609, 10), (340, -618, 0), 30), (1, (466, -609, 10), (336, -618, 0), 30)],
         'town/matsuri': [(0, (248.6, -66, 5.6), (250.4, -22, 1.0), 28), (1, (248.6, -62.5, 5.5), (250.4, -20, 1.0), 28)],
         'town/print_bridge': [(0, (-30, -226.5, -0.2), (0, -229, 3.6), 24), (1, (-27, -226.8, -0.2), (0, -229, 3.6), 24)],
     })
@@ -846,7 +862,10 @@ def main():
     crowd.populate(T)
     crowd.procession(T, -70, -110, d=-1)
     crowd.festival(T, 250, -22, d=-1)
+    festival_lanterns()
+    crowd.procession(T, 420, -596.5, d=-1, rnd=random.Random(9))  # a second train along the harbour shore, as at Hyogo
     waterfront.build(T, lib)
+    waterfront.port(T, lib)
     for k, sx in enumerate((-1, 1)):  # gate guards at the south gate of the castle hill
         crowd.spawn('soldier', 'stand', sx * 4.6, MOAT[0][1] + 6.5, 0.0, (-sx, 0), 1.66, bpy.data.collections['Crowds'])
     print('people', crowd.COUNT['n'], flush=True)

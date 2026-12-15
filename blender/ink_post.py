@@ -30,7 +30,7 @@ def paper(h, w):
         _PAPER[(h, w)] = (p * vig).astype(np.float32)[..., None]
     return _PAPER[(h, w)]
 
-def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0):
+def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0):
     """zscale > 1 for far cameras (town aerials): line weights and crease lines treat depth as z / zscale.
     sky='bokashi': woodblock-print sky, deep blue at the top of the frame fading into the paper ('dawn' adds a rose band
     above the horizon); mist > 0: long horizontal mist bands (kasumi) drifting across the distance; snow > 0: falling snow."""
@@ -85,6 +85,19 @@ def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0):
             rows = np.where((z >= 1e5).any(1))[0]; hor = (rows.max() / h if len(rows) else 0.5)
             rb = np.exp(-((t - (hor - 0.06)) / 0.05) ** 2) * 0.55; g = g * (1 - rb) + np.array([0.90, 0.62, 0.55], np.float32) * rb
         col = col * (1 - open_) + g * open_
+    if birds and sky:  # a skein of geese crossing the open sky, drawn as small brush ticks, drifting frame by frame
+        from PIL import ImageDraw
+        bm = Image.new('L', (w, h), 0); dr = ImageDraw.Draw(bm); rb = np.random.default_rng(5)
+        for f in range(birds):
+            cx, cy = w * rb.uniform(0.15, 0.75) + frame * 0.9 * s, h * rb.uniform(0.07, 0.2); n = int(rb.integers(5, 11)); dirx = 1 if rb.random() < 0.5 else -1
+            for j in range(n):
+                arm = (j + 1) // 2 * (1 if j % 2 else -1)
+                bx = cx - dirx * abs(arm) * 16 * s + rb.uniform(-2, 2) * s; by = cy + arm * 9 * s + rb.uniform(-2, 2) * s
+                flap = 2.6 * s * np.sin(frame * 0.5 + j)
+                L = rb.uniform(5, 7) * s
+                dr.line([(bx - L, by - 1.5 * s - flap), (bx, by + 1.2 * s), (bx + L, by - 1.5 * s - flap)], fill=255, width=max(1, round(1.6 * s)))
+        bmask = ndi.gaussian_filter(np.asarray(bm, np.float32) / 255, 0.5 * s) * (z >= 1e5)
+        line = np.maximum(line, bmask * 0.8)
     if mist > 0:  # kasumi: soft horizontal bands of bare paper over the far distance
         band = 0.5 + 0.5 * np.sin(yy / h * 6.283 * 3.2 + 1.3 + 0.6 * np.sin(xx / w * 2.1))
         band = np.clip((band - 0.55) / 0.3, 0, 1) * np.clip((zn - 120 / zscale) / (500 / zscale), 0, 1) * (z < 1e5)

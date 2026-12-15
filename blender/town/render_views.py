@@ -1,7 +1,7 @@
 """Render bookmark views from a saved town.blend (much faster than rebuilding the town):
 
     python blender/town/render_views.py town.blend OUTDIR town/main_avenue,town/plaza_south [--res 540] [--aerial]
-        [--frame 36] [--sky bokashi|dawn|snow|night|none] [--mist 0.35] [--snow] [--season summer|autumn] [--night] [--clip 1-72]
+        [--frame 36] [--sky bokashi|dawn|snow|night|none] [--mist 0.35] [--snow] [--season summer|autumn] [--night] [--clip 1-72] [--birds 2]
 
 Each view renders the EXR passes with the bookmark camera, then the ink pass (lines, washes, paper, print sky).
 The people turn to the object 'cam', so 'cam' is moved onto the bookmark camera first.
@@ -14,6 +14,7 @@ def opt(k, d=None):
 blend, out, views = argv[0], argv[1], [v for v in argv[2].split(',') if v]
 res = int(opt('--res', 540)); aerial = '--aerial' in argv; snow = '--snow' in argv; sky = opt('--sky', 'snow' if snow else 'night' if '--night' in argv else 'bokashi'); sky = None if sky == 'none' else sky
 mist = float(opt('--mist', 0.0 if aerial else 0.3)); snow = '--snow' in argv
+birds = int(opt('--birds', 2 if sky in ('bokashi', 'dawn') else 0))  # skeins of geese in the open sky
 bpy.ops.wm.open_mainfile(filepath=blend)
 import ink_post
 sc = bpy.context.scene
@@ -57,7 +58,7 @@ for v in views:
         base = f'{out}/{v.split("/")[-1]}' + (f'/{f:04d}' if clip else '')
         os.makedirs(os.path.dirname(base), exist_ok=True)
         ex = base + '.exr'; sc.render.filepath = ex; bpy.ops.render.render(write_still=True)
-        ink_post.ink(ex, base + '.jpg', f, zscale=14.0 if aerial else 1.0, sky=sky, mist=mist, snow=0.8 if snow else 0.0)
+        ink_post.ink(ex, base + '.jpg', f, zscale=14.0 if aerial else 1.0, sky=sky, mist=mist, snow=0.8 if snow else 0.0, birds=birds)
         os.remove(ex)
     if clip:
         import subprocess
