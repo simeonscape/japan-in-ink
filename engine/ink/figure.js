@@ -328,7 +328,7 @@
     // neck and head
     const hx = W(F(6), 178)[0], hy = W(F(6), 178)[1];
     form(ctx, rounded([W(F(-6), 160), W(F(12), 160), W(F(14), 126), W(F(-10), 126)], 4 * s), SKIN_SH, s, { lw: 2.6, shade: false });
-    head(ctx, hx, hy, s, dir, o);
+    { const hs = o.headScale || 1; head(ctx, hx, hy + 37 * s * (1 - hs), s * hs, dir, o); }  // children: a bigger head on the small body
     if (!nearUp) handNear = arm(ctx, shNear, na1, na2, s, robe, dir, o.long, !!(o.spear || o.holdItem));
     const hand = farIsL ? { L: handFar || nearHand, R: handNear } : { L: handNear, R: handFar || nearHand };
     if (o.holdItem) o.holdItem(ctx, hand, s, W, dir);

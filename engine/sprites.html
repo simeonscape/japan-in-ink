@@ -35,11 +35,11 @@ window.drawTown = (spec, T, kind, k, n) => {
   // talking: the same relaxed stance with the near hand raised in a gesture and a smile (used for people chatting in groups)
   const talk = kind === 'talk' ? ((spec.hat || def.hat) === 'bun' ? { arms: [98, 56, 66, -28], legs: RELAX.woman.legs } : { arms: [102, 93, 64, -34], legs: RELAX.man.legs }) : null;
   const P0 = talk || relax || (spec.custom && spec.custom[kind]) || POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
-  S.person2(g, 500, 1460, s, { robe: hex(spec.robe || def.robe), obi: hex(spec.obi || def.obi), hat: spec.hat || def.hat, long: spec.long ?? def.long, daisho: spec.daisho ?? def.daisho,
+  S.person2(g, 500, 1460, s, { robe: hex(spec.robe || def.robe), obi: hex(spec.obi || def.obi), hat: spec.hat || (spec.type === 'child' ? 'child' : def.hat), long: spec.long ?? def.long, daisho: spec.daisho ?? def.daisho,
     spear: L.spear || (spec.spear ?? def.spear), fan: spec.fan, legwear: spec.legwear, band: spec.band ? hex(spec.band) : null,
     arms: [...(P0.arms || POSES.stand.arms)], legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right', lean: P0.lean || 0, face: kind === 'talk' ? 'happy' : 'neutral', dry: 0.3,
     cycle: cyc ? { kind, phase: k / n } : null, detail: true, pattern: spec.pattern || BD.pattern || 'plain', crest: spec.crest ?? BD.crest, kesa: spec.kesa ? hex(spec.kesa) : (BD.kesa || null),
-    armHold: L.armHold, farHold: L.farHold, behind: L.behind, holdItem: L.holdItem });
+    armHold: L.armHold, farHold: L.farHold, behind: L.behind, holdItem: L.holdItem, headScale: spec.type === 'child' ? 1.22 : 1 });
   return half(c);
 };
 const half = c => { const h = document.createElement('canvas'); h.width = 500; h.height = 750; const q = h.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, 500, 750); return h.toDataURL('image/png'); };
