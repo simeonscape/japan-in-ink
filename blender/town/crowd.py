@@ -192,7 +192,7 @@ def populate(T):
         n = n or rnd.choice((2, 2, 2, 3, 3, 4)); a0 = rnd.uniform(0, 6.283)
         for j in range(n):
             a = a0 + j * 6.283 / n; px, py = x + math.cos(a) * 0.55, y + math.sin(a) * 0.55
-            k = pick(rnd, weights); put(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk', 'talk') if has(k, p)]), px, py, (x - px, y - py))  # chatting groups
+            k = pick(rnd, weights); put(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk', 'talk') if has(k, p)] or ['stand']), px, py, (x - px, y - py))  # chatting groups
 
     # streets: walkers in both directions, groups talking, vendors resting with customers round them
     for (name, pts, w, kind) in T.ROADS:
@@ -349,4 +349,4 @@ def festival(T, x, y0, d=-1, col=None, rnd=None):
             yy += rnd.uniform(0.7, 1.4); px = x + side * rnd.uniform(2.2, 2.9)
             if T.near_cam((px, yy), cams, 2.0): continue
             k = pick(rnd, MIX['monzen'][0])
-            spawn(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk') if has(k, p)]), px, yy, T.hz(px, yy) + 0.02, (-side, 0), height_of(k, rnd), col, None, rnd)
+            spawn(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk') if has(k, p)] or ['stand']), px, yy, T.hz(px, yy) + 0.02, (-side, 0), height_of(k, rnd), col, None, rnd)

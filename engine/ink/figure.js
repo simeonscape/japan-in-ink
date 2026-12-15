@@ -102,7 +102,10 @@
     const n1 = norm(hip, kn), n2 = norm(kn, ft);
     if (wear === 'hakama') { const w0 = 22 * s, w1 = 30 * s; const poly = [add(hip, n1, w0), add(kn, n1, w1 * 0.95), add(ft, n2, w1), add(ft, n2, -w1), add(kn, n1, -w1 * 0.95), add(hip, n1, -w0)];
       form(ctx, rounded(poly, 6 * s), col, s, { shadeDir: -dir }); for (const k of [-0.4, 0.35]) line(ctx, [add(hip, n1, w0 * k), add(kn, n1, w1 * k * 0.95), add(ft, n2, w1 * k)], 1.8 * s, 0.4); }
-    else { const skin = wear === 'bare', c = skin ? SKIN : col, w = 15 * s, poly = [add(hip, n1, w * 1.3), add(kn, n1, w), add(ft, n2, w * 0.72), add(ft, n2, -w * 0.72), add(kn, n1, -w), add(hip, n1, -w * 1.3)];
+    else { const skin = wear === 'bare', c = skin ? SKIN : col, w = 15 * s, cf = [kn[0] + (ft[0] - kn[0]) * 0.32, kn[1] + (ft[1] - kn[1]) * 0.32];
+      const back = dir > 0 ? 1 : -1, cw = k => (k === back ? 1.12 : 0.9) * w;   // the calf swells at the back of the shin, the shin bone stays straight in front
+      const poly = skin && !kneel ? [add(hip, n1, w * 1.3), add(kn, n1, w * 0.96), add(cf, n2, cw(1)), add(ft, n2, w * 0.66), add(ft, n2, -w * 0.66), add(cf, n2, -cw(-1)), add(kn, n1, -w * 0.96), add(hip, n1, -w * 1.3)]
+        : [add(hip, n1, w * 1.3), add(kn, n1, w), add(ft, n2, w * 0.72), add(ft, n2, -w * 0.72), add(kn, n1, -w), add(hip, n1, -w * 1.3)];
       form(ctx, rounded(poly, 6 * s), c, s, { shadeDir: -dir, lw: skin ? 2.6 : 3, shade: !skin });
       if (wear === 'gaiters') { const g0 = [kn[0] + (ft[0] - kn[0]) * 0.18, kn[1] + (ft[1] - kn[1]) * 0.18]; form(ctx, rounded([add(g0, n2, w * 0.95), add(ft, n2, w * 0.8), add(ft, n2, -w * 0.8), add(g0, n2, -w * 0.95)], 4 * s), [206, 200, 184], s, { lw: 2.4, shade: false });
         for (let k = 1; k < 4; k++) { const q = [g0[0] + (ft[0] - g0[0]) * k / 4, g0[1] + (ft[1] - g0[1]) * k / 4]; line(ctx, [add(q, n2, w * 0.85), add(q, n2, -w * 0.85)], 1.4 * s, 0.4); } } }
