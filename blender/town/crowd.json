@@ -1,6 +1,97 @@
 {
 "variants": [
 {
+"name": "samurai",
+"type": "samurai",
+"poses": [
+"bow",
+"kneel",
+"point",
+"run",
+"stand",
+"walk"
+]
+},
+{
+"name": "soldier",
+"type": "soldier",
+"poses": [
+"stand",
+"walk"
+]
+},
+{
+"name": "farmer",
+"type": "farmer",
+"poses": [
+"bow",
+"point",
+"stand",
+"walk"
+]
+},
+{
+"name": "merchant",
+"type": "merchant",
+"poses": [
+"kneel",
+"stand",
+"walk"
+]
+},
+{
+"name": "woman",
+"type": "woman",
+"poses": [
+"bow",
+"kneel",
+"stand",
+"walk"
+]
+},
+{
+"name": "monk",
+"type": "monk",
+"poses": [
+"stand",
+"walk"
+]
+},
+{
+"name": "ninja",
+"type": "ninja",
+"poses": [
+"run",
+"stand"
+]
+},
+{
+"name": "lord",
+"type": "lord",
+"poses": [
+"kneel",
+"stand",
+"walk"
+]
+},
+{
+"name": "child",
+"type": "child",
+"poses": [
+"run",
+"stand",
+"walk"
+]
+},
+{
+"name": "scribe",
+"type": "scribe",
+"poses": [
+"kneel",
+"walk"
+]
+},
+{
 "name": "fishmonger",
 "type": "farmer",
 "poses": [

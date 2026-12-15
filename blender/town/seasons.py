@@ -34,7 +34,7 @@ def snow(amount=1.0, white=(0.95, 0.95, 0.96)):
     cols = {c.name: c for c in bpy.data.collections if c.name.startswith('crowd_')}; nh = 0
     for ob in bpy.data.objects:
         ic = ob.instance_collection if ob.instance_type == 'COLLECTION' else None
-        if ic is None or not ic.name.startswith('crowd_') or any(k in ic.name for k in ('crow', 'dog', 'horse', 'kago', 'boatman', 'yakko', 'banner', 'box_bearer')): continue
+        if ic is None or not ic.name.startswith('crowd_') or ic.name[6:].startswith(('crow_', 'dog', 'horse', 'kago', 'boatman', 'yakko', 'banner', 'box_bearer', 'mikoshi', 'festival', 'rice_planter')): continue
         if r.random() < 0.4: ob.hide_render = True; nh += 1; continue
         pose = 'walk' if '_walk' in ic.name else 'stand' if ic.name.endswith('_stand') else None
         if pose and r.random() < 0.7:

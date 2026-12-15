@@ -43,7 +43,13 @@
     for (let i = 0; i < N; i++) { const a = P2[Math.max(0, i - 1)], b = P2[Math.min(N - 1, i + 1)], t = i / (N - 1); let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
       const pr = Math.max(0.12, Math.min(1, t / taper[0], (1 - t) / taper[1])), hw = w * 0.5 * Math.sqrt(pr); L.push([P2[i][0] + nx * hw, P2[i][1] + ny * hw]); Rr.push([P2[i][0] - nx * hw, P2[i][1] - ny * hw]); }
     ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]); for (const q of L.slice(1)) ctx.lineTo(q[0], q[1]); for (const q of Rr.reverse()) ctx.lineTo(q[0], q[1]); ctx.closePath(); ctx.fillStyle = rgba(col, ink); ctx.fill(); }
-  function line(ctx, pts, w, ink = 0.9, taper = [0.15, 0.2]) { S.stroke(ctx, pts, { width: w, ink, dry: 0.18, bristles: Math.max(5, Math.min(14, Math.round(w * 1.4))), taper }); }
+  function line(ctx, pts, w, ink = 0.9, taper = [0.15, 0.2]) {
+    if (S.cleanLines) {  // town crowds: one solid, slightly tapered ink line, no dry-brush gaps or speckles around the figure
+      const closed = pts.length > 3 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < w * 4;
+      if (closed || pts.length > 14) { ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = rgba([24, 20, 20], Math.min(1, ink + 0.05)); ctx.lineWidth = w * 0.78;
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.restore(); return; }
+      return pen(ctx, pts, w * 0.85, Math.min(1, ink + 0.05), taper.map(t => Math.max(0.08, t)), [24, 20, 20]); }
+    S.stroke(ctx, pts, { width: w, ink, dry: 0.18, bristles: Math.max(5, Math.min(14, Math.round(w * 1.4))), taper }); }
   const P = (a, l, from, s) => [from[0] + Math.cos(a * Math.PI / 180) * l * s, from[1] + Math.sin(a * Math.PI / 180) * l * s];
   const add = (p, n, k) => [p[0] + n[0] * k, p[1] + n[1] * k];
   function norm(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; }
@@ -108,19 +114,25 @@
     form(ctx, rounded([[X(-14), ft[1] - 2 * s], [X(-12), ft[1] - 14 * s], [X(6), ft[1] - 16 * s], [X(22), ft[1] - 9 * s], [X(28), ft[1] - 2 * s]], [6, 5, 6, 5, 3].map(v => v * s)), WHITE, s, { lw: 2.6, shade: false });
     pen(ctx, [[X(18), ft[1] - 10 * s], [X(19), ft[1] - 3 * s]], 1.2 * s, 0.5); }
 
-  function face(ctx, hx, hy, s, dir, o) { const f = o.face || 'neutral', E = (dx, dy) => [hx + (dx + 8) * dir * s, hy + dy * s];
+  function face(ctx, hx, hy, s, dir, o) { o = Object.assign({}, o, { soft: o.soft ?? (o.hat === 'bun' || o.hat === 'child') }); const f = o.face || 'neutral', E = (dx, dy) => [hx + (dx + 8) * dir * s, hy + dy * s];
     const eyeY = -2, eL = E(-10, eyeY), eR = E(12, eyeY);
     const wide = f === 'shock' || f === 'scared', closed = f === 'happy' || f === 'proud', half = f === 'bored' || f === 'sly';
     for (const [k, e] of [[0, eL], [1, eR]]) { const ew = (k ? 7.5 : 6.5) * s;
       if (closed) { pen(ctx, [[e[0] - ew, e[1] + 1 * s], [e[0], e[1] - 4 * s], [e[0] + ew, e[1] + 1 * s]], 3.2 * s, 1); continue; }
       ctx.fillStyle = rgba(WHITE, 1); ctx.beginPath(); ctx.ellipse(e[0], e[1], ew, (wide ? 6.5 : 4.6) * s, 0, 0, 6.283); ctx.fill();
       { const ix = e[0] + 2 * dir * s, iy = e[1] + (half ? 1.2 : 0.4) * s, ir = (wide ? 2.8 : 3.6) * s; ctx.fillStyle = rgba([48, 34, 28], 1); ctx.beginPath(); ctx.arc(ix, iy, ir, 0, 6.283); ctx.fill(); ctx.fillStyle = rgba(HAIR, 1); ctx.beginPath(); ctx.arc(ix, iy, ir * 0.55, 0, 6.283); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(ix - ir * 0.35, iy - ir * 0.4, ir * 0.28, 0, 6.283); ctx.fill(); }
-      pen(ctx, [[e[0] - ew - 1 * s, e[1] + (half ? -0.5 : 0.5) * s], [e[0], e[1] - (half ? 2 : 5.5) * s - (wide ? 2 * s : 0)], [e[0] + ew + 1.5 * s, e[1] - 0.5 * s]], 3.4 * s, 1, [0.05, 0.3]); }
+      pen(ctx, [[e[0] - ew - 1 * s, e[1] + (half ? -0.5 : 0.5) * s], [e[0], e[1] - (half ? 2 : 5.2) * s - (wide ? 2 * s : 0)], [e[0] + ew + 1.5 * s, e[1] - 0.2 * s]], (o.soft ? 2.4 : 2.8) * s, 1, [0.05, 0.35]);
+      if (!wide) pen(ctx, [[e[0] - ew * 0.5, e[1] + 4.2 * s], [e[0] + ew * 0.6, e[1] + 3.6 * s]], 1.0 * s, 0.35, [0.3, 0.3]); }  // a faint lower lid
     // brows
     const B = { neutral: [0, 0], worried: [-5, 4], sad: [-6, 5], shock: [-7, 0], scared: [-6, 4], angry: [5, -5], sly: [3, -4], happy: [-2, 0], proud: [-1, -2], bored: [2, 0] }[f] || [0, 0];
     for (const [k, e] of [[0, eL], [1, eR]]) { const inner = k ? -1 : 1, lift = B[0] + (f === 'sly' && k ? -5 : 0); const yIn = e[1] - 12 * s + (B[1] * -1 + (inner > 0 ? 0 : 0)) * s;
       const a = [e[0] - 8 * s * dir * (k ? 1 : 1), e[1] - 12 * s + lift * s * (k ? 0.4 : 1)], b = [e[0] + 8 * s * dir, e[1] - 12 * s + (k ? 1 : -1) * B[1] * s * dir * 0 + (k ? lift : -B[1]) * s * 0.6];
-      pen(ctx, k ? [[e[0] - 7 * s * dir, e[1] - 11 * s - B[1] * s], [e[0] + 8 * s * dir, e[1] - 13 * s + lift * s * 0.6]] : [[e[0] - 7 * s * dir, e[1] - 13 * s + lift * s * 0.6], [e[0] + 7 * s * dir, e[1] - 11 * s - B[1] * s]], 3.6 * s, 1, [0.1, 0.4]); void yIn; void a; void b; }
+      const calm = !['angry', 'sly'].includes(f), up = o.soft ? -2.0 : 0, bw = (o.soft ? 2.0 : 3.0) * s;
+      if (calm) { const yin = e[1] - (12.5 + up) * s - B[1] * s * 0.8, yout = e[1] - (11 + up) * s + lift * s * 0.3, ymid = Math.min(yin, yout) - 2.2 * s;  // soft arch, inner end level or raised
+        const pin = [e[0] + (k ? -7 : 7) * s * dir, yin], pout = [e[0] + (k ? 9 : -8) * s * dir, yout];
+        pen(ctx, [pin, [(pin[0] + pout[0]) / 2, ymid], pout], bw, 0.95, [0.15, 0.55]); }
+      else pen(ctx, k ? [[e[0] - 7 * s * dir, e[1] - 11 * s - B[1] * s], [e[0] + 8 * s * dir, e[1] - 13 * s + lift * s * 0.6]] : [[e[0] - 7 * s * dir, e[1] - 13 * s + lift * s * 0.6], [e[0] + 7 * s * dir, e[1] - 11 * s - B[1] * s]], 3.4 * s, 1, [0.1, 0.4]);
+      void yIn; void a; void b; }
     // nose and mouth
     const n = E(24, 9); pen(ctx, [[n[0] - 2 * s * dir, n[1] - 9 * s], [n[0] + 3 * s * dir, n[1]], [n[0] - 2 * s * dir, n[1] + 2 * s]], 2.6 * s, 0.85);
     const m = E(7, 20), M = (pts, w = 3) => pen(ctx, pts.map(([dx, dy]) => [m[0] + dx * s * dir, m[1] + dy * s]), w * s, 1, [0.15, 0.15]);
@@ -130,8 +142,9 @@
       ctx.beginPath(); ctx.moveTo(...Mp(-7, 0.4)); ctx.lineTo(...Mp(0, -1.4)); ctx.lineTo(...Mp(7, 1.2)); ctx.lineTo(...Mp(6.6, 3.4)); ctx.lineTo(...Mp(-6.6, 2.6)); ctx.closePath(); ctx.fillStyle = rgba(WHITE, 1); ctx.fill(); M([[-8, 0], [0, -2], [8, 1]], 2.6); }
     else if (f === 'sly') M([[-7, 1], [2, 2], [9, -3]]);
     else if (f === 'sad' || f === 'worried') M([[-6, 3], [0, 0], [6, 3]]);
-    else M([[-6, 0], [6, 0]], 2.6);
-    if (o.detail && o.hat === 'bun') { for (const e of [eL, eR]) pen(ctx, [[e[0] + 6 * s * dir, e[1] - 3 * s], [e[0] + 11 * s * dir, e[1] - 6 * s]], 1.8 * s, 0.95, [0.1, 0.5]);
+    else M([[-5, -0.2], [0, 1.2], [5, -0.8]], 2.2);
+    if (o.detail && o.hat === 'bun') { for (const [k, e] of [[0, eL], [1, eR]]) { const out = k ? dir : -dir, ew = (k ? 7.5 : 6.5) * s;  // a lash flick at the OUTER corner of each eye
+        pen(ctx, [[e[0] + out * (ew - 1 * s), e[1] - 2 * s], [e[0] + out * (ew + 3.5 * s), e[1] - 4.5 * s]], 1.6 * s, 0.9, [0.1, 0.5]); }
       if (!(f === 'shock' || f === 'scared' || f === 'happy' || f === 'proud' || f === 'angry')) { ctx.fillStyle = 'rgba(196,52,52,0.85)'; ctx.beginPath(); ctx.ellipse(m[0], m[1] + 1 * s, 4.5 * s, 2.6 * s, 0, 0, 6.283); ctx.fill(); } }
     // cheek blush
     ctx.save(); ctx.filter = `blur(${4 * s}px)`; ctx.fillStyle = rgba([214, 110, 96], f === 'angry' ? 0.45 : 0.25); ctx.beginPath(); ctx.ellipse(hx + 6 * dir * s, hy + 10 * s, 9 * s, 5 * s, 0, 0, 6.283); ctx.fill(); ctx.restore();
@@ -167,7 +180,9 @@
       shape(ctx, [[hx - 12 * s * dir, hy - 26 * s], [hx - 28 * s * dir, hy - 24 * s], [hx - 36 * s * dir, hy - 6 * s], [hx - 33 * s * dir, hy + 16 * s], [hx - 26 * s * dir, hy + 22 * s], [hx - 27 * s * dir, hy + 4 * s], [hx - 22 * s * dir, hy - 14 * s]], HAIR, { s, shade: false, lw: 2.6 });
       for (let k = 0; k < 3; k++) pen(ctx, [[hx - (16 + k * 4) * s * dir, hy - 22 * s], [hx - (30 + k * 1.5) * s * dir, hy - 8 * s], [hx - (30 + k) * s * dir, hy + 12 * s]], 1.2 * s, 0.35, [0.3, 0.3], [150, 150, 160]);
       ear();
-      shape(ctx, [[hx - 10 * s * dir, hy - 40 * s], [hx + 26 * s * dir, hy - 50 * s], [hx + 30 * s * dir, hy - 43 * s], [hx - 6 * s * dir, hy - 34 * s]], HAIR, { s, shade: false, lw: 3 });
+      shape(ctx, [[hx - 16 * s * dir, hy - 33 * s], [hx - 10 * s * dir, hy - 41 * s], [hx + 8 * s * dir, hy - 45 * s], [hx + 20 * s * dir, hy - 43 * s], [hx + 21 * s * dir, hy - 39 * s], [hx + 6 * s * dir, hy - 38 * s], [hx - 8 * s * dir, hy - 33 * s]], HAIR, { s, shade: false, lw: 2.6 });
+      shape(ctx, [[hx - 13 * s * dir, hy - 33 * s], [hx - 8 * s * dir, hy - 41 * s], [hx - 4 * s * dir, hy - 40 * s], [hx - 8 * s * dir, hy - 32 * s]], [244, 240, 230], { s, shade: false, lw: 1.6 });  // motoyui paper tie
+      if (o.detail) pen(ctx, [[hx - 2 * s * dir, hy - 41 * s], [hx + 9 * s * dir, hy - 43 * s], [hx + 18 * s * dir, hy - 41.5 * s]], 1.0 * s, 0.4, [0.3, 0.3], [150, 150, 160]);
       if (o.band) shape(ctx, [[hx - 32 * s, hy - 16 * s], [hx + 31 * s, hy - 22 * s], [hx + 31 * s, hy - 12 * s], [hx - 32 * s, hy - 6 * s]], o.band, { s, shade: false, lw: 2.2 }); // hachimaki towel
       return; }
     shape(ctx, cap, HAIR, { s, shade: false, lw: 3 });

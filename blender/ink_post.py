@@ -101,7 +101,8 @@ def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0):
     if mist > 0:  # kasumi: soft horizontal bands of bare paper over the far distance
         band = 0.5 + 0.5 * np.sin(yy / h * 6.283 * 3.2 + 1.3 + 0.6 * np.sin(xx / w * 2.1))
         band = np.clip((band - 0.55) / 0.3, 0, 1) * np.clip((zn - 120 / zscale) / (500 / zscale), 0, 1) * (z < 1e5)
-        col = col * (1 - mist * band[..., None]) + np.array([0.93, 0.90, 0.84], np.float32) * (mist * band[..., None])
+        mc = np.array([0.24, 0.26, 0.37] if sky == 'night' else [0.93, 0.90, 0.84], np.float32)  # dusk mist is blue, not paper
+        col = col * (1 - mist * band[..., None]) + mc * (mist * band[..., None])
     # paper grain over everything (washes sink into the paper)
     col = col * paper(h, w)
     inkc = np.array([0.10, 0.09, 0.085], np.float32)
