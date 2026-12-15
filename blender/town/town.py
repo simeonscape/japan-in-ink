@@ -19,7 +19,7 @@ FOGT = [30, 1400, 0.86]
 
 # ------------------------------------------------------------------ layout (metres; x east, y north; the sea is south)
 PLACES = {  # set: world position, turn (degrees), backdrop objects to drop, height
-    'castle':  dict(pos=(0, 330), rot=0, drop=['mt_'], bbox_fix=(-82, 82, -26, 90)),
+    'castle':  dict(pos=(0, 330), rot=0, drop=['mt_'], bbox_fix=(-160, 160, -100, 162), sink=(-82, 82, -26, 90)),
     'street':  dict(pos=(0, -40), rot=0, drop=['hill', 'mt_']),
     'room':    dict(pos=(-170, 165), rot=0, drop=['mt_']),
     'temple':  dict(pos=(-300, -40), rot=0, drop=['mt_'], ground=((0, 16), (64, 64))),
@@ -32,9 +32,11 @@ PLACES = {  # set: world position, turn (degrees), backdrop objects to drop, hei
 }
 RIVER = [(-1700, -140), (-1000, -150), (-600, -170), (-250, -205), (0, -230), (280, -290), (480, -400), (560, -560), (600, -760)]
 RIVER_W = 18.0
+MOAT = [(-150, 248), (150, 248), (150, 478), (-150, 478), (-150, 248)]   # outer moat ring round the castle hill
+MOAT_W = 16.0
 ROADS = [  # (name, points, width, kind)  kind: town / samurai / harbour / rural / none (no houses)
     ('avenue_south', [(0, -560), (0, -60)], 8.0, 'town'),
-    ('avenue_north', [(0, 82), (0, 298)], 8.0, 'town'),
+    ('avenue_north', [(0, 82), (0, 302)], 8.0, 'town'),
     ('east_west', [(-560, -110), (560, -110)], 7.0, 'town'),
     ('temple_lane', [(-300, -110), (-300, -64)], 4.0, 'none'),
     ('shrine_lane', [(250, -110), (250, 40)], 5.0, 'town'),
@@ -43,14 +45,15 @@ ROADS = [  # (name, points, width, kind)  kind: town / samurai / harbour / rural
     ('cross_lane_w', [(-150, -265), (-150, -540)], 5.0, 'town'),
     ('cross_lane_e', [(150, -320), (150, -540)], 5.0, 'town'),
     ('north_lane_e', [(60, 150), (200, 150)], 5.0, 'town'),
-    ('east_lane', [(120, -100), (120, 250)], 5.0, 'town'),
+    ('east_lane', [(120, -100), (120, 228)], 5.0, 'town'),
     ('samurai_row', [(-8, 230), (-450, 230)], 6.0, 'samurai'),
     ('samurai_lane', [(-170, -104), (-170, 150)], 6.0, 'samurai'),
     ('samurai_lane_w', [(-420, -104), (-420, 225)], 6.0, 'samurai'),
     ('harbour_road', [(0, -560), (190, -592)], 6.0, 'harbour'),
     ('west_road', [(-560, -110), (-720, -150), (-760, -268)], 5.0, 'rural'),
     ('village_road', [(-450, 230), (-700, 330), (-700, 405)], 5.0, 'rural'),
-    ('highway', [(4, 250), (300, 280), (600, 335), (900, 600), (1150, 805)], 6.0, 'rural'),
+    ('highway', [(4, 233), (170, 233), (300, 280), (600, 335), (900, 600), (1150, 805)], 6.0, 'rural'),
+    ('castle_west_road', [(-300, 233), (-300, 380), (-166, 380)], 6.0, 'samurai'),
     ('east_road', [(560, -110), (900, -90)], 5.0, 'rural'),
 ]
 LANE_AREAS = [  # back lanes that fill the quarters: (x0, x1, y0, y1, step along x, step along y, kind)
@@ -85,8 +88,10 @@ def base_height(X, Y):
     wav = sum(a * np.sin(X * f + p) * np.cos(Y * f * 1.3 + q) for f, p, q, a in _waves) / 3.0 + 0.6
     h = -0.08 + smooth(r, 850, 1550) * (40 + 110 * wav)
     c = smooth(-Y, 595, 650); h = h * (1 - c) - 3.0 * c
-    P = np.stack([X.ravel(), Y.ravel()], 1); d = poly_dist(P, RIVER).reshape(X.shape)
-    k = 1 - smooth(d, RIVER_W / 2 + 1, RIVER_W / 2 + 7); h = h * (1 - k) - 2.4 * k
+    P = np.stack([X.ravel(), Y.ravel()], 1)
+    for line, wd in ((RIVER, RIVER_W), (MOAT, MOAT_W)):
+        d = poly_dist(P, line).reshape(X.shape)
+        k = 1 - smooth(d, wd / 2 + 1, wd / 2 + 7); h = h * (1 - k) - 2.4 * k
     return h
 
 def height(X, Y):
@@ -98,11 +103,16 @@ def height(X, Y):
         inside = np.minimum.reduce([lx - x0, x1 - lx, ly - y0, y1 - ly])
         w = smooth(inside, -30, 0)
         target = pl.get('z', 0) - 0.08
-        if name == 'castle':  # the moat and banks are the castle's own: sink the land under the whole castle plateau
-            target = np.where((inside > 2), -2.8, target)
+        if 'sink' in pl:  # the castle's own moat and banks: sink the land under the castle plateau
+            sx0, sx1, sy0, sy1 = pl['sink']
+            target = np.where(np.minimum.reduce([lx - sx0, sx1 - lx, ly - sy0, sy1 - ly]) > 2, -2.8, target)
+            h = np.where(np.minimum.reduce([lx - sx0, sx1 - lx, ly - sy0, sy1 - ly]) > 2, -2.8, h)
         if pl.get('hill'):  # the pass: road ledge at z, the valley side 12 m lower
             target = np.where(lx > 3.0, pl['z'] - 12.6, target)
         h = h * (1 - w) + target * w
+    # the outer moat sits inside the castle's flattened box: carve it again after the flattening
+    d = poly_dist(np.stack([X.ravel(), Y.ravel()], 1), MOAT).reshape(np.shape(X))
+    k = 1 - smooth(d, MOAT_W / 2 + 1, MOAT_W / 2 + 4); h = h * (1 - k) - 2.4 * k
     return h
 
 def strip(name, pts, width, z_off, mat, step=4.0):
@@ -150,6 +160,97 @@ def add_lanes():
         if dx:
             for x in np.arange(x0, x1 + 0.1, dx): runs((x, y0), (x, y1), kind, 'lane')
     print('lanes', len(ROADS) - n0, flush=True)
+
+def ripples(name, pts, width, density, seed):
+    """Short dark ink dashes on a water strip, along the flow, so water reads as water and not as a lawn."""
+    rnd = random.Random(seed); vs, fs = [], []
+    for (p, u) in road_points(pts, 1.0):
+        if rnd.random() > density: continue
+        nrm = np.array([-u[1], u[0]]); c = p + nrm * rnd.uniform(-width / 2, width / 2) + u * rnd.uniform(-0.5, 0.5)
+        L, w = rnd.uniform(0.8, 3.2), rnd.uniform(0.05, 0.12); a, b = c - u * L / 2, c + u * L / 2; i = len(vs)
+        vs += [(*(a - nrm * w), -0.92), (*(b - nrm * w * 0.3), -0.92), (*(b + nrm * w * 0.3), -0.92), (*(a + nrm * w), -0.92)]; fs.append((i, i + 1, i + 2, i + 3))
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
+    me.materials.append(ink('t_ripple', (0.50, 0.58, 0.63), shade=0.0, wash=0.05))
+    ob = bpy.data.objects.new('noline_' + name, me); link(ob, 'Land'); return ob
+
+def castle_hill(lib):
+    """Outer moat ring with battered stone walls, plastered walls on top, turrets, two gates and the outer-bailey mansions."""
+    cm = sys.modules['castle']; m = models.mats()
+    col = bpy.data.collections.new('Castle hill'); sc.collection.children.link(col)
+    with Capture() as cp:
+        water = ink('t_river', (0.68, 0.76, 0.80), shade=0.05, wash=0.08, grain='water')
+        (x0, y0), (x1, y1) = MOAT[0], MOAT[2]
+        for k, (a, b) in enumerate([((x0 - 11, y0), (x1 + 11, y0)), ((x1, y0 - 11), (x1, y1 + 11)), ((x1 + 11, y1), (x0 - 11, y1)), ((x0, y1 + 11), (x0, y0 - 11))]):
+            strip(f'moat_water{k}', [a, b], MOAT_W + 6, -0.95, water, step=10)
+        h, zb, top = 6.6, -2.4, 4.2
+        # town side of the moat: a low stone revetment, open at the causeway and the west bridge
+        oy0, oy1, ox0, ox1 = y0 - 11, y1 + 11, x0 - 11, x1 + 11
+        for k, (a, b, y) in enumerate([(ox0 - 3, -7, oy0), (7, ox1 + 3, oy0), (ox0 - 3, ox1 + 3, oy1)]):
+            cm.ishigaki(f'mrev_h{k}', (a + b) / 2, y, b - a, 6, 3.2, z0=zb, batter=0.2, layers=4)
+        for k, (x, a, b) in enumerate([(ox0, oy0, 374), (ox0, 386, oy1), (ox1, oy0, oy1)]):
+            cm.ishigaki(f'mrev_v{k}', x, (a + b) / 2, 6, b - a, 3.2, z0=zb, batter=0.2, layers=4)
+        ix0, ix1, iy0, iy1 = x0 + MOAT_W / 2 + 3, x1 - MOAT_W / 2 - 3, y0 + MOAT_W / 2 + 3, y1 - MOAT_W / 2 - 3
+        runs = [('s', (ix0, -7), iy0), ('s', (7, ix1), iy0), ('n', (ix0, ix1), iy1)]
+        for k, (side, (a, b), y) in enumerate(runs):
+            cm.ishigaki(f'ow_{side}{k}', (a + b) / 2, y, b - a, 6, h, z0=zb, batter=0.3, layers=9)
+            dobei(f'owall_{side}{k}', (a, y + (-2.4 if side == 's' else 2.4)), (b, y + (-2.4 if side == 's' else 2.4)), top)
+        for k, (x, (a, b)) in enumerate([(ix0, (iy0, 374)), (ix0, (386, iy1)), (ix1, (iy0, iy1))]):
+            cm.ishigaki(f'ow_v{k}', x, (a + b) / 2, 6, b - a, h, z0=zb, batter=0.3, layers=9)
+            dobei(f'owall_v{k}', (x - 2.4 * (1 if x < 0 else -1), a), (x - 2.4 * (1 if x < 0 else -1), b), top)
+        for k, (x, y) in enumerate([(ix0, iy0), (ix1, iy0), (ix0, iy1), (ix1, iy1), (ix1, (iy0 + iy1) / 2), (-60, iy1), (70, iy1)]):
+            cm.yagura(f'cturret{k}', x, y, top, w=8, d=7)
+        # south gate: earth causeway and a two-storey gatehouse; west gate: wooden bridge and gatehouse
+        ripples('moat_ripples', [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], MOAT_W - 2, 0.35, 7)
+        box('causeway', (0, y0, -1.2), (12, MOAT_W + 6, 2.4), ink('t_causeway', (0.84, 0.80, 0.70), shade=0.1, grain='plaster'))
+        for sx in (-1, 1): box(f'causeway_edge{sx}', (sx * 6.2, y0, -1.1), (0.5, MOAT_W + 6, 2.3), m['stone'])
+        gatehouse('gate_south', 0, iy0, 0)
+        models.bridge('bridge_castle_west', (x0 - 12, 380), (x0 + 12, 380), width=6, rise=1.0, z0=0.25)
+        gatehouse('gate_west', ix0, 380, -90)
+        # parade ground and paths inside the outer bailey
+        road = ink('t_road', (0.86, 0.82, 0.71), wash=0.14, shade=0.05, grain='plaster')
+        box('bailey_path_w', ((ix0 + 4 - 82) / 2, 380, 0.01), (abs(-82 - ix0 - 4), 6, 0.06), road)
+    for o in cp.objs:
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+    # castle courtyard: grass instead of the pale plateau
+    for o in bpy.data.objects:
+        if o.name.startswith('inner_ground') and o.type == 'MESH': o.data.materials[0] = ink('t_bailey', (0.80, 0.82, 0.71), wash=0.16, shade=0.08)
+    rnd = random.Random(12); hc = bpy.data.collections.new('Castle hill mansions'); sc.collection.children.link(hc)
+    spots = [(-118, 300, -90), (-118, 340, -90), (-118, 430, -90), (118, 300, 90), (118, 345, 90), (118, 400, 90), (118, 445, 90),
+             (-100, 455, 180), (-30, 455, 180), (40, 455, 180), (-115, 272, 0), (115, 272, 0)]
+    for (x, y, _) in spots: models.instance(lib, 'mansion', (x, y, -0.08), math.atan2(0 - x, -(365 - y)), coll=hc)  # front toward the keep
+    for _ in range(140):
+        x, y = rnd.uniform(ix0 + 5, ix1 - 5), rnd.uniform(iy0 + 5, iy1 - 5)
+        if -86 < x < 86 and 300 < y < 424: continue
+        if any((x - sx) ** 2 + (y - sy) ** 2 < 16 ** 2 for sx, sy, _ in spots): continue
+        if abs(x) < 8 or abs(y - 380) < 6: continue
+        models.instance(lib, rnd.choice(['pine_0', 'pine_1', 'pine_2', 'sakura_0', 'sakura_1', 'maple_0']), (x, y, -0.08), rnd.uniform(0, 6.28), rnd.uniform(0.9, 1.4), coll=hc)
+
+def dobei(name, a, b, z0, h=2.0):
+    """Plastered wall with a tile cap along a to b (2D), standing at height z0."""
+    m = models.mats(); a, b = Vector((*a, 0)), Vector((*b, 0)); c = (a + b) / 2; L = (b - a).length; ang = math.atan2(b.y - a.y, b.x - a.x)
+    with Capture() as cp:
+        box(name + '_w', (0, 0, h / 2), (L, 0.5, h), m['plaster'])
+        box(name + '_band', (0, 0, h * 0.45), (L + 0.02, 0.52, 0.12), m['dark'])
+        for i in range(int(L / 3)): box(f'{name}_hole{i}', (-L / 2 + 1.5 + i * 3, 0, h * 0.7), (0.3, 0.54, 0.3 if i % 2 else 0.22), m['black'])
+        gable_roof(name + '_cap', 0, 0, L, 0.5, h, 0.35, 0.35, m['tile2'], axis='x', ribs=False)
+    group(cp.objs, (c.x, c.y, z0), (0, 0, ang), name)
+
+def gatehouse(name, x, y, turn):
+    """Two-storey gate (yagura-mon): heavy posts and doors below, a plastered storey with windows above, hip roof."""
+    m = models.mats()
+    with Capture() as cp:
+        for sx in (-1, 1):
+            box(f'{name}_tower{sx}', (sx * 7.5, 0, 2.1), (5, 8, 4.2), m['stone'])
+            box(f'{name}_post{sx}', (sx * 3.2, -2.6, 2.6), (0.6, 0.6, 5.2), m['dark']); box(f'{name}_postb{sx}', (sx * 3.2, 2.6, 2.6), (0.6, 0.6, 5.2), m['dark'])
+            box(f'{name}_door{sx}', (sx * 1.55, -2.6, 2.3), (3.0, 0.2, 4.4), m['wood'])
+            for k in range(3): box(f'{name}_stud{sx}{k}', (sx * 1.55, -2.72, 1.2 + k * 1.3), (2.8, 0.06, 0.12), m['black'])
+        box(f'{name}_beam', (0, -2.6, 5.3), (7.4, 0.7, 0.5), m['dark'])
+        box(f'{name}_upper', (0, 0, 7.4), (21, 8.5, 3.8), m['plaster'])
+        for k in range(5): box(f'{name}_win{k}', (-8 + k * 4, -4.28, 7.6), (1.4, 0.06, 1.0), m['black'])
+        box(f'{name}_skirt', (0, 0, 5.75), (21.6, 9.1, 0.5), m['dark'])
+        hip_roof(f'{name}_roof', 0, 0, 21, 8.5, 9.3, 3.4, 1.3, m['tile'], flare=0.5, ribs=False)
+    group(cp.objs, (x, y, 0), (0, 0, math.radians(turn)), name)
 
 def place_sets():
     shots = {}
@@ -215,6 +316,7 @@ def build_water_and_land():
     build_terrain()
     water = ink('t_river', (0.68, 0.76, 0.80), shade=0.05, wash=0.08, grain='water')
     strip('river', RIVER, RIVER_W + 6, -0.95, water, step=6.0)
+    ripples('river_ripples', RIVER, RIVER_W - 2, 0.45, 3)
     poly('sea', [(-3500, -3500, -0.95), (3500, -3500, -0.95), (3500, -580, -0.95), (-3500, -580, -0.95)], [(0, 1, 2, 3)], ink('t_sea', (0.66, 0.76, 0.80), shade=0.05, wash=0.1, grain='water'))
     # stone embankments where the river runs through town
     stn = ink('t_embank', (0.62, 0.62, 0.60), shade=0.35, grain='stone')
@@ -334,6 +436,44 @@ def scatter(lib, taken):
         put(['sugi_0', 'sugi_1', 'sugi_2', 'pine_0', 'pine_2', 'sugi_1'], x, y, r=4, smin=1.0, smax=1.7)
     print('trees', n, flush=True)
 
+def cam_clear():
+    """Points along every town bookmark's camera move: props and people keep out of them, so no view starts inside a stall."""
+    pts = []
+    for keys in town_bookmarks({}).values():
+        a, b = np.array(keys[0][1][:2]), np.array(keys[-1][1][:2])
+        pts += [a + (b - a) * t for t in np.linspace(0, 1, 5)]
+    return np.array(pts)
+
+def near_cam(c, cams, r=7.0):
+    return bool(np.min(np.hypot(cams[:, 0] - c[0], cams[:, 1] - c[1])) < r)
+
+def street_props(lib, taken):
+    """Carts, fire-bucket tubs, barrels and stalls along the town streets; fire towers, wells and notice boards at crossings."""
+    col = bpy.data.collections.new('Street props'); sc.collection.children.link(col)
+    rnd = random.Random(55); n = 0
+    cams = cam_clear()
+    def put(name, c, ang, r):
+        nonlocal n
+        z = float(height(np.array([c[0]]), np.array([c[1]]))[0]) + 0.08
+        models.instance(lib, name, (c[0], c[1], z), ang, coll=col); take(taken, c[0], c[1], r); n += 1
+    for name, pts, w, kind in ROADS:
+        if kind not in ('town', 'harbour'): continue
+        for (p, u) in road_points(pts, 9.0):
+            if rnd.random() > 0.45: continue
+            side = rnd.choice((-1, 1)); nrm = np.array([-u[1], u[0]]) * side
+            opts = ['water_tubs', 'barrels', 'handcart', 'water_tubs'] + (['stall', 'stall'] if w >= 7 else [])
+            v = rnd.choice(opts); _, _, pw, pd = models.PROPS[v]
+            c = p + nrm * (w / 2 - pd / 2 - 0.3) + u * rnd.uniform(-2, 2)
+            if abs(height(np.array([c[0]]), np.array([c[1]]))[0] + 0.08) > 0.3: continue
+            if blocked(c, 0.5, {}, margin=2, r_road=-w / 2 + 0.2) or near_cam(c, cams): continue
+            put(v, c, math.atan2(-nrm[0], nrm[1]) + (math.pi / 2 if v == 'handcart' else 0), 0.1)
+    for (x, y) in [(0, -110), (0, -330), (0, -450), (-150, -330), (150, -450), (250, -110), (120, -110), (-150, -450), (150, -330)]:
+        for (dx, dy, v) in [(1, 1, 'fire_tower'), (-1, -1, 'well'), (-1, 1, 'noticeboard')]:
+            c = np.array([x + dx * 7.5, y + dy * 7.5])
+            if blocked(c, 1.5, taken, margin=2, r_road=1.0) or near_cam(c, cams): continue
+            put(v, c, math.atan2(-dx, dy) if v != 'fire_tower' else 0.0, 2.0)
+    print('props', n, flush=True)
+
 def paddies(taken):
     water = ink('t_paddy', (0.74, 0.81, 0.80), shade=0.0, wash=0.06, grain='water'); rnd = random.Random(5)
     vs, fs = [], []
@@ -358,6 +498,19 @@ def link_coll(ob, name):
 
 def people():
     rnd = random.Random(9)
+    def hz(x, y): return float(height(np.array([x]), np.array([y]))[0])
+    i = 0; cams = cam_clear()
+    for (name, pts, w, kind) in [r for r in ROADS if r[3] in ('town', 'harbour', 'samurai')]:
+        for (p, u) in road_points(pts, 16.0 if kind != 'samurai' else 40.0):  # people at the street edges all over town
+            if rnd.random() < 0.35: continue
+            side = rnd.choice((-1, 1)); c = p + np.array([-u[1], u[0]]) * side * (w / 2 - 0.7) + u * rnd.uniform(-5, 5)
+            if near_cam(c, cams, 4.0): continue
+            typ = rnd.choice(['merchant', 'woman', 'farmer', 'monk', 'samurai', 'child', 'woman', 'merchant'] if kind != 'samurai' else ['samurai', 'samurai', 'lord', 'soldier'])
+            pose = rnd.choice({'samurai': ['stand', 'bow', 'point'], 'woman': ['stand', 'bow'], 'farmer': ['stand', 'bow', 'point'], 'merchant': ['stand']}.get(typ, ['stand']))
+            sprite(f'towner{i}', typ, [(1, (c[0], c[1], hz(c[0], c[1])))], anim=pose, height=1.15 if typ == 'child' else rnd.uniform(1.55, 1.66), mirror=rnd.random() < 0.5); i += 1
+    for k, sx in enumerate((-1, 1)):  # gate guards at the south gate of the castle hill
+        sprite(f'gate_guard{k}', 'soldier', [(1, (sx * 4.6, MOAT[0][1] + 6.5, 0.0))], anim='stand', height=1.66, mirror=sx > 0)
+    print('people', i + 2, flush=True)
     for i in range(36):  # walkers on the east-west roads (side views read best)
         road = rnd.choice([('east_west', -110), ('south_lane_1', -330), ('south_lane_2', -450), ('samurai_row', 230)])
         typ = rnd.choice(['merchant', 'woman', 'farmer', 'samurai', 'monk', 'child'] if road[0] != 'samurai_row' else ['samurai', 'samurai', 'lord', 'scribe'])
@@ -383,6 +536,8 @@ def town_bookmarks(shots):
         'town/rice_fields': [(0, g(-980, 300, 7), (-700, 460, 0), 26), (1, g(-975, 306, 7), (-700, 460, 0), 26)],
         'town/highway_hills': [(0, g(760, 450, 3), (1150, 820, 20), 26), (1, g(766, 456, 3), (1150, 820, 20), 26)],
         'town/coast': [(0, g(-120, -575, 2.5), (300, -660, 0), 26), (1, g(-114, -577, 2.5), (300, -660, 0), 26)],
+        'town/castle_gate': [(0, g(0.5, 212, 1.7), (0, 300, 14), 24), (1, g(0.5, 218, 1.7), (0, 300, 14), 24)],
+        'town/castle_moat': [(0, (128, 247, 1.6), (-60, 253, 4.5), 24), (1, (120, 247, 1.6), (-60, 253, 4.5), 24)],
         'town/river_walk': [(0, g(-150, -197, 1.6), (-400, -184, 2), 26), (1, g(-156, -197, 1.6), (-400, -184, 2), 26)],
     }
     shots.update(B); return shots
@@ -409,8 +564,10 @@ def main():
     libroot = bpy.data.collections.new('Library (models)')
     for c in lib.values(): libroot.children.link(c)
     build_water_and_land()
+    castle_hill(lib)
     taken = {}
     line_houses(lib, taken)
+    street_props(lib, taken)
     paddies(taken)
     scatter(lib, taken)
     people()

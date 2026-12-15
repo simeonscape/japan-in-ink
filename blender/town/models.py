@@ -142,6 +142,99 @@ def shed(w=4.0, d=3.5, seed=0):
     gable_roof('h_roof', 0, 0, w, d, H, 0.9, 0.35, m['shingle'], axis='x', ribs=False)
     for k in range(3): box('h_stone', (-w / 2 + (k + 0.5) * w / 3, -d * 0.25, H + 0.55), (0.22, 0.22, 0.15), m['stone'])
 
+def mansion(w=22.0, d=14.0, seed=0):
+    """Senior retainer's residence in the outer bailey: stone plinth, veranda, sliding screens, big hip roof, gabled porch."""
+    m = mats(); r = random.Random(seed); H = 3.4; fy = -d / 2
+    box('x_plinth', (0, 0, 0.3), (w + 1.2, d + 1.2, 0.6), m['stone'])
+    box('x_body', (0, 0, 0.6 + H / 2), (w, d, H), m['plaster'])
+    for i in range(int(w / 2.4) + 1):
+        x = -w / 2 + i * w / int(w / 2.4); box('x_post', (x, fy - 1.0, 0.6 + H / 2), (0.2, 0.2, H), m['dark'])
+    box('x_veranda', (0, fy - 0.55, 0.95), (w, 1.3, 0.1), m['wood2'])
+    box('x_shoji', (0, fy - 0.03, 0.6 + 1.5), (w - 1.0, 0.04, 2.0), m['shoji'])
+    slats('x_shoji_bars', -w / 2 + 0.5, w / 2 - 0.5, 1.1, 3.1, fy - 0.06, 0.45, 0.04, m['dark'])
+    box('x_nageshi', (0, fy - 0.05, 0.6 + 2.6), (w, 0.08, 0.14), m['dark'])
+    hip_roof('x_roof', 0, 0, w, d, 0.6 + H, 4.2, 1.6, m['tile'], flare=0.45, ribs=False)
+    box('x_porch', (0, fy - 2.2, 1.9), (3.4, 2.6, 2.6), m['wood'])
+    gable_roof('x_porch_roof', 0, fy - 2.2, 2.6, 4.0, 3.3, 1.3, 0.5, m['tile'], axis='y', ribs=True)
+
+# ------------------------------------------------------------------ street props
+def handcart():
+    m = mats()
+    box('c_bed', (0, 0, 0.75), (1.0, 2.6, 0.08), m['wood2'])
+    for sx in (-1, 1):
+        seg(f'c_shaft{sx}', (sx * 0.42, -1.3, 0.75), (sx * 0.42, -2.6, 0.6), 0.04, m['wood'], segs=6)
+        w = cyl(f'c_wheel{sx}', (sx * 0.62, 0.3, 0.55), 0.55, 0.08, m['wood'], rot=(0, math.pi / 2, 0), seg=16)
+        cyl(f'c_hub{sx}', (sx * 0.66, 0.3, 0.55), 0.1, 0.12, m['dark'], rot=(0, math.pi / 2, 0), seg=8)
+    for k in range(3): cyl(f'c_bale{k}', (0, -0.6 + k * 0.7, 1.05), 0.28, 0.85, ink('t_bale', C['straw'], shade=0.35, grain='thatch'), rot=(0, math.pi / 2, 0), seg=12)
+
+def water_tubs():
+    """Fire buckets stacked in a pyramid on a big water tub (tenbo-oke), seen at every few houses in Edo."""
+    m = mats(); wd = m['wood2']
+    cyl('w_tub', (0, 0, 0.4), 0.45, 0.8, wd, seg=14)
+    for dz in (0.15, 0.65): cyl(f'w_hoop{dz}', (0, 0, dz), 0.46, 0.04, m['black'], seg=14)
+    k = 0
+    for row, n in enumerate((3, 2, 1)):
+        for i in range(n):
+            cyl(f'w_bucket{k}', ((i - (n - 1) / 2) * 0.32, 0, 0.92 + row * 0.26), 0.14, 0.26, ink('t_bucket', (0.62, 0.34, 0.24), shade=0.3), seg=10, r2=0.12); k += 1
+
+def stall():
+    """Market stall with an awning, baskets of goods and a low bench."""
+    m = mats(); r = random.Random(3)
+    for sx in (-1, 1):
+        for sy in (-1, 1): seg(f'st_post{sx}{sy}', (sx * 1.2, sy * 0.8, 0), (sx * 1.2, sy * 0.8, 2.1 + 0.3 * (sy < 0)), 0.04, m['wood'], segs=6)
+    pent('st_awning', 2.8, 0.9, 2.45, 2.0, 0.5, ink('t_awning', (0.86, 0.82, 0.70), shade=0.25, grain='thatch'))
+    box('st_table', (0, 0, 0.7), (2.3, 1.4, 0.08), m['wood2'])
+    goods = [ink('t_g1', (0.86, 0.55, 0.30), shade=0.3), ink('t_g2', (0.50, 0.62, 0.40), shade=0.3), ink('t_g3', (0.82, 0.78, 0.60), shade=0.3)]
+    for i in range(5):
+        x = -0.9 + i * 0.45
+        cyl(f'st_basket{i}', (x, -0.2, 0.82), 0.2, 0.16, ink('t_basket', (0.70, 0.60, 0.42), shade=0.3, grain='thatch'), seg=12, r2=0.16)
+        for j in range(4): sphere(f'st_good{i}{j}', (x + r.uniform(-.08, .08), -0.2 + r.uniform(-.08, .08), 0.94 + j * 0.02), 0.07, goods[i % 3], sub=1)
+
+def well():
+    m = mats()
+    cyl('wl_ring', (0, 0, 0.4), 0.7, 0.8, m['stone'], seg=16)
+    cyl('wl_water', (0, 0, 0.7), 0.55, 0.02, ink('t_wellwater', (0.30, 0.36, 0.40), shade=0.0), seg=16)
+    for sx in (-1, 1): seg(f'wl_post{sx}', (sx * 0.8, 0, 0), (sx * 0.8, 0, 2.4), 0.06, m['dark'], segs=6)
+    seg('wl_beam', (-0.9, 0, 2.3), (0.9, 0, 2.3), 0.05, m['dark'], segs=6)
+    cyl('wl_pulley', (0, 0, 2.15), 0.12, 0.06, m['wood'], rot=(math.pi / 2, 0, 0), seg=12)
+    seg('wl_rope', (0, 0, 2.1), (0, 0, 0.9), 0.012, ink('t_rope', (0.84, 0.76, 0.56), shade=0.3), segs=4)
+    gable_roof('wl_roof', 0, 0, 2.0, 1.6, 2.45, 0.45, 0.25, m['shingle'], axis='x', ribs=False)
+    cyl('wl_bucket', (0.45, -0.5, 0.15), 0.15, 0.3, m['wood2'], seg=10)
+
+def fire_tower():
+    """Fire-watch ladder tower (hinomi yagura) with an alarm bell, at street crossings."""
+    m = mats()
+    for sx in (-1, 1):
+        for sy in (-1, 1): seg(f'ft_leg{sx}{sy}', (sx * 1.2, sy * 1.2, 0), (sx * 0.6, sy * 0.6, 9.0), 0.08, m['dark'], segs=6)
+    for k in range(1, 9):
+        z = k * 1.0; s_ = 1.2 - 0.6 * z / 9
+        for (a, b) in [((-s_, -s_), (s_, -s_)), ((s_, -s_), (s_, s_)), ((s_, s_), (-s_, s_)), ((-s_, s_), (-s_, -s_))]:
+            seg(f'ft_rung{k}{a}{b}', (a[0], a[1], z), (b[0], b[1], z), 0.03, m['wood'], segs=4)
+    box('ft_deck', (0, 0, 9.0), (1.6, 1.6, 0.1), m['wood2'])
+    slats('ft_rail', -0.75, 0.75, 9.05, 9.9, -0.78, 0.2, 0.04, m['dark'])
+    for sx in (-1, 1): seg(f'ft_roofpost{sx}', (sx * 0.7, 0.7, 9.0), (sx * 0.7, 0.7, 10.6), 0.04, m['dark'], segs=4)
+    hip_roof('ft_roof', 0, 0, 1.6, 1.6, 10.6, 0.8, 0.35, m['shingle'], flare=0.1, ribs=False)
+    cyl('ft_bell', (0, 0, 10.0), 0.22, 0.45, ink('t_bronze', (0.42, 0.46, 0.40), shade=0.35), seg=12, r2=0.18)
+
+def noticeboard():
+    m = mats()
+    box('nb_base', (0, 0, 0.3), (3.4, 1.0, 0.6), m['stone'])
+    for sx in (-1, 1): box(f'nb_post{sx}', (sx * 1.5, 0, 1.6), (0.18, 0.18, 2.6), m['dark'])
+    box('nb_board', (0, -0.05, 1.9), (3.0, 0.08, 1.2), m['sign'])
+    for k in range(4): box(f'nb_text{k}', (-1.1 + k * 0.7, -0.1, 1.9), (0.45, 0.01, 0.9), ink('t_paper', (0.94, 0.92, 0.86), shade=0.1))
+    gable_roof('nb_roof', 0, 0, 3.6, 1.2, 2.9, 0.45, 0.3, m['tile2'], axis='x', ribs=False)
+
+def barrels():
+    m = mats(); r = random.Random(5)
+    for i, (x, y, z) in enumerate([(0, 0, 0), (0.62, 0.05, 0), (0.31, 0.0, 0.62), (-0.6, 0.1, 0)]):
+        cyl(f'b_barrel{i}', (x, y, z + 0.31), 0.3, 0.62, m['wood2'], seg=14)
+        for dz in (0.1, 0.52): cyl(f'b_hoop{i}{dz}', (x, y, z + dz), 0.31, 0.035, m['black'], seg=14)
+    box('b_crate', (1.3, 0.2, 0.3), (0.7, 0.6, 0.6), m['wood'])
+
+PROPS = {'handcart': (handcart, dict(), 1.2, 3.0), 'water_tubs': (water_tubs, dict(), 1.0, 1.0), 'stall': (stall, dict(), 2.6, 1.8),
+         'well': (well, dict(), 2.0, 1.8), 'fire_tower': (fire_tower, dict(), 2.6, 2.6), 'noticeboard': (noticeboard, dict(), 3.6, 1.2),
+         'barrels': (barrels, dict(), 2.4, 1.0)}
+
 VARIANTS = {
     # name: (builder, kwargs, width along the road, depth)
     'machiya_a': (machiya, dict(w=6.0, d=10.0, noren='n_indigo', seed=1), 6.0, 10.0),
@@ -157,6 +250,7 @@ VARIANTS = {
     'shed': (shed, dict(), 4.0, 3.5),
     'samurai_wall': (samurai_wall, dict(L=22.0, seed=10), 22.0, 14.0),
     'samurai_gate': (samurai_wall, dict(L=22.0, gate=True, seed=11), 22.0, 14.0),
+    'mansion': (mansion, dict(seed=12), 22.0, 14.0),
 }
 TREES = {f'{k}_{i}': (k, s) for k, s, n in [('pine', 1.3, 3), ('maple', 1.2, 2), ('sakura', 1.25, 2), ('sugi', 1.15, 3), ('leaf', 1.3, 3)] for i in range(n)}
 
@@ -171,6 +265,9 @@ def library():
     """Build every variant once; returns {name: collection}. The collections are kept under one hidden 'Library' collection."""
     lib = {}
     for name, (fn, kw, _, _) in VARIANTS.items():
+        with Capture() as cp: fn(**kw)
+        lib[name] = to_collection('lib_' + name, cp.objs)
+    for name, (fn, kw, _, _) in PROPS.items():
         with Capture() as cp: fn(**kw)
         lib[name] = to_collection('lib_' + name, cp.objs)
     for i, (name, (kind, s)) in enumerate(TREES.items()):

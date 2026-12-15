@@ -293,7 +293,7 @@ def sprite(name, typ, path, anim='walk', height=1.65, mirror=False, phase=0, sho
     """path: [(frame, (x, y)), ...] linear. anim: 'walk'/'run' cycles (24 frames = 1 s) or a still pose name."""
     seq = anim in ('walk', 'run')
     fn = f'{SPR}/{typ}/{anim}_0001.png' if seq else f'{SPR}/{typ}/{anim}.png'
-    img = bpy.data.images.load(fn)
+    img = bpy.data.images.load(fn, check_existing=True)  # one image per pose, shared by every person using it
     if seq: img.source = 'SEQUENCE'
     H = height * 1500 / 1090; W = H * 1000 / 1500; zfoot = H * (36 / 1500)
     v = [(-W / 2, 0, -zfoot), (W / 2, 0, -zfoot), (W / 2, 0, H - zfoot), (-W / 2, 0, H - zfoot)]

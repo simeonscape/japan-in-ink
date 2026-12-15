@@ -68,7 +68,7 @@ cp -r blender/sprites blender/out/project/sprites; cp -r art/plates blender/out/
 Each set is a scene; 6 cameras per scene switched by timeline markers (72 frames each); models sorted into collections
 named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.py instead).
 
-## Town map (Phase 1)
+## Town map (Phases 1-2)
 
 `blender/town/town.py` builds one made-up Edo castle town of about 3.4 x 3.4 km. It has:
 - hills, a river with stone embankments and two bridges, a coast and sea, and mountain cards all round;
@@ -77,9 +77,13 @@ named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.
   bamboo tea house, harbour, mountain pass);
 - about 3,000 houses, placed as instances of 13 reusable models in `blender/town/models.py` (townhouses, an inn,
   storehouses, farmhouses, sheds, samurai walls and gates);
-- about 3,500 trees, 860 rice paddies and townspeople.
+- about 3,500 trees, 670 rice paddies;
+- Phase 2: the castle hill (outer moat ring with stone banks, battered stone walls with plastered walls on top,
+  7 corner turrets, a south gatehouse on an earth causeway and a west gatehouse with a bridge, 12 samurai mansions
+  and gardens in the outer bailey), about 1,150 street props (handcarts, water tubs, stalls, wells, fire watch towers,
+  notice boards, barrels), about 980 townspeople at the street edges, and ink ripples on the river and moat.
 
-Every set angle still works inside the town (for example `castle/bridge`), plus 12 town views such as
+Every set angle still works inside the town (for example `castle/bridge`), plus 14 town views such as
 `town/main_avenue` and `town/river_bridge`. All of them are listed in `blender/town/bookmarks.json`.
 
 ```
@@ -89,4 +93,5 @@ python blender/town/town.py --overview --views town/aerial_south     # 1920x1080
 python blender/town/town.py --save --out blender/out/town_blend      # the .blend (Bookmarks = one camera per view)
 ```
 
-A full build takes about 4 minutes on 4 CPUs. A street-level still takes about 3 minutes at 540 px.
+A full build takes about 6 minutes on 4 CPUs. Building once with `--save` and rendering the `BM <view>` cameras
+from the saved .blend is much faster (about 30 s a still) than `--stills`, which rebuilds the town each time.
