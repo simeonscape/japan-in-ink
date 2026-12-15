@@ -785,8 +785,8 @@ def town_bookmarks(shots):
         'town/river_bridge': [(0, g(-34, -212, 2.0), (0, -232, 2.5), 28), (1, g(-32, -214, 2.0), (0, -232, 2.5), 28)],
         'town/east_west_road': [(0, g(-480, -111.5, 1.7), (0, -110, 3), 26), (1, g(-472, -111.5, 1.7), (0, -110, 3), 26)],
         'town/samurai_row': [(0, g(-430, 231.0, 1.7), (0, 230, 3), 26), (1, g(-422, 231.0, 1.7), (0, 230, 3), 26)],
-        'town/rice_fields': [(0, g(-980, 300, 7), (-700, 460, 0), 26), (1, g(-975, 306, 7), (-700, 460, 0), 26)],
-        'town/print_paddies': [(0, g(-990, 318, 1.9), (-900, 352, 0.4), 30), (1, g(-986, 319, 1.9), (-896, 353, 0.4), 30)],
+        'town/rice_fields': [(0, g(-870, 290, 16), (-720, 420, 0), 28), (1, g(-866, 294, 16), (-716, 424, 0), 28)],
+        'town/print_paddies': [(0, g(-843, 333, 1.6), (-780, 352, 0.3), 30), (1, g(-840, 334, 1.6), (-777, 353, 0.3), 30)],
         'town/highway_hills': [(0, g(760, 450, 3), (1150, 820, 20), 26), (1, g(766, 456, 3), (1150, 820, 20), 26)],
         'town/coast': [(0, (330, -652, 3.2), (300, -560, 3), 26), (1, (330, -648, 3.2), (300, -560, 3), 26)],
         'town/castle_gate': [(0, g(0.5, 212, 1.7), (0, 300, 14), 24), (1, g(0.5, 218, 1.7), (0, 300, 14), 24)],
@@ -805,11 +805,11 @@ def town_bookmarks(shots):
     }
     B.update({  # views composed like the woodblock prints
         'town/print_nihonbashi': [(0, g(0.5, -196, 1.9), (0, -262, 4.5), 24), (1, g(0.5, -199, 1.9), (0, -262, 4.5), 24)],
-        'town/print_ferry': [(0, (154.0, -260.6, 0.3), (215, -283, 2.2), 24), (1, (157.0, -261.2, 0.3), (217, -283.5, 2.2), 24)],
-        'town/print_procession': [(0, (-122, -106.5, 9), (-45, -110, 1), 30), (1, (-118, -106.5, 9), (-41, -110, 1), 30)],
+        'town/print_ferry': [(0, (154.0, -260.6, 0.3), (215, -283, 3.8), 26), (1, (157.0, -261.2, 0.3), (217, -283.5, 3.8), 26)],
+        'town/print_procession': [(0, (-124, -108.6, 9), (-45, -110, 1), 30), (1, (-120, -108.6, 9), (-41, -110, 1), 30)],
         'town/print_harbour': [(0, (470, -609, 10), (340, -618, 0), 30), (1, (466, -609, 10), (336, -618, 0), 30)],
         'town/matsuri': [(0, (248.6, -66, 5.6), (250.4, -22, 1.0), 28), (1, (248.6, -62.5, 5.5), (250.4, -20, 1.0), 28)],
-        'town/print_bridge': [(0, (-30, -226.5, -0.2), (0, -229, 3.6), 24), (1, (-27, -226.8, -0.2), (0, -229, 3.6), 24)],
+        'town/print_bridge': [(0, (-30, -226.5, -0.2), (0, -229, 5.2), 26), (1, (-27, -226.8, -0.2), (0, -229, 5.2), 26)],
     })
     if ALLEYS:  # a back alley, looking down its length
         x, y, L = ALLEYS[min(5, len(ALLEYS) - 1)]
@@ -855,6 +855,10 @@ def main():
     croot = bpy.data.collections.new('Library (crowd)'); libroot.children.link(croot); crowd.library(croot)
     T = sys.modules[__name__]
     cams = cam_clear(); nt = 0  # no tree right in front of a bookmark camera
+    for nm, keys in town_bookmarks({}).items():  # open country views: keep the first 40 m of the line of sight clear too
+        if 'paddies' in nm or 'rice' in nm:
+            a, t = np.array(keys[0][1][:2]), np.array(keys[0][2][:2]); u = (t - a) / np.linalg.norm(t - a)
+            cams = np.vstack([cams, [a + u * k for k in np.arange(0, 40, 3.0)]])
     for o in list(bpy.data.objects):
         if o.instance_type == 'COLLECTION' and o.instance_collection and o.instance_collection.name.startswith(('lib_sakura', 'lib_pine', 'lib_sugi', 'lib_keyaki', 'lib_maple', 'lib_leaf', 'lib_willow', 'lib_bamboo', 'lib_ume')) and near_cam(o.location[:2], cams, 7.5 + (6.0 if o.instance_collection.name.startswith(('lib_sakura', 'lib_keyaki', 'lib_leaf')) else 0.0) * o.scale[0]):
             bpy.data.objects.remove(o); nt += 1

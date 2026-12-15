@@ -265,11 +265,12 @@ def populate(T):
         loc, tgt = np.array(keys[0][1], float), np.array(keys[0][2], float)
         if loc[2] - T.hz(loc[0], loc[1]) > 4.0: continue  # aerials and high views
         f = tgt[:2] - loc[:2]; f /= np.linalg.norm(f); side = np.array([-f[1], f[0]])
-        for j in range(16):
+        mk = 'rural' if any(w in name for w in ('paddies', 'rice', 'highway')) else 'town'  # farmers out in the fields, townsfolk in town
+        for j in range(16 if mk == 'town' else 5):
             dist = rnd.uniform(3.6, 16.0); lat = rnd.uniform(-0.42, 0.42) * dist; c = loc[:2] + f * dist + side * lat
             if T.hz(*c) < -0.3 or T.near_cam(c, cams, 3.0) and dist < 3.6: continue
-            r_ = rnd.random(); k = pick(rnd, MIX['town'][0])
-            if r_ < 0.55: walker(k, *c, side * rnd.choice((-1, 1)) + f * rnd.uniform(-0.2, 0.2))
+            r_ = rnd.random(); k = pick(rnd, MIX[mk][0])
+            if r_ < 0.55 or mk == 'rural': walker(k, *c, side * rnd.choice((-1, 1)) + f * rnd.uniform(-0.2, 0.2))
             elif r_ < 0.8: group(*c, MIX['town'][0], n=rnd.choice((2, 3)))
             else: put(rnd.choice([v for v in GROUPS['vendor'] if v in POSES]), 'stand', *c, side * rnd.choice((-1, 1)))
     # dogs nosing about the streets, pack horses led along the through roads, palanquins, crows over the roofs
@@ -292,7 +293,7 @@ def populate(T):
     # rice planting: rows of bent figures in straw hats out in the flooded paddies, people walking the dikes
     planters = [k for k in ('rice_planter', 'rice_planter_w') if k in POSES]
     for (x, y, pw, ph) in getattr(T, 'PADDIES', []):
-        hero = math.hypot(x + pw / 2 + 930, y + ph / 2 - 350) < 90  # every paddy planted in front of the print_paddies camera
+        hero = math.hypot(x + pw / 2 + 815, y + ph / 2 - 345) < 70  # every paddy planted in front of the print_paddies camera
         if not planters or rnd.random() > (1.0 if hero else 0.3): continue
         row_y = y + rnd.uniform(2, ph - 2); d = rnd.choice((-1, 1)); x0 = x + rnd.uniform(3, pw / 2)
         for j in range(rnd.randint(2, 6)):

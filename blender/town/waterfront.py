@@ -157,6 +157,11 @@ def build(T, lib):
         if ob is not None:
             T0 = (T.NF - 1) / T.FPS; ob.keyframe_insert('location', frame=1); ob.location = (ob.location[0] + v[0] * T0, ob.location[1] + v[1] * T0, ob.location[2]); ob.keyframe_insert('location', frame=T.NF)
             ob.location = (c[0], c[1], -1.05); nb += 1
+    # a cargo boat poled past close in front of the print_bridge camera, low in the frame like the boats under Hiroshige's bridges
+    bx, by = -13.0, -225.6; v = np.array([0.55, 0.0]); T0 = (T.NF - 1) / T.FPS
+    ob = T.place(lib, 'cargo_boat_1', bx, by, 0.0, col, z=-1.05)
+    ob.keyframe_insert('location', frame=1); ob.location = (bx + v[0] * T0, by, -1.05); ob.keyframe_insert('location', frame=T.NF); ob.location = (bx, by, -1.05)
+    boatman(bx - 4.3, by, -0.4, (1, 0), move=tuple(v))
     # the ferry of the print view: a boat full of passengers crossing right in front of the camera
     fx, fy = 171.5, -265.6; ang = math.atan2(-60, 280); u = np.array([math.cos(ang), math.sin(ang)]); n = np.array([-u[1], u[0]]); v = u * 0.45
     ob = T.place(lib, 'ferry_0', fx, fy, ang, col, z=-1.05); T0 = (T.NF - 1) / T.FPS
