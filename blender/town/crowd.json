@@ -9,7 +9,8 @@
 "point",
 "run",
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -17,7 +18,8 @@
 "type": "soldier",
 "poses": [
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -27,7 +29,8 @@
 "bow",
 "point",
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -36,7 +39,8 @@
 "poses": [
 "kneel",
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -46,7 +50,8 @@
 "bow",
 "kneel",
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -54,7 +59,8 @@
 "type": "monk",
 "poses": [
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -71,7 +77,8 @@
 "poses": [
 "kneel",
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -80,7 +87,8 @@
 "poses": [
 "run",
 "stand",
-"walk"
+"walk",
+"talk"
 ]
 },
 {
@@ -207,7 +215,8 @@
 "walk",
 "stand",
 "bow",
-"kneel"
+"kneel",
+"talk"
 ],
 "robe": "#6e5232",
 "pattern": "stripes",
@@ -219,7 +228,8 @@
 "poses": [
 "walk",
 "stand",
-"kneel"
+"kneel",
+"talk"
 ],
 "robe": "#4a6a50",
 "pattern": "seigaiha",
@@ -230,7 +240,8 @@
 "type": "woman",
 "poses": [
 "walk",
-"stand"
+"stand",
+"talk"
 ],
 "robe": "#2a2a2e",
 "obi": "#a83a30"
@@ -299,7 +310,8 @@
 "poses": [
 "walk",
 "stand",
-"bow"
+"bow",
+"talk"
 ],
 "robe": "#5a4632",
 "crest": true
@@ -309,7 +321,8 @@
 "type": "samurai",
 "poses": [
 "walk",
-"stand"
+"stand",
+"talk"
 ],
 "robe": "#263452",
 "crest": true
@@ -331,7 +344,8 @@
 "walk",
 "stand",
 "kneel",
-"bow"
+"bow",
+"talk"
 ],
 "robe": "#6a6660",
 "pattern": "stripes"
@@ -341,7 +355,8 @@
 "type": "merchant",
 "poses": [
 "walk",
-"stand"
+"stand",
+"talk"
 ],
 "robe": "#8a6a36",
 "pattern": "kasuri"
@@ -351,7 +366,8 @@
 "type": "farmer",
 "poses": [
 "walk",
-"stand"
+"stand",
+"talk"
 ],
 "robe": "#2c3e66",
 "hat": "topknot",
@@ -372,7 +388,8 @@
 "type": "child",
 "poses": [
 "run",
-"stand"
+"stand",
+"talk"
 ],
 "robe": "#a8483a",
 "pattern": "kasuri"
@@ -382,7 +399,8 @@
 "type": "child",
 "poses": [
 "run",
-"stand"
+"stand",
+"talk"
 ],
 "robe": "#3a5a7a",
 "pattern": "stripes"
@@ -580,7 +598,8 @@
 "type": "farmer",
 "poses": [
 "walk",
-"stand"
+"stand",
+"talk"
 ],
 "robe": "#ece6d8",
 "obi": "#3c4670",

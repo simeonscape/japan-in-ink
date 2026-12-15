@@ -32,10 +32,12 @@ window.drawTown = (spec, T, kind, k, n) => {
   const RELAX = { woman: { arms: [98, 56, 92, 50], legs: [92, 90, 88, 90] }, man: { arms: [102, 93, 80, 87], legs: [96, 90, 84, 90] } };
   const relax = kind === 'stand' && !(spec.custom && spec.custom.stand) && !spec.load ? ((spec.hat || def.hat) === 'bun' ? RELAX.woman : spec.type === 'child' ? null : RELAX.man) : null;
   const BD = spec.name === spec.type ? (DETAIL[spec.type] || {}) : {};  // the plain base types keep their own cloth (sakura, kasuri, stripes, crests)
-  const P0 = relax || (spec.custom && spec.custom[kind]) || POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
+  // talking: the same relaxed stance with the near hand raised in a gesture and a smile (used for people chatting in groups)
+  const talk = kind === 'talk' ? ((spec.hat || def.hat) === 'bun' ? { arms: [98, 56, 66, -28], legs: RELAX.woman.legs } : { arms: [102, 93, 64, -34], legs: RELAX.man.legs }) : null;
+  const P0 = talk || relax || (spec.custom && spec.custom[kind]) || POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
   S.person2(g, 500, 1460, s, { robe: hex(spec.robe || def.robe), obi: hex(spec.obi || def.obi), hat: spec.hat || def.hat, long: spec.long ?? def.long, daisho: spec.daisho ?? def.daisho,
     spear: L.spear || (spec.spear ?? def.spear), fan: spec.fan, legwear: spec.legwear, band: spec.band ? hex(spec.band) : null,
-    arms: [...(P0.arms || POSES.stand.arms)], legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right', lean: P0.lean || 0, face: 'neutral', dry: 0.3,
+    arms: [...(P0.arms || POSES.stand.arms)], legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right', lean: P0.lean || 0, face: kind === 'talk' ? 'happy' : 'neutral', dry: 0.3,
     cycle: cyc ? { kind, phase: k / n } : null, detail: true, pattern: spec.pattern || BD.pattern || 'plain', crest: spec.crest ?? BD.crest, kesa: spec.kesa ? hex(spec.kesa) : (BD.kesa || null),
     armHold: L.armHold, farHold: L.farHold, behind: L.behind, holdItem: L.holdItem });
   return half(c);

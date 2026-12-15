@@ -192,7 +192,7 @@ def populate(T):
         n = n or rnd.choice((2, 2, 2, 3, 3, 4)); a0 = rnd.uniform(0, 6.283)
         for j in range(n):
             a = a0 + j * 6.283 / n; px, py = x + math.cos(a) * 0.55, y + math.sin(a) * 0.55
-            k = pick(rnd, weights); put(k, rnd.choice(['stand', 'stand', 'bow'] if has(k, 'bow') else ['stand']), px, py, (x - px, y - py))
+            k = pick(rnd, weights); put(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk', 'talk') if has(k, p)]), px, py, (x - px, y - py))  # chatting groups
 
     # streets: walkers in both directions, groups talking, vendors resting with customers round them
     for (name, pts, w, kind) in T.ROADS:
@@ -211,7 +211,7 @@ def populate(T):
             elif rnd.random() < 0.3 and kind in ('town', 'monzen', 'harbour'):  # a vendor set down with a customer or two
                 k = rnd.choice([v for v in GROUPS['vendor'] if v in POSES]); fx = rnd.choice((-1, 1)); put(k, 'stand', *c, u * fx)
                 for j in range(rnd.randint(1, 2)):
-                    q = c + u * fx * (1.1 + 0.5 * j) + nrm * rnd.uniform(-0.5, 0.5); put(pick(rnd, {'woman': 0.7, 'man': 0.3}), 'stand', *q, -u * fx)
+                    q = c + u * fx * (1.1 + 0.5 * j) + nrm * rnd.uniform(-0.5, 0.5); kq = pick(rnd, {'woman': 0.7, 'man': 0.3}); put(kq, 'talk' if has(kq, 'talk') and rnd.random() < 0.45 else 'stand', *q, -u * fx)
             else:
                 group(*c, weights)
     # the main bridge: a thick crowd crossing, a few at the rails looking at the river
@@ -243,7 +243,7 @@ def populate(T):
         v = ob.name.split('@')[0]; d = T.ALLV.get(v, (0, 0, 7, 11))[3]; a = ob.rotation_euler.z
         f = np.array([math.sin(a), -math.cos(a)]); sd = np.array([math.cos(a), math.sin(a)]); c = np.array(ob.location[:2]) + f * (d / 2 + 1.2)
         for j in range(rnd.choice((0, 1, 1, 2, 3))):
-            q = c + sd * rnd.uniform(-2, 2) + f * rnd.uniform(0, 0.8); put(pick(rnd, {'woman': 0.55, 'man': 0.3, 'samurai': 0.08, 'kid': 0.07}), 'stand', *q, -f)
+            q = c + sd * rnd.uniform(-2, 2) + f * rnd.uniform(0, 0.8); kq = pick(rnd, {'woman': 0.55, 'man': 0.3, 'samurai': 0.08, 'kid': 0.07}); put(kq, 'talk' if has(kq, 'talk') and rnd.random() < 0.35 else 'stand', *q, -f)
         if rnd.random() < 0.6:
             q = c - f * 0.9; k = rnd.choice(['merchant', 'merchant_grey', 'woman_brown']); put(k, 'kneel', *q, f, z=T.hz(*q) + 0.4)
     # back alleys: neighbours at the well, children, washing
@@ -349,4 +349,4 @@ def festival(T, x, y0, d=-1, col=None, rnd=None):
             yy += rnd.uniform(0.7, 1.4); px = x + side * rnd.uniform(2.2, 2.9)
             if T.near_cam((px, yy), cams, 2.0): continue
             k = pick(rnd, MIX['monzen'][0])
-            spawn(k, rnd.choice(['stand', 'stand', 'bow']) if has(k, 'bow') else 'stand', px, yy, T.hz(px, yy) + 0.02, (-side, 0), height_of(k, rnd), col, None, rnd)
+            spawn(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk') if has(k, p)]), px, yy, T.hz(px, yy) + 0.02, (-side, 0), height_of(k, rnd), col, None, rnd)
