@@ -1,7 +1,7 @@
 """Render bookmark views from a saved town.blend (much faster than rebuilding the town):
 
     python blender/town/render_views.py town.blend OUTDIR town/main_avenue,town/plaza_south [--res 540] [--aerial]
-        [--frame 36] [--sky bokashi|dawn|none] [--mist 0.35] [--snow]
+        [--frame 36] [--sky bokashi|dawn|snow|night|none] [--mist 0.35] [--snow] [--season summer|autumn] [--night] [--clip 1-72]
 
 Each view renders the EXR passes with the bookmark camera, then the ink pass (lines, washes, paper, print sky).
 The people turn to the object 'cam', so 'cam' is moved onto the bookmark camera first.
@@ -12,13 +12,16 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 def opt(k, d=None):
     return argv[argv.index(k) + 1] if k in argv else d
 blend, out, views = argv[0], argv[1], [v for v in argv[2].split(',') if v]
-res = int(opt('--res', 540)); aerial = '--aerial' in argv; snow = '--snow' in argv; sky = opt('--sky', 'snow' if snow else 'bokashi'); sky = None if sky == 'none' else sky
+res = int(opt('--res', 540)); aerial = '--aerial' in argv; snow = '--snow' in argv; sky = opt('--sky', 'snow' if snow else 'night' if '--night' in argv else 'bokashi'); sky = None if sky == 'none' else sky
 mist = float(opt('--mist', 0.0 if aerial else 0.3)); snow = '--snow' in argv
 bpy.ops.wm.open_mainfile(filepath=blend)
 import ink_post
 sc = bpy.context.scene
-if snow:
-    import seasons; seasons.snow(1.0)
+import seasons
+if snow: seasons.snow(1.0)
+if opt('--season'): seasons.season(opt('--season'))
+night = '--night' in argv
+if night: seasons.night(1.0)
 if aerial:  # aerials see kilometres: push the distance fog back
     for m in bpy.data.materials:
         if not m.node_tree: continue
@@ -45,9 +48,19 @@ for v in views:
     if aerial: cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36
     sc.camera = cam
     if 'cam' in bpy.data.objects: bpy.data.objects['cam'].animation_data_clear()
-    f = int(opt('--frame', 1 if aerial else 36)); sc.frame_set(f)
-    if 'cam' in bpy.data.objects: bpy.data.objects['cam'].matrix_world = cam.matrix_world.copy()
-    bpy.context.view_layer.update()
-    ex = f'{out}/{v.split("/")[-1]}.exr'; sc.render.filepath = ex; bpy.ops.render.render(write_still=True)
-    ink_post.ink(ex, ex.replace('.exr', '.jpg'), f, zscale=14.0 if aerial else 1.0, sky=sky, mist=mist, snow=0.8 if snow else 0.0)
-    os.remove(ex); print('done', v, flush=True)
+    clip = opt('--clip')  # e.g. 1-72: an animated clip (people walk, boats drift, the camera moves), then an mp4
+    frames = range(int(clip.split('-')[0]), int(clip.split('-')[1]) + 1) if clip else [int(opt('--frame', 1 if aerial else 36))]
+    for f in frames:
+        sc.frame_set(f)
+        if 'cam' in bpy.data.objects: bpy.data.objects['cam'].matrix_world = cam.matrix_world.copy()
+        bpy.context.view_layer.update()
+        base = f'{out}/{v.split("/")[-1]}' + (f'/{f:04d}' if clip else '')
+        os.makedirs(os.path.dirname(base), exist_ok=True)
+        ex = base + '.exr'; sc.render.filepath = ex; bpy.ops.render.render(write_still=True)
+        ink_post.ink(ex, base + '.jpg', f, zscale=14.0 if aerial else 1.0, sky=sky, mist=mist, snow=0.8 if snow else 0.0)
+        os.remove(ex)
+    if clip:
+        import subprocess
+        d = f'{out}/{v.split("/")[-1]}'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(sc.render.fps), '-start_number', str(frames[0]), '-i', f'{d}/%04d.jpg',
+                                                         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', d + '.mp4'], check=False)
+    print('done', v, flush=True)

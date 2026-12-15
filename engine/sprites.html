@@ -26,8 +26,9 @@ window.drawTown = (spec, T, kind, k, n) => {
   if (spec.special === 'kago') { Loads.kago(g, 500, 1460, s, cyc ? k / n : 0, { robe: hex(spec.robe || '#3c4660') }); return half(c); }
   if (spec.special === 'dog') { Loads.dog(g, 470, 1460, s, cyc ? k / n : 0.1, { coat: hex(spec.robe || '#e8e0ce'), patch: spec.patch ? hex(spec.patch) : null }); return half(c); }
   if (spec.special === 'bird') { Loads.bird(g, 500, 750, s, cyc ? k / n : 0.25, { coat: hex(spec.robe || '#1e1c1e') }); return half(c); }
+  if (spec.special === 'mikoshi') { Loads.mikoshi(g, 500, 1460, s, cyc ? k / n : 0, {}); return half(c); }
   if (spec.special === 'horse') { Loads.horse(g, 430, 1460, s * 1.4, cyc ? k / n : 0.1, { coat: hex(spec.robe || '#7a5c42'), load: spec.load }); return half(c); }
-  const P0 = POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
+  const P0 = (spec.custom && spec.custom[kind]) || POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
   S.person2(g, 500, 1460, s, { robe: hex(spec.robe || def.robe), obi: hex(spec.obi || def.obi), hat: spec.hat || def.hat, long: spec.long ?? def.long, daisho: spec.daisho ?? def.daisho,
     spear: L.spear || (spec.spear ?? def.spear), fan: spec.fan, legwear: spec.legwear, band: spec.band ? hex(spec.band) : null,
     arms: [...(P0.arms || POSES.stand.arms)], legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right', lean: P0.lean || 0, face: 'neutral', dry: 0.3,

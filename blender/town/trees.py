@@ -21,7 +21,7 @@ def mats():
         bark_sak=ink('t_bark_sak', (0.30, 0.25, 0.25), shade=0.25, grain='wood'), bark_grey=ink('t_bark_grey', (0.46, 0.44, 0.42), shade=0.25, grain='wood'),
         pineA=ink('t_pineA', (0.20, 0.29, 0.25), shade=0.42, wash=0.22), pineB=ink('t_pineB', (0.31, 0.40, 0.33), shade=0.4, wash=0.22),
         sugiA=ink('t_sugiA', (0.21, 0.31, 0.30), shade=0.42, wash=0.2), sugiB=ink('t_sugiB', (0.29, 0.39, 0.37), shade=0.4, wash=0.2),
-        sakA=ink('t_sakA', (0.96, 0.84, 0.86), shade=0.18, wash=0.12), sakB=ink('t_sakB', (0.99, 0.93, 0.93), shade=0.15, wash=0.1),
+        sakA=ink('t_sakA', (0.93, 0.76, 0.80), shade=0.38, wash=0.28), sakB=ink('t_sakB', (0.99, 0.91, 0.92), shade=0.3, wash=0.2),
         keyA=ink('t_keyA', (0.38, 0.50, 0.38), shade=0.38, wash=0.25), keyB=ink('t_keyB', (0.50, 0.61, 0.46), shade=0.36, wash=0.25),
         mapA=ink('t_mapA', (0.78, 0.30, 0.22), shade=0.3, wash=0.2), mapB=ink('t_mapB', (0.88, 0.50, 0.30), shade=0.3, wash=0.2),
         bamboo=ink('t_bamboo', (0.48, 0.60, 0.40), shade=0.3, wash=0.15), bambooL=ink('t_bambooL', (0.42, 0.56, 0.38), shade=0.3, wash=0.2),

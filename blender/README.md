@@ -87,12 +87,26 @@ named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.
 - two squares (hirokoji) at the ends of the main bridge, with two theatres, stalls, teahouse benches and banners;
 - a row of four temples (teramachi), the big temple walled with a graveyard, lanterns along its approach; the shrine
   approach with a red gate, stone lanterns and a stone gate;
-- riverside storehouses, willows, a cherry promenade, boats; a cherry-blossom park; about 3,000 street buildings,
-  about 3,200 trees, rice paddies and about 3,250 townspeople (walkers, people talking, customers, shopkeepers, crowds,
-  picnics).
+- riverside storehouses, willows, a cherry promenade; a cherry-blossom park; about 3,000 street buildings, about
+  3,200 trees, rice paddies; a samurai quarter behind the castle;
+- the waterfront of Hiroshige's ferry prints (`waterfront.py`): rows of wooden piles in front of the embankments, stone
+  steps down to the water, cargo boats piled with straw bales or barrels, ferries full of passengers, boatmen poling,
+  boats drifting along the river, white-sailed coastal ships (bezaisen) in the harbour;
+- real Japanese trees (`trees.py`): black pines with flat cloud pads, tall cedars, cherries, zelkovas, maples, bamboo
+  and plum;
+- about 22,000 people (`crowd.py`): street crowds, vendors with shoulder-pole baskets (fish, vegetables, water,
+  sweets), umbrellas and parasols, peddlers, pilgrims, komuso, children, a fish market, a packed bridge, a daimyo
+  procession with spear, banner and box bearers and a palanquin while townspeople kneel at the roadside, pack horses,
+  palanquins, dogs, crows, rice planters in the paddies, and people in front of every bookmark camera.
 
-Every set angle still works inside the town (for example `castle/bridge`), plus 25 town views such as
-`town/main_avenue`, `town/plaza_south`, `town/back_alley` and `town/shrine_approach`. All of them are listed in
+People are 2D cut-outs drawn by the engine's figure code (`crowd.json` lists the 39 town kinds; draw them with
+`node blender/town/crowd_sprites.mjs <sprites folder>`). Each person is an instance that turns to the camera; a facing
+direction stored on it mirrors the drawing so people walk the right way and face each other from every side.
+
+Every set angle still works inside the town (for example `castle/bridge`), plus 30 town views such as
+`town/main_avenue`, `town/plaza_south`, `town/back_alley`, `town/shrine_approach` and five views composed like the
+prints: `town/print_nihonbashi`, `town/print_ferry`, `town/print_procession`, `town/print_harbour`,
+`town/print_bridge`. All of them are listed in
 `blender/town/bookmarks.json`. Sign textures are regenerated with `python blender/town/make_signs.py <brush font .ttf>`
 (Yuji Syuku, SIL OFL).
 
@@ -103,5 +117,17 @@ python blender/town/town.py --overview --views town/aerial_south     # 1920x1080
 python blender/town/town.py --save --out blender/out/town_blend      # the .blend (Bookmarks = one camera per view)
 ```
 
-A full build takes about 12 minutes on 4 CPUs. Building once with `--save` and rendering the `BM <view>` cameras
-from the saved .blend is much faster (about 30 s a still) than `--stills`, which rebuilds the town each time.
+A full build takes about 17 minutes on 4 CPUs. Build once with `--save`, then render views from the saved .blend
+(about 30 s a still) with `render_views.py`, which also switches seasons and the time of day:
+
+```
+python blender/town/render_views.py town.blend out town/print_nihonbashi,town/main_avenue --res 1080
+python blender/town/render_views.py town.blend out town/samurai_row --snow             # snow, grey sky, falling snow
+python blender/town/render_views.py town.blend out town/temple_approach --season autumn # or summer
+python blender/town/render_views.py town.blend out town/main_avenue --night            # dusk, glowing lanterns, moon
+python blender/town/render_views.py town.blend out town/plaza_south --clip 1-72        # animated clip + mp4
+python blender/town/render_views.py town.blend out "" --look "mine=0,-196,2,0,-262,4,24"  # any camera: x,y,z,target,lens
+```
+
+The ink pass (`ink_post.py`) adds the woodblock-print sky (blue graded top, `--sky dawn|snow|night|none`), mist bands
+in the distance (`--mist`) and falling snow.

@@ -228,12 +228,13 @@ def populate(T):
                 fr = list(range(1, NF + 1, 12)); fr[-1] = NF
                 spawn(k, 'walk', x, y, z, d, height_of(k, rnd), col, None, rnd, path=[(f_, at(f_)) for f_ in fr])
     # the squares at both bridge ends: packed with vendors, buyers, idlers
-    for (x0, x1, y0, y1) in T.PLAZAS:
+    for pi_, (x0, x1, y0, y1) in enumerate(T.PLAZAS):
+        fishmarket = pi_ == 1  # the north square by the bridge is the morning fish market, as at Nihonbashi
         for _ in range(int((x1 - x0) * (y1 - y0) / 9)):
             x, y = rnd.uniform(x0 + 2, x1 - 2), rnd.uniform(y0 + 2, y1 - 2); r_ = rnd.random()
-            if r_ < 0.45: walker(pick(rnd, MIX['town'][0]), x, y, (rnd.choice((-1, 1)), rnd.uniform(-0.4, 0.4)))
+            if r_ < 0.45: walker(rnd.choice(['fishmonger', 'fishmonger', 'water_seller']) if fishmarket and rnd.random() < 0.4 else pick(rnd, MIX['town'][0]), x, y, (rnd.choice((-1, 1)), rnd.uniform(-0.4, 0.4)))
             elif r_ < 0.7: group(x, y, MIX['town'][0])
-            else: put(rnd.choice([v for v in GROUPS['vendor'] if v in POSES]), 'stand', x, y, (rnd.choice((-1, 1)), 0))
+            else: put('fishmonger' if fishmarket and rnd.random() < 0.7 else rnd.choice([v for v in GROUPS['vendor'] if v in POSES]), 'stand', x, y, (rnd.choice((-1, 1)), 0))
     # shops: customers at the counter, the shopkeeper kneeling on the raised floor
     for ob in [o for o in bpy.data.objects if o.instance_type == 'COLLECTION' and o.name.startswith(('shop_', 'teahouse', 'sento'))]:
         v = ob.name.split('@')[0]; d = T.ALLV.get(v, (0, 0, 7, 11))[3]; a = ob.rotation_euler.z
@@ -288,6 +289,14 @@ def populate(T):
                 if walker('horse', *c, d): walker(rnd.choice(['farmer', 'traveller', 'craftsman']), *(c + d * 2.9 + nrm * 0.7), d)
             elif 'kago' in POSES and abs(u[0]) > 0.6 and kind in ('town', 'rural') and r_ < 0.008:
                 d = u * rnd.choice((-1, 1)); walker('kago', *(p + nrm * rnd.uniform(-w / 4, w / 4)), d)
+    # rice planting: rows of bent figures in straw hats out in the flooded paddies, people walking the dikes
+    planters = [k for k in ('rice_planter', 'rice_planter_w') if k in POSES]
+    for (x, y, pw, ph) in getattr(T, 'PADDIES', []):
+        if not planters or rnd.random() > 0.3: continue
+        row_y = y + rnd.uniform(2, ph - 2); d = rnd.choice((-1, 1)); x0 = x + rnd.uniform(3, pw / 2)
+        for j in range(rnd.randint(2, 6)):
+            put(rnd.choice(planters), 'plant', x0 + j * 1.3, row_y + rnd.uniform(-0.3, 0.3), (d, 0), z=0.0)
+        if rnd.random() < 0.3: walker(rnd.choice(['farmer_mino', 'farmer', 'greengrocer', 'wood_porter']), x - 1.2, y + ph / 2, (0, rnd.choice((-1, 1))))
     if 'crow' in POSES:
         for _ in range(220):
             x, y = rnd.uniform(-700, 700), rnd.uniform(-600, 500); a = rnd.uniform(0, 6.283); d = (math.cos(a), math.sin(a))
@@ -312,3 +321,27 @@ def procession(T, x0, y, d=1, col=None, rnd=None):
         px = min(x, x0) - 8 + j * 1.6 + rnd.uniform(-0.3, 0.3)
         for side in (-1, 1):
             if rnd.random() < 0.6: spawn(rnd.choice(KNEEL), 'kneel', px, y + side * 3.3, T.hz(px, y) + 0.02, (0, -side), rnd.uniform(1.5, 1.62), col, None, rnd)
+
+def festival(T, x, y0, d=-1, col=None, rnd=None):
+    """A shrine festival (matsuri) coming down a north-south lane: banners first, men in white with red headbands round
+    the portable shrine (mikoshi) on its poles, children running alongside, and the lane lined with people watching."""
+    rnd = rnd or random.Random(11); col = col or bpy.data.collections.get('Crowds'); cams = T.cam_clear()
+    if 'mikoshi' not in POSES: return
+    sp = SPEED * 0.75; mv = (0, d * sp)
+    def go(kind, px, py, pose='walk', h=None):
+        if T.near_cam((px, py), cams, 2.2) or T.hz(px, py) < -0.3: return
+        spawn(kind, pose if has(kind, pose) else 'stand', px, py, T.hz(px, py) + 0.02, (0, d), h or rnd.uniform(1.56, 1.68), col, mv, rnd)
+    go('mikoshi', x, y0, h=1.62)
+    for j in range(2):  # banner bearers lead
+        go('banner_bearer', x + (j - 0.5) * 2.6, y0 + d * 7.5)
+    for _ in range(16):  # the shouting crowd round the shrine, a little ahead and behind
+        go('festival_man', x + rnd.uniform(-2.6, 2.6), y0 + rnd.uniform(-7, 7) * (1 if rnd.random() < 0.5 else 0.6))
+    for _ in range(4):
+        go(rnd.choice([k for k in GROUPS['kid'] if k in POSES]), x + rnd.choice((-1, 1)) * rnd.uniform(2.0, 2.8), y0 + d * rnd.uniform(2, 9), 'run' if rnd.random() < 0.5 else 'walk')
+    for side in (-1, 1):  # onlookers along both edges of the lane, facing in
+        yy = y0 - 60
+        while yy < y0 + 40:
+            yy += rnd.uniform(0.7, 1.4); px = x + side * rnd.uniform(2.2, 2.9)
+            if T.near_cam((px, yy), cams, 2.0): continue
+            k = pick(rnd, MIX['monzen'][0])
+            spawn(k, rnd.choice(['stand', 'stand', 'bow']) if has(k, 'bow') else 'stand', px, yy, T.hz(px, yy) + 0.02, (-side, 0), height_of(k, rnd), col, None, rnd)

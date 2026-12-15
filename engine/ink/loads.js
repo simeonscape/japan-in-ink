@@ -146,5 +146,22 @@
     S.fig.pen(ctx, [[x - 70 * s, y + 4 * s], [x - 20 * s, y - 6 * s], [x + 40 * s, y - 8 * s], [x + 62 * s, y - 2 * s]], 24 * s, 0.95, [0.3, 0.25], col);
     wing(1, col);
   }
-  window.Loads = { make, kago, horse, dog, bird, LOADS };
+  // a mikoshi (portable shrine) on two long poles, shouldered by bearers in white with headbands, bouncing as they chant
+  function mikoshi(ctx, x, y, s, phase, o) {
+    const bob = Math.sin(phase * 6.283 * 2) * 6 * s, pv = 122, py = y - (190 + pv) * s + bob, len = 330, GOLD = [214, 176, 76], BLACK = [40, 34, 36];
+    const bearer = (bx, ph, near) => S.person2(ctx, bx, y, s, { robe: near ? [236, 232, 222] : [214, 210, 200], obi: [60, 70, 110], hat: 'topknot', band: [236, 232, 222], look: 'right', armHold: [60, -95],
+      detail: true, pattern: 'plain', legwear: 'bare', cycle: { kind: 'walk', phase: ph }, dry: 0.3 });
+    for (const [bx, ph] of [[-250, 0.25], [-90, 0.75], [90, 0.25], [250, 0.75]]) bearer(x + bx * s, (phase + ph) % 1, false);
+    line(ctx, [[x - len * s, py + 4 * s], [x + len * s, py + 4 * s]], 10 * s, 0.95, [0.02, 0.02]);
+    const base = py - 6 * s; // the shrine sits on the poles: black lacquer body, gold fittings, curved roof, a gold phoenix on top
+    form(ctx, rounded([[x - 70 * s, base], [x + 70 * s, base], [x + 70 * s, base - 30 * s], [x - 70 * s, base - 30 * s]], 3 * s), BLACK, s, { lw: 2.4, shade: false });
+    form(ctx, rounded([[x - 52 * s, base - 30 * s], [x + 52 * s, base - 30 * s], [x + 52 * s, base - 110 * s], [x - 52 * s, base - 110 * s]], 3 * s), BLACK, s, { lw: 2.4, shade: false });
+    for (const k of [-1, 0, 1]) form(ctx, [[x + k * 34 * s - 8 * s, base - 36 * s], [x + k * 34 * s + 8 * s, base - 36 * s], [x + k * 34 * s + 8 * s, base - 104 * s], [x + k * 34 * s - 8 * s, base - 104 * s]], GOLD, s, { lw: 1.4, shade: false });
+    form(ctx, rounded([[x - 96 * s, base - 108 * s], [x - 60 * s, base - 128 * s], [x, base - 170 * s], [x + 60 * s, base - 128 * s], [x + 96 * s, base - 108 * s], [x + 84 * s, base - 120 * s], [x, base - 150 * s], [x - 84 * s, base - 120 * s]], 4 * s), BLACK, s, { lw: 2.6, shade: false });
+    form(ctx, rounded([[x - 14 * s, base - 168 * s], [x + 22 * s, base - 196 * s], [x + 30 * s, base - 186 * s], [x + 6 * s, base - 170 * s], [x + 10 * s, base - 160 * s], [x - 16 * s, base - 160 * s]], 2 * s), GOLD, s, { lw: 1.8, shade: false });
+    for (const k of [-1, 1]) line(ctx, [[x + k * 96 * s, base - 108 * s], [x + k * 92 * s, base - 70 * s]], 2.2 * s, 0.7); // tassel cords
+    for (const k of [-1, 1]) shape(ctx, [[x + k * 92 * s - 5 * s, base - 72 * s], [x + k * 92 * s + 5 * s, base - 72 * s], [x + k * 92 * s + 7 * s, base - 50 * s], [x + k * 92 * s - 7 * s, base - 50 * s]], [196, 50, 40], { s, lw: 1.2, shade: false });
+    for (const [bx, ph] of [[-170, 0.5], [170, 0.0]]) bearer(x + bx * s, (phase + ph) % 1, true);
+  }
+  window.Loads = { make, kago, horse, dog, bird, mikoshi, LOADS };
 })();

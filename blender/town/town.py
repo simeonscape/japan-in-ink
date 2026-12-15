@@ -32,7 +32,7 @@ PLACES = {  # set: world position, turn (degrees), backdrop objects to drop, hei
     'village': dict(pos=(-700, 420), rot=0, drop=['ground', 'near_grass', 'hills', 'mt_']),
     'camp':    dict(pos=(-760, -330), rot=0, drop=['ground', 'hills', 'rise', 'mt_']),
     'bamboo':  dict(pos=(620, 360), rot=0, drop=['ground', 'mt_']),
-    'harbour': dict(pos=(300, -620), rot=180, drop=['far'], bbox_fix=(-100, 100, -26, 70)),
+    'harbour': dict(pos=(300, -620), rot=180, drop=['far', 'sea', 'foam'], bbox_fix=(-100, 100, -26, 6)),  # the town's own sea, not the set's
     'pass':    dict(pos=(1150, 820), rot=0, drop=['mt_'], hill=True),
 }
 RIVER = [(-1700, -140), (-1000, -150), (-600, -170), (-250, -205), (0, -230), (280, -290), (480, -400), (560, -560), (600, -760)]
@@ -68,6 +68,9 @@ ROADS = [  # (name, points, width, kind)  kind: town / samurai / harbour / rural
     ('bailey_west_gate', [(-136, 380), (-95, 380)], 6.0, 'none'),
     ('teramachi', [(-428, -300), (-470, -300), (-470, -545), (-428, -545)], 6.0, 'none'),
     ('harbour_link', [(190, -592), (236, -598)], 6.0, 'none'),
+    ('north_moat_road', [(-420, 506), (420, 506)], 7.0, 'samurai'),   # samurai quarter behind the castle
+    ('north_avenue', [(0, 506), (0, 780)], 7.0, 'samurai'),
+    ('north_lane', [(-420, 640), (420, 640)], 6.0, 'samurai'),
 ]
 PLAZAS = [(-48, 48, -306, -262), (-38, 38, -205, -178)]   # open squares (hirokoji) at both ends of the main bridge
 THEATRES = [(-63.5, -285, math.pi / 2), (63.5, -285, -math.pi / 2)]   # two theatres facing the south square
@@ -82,6 +85,7 @@ LANE_AREAS = [  # back lanes that fill the quarters: (x0, x1, y0, y1, step along
     (45, 230, -95, 290, 60, 50, 'town'),          # east of the shop street
     (-450, -60, 20, 225, 130, 60, 'samurai'),     # samurai quarter
     (270, 560, -95, 300, 100, 70, 'town'),        # east quarter
+    (-400, 400, 540, 770, 130, 66, 'samurai'),    # samurai quarter north of the castle
 ]
 BRIDGES = [('bridge_main', (0, -252), (0, -208)), ('bridge_west', (-724, -186), (-718, -149))]
 
@@ -243,7 +247,7 @@ def castle_hill(lib):
     cm = sys.modules['castle']; m = models.mats()
     col = bpy.data.collections.new('Castle hill'); sc.collection.children.link(col)
     with Capture() as cp:
-        water = ink('t_river', (0.68, 0.76, 0.80), shade=0.05, wash=0.08, grain='water')
+        water = ink('t_river', (0.52, 0.66, 0.76), shade=0.05, wash=0.08, grain='water')
         (x0, y0), (x1, y1) = MOAT[0], MOAT[2]
         for k, (a, b) in enumerate([((x0 - 11, y0), (x1 + 11, y0)), ((x1, y0 - 11), (x1, y1 + 11)), ((x1 + 11, y1), (x0 - 11, y1)), ((x0, y1 + 11), (x0, y0 - 11))]):
             strip(f'moat_water{k}', [a, b], MOAT_W + 6, -0.95, water, step=10)
@@ -373,10 +377,10 @@ def build_terrain():
 
 def build_water_and_land():
     build_terrain()
-    water = ink('t_river', (0.68, 0.76, 0.80), shade=0.05, wash=0.08, grain='water')
+    water = ink('t_river', (0.52, 0.66, 0.76), shade=0.05, wash=0.08, grain='water')
     strip('river', RIVER, RIVER_W + 6, -0.95, water, step=6.0)
     ripples('river_ripples', RIVER, RIVER_W - 2, 0.45, 3)
-    poly('sea', [(-3500, -3500, -0.95), (3500, -3500, -0.95), (3500, -580, -0.95), (-3500, -580, -0.95)], [(0, 1, 2, 3)], ink('t_sea', (0.66, 0.76, 0.80), shade=0.05, wash=0.1, grain='water'))
+    poly('sea', [(-3500, -3500, -0.95), (3500, -3500, -0.95), (3500, -580, -0.95), (-3500, -580, -0.95)], [(0, 1, 2, 3)], ink('t_sea', (0.50, 0.64, 0.75), shade=0.05, wash=0.1, grain='water'))
     # stone embankments where the river runs through town
     stn = ink('t_embank', (0.62, 0.62, 0.60), shade=0.35, grain='stone')
     for i in range(len(RIVER) - 1):
@@ -493,7 +497,9 @@ def scatter(lib, taken):
     # garden trees behind the houses in town
     for _ in range(1600):
         x, y = rnd.uniform(-650, 650), rnd.uniform(-560, 320)
-        put(['pine_0', 'pine_1', 'pine_2', 'maple_0', 'maple_1', 'sakura_0', 'leaf_0'], x, y, r=3.5)
+        put(['pine_0', 'pine_1', 'pine_2', 'pine_3', 'maple_0', 'maple_1', 'sakura_0', 'leaf_0', 'ume_0', 'ume_1', 'bamboo_0', 'keyaki_1'], x, y, r=3.5)
+    for _ in range(700):  # gardens of the samurai quarter behind the castle
+        put(['pine_0', 'pine_1', 'pine_3', 'maple_0', 'keyaki_0', 'ume_0', 'bamboo_1', 'sakura_2', 'sugi_1'], rnd.uniform(-420, 420), rnd.uniform(515, 790), r=3.5)
     # temple and shrine groves
     for name in ('temple', 'shrine', 'room', 'castle'):
         pl = PLACES[name]; x0, x1, y0, y1 = pl['bbox']
@@ -726,6 +732,7 @@ def street_props(lib, taken):
             put(v, c, math.atan2(-dx, dy) if v != 'fire_tower' else 0.0, 2.0)
     print('props', n, flush=True)
 
+PADDIES = []
 def paddies(taken):
     water = ink('t_paddy', (0.74, 0.81, 0.80), shade=0.0, wash=0.06, grain='water'); rnd = random.Random(5)
     vs, fs = [], []
@@ -738,7 +745,7 @@ def paddies(taken):
                 if not blocked(c, max(pw, ph) / 2, taken, margin=4):
                     z = float(height(np.array([c[0]]), np.array([c[1]]))[0])
                     if abs(z + 0.08) < 0.3:
-                        k = len(vs); vs += [(x, y, 0.02), (x + pw, y, 0.02), (x + pw, y + ph, 0.02), (x, y + ph, 0.02)]; fs.append((k, k + 1, k + 2, k + 3))
+                        k = len(vs); vs += [(x, y, 0.02), (x + pw, y, 0.02), (x + pw, y + ph, 0.02), (x, y + ph, 0.02)]; fs.append((k, k + 1, k + 2, k + 3)); PADDIES.append((x, y, pw, ph))
                 x += pw + 2.5
             y += ph + 2.5
     link_coll(poly('paddies', vs, fs, water), 'Land')
@@ -782,10 +789,11 @@ def town_bookmarks(shots):
     }
     B.update({  # views composed like the woodblock prints
         'town/print_nihonbashi': [(0, g(0.5, -196, 1.9), (0, -262, 4.5), 24), (1, g(0.5, -199, 1.9), (0, -262, 4.5), 24)],
-        'town/print_ferry': [(0, (146.0, -259.5, 0.55), (212, -285, 1.2), 24), (1, (150.0, -260.3, 0.55), (214, -285.5, 1.2), 24)],
+        'town/print_ferry': [(0, (154.0, -260.6, 0.3), (215, -283, 2.2), 24), (1, (157.0, -261.2, 0.3), (217, -283.5, 2.2), 24)],
         'town/print_procession': [(0, (-122, -106.5, 9), (-45, -110, 1), 30), (1, (-118, -106.5, 9), (-41, -110, 1), 30)],
-        'town/print_harbour': [(0, (60, -470, 42), (380, -760, 0), 30), (1, (66, -474, 42), (386, -764, 0), 30)],
-        'town/print_bridge': [(0, (-46, -238, 0.9), (0, -229, 3.0), 26), (1, (-44, -238.5, 0.9), (0, -229, 3.0), 26)],
+        'town/print_harbour': [(0, (230, -585, 16), (330, -760, 0), 26), (1, (234, -589, 16), (334, -764, 0), 26)],
+        'town/matsuri': [(0, (248.6, -66, 5.6), (250.4, -22, 1.0), 28), (1, (248.6, -62.5, 5.5), (250.4, -20, 1.0), 28)],
+        'town/print_bridge': [(0, (-30, -226.5, -0.2), (0, -229, 3.6), 24), (1, (-27, -226.8, -0.2), (0, -229, 3.6), 24)],
     })
     if ALLEYS:  # a back alley, looking down its length
         x, y, L = ALLEYS[min(5, len(ALLEYS) - 1)]
@@ -832,11 +840,12 @@ def main():
     T = sys.modules[__name__]
     cams = cam_clear(); nt = 0  # no tree right in front of a bookmark camera
     for o in list(bpy.data.objects):
-        if o.instance_type == 'COLLECTION' and o.instance_collection and o.instance_collection.name.startswith(('lib_sakura', 'lib_pine', 'lib_sugi', 'lib_keyaki', 'lib_maple', 'lib_leaf', 'lib_willow', 'lib_bamboo', 'lib_ume')) and near_cam(o.location[:2], cams, 7.5):
+        if o.instance_type == 'COLLECTION' and o.instance_collection and o.instance_collection.name.startswith(('lib_sakura', 'lib_pine', 'lib_sugi', 'lib_keyaki', 'lib_maple', 'lib_leaf', 'lib_willow', 'lib_bamboo', 'lib_ume')) and near_cam(o.location[:2], cams, 7.5 + (6.0 if o.instance_collection.name.startswith(('lib_sakura', 'lib_keyaki', 'lib_leaf')) else 0.0) * o.scale[0]):
             bpy.data.objects.remove(o); nt += 1
     print('trees cleared from camera paths', nt, flush=True)
     crowd.populate(T)
     crowd.procession(T, -70, -110, d=-1)
+    crowd.festival(T, 250, -22, d=-1)
     waterfront.build(T, lib)
     for k, sx in enumerate((-1, 1)):  # gate guards at the south gate of the castle hill
         crowd.spawn('soldier', 'stand', sx * 4.6, MOAT[0][1] + 6.5, 0.0, (-sx, 0), 1.66, bpy.data.collections['Crowds'])

@@ -415,6 +415,87 @@
 "special": "bird",
 "robe": "#1e1c1e",
 "k": 1.0
+},
+{
+"name": "rice_planter",
+"type": "farmer",
+"poses": [
+"plant",
+"stand"
+],
+"robe": "#3a4a62",
+"pattern": "kasuri",
+"hat": "kasa",
+"custom": {
+"plant": {
+"arms": [
+120,
+110,
+100,
+95
+],
+"legs": [
+110,
+96,
+70,
+84
+],
+"lean": 50
+}
+},
+"k": 0.8
+},
+{
+"name": "rice_planter_w",
+"type": "woman",
+"poses": [
+"plant"
+],
+"robe": "#6a3a3a",
+"pattern": "kasuri",
+"hat": "kasa",
+"long": false,
+"legwear": "bare",
+"custom": {
+"plant": {
+"arms": [
+120,
+110,
+100,
+95
+],
+"legs": [
+110,
+96,
+70,
+84
+],
+"lean": 50
+}
+},
+"k": 0.8
+},
+{
+"name": "mikoshi",
+"type": "farmer",
+"poses": [
+"walk"
+],
+"special": "mikoshi",
+"k": 0.46
+},
+{
+"name": "festival_man",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#ece6d8",
+"obi": "#3c4670",
+"hat": "topknot",
+"band": "#b03a2e",
+"legwear": "bare"
 }
 ]
 }

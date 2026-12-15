@@ -52,7 +52,7 @@ def cargo_boat(seed=0):
             for j in range(2): cyl(f'cb_bar{i}{j}', (-2.6 + i * 1.1, (j - 0.5) * 1.0, 1.05), 0.42, 0.85, m['barrel'], seg=12)
         for i in range(3): cyl(f'cb_bar2{i}', (-2.0 + i * 1.1, 0, 1.9), 0.42, 0.85, m['barrel'], seg=12)
         box('cb_label', (-2.6, -0.43, 1.1), (0.3, 0.02, 0.4), m['red'])
-    seg('cb_pole', (L / 2 - 1.6, 0.4, 0.7), (L / 2 + 1.4, 0.9, 5.6), 0.035, m['wood2'], segs=5)
+    seg('cb_pole', (-L / 2 + 0.6, 0.9, 0.75), (L / 2 - 1.0, 0.95, 0.9), 0.03, m['wood2'], segs=5)  # pole laid along the gunwale
 
 def ferry(seed=0):
     """Open passenger ferry (watashi-bune): a long low hull with thwarts; passengers are added as people."""
@@ -158,7 +158,7 @@ def build(T, lib):
             T0 = (T.NF - 1) / T.FPS; ob.keyframe_insert('location', frame=1); ob.location = (ob.location[0] + v[0] * T0, ob.location[1] + v[1] * T0, ob.location[2]); ob.keyframe_insert('location', frame=T.NF)
             ob.location = (c[0], c[1], -1.05); nb += 1
     # the ferry of the print view: a boat full of passengers crossing right in front of the camera
-    fx, fy = 162.0, -263.6; ang = math.atan2(-60, 280); u = np.array([math.cos(ang), math.sin(ang)]); n = np.array([-u[1], u[0]]); v = u * 0.45
+    fx, fy = 171.5, -265.6; ang = math.atan2(-60, 280); u = np.array([math.cos(ang), math.sin(ang)]); n = np.array([-u[1], u[0]]); v = u * 0.45
     ob = T.place(lib, 'ferry_0', fx, fy, ang, col, z=-1.05); T0 = (T.NF - 1) / T.FPS
     ob.keyframe_insert('location', frame=1); ob.location = (fx + v[0] * T0, fy + v[1] * T0, -1.05); ob.keyframe_insert('location', frame=T.NF); ob.location = (fx, fy, -1.05)
     stern = np.array([fx, fy]) - u * 3.7; boatman(stern[0], stern[1], -0.5, u, move=tuple(v))

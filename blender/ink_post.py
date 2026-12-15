@@ -77,6 +77,10 @@ def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0):
         g = paperc * (1 - k) + blue * k
         if sky == 'snow':  # heavy grey snow sky
             g = paperc * (1 - k) + np.array([0.42, 0.44, 0.48], np.float32) * k
+        if sky == 'night':  # deep indigo dusk with a pale full moon
+            g = np.array([0.30, 0.33, 0.45], np.float32) * (1 - k) + np.array([0.08, 0.10, 0.20], np.float32) * k
+            mo = (((xx - w * 0.72) ** 2 + (yy - h * 0.16) ** 2) < (0.055 * w) ** 2).astype(np.float32); mo = ndi.gaussian_filter(mo, 1.2 * s)[..., None]
+            g = g * (1 - mo) + np.array([0.95, 0.92, 0.80], np.float32) * mo
         if sky == 'dawn':  # a rose band low in the sky, under the blue
             rows = np.where((z >= 1e5).any(1))[0]; hor = (rows.max() / h if len(rows) else 0.5)
             rb = np.exp(-((t - (hor - 0.06)) / 0.05) ** 2) * 0.55; g = g * (1 - rb) + np.array([0.90, 0.62, 0.55], np.float32) * rb

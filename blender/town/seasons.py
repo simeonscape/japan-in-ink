@@ -45,3 +45,48 @@ def snow(amount=1.0, white=(0.95, 0.95, 0.96)):
     w = bpy.context.scene.world
     if w and w.node_tree: w.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb((0.86, 0.86, 0.85)), 1)
     print('snow on', n, 'materials', flush=True)
+
+def _rgb(m):
+    return next((nd for nd in m.node_tree.nodes if nd.type == 'RGB'), None) if m.use_nodes and m.node_tree else None
+
+SEASON_COLOURS = {  # material name prefix -> colour, per season (spring is how the town is built)
+    'summer': {'t_sakA': (0.42, 0.56, 0.40), 't_sakB': (0.52, 0.64, 0.46), 't_umeA': (0.55, 0.66, 0.48), 't_mapA': (0.46, 0.60, 0.40), 't_mapB': (0.56, 0.68, 0.46)},
+    'autumn': {'t_sakA': (0.80, 0.50, 0.30), 't_sakB': (0.86, 0.64, 0.36), 't_keyA': (0.76, 0.52, 0.26), 't_keyB': (0.86, 0.68, 0.34), 't_umeA': (0.70, 0.56, 0.36),
+               't_mapA': (0.80, 0.22, 0.16), 't_mapB': (0.90, 0.42, 0.20), 't_grass': (0.74, 0.68, 0.48), 't_paddy': (0.82, 0.72, 0.44)},
+}
+
+def season(name):
+    """'summer' or 'autumn' recolour the leaves (cherry, zelkova, maple, plum, paddies); 'winter' = snow(); 'spring' = as built."""
+    if name == 'winter': return snow(1.0)
+    cols = SEASON_COLOURS.get(name, {}); n = 0
+    for m in bpy.data.materials:
+        for pre, c in cols.items():
+            if m.name.startswith(pre):
+                nd = _rgb(m)
+                if nd: nd.outputs[0].default_value = (*srgb(c), 1); n += 1
+    print('season', name, n, 'materials', flush=True)
+
+def night(amount=1.0):
+    """Evening: every wash sinks into a deep blue dusk, paper lanterns and lit shop fronts glow warm."""
+    n = 0
+    for m in bpy.data.materials:
+        if not m.use_nodes or not m.node_tree: continue
+        nt = m.node_tree; N = nt.nodes; L = nt.links
+        fog = next((nd for nd in N if nd.type == 'MIX' and nd.inputs['Factor'].is_linked and nd.inputs['Factor'].links[0].from_node.type == 'MAP_RANGE'
+                    and nd.inputs['Factor'].links[0].from_node.inputs['Value'].is_linked and nd.inputs['Factor'].links[0].from_node.inputs['Value'].links[0].from_node.type == 'CAMERA'), None)
+        if any(nd.label == 'night' for nd in N): continue
+        if fog is None or not fog.inputs['A'].is_linked:  # mountains and other plain emission: darken the emission itself
+            em = next((nd for nd in N if nd.type == 'EMISSION' and nd.inputs['Color'].is_linked), None)
+            if em is None or m.name.startswith(('noline_crowd', 'crowd_shadow')): continue
+            src = em.inputs['Color'].links[0].from_socket; mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.label = 'night'
+            mx.inputs['Factor'].default_value = amount; L.new(src, mx.inputs['A']); mx.inputs['B'].default_value = (*srgb((0.32, 0.35, 0.50)), 1); L.new(mx.outputs['Result'], em.inputs['Color']); n += 1
+            continue
+        glow = any(k in m.name.lower() for k in ('lamp', 'lantern', 'shoji', 'paperlamp', 'noren'))
+        src = fog.inputs['A'].links[0].from_socket
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.label = 'night'; mx.inputs['Factor'].default_value = amount
+        tint = (1.25, 0.95, 0.62) if glow else (0.34, 0.38, 0.55)
+        L.new(src, mx.inputs['A']); mx.inputs['B'].default_value = (*srgb(tint), 1); L.new(mx.outputs['Result'], fog.inputs['A'])
+        fog.inputs['B'].default_value = (*srgb((0.30, 0.33, 0.45)), 1); n += 1
+    w = bpy.context.scene.world
+    if w and w.node_tree: w.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb((0.20, 0.22, 0.32)), 1)
+    print('night on', n, 'materials', flush=True)
