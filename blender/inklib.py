@@ -348,9 +348,10 @@ def finish(out):
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb(PAPER), 1)
     sc.render.use_freestyle = False
     vl = sc.view_layers[0]; vl.use_pass_z = True; vl.use_pass_normal = True; vl.use_pass_object_index = True
+    chars = {o.name for c in bpy.data.collections if c.name.startswith('Chars') for o in c.objects}  # (users_collection is slow on big scenes)
     for i, ob in enumerate([o for o in bpy.data.objects if o.type == 'MESH']):
-        nol = ob.users_collection and ob.users_collection[0].name == 'Chars' or ob.name.startswith(('petal', 'noline'))
-        ob.pass_index = (20000 + i) if nol else (1 + i % 19000)
+        nol = ob.name in chars or ob.name.startswith(('petal', 'noline'))
+        ob.pass_index = (20000 + i % 10000) if nol else (1 + i % 19000)
     ims = sc.render.image_settings; ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'; ims.color_depth = '32'; ims.exr_codec = 'ZIP'
     os.makedirs(out, exist_ok=True)
     if '--still' in ARGS:

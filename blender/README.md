@@ -68,23 +68,33 @@ cp -r blender/sprites blender/out/project/sprites; cp -r art/plates blender/out/
 Each set is a scene; 6 cameras per scene switched by timeline markers (72 frames each); models sorted into collections
 named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.py instead).
 
-## Town map (Phases 1-2)
+## Town map
 
 `blender/town/town.py` builds one made-up Edo castle town of about 3.4 x 3.4 km. It has:
 - hills, a river with stone embankments and two bridges, a coast and sea, and mountain cards all round;
-- 19 main roads plus about 70 back lanes;
+- about 20 main roads plus about 60 back lanes in 120 x 70 m blocks;
 - the 10 sets placed as districts (castle hill, shop street, samurai room, temple, shrine, rice village, war camp,
-  bamboo tea house, harbour, mountain pass);
-- about 3,000 houses, placed as instances of 13 reusable models in `blender/town/models.py` (townhouses, an inn,
-  storehouses, farmhouses, sheds, samurai walls and gates);
-- about 3,500 trees, 670 rice paddies;
-- Phase 2: the castle hill (outer moat ring with stone banks, battered stone walls with plastered walls on top,
-  7 corner turrets, a south gatehouse on an earth causeway and a west gatehouse with a bridge, 12 samurai mansions
-  and gardens in the outer bailey), about 1,150 street props (handcarts, water tubs, stalls, wells, fire watch towers,
-  notice boards, barrels), about 980 townspeople at the street edges, and ink ripples on the river and moat.
+  bamboo tea house, harbour, mountain pass), each joined to the streets;
+- the castle hill: an outer moat ring with stone banks, battered walls with plastered walls on top, turrets, two
+  gatehouses, the keep platform walled on all sides, bailey streets lined with samurai residences, the magistrate's
+  office (bugyosho), a riding ground and a pond garden;
+- streets of real trades from `blender/town/districts.py`: 38 shop types (rice, sake, pharmacy, kimono, books, tea,
+  fish, greengrocer, tofu, pawnshop, money changer, soba, eel, sushi and more), each with brush-lettered signboards and
+  noren from `blender/town/signs/`, and its goods out front; teahouses, bathhouses, writing schools (terakoya),
+  physicians, inns and storehouses between them; covered drains along the shop streets;
+- back alleys inside every block: row houses (nagaya) facing a narrow lane, shared wells and privies, laundry, potted
+  plants and small Inari shrines; ward gates (kido) with guard huts at the lane mouths;
+- two squares (hirokoji) at the ends of the main bridge, with two theatres, stalls, teahouse benches and banners;
+- a row of four temples (teramachi), the big temple walled with a graveyard, lanterns along its approach; the shrine
+  approach with a red gate, stone lanterns and a stone gate;
+- riverside storehouses, willows, a cherry promenade, boats; a cherry-blossom park; about 3,000 street buildings,
+  about 3,200 trees, rice paddies and about 3,250 townspeople (walkers, people talking, customers, shopkeepers, crowds,
+  picnics).
 
-Every set angle still works inside the town (for example `castle/bridge`), plus 14 town views such as
-`town/main_avenue` and `town/river_bridge`. All of them are listed in `blender/town/bookmarks.json`.
+Every set angle still works inside the town (for example `castle/bridge`), plus 25 town views such as
+`town/main_avenue`, `town/plaza_south`, `town/back_alley` and `town/shrine_approach`. All of them are listed in
+`blender/town/bookmarks.json`. Sign textures are regenerated with `python blender/town/make_signs.py <brush font .ttf>`
+(Yuji Syuku, SIL OFL).
 
 ```
 python blender/town/town.py --list                                  # every bookmark
@@ -93,5 +103,5 @@ python blender/town/town.py --overview --views town/aerial_south     # 1920x1080
 python blender/town/town.py --save --out blender/out/town_blend      # the .blend (Bookmarks = one camera per view)
 ```
 
-A full build takes about 6 minutes on 4 CPUs. Building once with `--save` and rendering the `BM <view>` cameras
+A full build takes about 12 minutes on 4 CPUs. Building once with `--save` and rendering the `BM <view>` cameras
 from the saved .blend is much faster (about 30 s a still) than `--stills`, which rebuilds the town each time.
