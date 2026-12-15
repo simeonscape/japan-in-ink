@@ -1,0 +1,20 @@
+<!doctype html><html><body><canvas id="c"></canvas>
+<script src="ink/paint.js"></script><script src="ink/figure.js"></script>
+<script>
+// One transparent character frame for the Blender sets. kind: walk|run (cycle) or any pose name.
+const DETAIL = { samurai: { pattern: 'plain', crest: true }, lord: { pattern: 'seigaiha', crest: true }, farmer: { pattern: 'kasuri' }, woman: { pattern: 'sakura' },
+  merchant: { pattern: 'stripes' }, monk: { pattern: 'plain', kesa: [176, 120, 60] }, scribe: { pattern: 'plain', kesa: [150, 70, 50] }, soldier: { pattern: 'plain', crest: true },
+  child: { pattern: 'kasuri' }, ninja: { pattern: 'plain' }, foreigner: { pattern: 'plain' } };
+window.drawFrame = (type, T, kind, k, n, face) => {
+  const { TYPES, POSES, FACES } = T; const S = Sumi; const def = TYPES[type];
+  const hex = c => { if (Array.isArray(c)) return c; const v = parseInt(c.replace('#', ''), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+  const c = document.getElementById('c'); c.width = 1000; c.height = 1500; const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+  const P0 = POSES[kind] || POSES.stand, cyc = kind === 'walk' || kind === 'run';
+  S.setSeed(11);
+  S.person2(g, 500, 1460, (def.scale || 1) * 2.6, { robe: hex(def.robe), obi: hex(def.obi), hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: def.fan,
+    arms: [...(P0.arms || POSES.stand.arms)], legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right', lean: P0.lean || 0, ...(FACES[face] || {}), face: face || 'neutral', dry: 0.3,
+    cycle: cyc ? { kind, phase: k / n } : null, detail: true, ...(DETAIL[type] || {}) });
+  return c.toDataURL('image/png');
+};
+window.READY = true;
+</script></body></html>

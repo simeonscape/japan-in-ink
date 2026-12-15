@@ -1,0 +1,77 @@
+# Ink pass: draws brush outlines from Blender's depth/normal/object-id passes, adds watercolour edge pooling and paper.
+# Usage: python ink_post.py in.exr out.jpg [frame]
+import sys, numpy as np, OpenEXR
+from scipy import ndimage as ndi
+from PIL import Image
+
+def load(path):
+    f = OpenEXR.File(path); ch = {}
+    for p in f.parts:
+        for k, v in p.channels.items(): ch[k] = v.pixels
+    col = ch['ViewLayer.Combined'][..., :3].astype(np.float32)
+    z = ch['ViewLayer.Depth.Z'].astype(np.float32)
+    n = np.stack([ch[f'ViewLayer.Normal.{a}'] for a in 'XYZ'], -1).astype(np.float32)
+    idx = ch['ViewLayer.Object Index.X'].astype(np.float32)
+    return col, z, n, idx
+
+def to_srgb(x):
+    x = np.clip(x, 0, 1); return np.where(x <= 0.0031308, x * 12.92, 1.055 * np.power(x, 1 / 2.4) - 0.055)
+
+_PAPER = {}
+def paper(h, w):
+    if (h, w) not in _PAPER:
+        r = np.random.default_rng(3)
+        fine = ndi.gaussian_filter(r.standard_normal((h, w)).astype(np.float32), 0.7)
+        fib = ndi.gaussian_filter(r.standard_normal((h, w)).astype(np.float32), (0.6, 4.0))
+        blot = ndi.zoom(ndi.gaussian_filter(r.standard_normal((h // 8, w // 8)).astype(np.float32), 6), 8, order=1)[:h, :w]
+        blot = np.pad(blot, ((0, h - blot.shape[0]), (0, w - blot.shape[1])), mode='edge')
+        p = 1 + 0.018 * fine / fine.std() + 0.012 * fib / fib.std() + 0.014 * blot / (blot.std() + 1e-6)
+        yy, xx = np.mgrid[0:h, 0:w]; vig = 1 - 0.10 * (((xx / w - 0.5) * 1.6) ** 2 + ((yy / h - 0.5) * 1.1) ** 2)
+        _PAPER[(h, w)] = (p * vig).astype(np.float32)[..., None]
+    return _PAPER[(h, w)]
+
+def ink(path, out, frame=0):
+    col, z, n, idx = load(path); h, w = z.shape
+    col = to_srgb(col)
+    z = np.where(z > 1e5, 1e5, z)
+    char = idx >= 20000
+    # edges: object boundaries, depth jumps, creases
+    e = np.zeros((h, w), np.float32)
+    for dy, dx in ((0, 1), (1, 0)):
+        a = slice(0, h - dy), slice(0, w - dx); b = slice(dy, h), slice(dx, w)
+        idd = idx[a] != idx[b]
+        zz = np.minimum(z[a], z[b]); dz = np.abs(z[a] - z[b]) / np.maximum(zz, 1e-3) > 0.035
+        nd = ((n[a] * n[b]).sum(-1) < 0.82) & (np.minimum(z[a], z[b]) < 30)
+        sky = (z[a] >= 1e5) & (z[b] >= 1e5)
+        nd = nd & (z[a] < 1e5) & (z[b] < 1e5)
+        hit = (idd | dz | nd) & ~(char[a] | char[b]) & ~sky
+        na = hit & (z[a] <= z[b]); nb = hit & (z[b] < z[a])
+        e[a] = np.maximum(e[a], na); e[b] = np.maximum(e[b], nb)
+    zn = np.where(z < 1e5, z, 200)
+    # weight: near lines bold, far lines thin and pale (aerial perspective)
+    near = np.clip(1 - (zn - 5) / 30, 0, 1); far = np.clip(1 - (zn - 12) / 60, 0.10, 1)
+    s = w / 1080
+    thick = ndi.grey_dilation(e * near, size=(max(2, round(3 * s)),) * 2)
+    line = np.maximum(e * far, thick * 0.95)
+    # hand-drawn wobble that boils every 3 frames, and dry-brush breaks
+    r = np.random.default_rng(1000 + frame // 3)
+    def lowf(sig): v = ndi.gaussian_filter(r.standard_normal((h // 4, w // 4)).astype(np.float32), sig); return ndi.zoom(v / (v.std() + 1e-6), (h / v.shape[0], w / v.shape[1]), order=1)[:h, :w]
+    dxm, dym = lowf(6) * 1.1 * s, lowf(6) * 1.1 * s
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    line = ndi.map_coordinates(line, [yy + dym, xx + dxm], order=1, mode='nearest')
+    dry = ndi.gaussian_filter(r.standard_normal((h, w)).astype(np.float32), (0.8, 2.5))
+    line = line * np.clip(0.82 + 0.35 * dry / dry.std(), 0.35, 1.0)
+    line = ndi.gaussian_filter(line, 0.55 * s)
+    line[char] = 0
+    # watercolour pigment pooling along edges inside each wash
+    pool = ndi.gaussian_filter(e, 2.2 * s) * (~char)
+    col = col * (1 - 0.22 * np.clip(pool * 2.2, 0, 1))[..., None]
+    # paper grain over everything (washes sink into the paper)
+    col = col * paper(h, w)
+    inkc = np.array([0.10, 0.09, 0.085], np.float32)
+    a = np.clip(line, 0, 1)[..., None] * 0.92
+    col = col * (1 - a) + inkc * a
+    Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8)).save(out, quality=92)
+
+if __name__ == '__main__':
+    ink(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0)

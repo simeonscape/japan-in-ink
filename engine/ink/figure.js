@@ -55,8 +55,10 @@
       for (let j = 0; j <= 5; j++) { const t = j / 5, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * p1[0] + t * t * c[0], u * u * a[1] + 2 * u * t * p1[1] + t * t * c[1]]); } }
     return out; }
   // fill + one continuous ink outline (no per-segment dots) for a dense outline
+  let PAT = null; // active cloth pattern for the person being drawn (detail mode)
   function form(ctx, pts, col, s, o = {}) { const lw = (o.lw ?? 3.2) * s;
     shape(ctx, pts, col, { ...o, s, sharp: true, line: false });
+    if (o.robe && PAT) { ctx.save(); path(ctx, pts, true); ctx.clip(); const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); PAT(ctx, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], s, col); ctx.restore(); }
     line(ctx, [...pts, pts[0], pts[1]], lw, o.ink ?? 0.9, [0.02, 0.02]); }
   // kimono sleeve over the arm: upper arm and forearm inside a sleeve whose wide bag hangs down under the arm.
   // A raised forearm lets the sleeve slide back to the elbow and shows the bare forearm. Returns the hand point.
@@ -73,11 +75,11 @@
       const poly = [add(sh, n1, 17 * s), add(el, n1, 15 * s), add(open, n2, 17 * s), add(open, n2, -17 * s),
         ...(lip[0] > mid ? [bag[3], bag[2], bag[1], bag[0]] : [bag[0], bag[1], bag[2], bag[3]]), add(sh, n1, -26 * s)];
       if (raised) { const skin = [add(open, n2, 9 * s), add(wr, n2, 8 * s), add(wr, n2, -8 * s), add(open, n2, -9 * s)]; form(ctx, rounded(skin, 4 * s), SKIN, s, { lw: 2.4, shade: false }); }
-      form(ctx, rounded(poly, [10, 10, 4, 4, 14, 14, 14, 14, 10].map(v => v * s)), col, s, { shadeDir: -dir });
+      form(ctx, rounded(poly, [10, 10, 4, 4, 14, 14, 14, 14, 10].map(v => v * s)), col, s, { shadeDir: -dir, robe: true });
       { const c0 = add(el, n1, -6 * s); line(ctx, [c0, [c0[0] + (mid - c0[0]) * 0.5, c0[1] + (low - c0[1]) * 0.55], [mid - 4 * s, low - 14 * s]], 1.5 * s, 0.32); line(ctx, [add(open, n2, -10 * s), [(open[0] + mid) / 2 + 6 * s, low - 22 * s]], 1.3 * s, 0.26); }
     } else { // arm hanging down: the sleeve falls straight beside it, a little wider behind the arm
       const bk = -dir, poly = [add(sh, [dir, 0], 16 * s), [el[0] + 16 * s * dir, el[1]], [wr[0] + 15 * s * dir, wr[1] - 2 * s], [wr[0] - 10 * s * dir, wr[1] + 6 * s], [wr[0] + bk * 30 * s, wr[1] + (long ? 26 : 10) * s], [el[0] + bk * 30 * s, el[1] + 10 * s], add(sh, [bk, 0.4], 22 * s)];
-      form(ctx, rounded(poly, [12, 8, 4, 6, 14, 12, 12].map(v => v * s)), col, s, { shadeDir: -dir });
+      form(ctx, rounded(poly, [12, 8, 4, 6, 14, 12, 12].map(v => v * s)), col, s, { shadeDir: -dir, robe: true });
       line(ctx, [[el[0] - 4 * s * dir, el[1] + 18 * s], [wr[0] - 6 * s * dir, wr[1] - 10 * s]], 1.6 * s, 0.35); }
     const hp = P(a2, 4, wr, s); hand(ctx, hp, a2, s, dir, holding); return hp; }
   // a hand: palm, closed fingers and a thumb on the upper side, turned along the forearm
@@ -129,6 +131,8 @@
     else if (f === 'sly') M([[-7, 1], [2, 2], [9, -3]]);
     else if (f === 'sad' || f === 'worried') M([[-6, 3], [0, 0], [6, 3]]);
     else M([[-6, 0], [6, 0]], 2.6);
+    if (o.detail && o.hat === 'bun') { for (const e of [eL, eR]) pen(ctx, [[e[0] + 6 * s * dir, e[1] - 3 * s], [e[0] + 11 * s * dir, e[1] - 6 * s]], 1.8 * s, 0.95, [0.1, 0.5]);
+      if (!(f === 'shock' || f === 'scared' || f === 'happy' || f === 'proud' || f === 'angry')) { ctx.fillStyle = 'rgba(196,52,52,0.85)'; ctx.beginPath(); ctx.ellipse(m[0], m[1] + 1 * s, 4.5 * s, 2.6 * s, 0, 0, 6.283); ctx.fill(); } }
     // cheek blush
     ctx.save(); ctx.filter = `blur(${4 * s}px)`; ctx.fillStyle = rgba([214, 110, 96], f === 'angry' ? 0.45 : 0.25); ctx.beginPath(); ctx.ellipse(hx + 6 * dir * s, hy + 10 * s, 9 * s, 5 * s, 0, 0, 6.283); ctx.fill(); ctx.restore();
     if (f === 'worried' || f === 'scared') { ctx.fillStyle = rgba([120, 170, 210], 0.85); ctx.beginPath(); ctx.ellipse(hx - 22 * dir * s, hy - 16 * s, 3.5 * s, 6 * s, 0, 0, 6.283); ctx.fill(); }
@@ -162,8 +166,12 @@
       ear();
       shape(ctx, [[hx - 10 * s * dir, hy - 40 * s], [hx + 26 * s * dir, hy - 50 * s], [hx + 30 * s * dir, hy - 43 * s], [hx - 6 * s * dir, hy - 34 * s]], HAIR, { s, shade: false, lw: 3 }); return; }
     shape(ctx, cap, HAIR, { s, shade: false, lw: 3 });
+    if (o.detail) { strands(ctx, [[[hx - 26 * s * dir, hy - 22 * s], [hx + 4 * s * dir, hy - 36 * s], [hx + 22 * s * dir, hy - 20 * s]], [[hx - 22 * s * dir, hy + 4 * s], [hx - 14 * s * dir, hy - 12 * s], [hx + 6 * s * dir, hy - 24 * s]]], s, 5);
+      ctx.save(); ctx.filter = `blur(${2 * s}px)`; ctx.strokeStyle = 'rgba(200,200,215,0.35)'; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.arc(hx - 2 * s * dir, hy - 4 * s, 30 * s, dir > 0 ? 3.6 : 5.1, dir > 0 ? 4.4 : 5.9); ctx.stroke(); ctx.restore(); }
     if (hat === 'bun') { shape(ctx, [[hx - 30 * s * dir, hy - 52 * s], [hx - 2 * s * dir, hy - 70 * s], [hx + 20 * s * dir, hy - 52 * s], [hx - 4 * s * dir, hy - 36 * s]], HAIR, { s, shade: false, lw: 3 });
-      line(ctx, [[hx - 34 * s * dir, hy - 64 * s], [hx + 24 * s * dir, hy - 44 * s]], 3 * s, 0.9); ctx.fillStyle = rgba([190, 50, 40], 0.95); ctx.beginPath(); ctx.arc(hx + 24 * s * dir, hy - 44 * s, 5 * s, 0, 6.283); ctx.fill(); }
+      line(ctx, [[hx - 34 * s * dir, hy - 64 * s], [hx + 24 * s * dir, hy - 44 * s]], 3 * s, 0.9); ctx.fillStyle = rgba([190, 50, 40], 0.95); ctx.beginPath(); ctx.arc(hx + 24 * s * dir, hy - 44 * s, 5 * s, 0, 6.283); ctx.fill();
+      if (o.detail) { strands(ctx, [[[hx - 26 * s * dir, hy - 52 * s], [hx - 2 * s * dir, hy - 66 * s], [hx + 16 * s * dir, hy - 52 * s]], [[hx - 20 * s * dir, hy - 44 * s], [hx - 4 * s * dir, hy - 42 * s], [hx + 10 * s * dir, hy - 48 * s]]], s, 4);
+        for (let k = 0; k < 3; k++) { const fx = hx + (12 + k * 7) * s * dir, fy = hy - (40 + k * 3) * s; pen(ctx, [[fx, fy], [fx + 4 * s * dir, fy + (10 + k * 4) * s]], 1.4 * s, 0.9, [0.1, 0.1], [190, 50, 40]); ctx.fillStyle = 'rgba(230,180,70,.95)'; ctx.beginPath(); ctx.arc(fx + 4 * s * dir, fy + (11 + k * 4) * s, 2.2 * s, 0, 6.283); ctx.fill(); } } }
     if (hat === 'eboshi') shape(ctx, [[hx - 22 * s * dir, hy - 30 * s], [hx - 12 * s * dir, hy - 110 * s], [hx + 18 * s * dir, hy - 96 * s], [hx + 22 * s * dir, hy - 30 * s]], [28, 26, 28], { s, shade: false, lw: 3 });
     if (hat === 'child') shape(ctx, [[hx - 6 * s * dir, hy - 40 * s], [hx + 10 * s * dir, hy - 52 * s], [hx + 18 * s * dir, hy - 38 * s]], HAIR, { s, shade: false, lw: 2 });
   }
@@ -176,6 +184,38 @@
     const armAt = (f) => { const up = 90 + (run ? 46 : 18) * Math.sin(f), bendF = run ? 84 : 14 + 10 * Math.max(0, -Math.sin(f)); return [up, up - bendF]; };
     const [l1, l2] = legAt(T), [r1, r2] = legAt(T + Math.PI), [a1, a2] = armAt(T), [b1, b2] = armAt(T + Math.PI);
     return { legs: [l1, l2, r1, r2], arms: [a1, a2, b1, b2], lean: run ? 14 : 3, lift: run ? 14 * Math.max(0, Math.cos(2 * T)) : 0 }; }
+
+  // ---- detail mode (o.detail): cloth patterns, crests, kesa, hair strands, lashes. Patterns are anchored to the hip so they move with the body.
+  let ANC = [0, 0];
+  const hash = (i, j) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); };
+  const lighten = (c, k) => c.map(v => Math.round(v + (255 - v) * k));
+  const PATTERNS = {
+    kasuri: (ctx, b, s, col) => { const g = 24 * s, c = rgba(lighten(col, 0.55), 0.85); ctx.strokeStyle = c; ctx.lineCap = 'round';
+      for (let j = Math.floor((b[1] - ANC[1]) / g) - 1; j * g + ANC[1] < b[3] + g; j++) for (let i = Math.floor((b[0] - ANC[0]) / g) - 1; i * g + ANC[0] < b[2] + g; i++) {
+        const x = ANC[0] + i * g + (j % 2) * g / 2, y = ANC[1] + j * g; ctx.lineWidth = 2.6 * s; ctx.beginPath(); ctx.moveTo(x - 5 * s, y); ctx.lineTo(x - 1 * s, y); ctx.moveTo(x + 2 * s, y); ctx.lineTo(x + 6 * s, y); ctx.moveTo(x, y - 5 * s); ctx.lineTo(x, y - 1.5 * s); ctx.moveTo(x, y + 2 * s); ctx.lineTo(x, y + 5 * s); ctx.stroke(); } },
+    stripes: (ctx, b, s, col) => { const g = 10 * s; ctx.strokeStyle = rgba(dark(col, 0.72), 0.7); ctx.lineWidth = 2.2 * s;
+      for (let x = ANC[0] + Math.floor((b[0] - ANC[0]) / g) * g; x < b[2]; x += g) { ctx.beginPath(); ctx.moveTo(x, b[1]); ctx.lineTo(x, b[3]); ctx.stroke(); }
+      ctx.strokeStyle = rgba(lighten(col, 0.3), 0.5); ctx.lineWidth = 1 * s; for (let x = ANC[0] + Math.floor((b[0] - ANC[0]) / g) * g + g / 2; x < b[2]; x += g) { ctx.beginPath(); ctx.moveTo(x, b[1]); ctx.lineTo(x, b[3]); ctx.stroke(); } },
+    sakura: (ctx, b, s, col) => { const g = 44 * s;
+      for (let j = Math.floor((b[1] - ANC[1]) / g) - 1; j * g + ANC[1] < b[3] + g; j++) for (let i = Math.floor((b[0] - ANC[0]) / g) - 1; i * g + ANC[0] < b[2] + g; i++) {
+        const x = ANC[0] + (i + 0.5 * (j % 2) + 0.3 * hash(i, j)) * g, y = ANC[1] + (j + 0.3 * hash(j, i)) * g, r = (5 + 3 * hash(i + 3, j)) * s, rot = hash(i, j + 7) * 6.28;
+        const big = hash(i + 9, j) > 0.55; ctx.fillStyle = big ? 'rgba(246,226,226,0.92)' : rgba(lighten(col, 0.45), 0.8);
+        for (let k = 0; k < 5; k++) { const a = rot + k * 1.2566; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.75, r * 0.5, a, 0, 6.283); ctx.fill(); }
+        ctx.fillStyle = 'rgba(230,180,70,0.95)'; ctx.beginPath(); ctx.arc(x, y, r * 0.35, 0, 6.283); ctx.fill(); }
+      // bokashi: the hem darkens toward the feet
+      const gr = ctx.createLinearGradient(0, b[1] + (b[3] - b[1]) * 0.55, 0, b[3]); gr.addColorStop(0, rgba(dark(col, 0.6), 0)); gr.addColorStop(1, rgba(dark(col, 0.55), 0.55)); ctx.fillStyle = gr; ctx.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); },
+    seigaiha: (ctx, b, s, col) => { const g = 26 * s; ctx.strokeStyle = rgba(lighten(col, 0.4), 0.55); ctx.lineWidth = 1.6 * s;
+      for (let j = Math.floor((b[1] - ANC[1]) / (g / 2)) - 1; j * g / 2 + ANC[1] < b[3] + g; j++) for (let i = Math.floor((b[0] - ANC[0]) / g) - 1; i * g + ANC[0] < b[2] + g; i++) {
+        const x = ANC[0] + i * g + (j % 2) * g / 2, y = ANC[1] + j * g / 2; for (const r of [0.5, 0.36, 0.22]) { ctx.beginPath(); ctx.arc(x, y, g * r, Math.PI, 2 * Math.PI); ctx.stroke(); } } },
+    plain: (ctx, b, s, col) => { // fine weave so a plain robe still reads as cloth
+      ctx.strokeStyle = rgba(dark(col, 0.8), 0.07); ctx.lineWidth = 0.7 * s; const g = 4 * s; for (let y = b[1]; y < b[3]; y += g) { ctx.beginPath(); ctx.moveTo(b[0], y); ctx.lineTo(b[2], y + 2 * s); ctx.stroke(); } },
+  };
+  function crest(ctx, c, r, s) { ctx.fillStyle = 'rgba(246,242,232,0.97)'; ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, 6.283); ctx.fill();
+    ctx.fillStyle = 'rgba(40,36,36,0.95)'; for (let k = 0; k < 3; k++) { const a = k * 2.094 - 1.57, hx = c[0] + Math.cos(a) * r * 0.36, hy = c[1] + Math.sin(a) * r * 0.36;
+      ctx.beginPath(); ctx.arc(hx, hy, r * 0.27, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.moveTo(hx + Math.cos(a + 1.57) * r * 0.27, hy + Math.sin(a + 1.57) * r * 0.27);
+      ctx.quadraticCurveTo(c[0] + Math.cos(a + 1.2) * r * 0.85, c[1] + Math.sin(a + 1.2) * r * 0.85, c[0] + Math.cos(a + 2.2) * r * 0.62, c[1] + Math.sin(a + 2.2) * r * 0.62); ctx.lineTo(hx, hy); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(40,36,36,0.8)'; ctx.lineWidth = 1.3 * s; ctx.beginPath(); ctx.arc(c[0], c[1], r * 0.93, 0, 6.283); ctx.stroke(); }
+  function strands(ctx, pts, s, n, col = [120, 118, 128], a = 0.55) { for (let k = 0; k < n; k++) { const t = (k + 0.5) / n; const q = pts.map(([p0, p1]) => [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t]); pen(ctx, q, 1.1 * s, a, [0.3, 0.3], col); } }
   function person2(ctx, x, y, s, o = {}) {
     if (o.cycle) { const c = cyclePose(o.cycle.kind, o.cycle.phase), m = a => 180 - a; o = { ...o, lean: c.lean * (o.look === 'left' ? -1 : 1) };
       o.arms = o.look === 'left' ? [m(c.arms[2]), m(c.arms[3]), m(c.arms[0]), m(c.arms[1])] : c.arms; o.legs = o.look === 'left' ? [m(c.legs[2]), m(c.legs[3]), m(c.legs[0]), m(c.legs[1])] : c.legs; o.lift = c.lift; }
@@ -184,6 +224,7 @@
     const LG = o.legs || [100, 92, 80, 88], reach = (a, b) => 94 * Math.sin(a * Math.PI / 180) + 90 * Math.sin(b * Math.PI / 180);
     const hipH = kneel ? 96 : Math.min(190, Math.max(reach(LG[0], LG[1]), reach(LG[2], LG[3])) + 6) + (o.lift || 0);
     const hip = [x, y - hipH * s];
+    ANC = [hip[0], hip[1]]; PAT = o.detail ? (PATTERNS[o.pattern] || PATTERNS.plain) : null;
     // the upper body bends at the hip (bows, running, sneaking); everything above the waist goes through W()
     const rot = Math.max(-50, Math.min(50, o.lean || 0)) * Math.PI / 180, cr = Math.cos(rot), sr = Math.sin(rot);
     const W = (u, v) => { const px = u * s, py = -v * s; return [hip[0] + px * cr - py * sr, hip[1] + px * sr + py * cr]; }; // u: screen x offset, v: up from the hip
@@ -222,16 +263,16 @@
       else { foot(ctx, [x - 14 * s * dir + sp * 0.4 * dir, y], s, dir); foot(ctx, [x + 12 * s * dir - sp * 0.4 * dir, y], s, dir); }
       const hem = kneel ? [[x + F(96) * s, y - 4 * s], [x - F(58) * s, y - 2 * s]] : [[x + F(58) * s - sp * 0.3, y - 10 * s], [x - F(58) * s + sp * 0.3, y - 12 * s]];
       const skirt = kneel ? [waistL, waistR, [x + F(92) * s, y - 70 * s], hem[0], hem[1], [x - F(60) * s, y - 60 * s]].map(p => p) : [waistL, waistR, ...(dir > 0 ? [hem[0], hem[1]] : [hem[1], hem[0]])];
-      form(ctx, rounded(dir > 0 || kneel ? skirt : skirt, 10 * s), robe, s, { shadeDir: -dir });
+      form(ctx, rounded(dir > 0 || kneel ? skirt : skirt, 10 * s), robe, s, { shadeDir: -dir, robe: true });
       line(ctx, [W(F(12), 36), [x + F(kneel ? 40 : 16) * s, y - 14 * s]], 2.6 * s, 0.6); // front edge of the kimono
       for (const k of [-0.5, 0.45]) line(ctx, [W(k * 70, 30), [x + k * 96 * s, y - 20 * s]], 1.6 * s, 0.3); }
     else if (wear !== 'hakama') { const hemY = kneel ? y - 30 * s : y - 104 * s;
       const sk = kneel ? [waistL, waistR, [x + F(70) * s, hemY], [x - F(40) * s, hemY + 6 * s]] : [waistL, waistR, [x + 50 * s, hemY], [x + F(6) * s, hemY + 4 * s], [x - 50 * s, hemY]];
-      form(ctx, rounded(sk, 9 * s), robe, s, { shadeDir: -dir });
+      form(ctx, rounded(sk, 9 * s), robe, s, { shadeDir: -dir, robe: true });
       line(ctx, [W(F(12), 36), [x + F(14) * s, hemY - 2 * s]], 2.4 * s, 0.55); for (const k of [-30, 34]) line(ctx, [W(F(k * 0.8), 30), [x + F(k) * s, hemY - 6 * s]], 1.4 * s, 0.25); }
     // torso: shoulders, chest, waist
     const torso = [W(-40, 38), W(-44, 98), W(-48, 116), W(-30, 128), W(30, 128), W(48, 116), W(44, 98), W(40, 38)];
-    form(ctx, rounded(torso, [8, 14, 12, 10, 10, 12, 14, 8].map(v => v * s)), robe, s, { shadeDir: -dir });
+    form(ctx, rounded(torso, [8, 14, 12, 10, 10, 12, 14, 8].map(v => v * s)), robe, s, { shadeDir: -dir, robe: true });
     line(ctx, [W(F(-30), 112), W(F(-26), 80), W(F(-30), 46)], 1.6 * s, 0.3); line(ctx, [W(F(32), 108), W(F(26), 76), W(F(30), 44)], 1.6 * s, 0.28);
     line(ctx, [W(F(-14), 92), W(F(-4), 70), W(F(-8), 48)], 1.3 * s, 0.22);
     // crossed collar, left over right: white under-collar inside a darker collar band
@@ -240,6 +281,11 @@
     form(ctx, rounded([W(F(-20), 130), W(F(-12), 132), W(F(18), 66), W(F(10), 60)], 3 * s), dark(robe, 0.62), s, { lw: 2.2, shade: false });
     form(ctx, rounded([W(F(22), 130), W(F(14), 132), W(F(2), 104), W(F(8), 98)], 3 * s), dark(robe, 0.62), s, { lw: 2, shade: false });
     void nk;
+    if (o.detail && o.crest) { crest(ctx, W(F(-22), 108), 8.5 * s, s); crest(ctx, W(F(30), 106), 7.5 * s, s); }
+    if (o.detail && o.kesa) { // monk's patchwork stole over the far shoulder, across the chest
+      const band = [W(F(-36), 124), W(F(-18), 128), W(F(40), 40), W(F(22), 34)]; form(ctx, band, o.kesa, s, { lw: 2, shade: false });
+      for (let k = 1; k < 6; k++) { const t = k / 6, a = [band[0][0] + (band[3][0] - band[0][0]) * t, band[0][1] + (band[3][1] - band[0][1]) * t], b2 = [band[1][0] + (band[2][0] - band[1][0]) * t, band[1][1] + (band[2][1] - band[1][1]) * t]; line(ctx, [a, b2], 1.3 * s, 0.55); }
+      line(ctx, [[(band[0][0] + band[1][0]) / 2, (band[0][1] + band[1][1]) / 2], [(band[2][0] + band[3][0]) / 2, (band[2][1] + band[3][1]) / 2]], 1.1 * s, 0.4); }
     // obi (a woman's is taller, with the knot behind)
     if (o.obi) { const tall = o.hat === 'bun', t0 = tall ? 84 : 62, t1 = 32;
       if (tall) form(ctx, rounded([W(F(-38), 92), W(F(-70), 96), W(F(-72), 50), W(F(-40), 46)], 5 * s), dark(o.obi, 0.85), s, { lw: 2.4, shade: false });
