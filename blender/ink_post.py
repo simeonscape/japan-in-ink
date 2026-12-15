@@ -37,7 +37,10 @@ def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0):
     col, z, n, idx = load(path); h, w = z.shape
     col = to_srgb(col)
     z = np.where(z > 1e5, 1e5, z)
-    char = idx >= 20000
+    s = w / 1080
+    # people and other cut-outs: the index pass averages over samples, so their soft edges read as other objects;
+    # grow the mask a few pixels so no dotted ink line is traced round every person
+    char = ndi.binary_dilation(idx >= 20000, iterations=max(2, round(3 * s)))
     # edges: object boundaries, depth jumps, creases
     e = np.zeros((h, w), np.float32)
     for dy, dx in ((0, 1), (1, 0)):

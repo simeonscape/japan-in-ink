@@ -77,7 +77,10 @@ def _material(name, img, seq, phase):
     fg = N.new('ShaderNodeMix'); fg.data_type = 'RGBA'; L.new(fd.outputs['Result'], fg.inputs['Factor']); L.new(tx.outputs['Color'], fg.inputs['A'])
     fg.inputs['B'].default_value = (*srgb((0.90, 0.885, 0.85)), 1)
     em = N.new('ShaderNodeEmission'); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
-    L.new(fg.outputs['Result'], em.inputs['Color']); L.new(tx.outputs['Alpha'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface'])
+    L.new(fg.outputs['Result'], em.inputs['Color'])
+    ac = N.new('ShaderNodeMapRange'); ac.inputs['From Min'].default_value = 0.3; ac.inputs['From Max'].default_value = 0.7  # crisp edge: no faint halo for the few samples to speckle
+    L.new(tx.outputs['Alpha'], ac.inputs['Value']); L.new(ac.outputs['Result'], mx.inputs[0])
+    L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface'])
     return m
 
 def library(parent):

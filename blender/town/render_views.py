@@ -59,7 +59,7 @@ for v in views:
         os.makedirs(os.path.dirname(base), exist_ok=True)
         ex = base + '.exr'; sc.render.filepath = ex; bpy.ops.render.render(write_still=True)
         ink_post.ink(ex, base + '.jpg', f, zscale=14.0 if aerial else 1.0, sky=sky, mist=mist, snow=0.8 if snow else 0.0, birds=birds)
-        os.remove(ex)
+        if '--keep-exr' not in argv: os.remove(ex)
     if clip:
         import subprocess
         d = f'{out}/{v.split("/")[-1]}'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(sc.render.fps), '-start_number', str(frames[0]), '-i', f'{d}/%04d.jpg',
