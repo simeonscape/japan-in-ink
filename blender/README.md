@@ -15,6 +15,8 @@ Each set is built empty and has named camera angles, so one set serves many Shor
 | Fishing harbour | `sets/harbour.py` | shore, pier, boats_low, nets, sea_out, from_sea |
 | Temple with five-storey pagoda | `sets/temple.py` | courtyard, pagoda_up, bell, incense, hall_front, gate_frame |
 | War camp (curtain enclosure, banners) | `sets/camp.py` | plain, gate, command, banners_low, drum, aerial |
+| Bamboo grove path and tea house | `sets/bamboo.py` | path, in_grove, fence, teahouse, basin, grove_high |
+| Mountain pass road | `sets/pass.py` | road, tea_stall, waterfall, bridge, jizo, vista |
 
 Every angle is a slow 3 s camera move by default (`--frames` changes the length; the move stretches to fit).
 
