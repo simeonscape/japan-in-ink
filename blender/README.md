@@ -57,3 +57,13 @@ About 3 s a frame in Blender plus about 1.3 s for the ink pass on 4 CPU cores.
 walk('sam', 'samurai', x0=-3.4, y=-7.2, f0=1, f1=NF)                  # walks right; dirn=-1 walks left
 sprite('lord', 'lord', [(1, (0.0, 3.85))], anim='kneel', mirror=True)  # any pose exported in cast.json
 ```
+
+## One Blender project with every set
+
+```
+for s in castle shrine village street room harbour temple camp bamboo pass; do .venv/bin/python blender/export_blend.py $s blender/out/project; done
+cp -r blender/sprites blender/out/project/sprites; cp -r art/plates blender/out/project/plates
+.venv/bin/python blender/merge_blend.py blender/out/project      # -> blender/out/project/japan_in_ink_sets.blend
+```
+Each set is a scene; 6 cameras per scene switched by timeline markers (72 frames each); models sorted into collections
+named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.py instead).
