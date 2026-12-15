@@ -13,6 +13,8 @@ Each set is built empty and has named camera angles, so one set serves many Shor
 | Merchant street | `sets/street.py` | crossroads, corner_reveal, shopfront, eaves_low, rooftops, gate_end |
 | Tatami reception room | `sets/room.py` | wide_room, meeting, tokonoma, garden_view, from_garden, overhead |
 | Fishing harbour | `sets/harbour.py` | shore, pier, boats_low, nets, sea_out, from_sea |
+| Temple with five-storey pagoda | `sets/temple.py` | courtyard, pagoda_up, bell, incense, hall_front, gate_frame |
+| War camp (curtain enclosure, banners) | `sets/camp.py` | plain, gate, command, banners_low, drum, aerial |
 
 Every angle is a slow 3 s camera move by default (`--frames` changes the length; the move stretches to fit).
 
