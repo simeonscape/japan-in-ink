@@ -74,7 +74,7 @@ named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.
 - hills, a river with stone embankments and two bridges, a coast and sea, and mountain cards all round;
 - about 20 main roads plus about 60 back lanes in 120 x 70 m blocks;
 - the 10 sets placed as districts (castle hill, shop street, samurai room, temple, shrine, rice village, war camp,
-  bamboo tea house, harbour, mountain pass), each joined to the streets;
+  bamboo tea house, fishing beach, mountain pass), each joined to the streets;
 - the castle hill: an outer moat ring with stone banks, battered walls with plastered walls on top, turrets, two
   gatehouses, the keep platform walled on all sides, bailey streets lined with samurai residences, the magistrate's
   office (bugyosho), a riding ground and a pond garden;
@@ -91,22 +91,28 @@ named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.
   3,200 trees, rice paddies; a samurai quarter behind the castle;
 - the waterfront of Hiroshige's ferry prints (`waterfront.py`): rows of wooden piles in front of the embankments, stone
   steps down to the water, cargo boats piled with straw bales or barrels, ferries full of passengers, boatmen poling,
-  boats drifting along the river, white-sailed coastal ships (bezaisen) in the harbour;
+  boats drifting along the river, white-sailed coastal ships (bezaisen) riding off the port;
+- the port (`waterfront.port`): a stone quay in front of white storehouses, three wooden piers with cargo boats tied up,
+  stacked rice bales and barrels, porters and sailors; a fishing beach with boats drawn up and nets drying on poles;
+- a shrine festival on the shrine approach: men in white with red headbands carrying a portable shrine (mikoshi),
+  banners, children running alongside, the lane lined with onlookers and strung with red and white paper lanterns;
 - real Japanese trees (`trees.py`): black pines with flat cloud pads, tall cedars, cherries, zelkovas, maples, bamboo
   and plum;
-- about 22,000 people (`crowd.py`): street crowds, vendors with shoulder-pole baskets (fish, vegetables, water,
+- about 24,000 people (`crowd.py`): street crowds, vendors with shoulder-pole baskets (fish, vegetables, water,
   sweets), umbrellas and parasols, peddlers, pilgrims, komuso, children, a fish market, a packed bridge, a daimyo
-  procession with spear, banner and box bearers and a palanquin while townspeople kneel at the roadside, pack horses,
+  procession with spear, banner and box bearers and a palanquin while townspeople kneel at the roadside (a second
+  one on the harbour shore), pack horses,
   palanquins, dogs, crows, rice planters in the paddies, and people in front of every bookmark camera.
 
-People are 2D cut-outs drawn by the engine's figure code (`crowd.json` lists the 39 town kinds; draw them with
+People are 2D cut-outs drawn by the engine's figure code (`crowd.json` lists the 41 town kinds; draw them with
 `node blender/town/crowd_sprites.mjs <sprites folder>`). Each person is an instance that turns to the camera; a facing
 direction stored on it mirrors the drawing so people walk the right way and face each other from every side.
 
 Every set angle still works inside the town (for example `castle/bridge`), plus 30 town views such as
 `town/main_avenue`, `town/plaza_south`, `town/back_alley`, `town/shrine_approach` and five views composed like the
 prints: `town/print_nihonbashi`, `town/print_ferry`, `town/print_procession`, `town/print_harbour`,
-`town/print_bridge`. All of them are listed in
+`town/print_bridge`, plus `town/matsuri` (the festival), `town/coast` (the port from the end of a pier) and
+`town/rice_fields` (planters in the paddies). All of them are listed in
 `blender/town/bookmarks.json`. Sign textures are regenerated with `python blender/town/make_signs.py <brush font .ttf>`
 (Yuji Syuku, SIL OFL).
 
@@ -117,7 +123,7 @@ python blender/town/town.py --overview --views town/aerial_south     # 1920x1080
 python blender/town/town.py --save --out blender/out/town_blend      # the .blend (Bookmarks = one camera per view)
 ```
 
-A full build takes about 17 minutes on 4 CPUs. Build once with `--save`, then render views from the saved .blend
+A full build takes about 10 minutes on 4 CPUs. Build once with `--save`, then render views from the saved .blend
 (about 30 s a still) with `render_views.py`, which also switches seasons and the time of day:
 
 ```
@@ -130,4 +136,4 @@ python blender/town/render_views.py town.blend out "" --look "mine=0,-196,2,0,-2
 ```
 
 The ink pass (`ink_post.py`) adds the woodblock-print sky (blue graded top, `--sky dawn|snow|night|none`), mist bands
-in the distance (`--mist`) and falling snow.
+in the distance (`--mist`), falling snow and skeins of geese (`--birds 2`, 0 for none).
