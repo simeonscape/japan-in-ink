@@ -1,0 +1,420 @@
+{
+"variants": [
+{
+"name": "fishmonger",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#2c3e66",
+"pattern": "stripes",
+"hat": "topknot",
+"band": "#ece6d8",
+"legwear": "bare",
+"load": "pole_fish"
+},
+{
+"name": "greengrocer",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#6b5a3a",
+"pattern": "kasuri",
+"load": "pole_veg"
+},
+{
+"name": "water_seller",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#22304a",
+"hat": "topknot",
+"band": "#ece6d8",
+"load": "pole_buckets"
+},
+{
+"name": "sweets_seller",
+"type": "merchant",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#5a4a6a",
+"pattern": "stripes",
+"load": "pole_boxes"
+},
+{
+"name": "wood_porter",
+"type": "farmer",
+"poses": [
+"walk"
+],
+"robe": "#6a6660",
+"pattern": "kasuri",
+"load": "firewood"
+},
+{
+"name": "peddler",
+"type": "merchant",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#3f5a48",
+"load": "peddler",
+"loadCol": "#2c3a60"
+},
+{
+"name": "woman_bundle",
+"type": "woman",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#7a3a4e",
+"pattern": "sakura",
+"load": "bundle",
+"loadCol": "#4a7a5a"
+},
+{
+"name": "woman_umbrella",
+"type": "woman",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#2c3e66",
+"pattern": "kasuri",
+"load": "umbrella",
+"loadCol": "#b03a2e",
+"loadOpt": {
+"r": 92
+}
+},
+{
+"name": "woman_parasol",
+"type": "woman",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#6f8fa8",
+"pattern": "sakura",
+"obi": "#a83a30",
+"load": "parasol",
+"loadCol": "#e6d6b0"
+},
+{
+"name": "woman_brown",
+"type": "woman",
+"poses": [
+"walk",
+"stand",
+"bow",
+"kneel"
+],
+"robe": "#6e5232",
+"pattern": "stripes",
+"obi": "#2a2a2a"
+},
+{
+"name": "woman_green",
+"type": "woman",
+"poses": [
+"walk",
+"stand",
+"kneel"
+],
+"robe": "#4a6a50",
+"pattern": "seigaiha",
+"obi": "#c89a40"
+},
+{
+"name": "woman_black",
+"type": "woman",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#2a2a2e",
+"obi": "#a83a30"
+},
+{
+"name": "man_umbrella",
+"type": "merchant",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#4a4a52",
+"pattern": "stripes",
+"load": "umbrella",
+"loadCol": "#c8a060"
+},
+{
+"name": "samurai_janome",
+"type": "samurai",
+"poses": [
+"walk"
+],
+"robe": "#3a3a3a",
+"load": "umbrella",
+"loadCol": "#2a3456",
+"loadOpt": {
+"ring": true
+}
+},
+{
+"name": "traveller",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#6e6450",
+"load": "staff",
+"legwear": "gaiters"
+},
+{
+"name": "pilgrim",
+"type": "monk",
+"poses": [
+"walk"
+],
+"robe": "#e2dccc",
+"hat": "kasa",
+"load": "staff",
+"obi": "#6a6660"
+},
+{
+"name": "komuso",
+"type": "monk",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#3a3a40",
+"hat": "tengai",
+"kesa": "#8a6a3a"
+},
+{
+"name": "samurai_brown",
+"type": "samurai",
+"poses": [
+"walk",
+"stand",
+"bow"
+],
+"robe": "#5a4632",
+"crest": true
+},
+{
+"name": "samurai_indigo",
+"type": "samurai",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#263452",
+"crest": true
+},
+{
+"name": "samurai_kasa",
+"type": "samurai",
+"poses": [
+"walk"
+],
+"robe": "#3a3a3a",
+"hat": "kasa",
+"crest": true
+},
+{
+"name": "merchant_grey",
+"type": "merchant",
+"poses": [
+"walk",
+"stand",
+"kneel",
+"bow"
+],
+"robe": "#6a6660",
+"pattern": "stripes"
+},
+{
+"name": "merchant_ochre",
+"type": "merchant",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#8a6a36",
+"pattern": "kasuri"
+},
+{
+"name": "craftsman",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#2c3e66",
+"hat": "topknot",
+"band": "#ece6d8",
+"legwear": "pants"
+},
+{
+"name": "old_man",
+"type": "merchant",
+"poses": [
+"walk"
+],
+"robe": "#5a5048",
+"load": "staff"
+},
+{
+"name": "child_red",
+"type": "child",
+"poses": [
+"run",
+"stand"
+],
+"robe": "#a8483a",
+"pattern": "kasuri"
+},
+{
+"name": "child_blue",
+"type": "child",
+"poses": [
+"run",
+"stand"
+],
+"robe": "#3a5a7a",
+"pattern": "stripes"
+},
+{
+"name": "farmer_mino",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#4a5060",
+"load": "mino"
+},
+{
+"name": "yakko_spear",
+"type": "soldier",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#2a2a30",
+"load": "keyari",
+"k": 0.72,
+"crest": true
+},
+{
+"name": "banner_bearer",
+"type": "soldier",
+"poses": [
+"walk",
+"stand"
+],
+"robe": "#2a2a30",
+"load": "banner",
+"k": 0.72,
+"crest": true
+},
+{
+"name": "box_bearer",
+"type": "soldier",
+"poses": [
+"walk"
+],
+"robe": "#2a2a30",
+"load": "hasamibako",
+"crest": true
+},
+{
+"name": "kago",
+"type": "farmer",
+"poses": [
+"walk"
+],
+"special": "kago",
+"k": 0.52,
+"robe": "#3c4660"
+},
+{
+"name": "horse",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"special": "horse",
+"k": 0.7,
+"robe": "#7a5c42"
+},
+{
+"name": "boatman",
+"type": "farmer",
+"poses": [
+"stand"
+],
+"robe": "#2c3e66",
+"hat": "topknot",
+"band": "#ece6d8",
+"legwear": "bare",
+"load": "punt",
+"k": 0.8
+},
+{
+"name": "dog_white",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"special": "dog",
+"robe": "#ebe4d4"
+},
+{
+"name": "dog_brown",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"special": "dog",
+"robe": "#a8784a",
+"patch": "#ebe4d4"
+},
+{
+"name": "dog_black",
+"type": "farmer",
+"poses": [
+"walk",
+"stand"
+],
+"special": "dog",
+"robe": "#3a3634",
+"patch": "#d8d0c0"
+},
+{
+"name": "crow",
+"type": "farmer",
+"poses": [
+"walk"
+],
+"special": "bird",
+"robe": "#1e1c1e",
+"k": 1.0
+}
+]
+}

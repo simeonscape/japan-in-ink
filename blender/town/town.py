@@ -15,6 +15,9 @@ from inklib import *
 import numpy as np
 import models
 import districts
+import crowd
+import waterfront
+import trees
 
 OUT = os.path.join(BL, 'out', 'town')
 FOGT = [30, 1400, 0.86]
@@ -177,6 +180,51 @@ def add_lanes():
         if dx:
             for x in np.arange(x0, x1 + 0.1, dx): runs((x, y0), (x, y1), kind, 'lane')
     print('lanes', len(ROADS) - n0, flush=True)
+
+def road_mat():
+    """Trodden earth: two cart ruts, a lighter crown, scattered pebbles, mottled wear (object x = along, y = across in -1..1)."""
+    m = ink('t_road', (0.86, 0.80, 0.68), wash=0.10, shade=0.05); nt = m.node_tree; N = nt.nodes; L = nt.links
+    cm = next(nd for nd in N if nd.type == 'MIX' and nd.blend_type == 'MULTIPLY'); src = cm.inputs['B'].links[0].from_socket
+    tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sep.inputs[0])
+    def math_(op, a, b=None, v=None):
+        n_ = N.new('ShaderNodeMath'); n_.operation = op
+        for i, x in enumerate((a, b)):
+            if x is None: continue
+            if isinstance(x, (int, float)): n_.inputs[i].default_value = x
+            else: L.new(x, n_.inputs[i])
+        return n_.outputs[0]
+    ay = math_('ABSOLUTE', sep.outputs['Y'])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 3; L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    rut = math_('POWER', math_('DIVIDE', math_('SUBTRACT', ay, 0.36), 0.08), 2.0); rut = math_('EXPONENT', math_('MULTIPLY', rut, -1.0))
+    rut = math_('MULTIPLY', rut, math_('MULTIPLY_ADD', nz.outputs['Fac'], 0.6, 0.0) if False else nz.outputs['Fac'])
+    vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 2.2; L.new(tc.outputs['Object'], vo.inputs['Vector'])
+    peb = math_('LESS_THAN', vo.outputs['Distance'], 0.09)
+    n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 0.08; n2.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], n2.inputs['Vector'])
+    f = math_('SUBTRACT', 1.0, math_('MULTIPLY', rut, 0.22))
+    f = math_('MULTIPLY', f, math_('SUBTRACT', 1.0, math_('MULTIPLY', peb, 0.18)))
+    f = math_('MULTIPLY', f, math_('MULTIPLY_ADD', n2.outputs['Fac'], 0.16, 0.92))
+    f = math_('MULTIPLY', f, math_('MULTIPLY_ADD', math_('SUBTRACT', 1.0, ay), 0.05, 0.97))
+    L.new(math_('MULTIPLY', src, f), cm.inputs['B'])
+    return m
+
+def road_surfaces():
+    """A worn earth surface on every town street (ruts, pebbles, wear) instead of bare paper-coloured ground."""
+    mat = road_mat(); n = 0
+    for name, pts, w, kind in ROADS:
+        if kind not in ('town', 'monzen', 'harbour', 'samurai', 'bailey', 'rural'): continue
+        for i in range(len(pts) - 1):
+            a, b = np.array(pts[i], float), np.array(pts[i + 1], float); L = np.linalg.norm(b - a); u = (b - a) / L; ang = math.atan2(u[1], u[0])
+            nn = max(1, int(L / 3.0)); vs, fs = [], []
+            for k in range(nn + 1):
+                s_ = L * k / nn
+                for t in (-1.0, -0.5, 0.0, 0.5, 1.0):
+                    p = a + u * s_ + np.array([-u[1], u[0]]) * t * (w / 2 - 0.4)
+                    zz = hz(*p)
+                    vs.append((s_, t, zz + 0.035 if zz > -0.5 else -10.0))
+                if k:
+                    for j in range(4): q = (k - 1) * 5 + j; fs.append((q, q + 1, q + 6, q + 5))
+            ob = poly(f'noline_road_{name}_{i}', vs, fs, mat); ob.location = (a[0], a[1], 0); ob.rotation_euler = (0, 0, ang); ob.scale = (1, w / 2 - 0.4, 1); n += 1
+    print('road surfaces', n, flush=True)
 
 def ripples(name, pts, width, density, seed):
     """Short dark ink dashes on a water strip, along the flow, so water reads as water and not as a lawn."""
@@ -349,6 +397,7 @@ def build_water_and_land():
     for name, pts, w, kind in ROADS:  # covered drains (dobu-ita) along both edges of every shop street
         if kind in ('town', 'monzen', 'harbour'):
             for sd in (-1, 1): strip(f'noline_drain_{name}_{sd}', offset_pts(pts, sd * (w / 2 - 0.25)), 0.45, 0.09, drain, step=8.0)
+    road_surfaces()
     # mountain cards all round, islands in the sea
     mtn = mtn_mat('t_mtn', (0.60, 0.64, 0.68), 520, 40); mtn2 = mtn_mat('t_mtn2', (0.72, 0.75, 0.78), 800, 60)
     ridge('mt_north', -4000, 4000, 2700, 60, [(-1800, 500, 520), (-300, 380, 430), (900, 600, 640), (2400, 500, 480)], mtn, 3, z0=-20)
@@ -583,7 +632,7 @@ def river_life(lib, taken):
                 q = p + u * (j - 0.5) * 6.5 - nrm * (RIVER_W / 2 + 13.5)
                 if free_bank(q, 3.6) and abs(hz(*q)) < 0.4:
                     place(lib, 'kura', q[0], q[1], front_ang(nrm), col, taken, [(q[0], q[1], 3.6)]); nk += 1
-        if k % 3 == 0 and abs(p[0]) < 700:
+        if False:  # boats on the river now come from waterfront.build (moving, with boatmen)
             b = p + nrm * rnd.uniform(-RIVER_W / 2 + 2.5, RIVER_W / 2 - 2.5)
             if not any(abs(b[0] - bx) < 8 and abs(b[1] - (by0 + by1) / 2) < 30 for _, (bx, by0), (_, by1) in BRIDGES):
                 place(lib, rnd.choice(['boat_0', 'boat_1']), b[0], b[1], math.atan2(u[1], u[0]) + rnd.uniform(-0.15, 0.15), col, z=-1.05)
@@ -613,7 +662,7 @@ def interiors(lib, taken):
                     r_ = rnd.random()
                     if r_ < 0.45 and not blocked(end, 1.8, taken, margin=1, r_road=4): place(lib, 'well_privy', end[0], end[1], -math.pi / 2, col, taken, [(end[0], end[1], 2.4)])
                     elif r_ < 0.6 and not blocked(end, 2.0, taken, margin=1, r_road=4): place(lib, 'inari', end[0], end[1] + 0.5, -math.pi / 2, col, taken, [(end[0], end[1], 2.6)])
-                    if len(ALLEYS) < 40: ALLEYS.append((cx, y + 3.75, L))
+                    ALLEYS.append((cx, y + 3.75, L))
                     n += 1; x += L + 6; done = True; break
                 if not done: x += 6
     print('back alleys', n, flush=True)
@@ -703,56 +752,6 @@ POSES = {'samurai': ['stand', 'bow', 'point'], 'woman': ['stand', 'bow'], 'farme
          'lord': ['stand'], 'monk': ['stand'], 'child': ['stand'], 'soldier': ['stand']}
 TOWNFOLK = ['merchant', 'woman', 'farmer', 'monk', 'samurai', 'child', 'woman', 'merchant', 'woman', 'farmer']
 
-def people():
-    """Townspeople: walkers on every east-west street, people talking in pairs at the street edges, customers and kneeling
-    shopkeepers at the shops, crowds on the squares, picnics in the cherry park, neighbours in the back alleys."""
-    rnd = random.Random(9); cams = cam_clear(); cnt = {'n': 0}
-    def person(typ, x, y, pose=None, mirror=None, z=None):
-        if near_cam((x, y), cams, 3.0): return
-        pose = pose or rnd.choice(POSES.get(typ, ['stand']))
-        sprite(f'p{cnt["n"]}', typ, [(1, (x, y, hz(x, y) if z is None else z))], anim=pose, height=1.15 if typ == 'child' else rnd.uniform(1.55, 1.66),
-               mirror=rnd.random() < 0.5 if mirror is None else mirror); cnt['n'] += 1
-    for (name, pts, w, kind) in ROADS:
-        if kind not in ('town', 'harbour', 'samurai', 'monzen', 'bailey'): continue
-        folk = TOWNFOLK if kind not in ('samurai', 'bailey') else ['samurai', 'samurai', 'lord', 'soldier', 'scribe']
-        for (p, u) in road_points(pts, 14.0 if kind in ('town', 'monzen') else 32.0):  # people at the street edges, often in pairs
-            if rnd.random() < 0.3: continue
-            nrm = np.array([-u[1], u[0]]); side = rnd.choice((-1, 1)); c = p + nrm * side * (w / 2 - 0.8) + u * rnd.uniform(-4, 4)
-            t = rnd.choice(folk); t = 'samurai' if t == 'scribe' else t
-            person(t, *c, mirror=False)
-            if rnd.random() < 0.45: person(rnd.choice(folk if 'scribe' not in folk else ['samurai', 'lord']), *(c + u * 0.95), mirror=True)
-        a, b = np.array(pts[0], float), np.array(pts[-1], float); L = np.linalg.norm(b - a); u = (b - a) / L
-        if abs(u[0]) > 0.95 and kind in ('town', 'monzen', 'harbour', 'samurai', 'bailey'):  # walkers move along x (side views)
-            for k in range(int(L / (16 if kind in ('town', 'monzen') else 40))):
-                t = rnd.choice(folk + ['child'] if kind in ('town', 'monzen') else ['samurai', 'samurai', 'lord', 'scribe', 'soldier'])
-                x0 = rnd.uniform(min(a[0], b[0]) + 4, max(a[0], b[0]) - 8); y = a[1] + (x0 - a[0]) * u[1] / u[0] + rnd.uniform(-w / 2 + 1.0, w / 2 - 1.0)
-                if near_cam((x0, y), cams, 4.0): continue
-                walk(f'w{cnt["n"]}', t, x0, y, 1, NF, dirn=rnd.choice((-1, 1)), height=1.15 if t == 'child' else rnd.uniform(1.55, 1.68), phase=rnd.randint(0, 23)); cnt['n'] += 1
-    # customers and shopkeepers at the shops
-    for ob in [o for o in bpy.data.objects if o.instance_type == 'COLLECTION' and o.name.startswith(('shop_', 'teahouse', 'sento'))]:
-        v = ob.name.split('@')[0]; d = ALLV.get(v, (0, 0, 7, 11))[3]; a = ob.rotation_euler.z
-        f = np.array([math.sin(a), -math.cos(a)]); side = np.array([math.cos(a), math.sin(a)]); c = np.array(ob.location[:2]) + f * (d / 2 + 1.4)
-        r_ = rnd.random()
-        if r_ < 0.35: person(rnd.choice(['woman', 'woman', 'merchant', 'farmer', 'samurai', 'child']), *(c + side * rnd.uniform(-1.5, 1.5)))
-        elif r_ < 0.5: person('merchant', *(c - f * 0.7), pose='kneel')
-        if v.startswith('teahouse') and rnd.random() < 0.7: person(rnd.choice(['samurai', 'woman', 'merchant', 'lord']), *(c - f * 0.4 + side * -2.0), pose='kneel', z=hz(*c) + 0.42)
-    # crowds on the squares at the bridge
-    for (x0, x1, y0, y1) in PLAZAS:
-        for _ in range(int((x1 - x0) * (y1 - y0) / 55)):
-            person(rnd.choice(TOWNFOLK + ['samurai', 'monk']), rnd.uniform(x0 + 3, x1 - 3), rnd.uniform(y0 + 8, y1 - 8))
-    # picnics under the cherry trees: people kneeling on red mats
-    cx, cy, R = PARK; mat_ = ink('t_redmat', (0.78, 0.30, 0.24), shade=0.1, wash=0.15)
-    for k in range(14):
-        a = rnd.uniform(0, 6.283); rr = rnd.uniform(16, R - 10); x, y = cx + math.cos(a) * rr, cy + math.sin(a) * rr
-        box(f'noline_picnic{k}', (x, y, hz(x, y) + 0.1), (2.6, 2.0, 0.04), mat_)
-        for j in range(rnd.randint(2, 4)): person(rnd.choice(['woman', 'samurai', 'merchant', 'lord', 'woman']), x + (j - 1.5) * 0.7, y + rnd.uniform(-0.4, 0.4), pose='kneel')
-    # neighbours in the back alleys
-    for (x, y, L) in ALLEYS:
-        for j in range(rnd.randint(1, 3)): person(rnd.choice(['woman', 'woman', 'child', 'farmer', 'merchant']), x + rnd.uniform(-L / 2 + 1, L / 2 - 1), y + rnd.uniform(-0.6, 0.6))
-    for k, sx in enumerate((-1, 1)):  # gate guards at the south gate of the castle hill
-        sprite(f'gate_guard{k}', 'soldier', [(1, (sx * 4.6, MOAT[0][1] + 6.5, 0.0))], anim='stand', height=1.66, mirror=sx > 0)
-    print('people', cnt['n'] + 2, flush=True)
-
 def town_bookmarks(shots):
     def g(x, y, dz): return (x, y, float(height(np.array([x]), np.array([y]))[0]) + dz)
     B = {
@@ -781,6 +780,13 @@ def town_bookmarks(shots):
         'town/hanami_park': [(0, g(430.5, 296, 1.8), (430, 365, 3), 22), (1, g(430.5, 302, 1.8), (430, 365, 3), 22)],
         'town/riverside': [(0, (150, -262, 0.9), (-60, -226, 2.0), 24), (1, (144, -260, 0.9), (-60, -226, 2.0), 24)],
     }
+    B.update({  # views composed like the woodblock prints
+        'town/print_nihonbashi': [(0, g(0.5, -196, 1.9), (0, -262, 4.5), 24), (1, g(0.5, -199, 1.9), (0, -262, 4.5), 24)],
+        'town/print_ferry': [(0, (146.0, -259.5, 0.55), (212, -285, 1.2), 24), (1, (150.0, -260.3, 0.55), (214, -285.5, 1.2), 24)],
+        'town/print_procession': [(0, (-122, -106.5, 9), (-45, -110, 1), 30), (1, (-118, -106.5, 9), (-41, -110, 1), 30)],
+        'town/print_harbour': [(0, (60, -470, 42), (380, -760, 0), 30), (1, (66, -474, 42), (386, -764, 0), 30)],
+        'town/print_bridge': [(0, (-46, -238, 0.9), (0, -229, 3.0), 26), (1, (-44, -238.5, 0.9), (0, -229, 3.0), 26)],
+    })
     if ALLEYS:  # a back alley, looking down its length
         x, y, L = ALLEYS[min(5, len(ALLEYS) - 1)]
         B['town/back_alley'] = [(0, g(x - L / 2 - 1.0, y, 1.6), (x + L / 2 + 4, y, 1.4), 20), (1, g(x - L / 2 + 1.5, y, 1.6), (x + L / 2 + 4, y, 1.4), 20)]
@@ -806,8 +812,9 @@ def main():
     FOG[:] = FOGT
     lib = models.library()
     libroot = bpy.data.collections.new('Library (models)')
-    for c in lib.values(): libroot.children.link(c)
+    for c in {c.name: c for c in lib.values()}.values(): libroot.children.link(c)
     districts.library(lib)
+    waterfront.library(lib)
     for c in lib.values():
         if c.name not in [x.name for x in libroot.children]: libroot.children.link(c)
     build_water_and_land()
@@ -821,7 +828,19 @@ def main():
     street_props(lib, taken)
     paddies(taken)
     scatter(lib, taken)
-    people()
+    croot = bpy.data.collections.new('Library (crowd)'); libroot.children.link(croot); crowd.library(croot)
+    T = sys.modules[__name__]
+    cams = cam_clear(); nt = 0  # no tree right in front of a bookmark camera
+    for o in list(bpy.data.objects):
+        if o.instance_type == 'COLLECTION' and o.instance_collection and o.instance_collection.name.startswith(('lib_sakura', 'lib_pine', 'lib_sugi', 'lib_keyaki', 'lib_maple', 'lib_leaf', 'lib_willow', 'lib_bamboo', 'lib_ume')) and near_cam(o.location[:2], cams, 7.5):
+            bpy.data.objects.remove(o); nt += 1
+    print('trees cleared from camera paths', nt, flush=True)
+    crowd.populate(T)
+    crowd.procession(T, -70, -110, d=-1)
+    waterfront.build(T, lib)
+    for k, sx in enumerate((-1, 1)):  # gate guards at the south gate of the castle hill
+        crowd.spawn('soldier', 'stand', sx * 4.6, MOAT[0][1] + 6.5, 0.0, (-sx, 0), 1.66, bpy.data.collections['Crowds'])
+    print('people', crowd.COUNT['n'], flush=True)
     for o in bpy.data.objects:  # the town is seen from every side: turn people about their vertical axis only, never tip them over
         if o.constraints and o.constraints[0].type == 'DAMPED_TRACK':
             t = o.constraints[0].target; o.constraints.remove(o.constraints[0])
@@ -875,7 +894,7 @@ def passes():
 
 def finish_settings():
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = False
-    sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 8; sc.render.fps = FPS; sc.view_settings.view_transform = 'Standard'
+    sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 48; sc.render.fps = FPS; sc.view_settings.view_transform = 'Standard'
     world = bpy.data.worlds.new('paper'); sc.world = world; world.use_nodes = True
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb(PAPER), 1)
 

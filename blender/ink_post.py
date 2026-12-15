@@ -30,8 +30,10 @@ def paper(h, w):
         _PAPER[(h, w)] = (p * vig).astype(np.float32)[..., None]
     return _PAPER[(h, w)]
 
-def ink(path, out, frame=0, zscale=1.0):
-    """zscale > 1 for far cameras (town aerials): line weights and crease lines treat depth as z / zscale."""
+def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0):
+    """zscale > 1 for far cameras (town aerials): line weights and crease lines treat depth as z / zscale.
+    sky='bokashi': woodblock-print sky, deep blue at the top of the frame fading into the paper ('dawn' adds a rose band
+    above the horizon); mist > 0: long horizontal mist bands (kasumi) drifting across the distance; snow > 0: falling snow."""
     col, z, n, idx = load(path); h, w = z.shape
     col = to_srgb(col)
     z = np.where(z > 1e5, 1e5, z)
@@ -43,9 +45,9 @@ def ink(path, out, frame=0, zscale=1.0):
         idd = idx[a] != idx[b]
         zz = np.minimum(z[a], z[b]); dz = np.abs(z[a] - z[b]) / np.maximum(zz, 1e-3) > 0.035
         nd = ((n[a] * n[b]).sum(-1) < 0.82) & (np.minimum(z[a], z[b]) < 30 * zscale)
-        sky = (z[a] >= 1e5) & (z[b] >= 1e5)
+        both_sky = (z[a] >= 1e5) & (z[b] >= 1e5)
         nd = nd & (z[a] < 1e5) & (z[b] < 1e5)
-        hit = (idd | dz | nd) & ~(char[a] | char[b]) & ~sky
+        hit = (idd | dz | nd) & ~(char[a] | char[b]) & ~both_sky
         na = hit & (z[a] <= z[b]); nb = hit & (z[b] < z[a])
         e[a] = np.maximum(e[a], na); e[b] = np.maximum(e[b], nb)
     zn = np.where(z < 1e5, z / zscale, 200)
@@ -67,11 +69,33 @@ def ink(path, out, frame=0, zscale=1.0):
     # watercolour pigment pooling along edges inside each wash
     pool = ndi.gaussian_filter(e, 2.2 * s) * (~char)
     col = col * (1 - 0.22 * np.clip(pool * 2.2, 0, 1))[..., None]
+    if sky:  # graded sky of the prints: only where the camera sees no geometry at all
+        open_ = ndi.gaussian_filter((z >= 1e5).astype(np.float32), 1.2 * s)[..., None]
+        t = (yy / h)[..., None]
+        blue = np.array([0.20, 0.33, 0.50], np.float32); paperc = np.array([0.93, 0.90, 0.83], np.float32)
+        k = np.clip(1 - t / 0.30, 0, 1) ** 1.6
+        g = paperc * (1 - k) + blue * k
+        if sky == 'snow':  # heavy grey snow sky
+            g = paperc * (1 - k) + np.array([0.42, 0.44, 0.48], np.float32) * k
+        if sky == 'dawn':  # a rose band low in the sky, under the blue
+            rows = np.where((z >= 1e5).any(1))[0]; hor = (rows.max() / h if len(rows) else 0.5)
+            rb = np.exp(-((t - (hor - 0.06)) / 0.05) ** 2) * 0.55; g = g * (1 - rb) + np.array([0.90, 0.62, 0.55], np.float32) * rb
+        col = col * (1 - open_) + g * open_
+    if mist > 0:  # kasumi: soft horizontal bands of bare paper over the far distance
+        band = 0.5 + 0.5 * np.sin(yy / h * 6.283 * 3.2 + 1.3 + 0.6 * np.sin(xx / w * 2.1))
+        band = np.clip((band - 0.55) / 0.3, 0, 1) * np.clip((zn - 120 / zscale) / (500 / zscale), 0, 1) * (z < 1e5)
+        col = col * (1 - mist * band[..., None]) + np.array([0.93, 0.90, 0.84], np.float32) * (mist * band[..., None])
     # paper grain over everything (washes sink into the paper)
     col = col * paper(h, w)
     inkc = np.array([0.10, 0.09, 0.085], np.float32)
     a = np.clip(line, 0, 1)[..., None] * 0.92
     col = col * (1 - a) + inkc * a
+    if snow > 0:  # falling snow: soft white flakes of a few sizes, nearer ones bigger
+        r2 = np.random.default_rng(77 + frame); fl = np.zeros((h, w), np.float32)
+        for size, cnt in ((0.8, 2600), (1.4, 900), (2.4, 220)):
+            ys, xs = (r2.random(int(cnt * snow)) * h).astype(int), (r2.random(int(cnt * snow)) * w).astype(int); m = np.zeros((h, w), np.float32); m[ys, xs] = 1
+            fl = np.maximum(fl, np.clip(ndi.gaussian_filter(m, size * s) * (size * s) ** 2 * 7, 0, 1))
+        col = col * (1 - fl[..., None]) + np.array([0.98, 0.98, 0.97], np.float32) * fl[..., None]
     Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8)).save(out, quality=92)
 
 if __name__ == '__main__':

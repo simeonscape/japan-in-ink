@@ -341,7 +341,7 @@ def walk(name, typ, x0, y, f0, f1, dirn=1, speed=SPEED, **kw):
 # ------------------------------------------------------------------ render
 def finish(out):
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = False
-    sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 8; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
+    sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 48; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
     sc.render.resolution_x = RES; sc.render.resolution_y = RES * 16 // 9; sc.render.fps = FPS
     sc.view_settings.view_transform = 'Standard'
     world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True

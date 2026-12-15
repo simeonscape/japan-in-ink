@@ -3,7 +3,9 @@
 import math, random
 import bpy
 from mathutils import Vector
-from inklib import ink, C, INK, box, cyl, sphere, poly, seg, gable_roof, hip_roof, tree, lantern, Capture, srgb
+from inklib import ink, C, INK, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, Capture, srgb
+import trees
+from trees import at as tree
 
 M = {}
 def mats():
@@ -252,7 +254,6 @@ VARIANTS = {
     'samurai_gate': (samurai_wall, dict(L=22.0, gate=True, seed=11), 22.0, 14.0),
     'mansion': (mansion, dict(seed=12), 22.0, 14.0),
 }
-TREES = {f'{k}_{i}': (k, s) for k, s, n in [('pine', 1.3, 3), ('maple', 1.2, 2), ('sakura', 1.25, 2), ('sugi', 1.15, 3), ('leaf', 1.3, 3)] for i in range(n)}
 
 def to_collection(name, objs):
     col = bpy.data.collections.new(name)
@@ -270,9 +271,10 @@ def library():
     for name, (fn, kw, _, _) in PROPS.items():
         with Capture() as cp: fn(**kw)
         lib[name] = to_collection('lib_' + name, cp.objs)
-    for i, (name, (kind, s)) in enumerate(TREES.items()):
-        with Capture() as cp: tree(0, 0, s, kind, seed=8000 + i * 7)
+    for i, (name, (kind, s)) in enumerate(trees.TREES.items()):
+        with Capture() as cp: trees.build(kind, s, seed=8000 + i * 7)
         lib[name] = to_collection('lib_' + name, cp.objs)
+    for a, b in trees.ALIAS.items(): lib[a] = lib[b]
     return lib
 
 def instance(lib, name, loc, rot, scale=1.0, coll=None):

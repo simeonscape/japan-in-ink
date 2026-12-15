@@ -5,7 +5,8 @@
 import os, math, random
 import bpy
 from mathutils import Vector
-from inklib import ink, C, box, cyl, sphere, poly, seg, gable_roof, hip_roof, tree, lantern, stone_lantern, picture, leaves
+from inklib import ink, C, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, stone_lantern, picture, leaves
+from trees import at as tree
 import models
 from models import mats, slats, pent, machiya, kura
 
