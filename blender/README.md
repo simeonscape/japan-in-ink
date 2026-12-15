@@ -1,0 +1,55 @@
+# Japan in Ink: 3D ink sets (Blender) with 2D ink characters
+
+Reusable 3D sets painted in the channel's sumi-e look, with the engine's 2D characters on cut-out planes.
+Each set is built empty and has named camera angles, so one set serves many Shorts. People are placed per episode.
+
+## Sets and angles
+
+| Set | File | Angles |
+|---|---|---|
+| Castle across the moat | `sets/castle.py` | wide, moat_low, bridge, keep_hero, rampart, aerial |
+| Shrine approach (torii tunnel) | `sets/shrine.py` | approach, tunnel, hall, lanterns, side, looking_back |
+| Rice-field village | `sets/village.py` | terraces, dike_walk, paddy_low, waterwheel, bamboo, aerial |
+| Merchant street | `sets/street.py` | crossroads, corner_reveal, shopfront, eaves_low, rooftops, gate_end |
+| Tatami reception room | `sets/room.py` | wide_room, meeting, tokonoma, garden_view, from_garden, overhead |
+| Fishing harbour | `sets/harbour.py` | shore, pier, boats_low, nets, sea_out, from_sea |
+
+Every angle is a slow 3 s camera move by default (`--frames` changes the length; the move stretches to fit).
+
+## Setup (no GPU needed)
+
+```
+python3.13 -m venv .venv && .venv/bin/pip install bpy numpy scipy OpenEXR pillow   # bpy = Blender 5.x as a Python module
+CHROMIUM=/path/to/chromium node blender/sprites.mjs blender/cast.json             # character frames -> blender/sprites/
+```
+
+## Render
+
+```
+.venv/bin/python blender/shots.py castle still          # one still per angle + blender/out/castle/sheet.jpg
+.venv/bin/python blender/shots.py castle anim wide,bridge   # 1080x1920 frames + blender/out/castle/castle_demo.mp4
+.venv/bin/python blender/sets/castle.py --shot bridge --frames 96 --anim --empty   # one angle, no demo people
+```
+
+About 3 s a frame in Blender plus about 1.3 s for the ink pass on 4 CPU cores.
+
+## How the look is made
+
+- `inklib.py`: flat ink-wash materials (fake sun, wash blooms, wood/plaster/stone/thatch/water textures, fade to paper
+  with distance), so no lights are needed and 5 samples are clean. Also the building parts (gable and hipped tile roofs,
+  stone lanterns, lanterns, barrels), ink trees (pine, maple, cherry, cedar), bamboo leaves, mountains, petals,
+  painted surfaces that reuse the Higgsfield plates (`picture()`), the camera and the character cut-outs (`sprite()`, `walk()`).
+- `ink_post.py`: the brush lines. Blender writes depth, normal and object-id passes; lines are drawn where those
+  change, bolder near the camera and fainter far away, with a hand-drawn wobble that re-draws every 3 frames,
+  dry-brush breaks, watercolour pigment pooling along edges, and paper grain. Objects named `noline_*` and the
+  characters get no outline.
+- Characters: `engine/ink/figure.js` in detail mode (cloth patterns, crests, kesa, hair strands, lashes), exported by
+  `engine/sprites.html` + `sprites.mjs`. Walk cycles are 24 frames = 1 s at 1.36 m/s, so feet do not slide.
+  The cut-outs always face the camera, so they read best from the side; they cannot walk toward or away from it.
+
+## Adding people to an angle
+
+```python
+walk('sam', 'samurai', x0=-3.4, y=-7.2, f0=1, f1=NF)                  # walks right; dirn=-1 walks left
+sprite('lord', 'lord', [(1, (0.0, 3.85))], anim='kneel', mirror=True)  # any pose exported in cast.json
+```

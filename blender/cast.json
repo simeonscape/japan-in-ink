@@ -1,0 +1,138 @@
+[
+{
+"type": "samurai",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "soldier",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "woman",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "farmer",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "monk",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "merchant",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "child",
+"kind": "run",
+"frames": 24
+},
+{
+"type": "samurai",
+"kind": "stand"
+},
+{
+"type": "soldier",
+"kind": "stand"
+},
+{
+"type": "lord",
+"kind": "kneel"
+},
+{
+"type": "scribe",
+"kind": "kneel"
+},
+{
+"type": "woman",
+"kind": "bow"
+},
+{
+"type": "farmer",
+"kind": "stand"
+},
+{
+"type": "monk",
+"kind": "stand"
+},
+{
+"type": "woman",
+"kind": "stand"
+},
+{
+"type": "samurai",
+"kind": "kneel"
+},
+{
+"type": "lord",
+"kind": "stand"
+},
+{
+"type": "farmer",
+"kind": "point"
+},
+{
+"type": "merchant",
+"kind": "stand"
+},
+{
+"type": "child",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "lord",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "scribe",
+"kind": "walk",
+"frames": 24
+},
+{
+"type": "ninja",
+"kind": "run",
+"frames": 24
+},
+{
+"type": "samurai",
+"kind": "run",
+"frames": 24
+},
+{
+"type": "woman",
+"kind": "kneel"
+},
+{
+"type": "merchant",
+"kind": "kneel"
+},
+{
+"type": "child",
+"kind": "stand"
+},
+{
+"type": "samurai",
+"kind": "point"
+},
+{
+"type": "samurai",
+"kind": "bow"
+},
+{
+"type": "farmer",
+"kind": "bow"
+},
+{
+"type": "ninja",
+"kind": "stand"
+}
+]
