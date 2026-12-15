@@ -285,8 +285,8 @@
     const waistL = W(-40, 38), waistR = W(40, 38);
     if (wear === 'long') { const sp = (Math.cos(ll1 * Math.PI / 180) - Math.cos(rl1 * Math.PI / 180)) * 30 * s;
       if (kneel) { foot(ctx, [x - 30 * s * dir, y], s, dir, true); }
-      else { foot(ctx, [x - 14 * s * dir + sp * 0.4 * dir, y], s, dir); foot(ctx, [x + 12 * s * dir - sp * 0.4 * dir, y], s, dir); }
-      const hem = kneel ? [[x + F(96) * s, y - 4 * s], [x - F(58) * s, y - 2 * s]] : [[x + F(58) * s - sp * 0.3, y - 10 * s], [x - F(58) * s + sp * 0.3, y - 12 * s]];
+      else { foot(ctx, [x - 10 * s * dir + sp * 1.1 * dir, y], s, dir); foot(ctx, [x + 10 * s * dir - sp * 1.1 * dir, y], s, dir); }  // small kimono steps, the tabi peeking out in turn
+      const sw = Math.abs(sp) * 0.45, hem = kneel ? [[x + F(96) * s, y - 4 * s], [x - F(58) * s, y - 2 * s]] : [[x + F(58) * s + sw * dir, y - 10 * s], [x - F(56) * s + sw * dir, y - 12 * s]];  // hem swings forward a little with each step
       const skirt = kneel ? [waistL, waistR, [x + F(92) * s, y - 70 * s], hem[0], hem[1], [x - F(60) * s, y - 60 * s]].map(p => p) : [waistL, waistR, ...(dir > 0 ? [hem[0], hem[1]] : [hem[1], hem[0]])];
       form(ctx, rounded(dir > 0 || kneel ? skirt : skirt, 10 * s), robe, s, { shadeDir: -dir, robe: true });
       line(ctx, [W(F(12), 36), [x + F(kneel ? 40 : 16) * s, y - 14 * s]], 2.6 * s, 0.6); // front edge of the kimono
