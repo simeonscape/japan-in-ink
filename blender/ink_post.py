@@ -30,7 +30,8 @@ def paper(h, w):
         _PAPER[(h, w)] = (p * vig).astype(np.float32)[..., None]
     return _PAPER[(h, w)]
 
-def ink(path, out, frame=0):
+def ink(path, out, frame=0, zscale=1.0):
+    """zscale > 1 for far cameras (town aerials): line weights and crease lines treat depth as z / zscale."""
     col, z, n, idx = load(path); h, w = z.shape
     col = to_srgb(col)
     z = np.where(z > 1e5, 1e5, z)
@@ -41,13 +42,13 @@ def ink(path, out, frame=0):
         a = slice(0, h - dy), slice(0, w - dx); b = slice(dy, h), slice(dx, w)
         idd = idx[a] != idx[b]
         zz = np.minimum(z[a], z[b]); dz = np.abs(z[a] - z[b]) / np.maximum(zz, 1e-3) > 0.035
-        nd = ((n[a] * n[b]).sum(-1) < 0.82) & (np.minimum(z[a], z[b]) < 30)
+        nd = ((n[a] * n[b]).sum(-1) < 0.82) & (np.minimum(z[a], z[b]) < 30 * zscale)
         sky = (z[a] >= 1e5) & (z[b] >= 1e5)
         nd = nd & (z[a] < 1e5) & (z[b] < 1e5)
         hit = (idd | dz | nd) & ~(char[a] | char[b]) & ~sky
         na = hit & (z[a] <= z[b]); nb = hit & (z[b] < z[a])
         e[a] = np.maximum(e[a], na); e[b] = np.maximum(e[b], nb)
-    zn = np.where(z < 1e5, z, 200)
+    zn = np.where(z < 1e5, z / zscale, 200)
     # weight: near lines bold, far lines thin and pale (aerial perspective)
     near = np.clip(1 - (zn - 5) / 30, 0, 1); far = np.clip(1 - (zn - 12) / 60, 0.10, 1)
     s = w / 1080
