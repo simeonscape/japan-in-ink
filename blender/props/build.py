@@ -127,6 +127,7 @@ for r, cat in enumerate(L.CATS):
         if c != cat: continue
         w = maxs[0] - mins[0]
         for o in tops: o.location.x += x - mins[0]; o.location.y += r * 4.0
+        col.instance_offset = (x + w / 2, (mins[1] + maxs[1]) / 2 + r * 4.0, 0.0)  # instances stand on the prop's own centre
         x += w + 0.4
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'{OUT}/props_library.blend'))
 print('saved', f'{OUT}/props_library.blend', len(cols), 'props', flush=True)

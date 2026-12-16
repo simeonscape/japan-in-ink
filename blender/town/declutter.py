@@ -25,12 +25,13 @@ It also runs at the end of every town build (town.py), so a freshly built town i
 numpy and scipy: safe to run on a saved .blend (inklib would wipe it).
 """
 import bpy, sys, math, random, re
+from mathutils import Vector, Matrix
 import numpy as np
 from scipy.spatial import cKDTree
 
 FPS = 24
 SPEED = 1.36
-SCRIPTED = ('yakko_spear', 'banner_bearer', 'box_bearer', 'kago', 'mikoshi', 'festival_man')  # move in formation
+SCRIPTED = ('yakko_spear', 'banner_bearer', 'box_bearer', 'kago', 'mikoshi', 'festival_man', 'char')  # move in formation
 SKY = ('crow',)
 POSE_RE = re.compile(r'^crowd_(.+)_(walk|run|stand|talk|bow|kneel|plant|sit|carry|cheer|shock|point|work)(\d*)$')
 
@@ -59,14 +60,20 @@ def _half_width(coll, cache={}):
 def gather(scene):
     """Every person or animal of the crowd: object, kind, pose, radius, key frames (frames, xyz)."""
     out = []
+    chars = bpy.data.collections.get('Chars'); chars = {o.name for o in chars.all_objects} if chars else set()
     for ob in scene.objects:
         ic = ob.instance_collection
-        if ob.type != 'EMPTY' or ic is None or not ob.name.startswith('crowd') or not ic.name.startswith('crowd_'): continue
-        m = POSE_RE.match(ic.name)
-        kind, pose = (m.group(1), m.group(2)) if m else (ic.name[6:], 'stand')
-        if kind in SKY: continue
-        s = ob.scale[0]; hw = _half_width(ic) * s
-        r = min(1.1, max(0.24 if kind.startswith('dog') else 0.27, 0.5 * hw))
+        if ob.name in chars and ob.type == 'MESH' and not ob.name.endswith('_sh'):
+            # the town's big hand-placed people (inklib sprites): they keep their paths, the crowd gives way to them
+            xs = [v.co.x for v in ob.data.vertices]; kind, pose = 'char', 'stand'
+            r = min(0.6, max(0.27, 0.5 * (max(xs) - min(xs)) / 2 * ob.scale[0]))
+        elif ob.type != 'EMPTY' or ic is None or not ob.name.startswith('crowd') or not ic.name.startswith('crowd_'): continue
+        else:
+            m = POSE_RE.match(ic.name)
+            kind, pose = (m.group(1), m.group(2)) if m else (ic.name[6:], 'stand')
+            if kind in SKY: continue
+            s = ob.scale[0]; hw = _half_width(ic) * s
+            r = min(1.1, max(0.24 if kind.startswith('dog') else 0.27, 0.5 * hw))
         fcs = {fc.array_index: fc for fc in _fcurves(ob) if fc.data_path == 'location'}
         if fcs and 0 in fcs:
             n = len(fcs[0].keyframe_points); co = np.zeros(n * 2); fcs[0].keyframe_points.foreach_get('co', co)
@@ -94,20 +101,32 @@ def obstacles(names):
     for c in bpy.data.collections:
         if not (c.name.startswith('Short') or c.name in names): continue
         for o in c.all_objects:
-            if o.type in ('CAMERA', 'LIGHT'): continue
-            w = o.matrix_world; corners = [w @ __import__('mathutils').Vector(b) for b in o.bound_box] if o.type == 'MESH' else [w.translation]
+            if o.type in ('CAMERA', 'LIGHT') or o.parent is not None and o.parent.name in c.all_objects: continue
+            w = o.matrix_world
+            if o.type == 'MESH': corners = [w @ Vector(b) for b in o.bound_box]
+            elif o.instance_type == 'COLLECTION' and o.instance_collection:  # a linked prop or set piece
+                ic = o.instance_collection; off = Matrix.Translation(-Vector(ic.instance_offset))
+                corners = [w @ off @ q.matrix_world @ Vector(b) for q in ic.all_objects if q.type == 'MESH' for b in q.bound_box] or [w.translation]
+            else: corners = [w.translation]
             xs = [v.x for v in corners]; ys = [v.y for v in corners]
             r = max(0.35, 0.5 * max(max(xs) - min(xs), max(ys) - min(ys)))
             pts.append(((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, min(r, 6.0)))
     return pts
 
 
-def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, seed=5, log=print):
+def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, seed=5, log=print, sight_from=()):
+    """sight_from: camera ground positions (x, y) that must see the Short's set: the lines of sight to it are cleared too."""
     scene = scene or bpy.context.scene; rnd = random.Random(seed)
+    bpy.context.view_layer.update()   # objects just added have no world matrix until the scene is evaluated
     nf = nf or scene.frame_end; frames = np.arange(1, nf + 1, dtype=float)
     A = gather(scene); n0 = len(A); gone = set()
     log(f'declutter: {n0} people, {sum(a["moving"] for a in A)} walking')
     obs = obstacles(set(avoid)) + [tuple(k) for k in keep_clear]
+    for (cx, cy_) in sight_from:  # nobody stands between the camera and the heroes
+        for (ox, oy, orr) in list(obs):
+            L = math.hypot(ox - cx, oy - cy_)
+            for t in np.arange(1.5 / max(L, 1.5), 1.0, 0.6 / max(L, 0.6)):
+                obs.append((cx + (ox - cx) * t, cy_ + (oy - cy_) * t, 0.35 + orr * t))
 
     # 1. thin: global density, clear circles, Short obstacles, then any spot packed tighter than `cap` within 3 m
     P0 = np.array([a['xyz'][0] for a in A]); R = np.array([a['r'] for a in A])
@@ -219,7 +238,9 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
             for p in kp: p.interpolation = 'LINEAR'
             fcs[ax].update()
     for i in sorted(gone, reverse=True):
-        ob = A[i]['ob']; bpy.data.objects.remove(ob, do_unlink=True)
+        ob = A[i]['ob']
+        for ch in list(ob.children): bpy.data.objects.remove(ch, do_unlink=True)   # its ground shadow
+        bpy.data.objects.remove(ob, do_unlink=True)
     log(f'declutter: thinned {thinned}, overlapping standers {overl}, still touching after steering {late}, '
         f'paths bent {bent}; {n0 - len(gone)} people left')
     return dict(before=n0, after=n0 - len(gone), thinned=thinned, overlap=overl, late=late, bent=bent)
