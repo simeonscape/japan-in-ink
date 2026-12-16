@@ -126,9 +126,11 @@ def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0, r
             rl = np.maximum(rl, np.asarray(m, np.float32) / 255)
         col = col * (1 - rl[..., None]) + np.array([0.20, 0.21, 0.24], np.float32) * rl[..., None]
     if snow > 0:  # falling snow: soft white flakes of a few sizes, nearer ones bigger
-        r2 = np.random.default_rng(77 + frame); fl = np.zeros((h, w), np.float32)
-        for size, cnt in ((0.8, 2600), (1.4, 900), (2.4, 220)):
-            ys, xs = (r2.random(int(cnt * snow)) * h).astype(int), (r2.random(int(cnt * snow)) * w).astype(int); m = np.zeros((h, w), np.float32); m[ys, xs] = 1
+        r2 = np.random.default_rng(77); fl = np.zeros((h, w), np.float32)   # same flakes every frame, falling (near ones faster) and drifting
+        for size, cnt, sp in ((0.8, 2600, 2.2), (1.4, 900, 3.6), (2.4, 220, 6.0)):
+            n_ = int(cnt * snow); y0, x0, ph = r2.random(n_) * h, r2.random(n_) * w, r2.random(n_) * 6.283
+            ys = ((y0 + frame * sp * s) % h).astype(int); xs = ((x0 + np.sin(ph + frame * 0.12) * 3 * size * s) % w).astype(int)
+            m = np.zeros((h, w), np.float32); m[ys, xs] = 1
             fl = np.maximum(fl, np.clip(ndi.gaussian_filter(m, size * s) * (size * s) ** 2 * 7, 0, 1))
         col = col * (1 - fl[..., None]) + np.array([0.98, 0.98, 0.97], np.float32) * fl[..., None]
     Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8)).save(out, quality=92)
