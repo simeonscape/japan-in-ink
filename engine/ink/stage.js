@@ -378,13 +378,17 @@ function drawProp(g, p, t, shot) {
     S.wash(g, [[x - 150 * s, y - 420 * s], [x + 150 * s, y - 420 * s], [x + 150 * s, y - 230 * s], [x - 150 * s, y - 230 * s]], { alpha: 0.35, color: [170, 140, 90], blur: 1, layers: 1, mid: 0.9 }); S.stroke(g, [[x - 180 * s, y - 430 * s], [x, y - 470 * s], [x + 180 * s, y - 430 * s]], { width: 14 * s, ink: 1, bristles: 14 });
     for (let k = 0; k < 8; k++) S.stroke(g, [[x + (110 - k * 30) * s, y - 400 * s], [x + (110 - k * 30) * s, y - 250 * s - S.R(0, 40) * s]], { width: 6 * s, ink: 0.85, bristles: 5, dry: 0.5 }); }
   else if (p.type === 'umbrella') { const up = p.moving ? Math.min(1, ease(lt / 0.5)) : 1; S.stroke(g, [[x + 8 * s, y], [x, y - 460 * s]], { width: 7 * s, ink: 1, bristles: 5 }); wagasa(g, x, y - 470 * s - (1 - up) * 80 * s, 1.5 * s * (0.7 + 0.3 * up), (p.tilt || 0), true); }
-  else if (p.type === 'umbrellas') { const n = p.n || 7; // closed oiled-paper umbrellas standing in a tub, ready to hand out
-    for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) / Math.max(1, (n - 1) / 2), a = u * 0.22, bx = x + u * 34 * s, by = y - 90 * s, L = 420 * s, tx = bx + Math.sin(a) * L, ty = by - Math.cos(a) * L;
+  else if (p.type === 'umbrellas') { const n = p.n || 6; // closed oiled-paper umbrellas standing in a tub, ready to hand out
+    const COL = [[196, 146, 74], [150, 64, 44], [208, 164, 92], [70, 78, 104], [182, 126, 62], [150, 64, 44], [204, 158, 88]];
+    for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) / Math.max(1, (n - 1) / 2), a = u * 0.13 + (k % 2 ? 0.02 : -0.02), bx = x + u * 40 * s, by = y - 100 * s, L = (440 + (k % 3) * 22) * s, tx = bx + Math.sin(a) * L, ty = by - Math.cos(a) * L;
       const px = Math.cos(a), py = Math.sin(a), at = (f, w) => [bx + (tx - bx) * f + px * w, by + (ty - by) * f + py * w];
-      S.stroke(g, [[bx, by + 10 * s], at(0.3, 0)], { width: 6 * s, ink: 1, bristles: 4 });
-      const body = [at(0.28, -6 * s), at(0.42, -22 * s), at(0.8, -18 * s), at(1, -3 * s), at(1, 3 * s), at(0.8, 18 * s), at(0.42, 22 * s), at(0.28, 6 * s)];
-      S.wash(g, body, { alpha: 1.2, color: k % 3 === 1 ? [176, 128, 70] : [204, 158, 88], blur: 1, layers: 1, mid: 0.85 }); inkShape(g, body, null, 3.5 * s);
-      S.stroke(g, [at(0.55, -20 * s), at(0.55, 20 * s)], { width: 5 * s, ink: 0.9, bristles: 4 }); g.fillStyle = 'rgb(28,22,18)'; g.beginPath(); g.arc(...at(1.02, 0), 6 * s, 0, 6.283); g.fill(); }
+      S.stroke(g, [[bx, by + 10 * s], at(0.3, 0)], { width: 6 * s, ink: 1, bristles: 4 });   // bamboo handle
+      const W = [[0.3, 4], [0.4, 11], [0.55, 14], [0.75, 13], [0.9, 8], [0.98, 3]];   // the folded canopy: a slim spindle
+      const body = [...W.map(([f, w]) => at(f, -w * s)), ...W.slice().reverse().map(([f, w]) => at(f, w * s))];
+      inkShape(g, body, `rgb(${COL[k % COL.length].join(',')})`, 3 * s);
+      for (const w of [-5, 4]) S.stroke(g, [at(0.36, w * 0.5 * s), at(0.6, w * s), at(0.93, w * 0.4 * s)], { width: 1.8 * s, ink: 0.55, bristles: 2 });   // paper folds
+      S.stroke(g, [at(0.66, -14 * s), at(0.66, 14 * s)], { width: 4 * s, ink: 0.9, bristles: 3 });   // tie
+      g.fillStyle = 'rgb(28,22,18)'; g.beginPath(); g.ellipse(...at(1.0, 0), 5 * s, 9 * s, a, 0, 6.283); g.fill(); }
     pail(g, x, y, 1.25 * s); }
   else if (p.type === 'sign' && p.text) { const ch = [...p.text].slice(0, 8), h = 120 * s * ch.length + 90 * s; S.stroke(g, [[x, y - h - 60 * s], [x, y - h]], { width: 5 * s, ink: 1, bristles: 4 });
     inkShape(g, [[x - 95 * s, y - h], [x + 95 * s, y - h], [x + 95 * s, y - 40 * s], [x - 95 * s, y - 40 * s]], 'rgba(58,40,28,.97)', 7 * s);
@@ -400,6 +404,7 @@ function drawProp(g, p, t, shot) {
   else if (p.type === 'barrel' || p.type === 'barrels') { const n = p.type === 'barrels' ? 3 : 1; for (let k = 0; k < n; k++) { const bx = x + (k - (n - 1) / 2) * 190 * s - (n === 3 && k === 1 ? 0 : 0), by = y - (n === 3 && k === 1 ? 0 : 0); barrel(g, bx, by, s); } if (n === 3) barrel(g, x, y - 200 * s, s * 0.95); }
   else if (p.type === 'crowd') { crowd(g, x, y, s, p.n || 14, p.width || 900); }
   else if (p.type === 'scroll') { const w = 460 * s, h = 300 * s, top = y - 520 * s, u = Math.min(1, ease(lt / 0.5)); // unrolls in the first half second
+    if (TOWN) inkShape(g, [[x - w / 2 * u, top], [x + w / 2 * u, top], [x + w / 2 * u, top + h], [x - w / 2 * u, top + h]], 'rgba(238,228,200,.97)', 2 * s);   // over a rendered town the paper must hide the street behind it
     S.wash(g, [[x - w / 2 * u, top], [x + w / 2 * u, top], [x + w / 2 * u, top + h], [x - w / 2 * u, top + h]], { alpha: 0.55, color: [226, 210, 170], blur: 1, layers: 1, mid: 0.95 });
     for (const k of [-1, 1]) S.stroke(g, [[x + k * w / 2 * u, top - 16 * s], [x + k * w / 2 * u, top + h + 16 * s]], { width: 20 * s, ink: 0.95, bristles: 12 });
     for (let k = 0; k < 9; k++) { const cx = x + (w / 2 - 50 * s - k * 45 * s) * u; if (Math.abs(cx - x) > w / 2 * u - 30 * s) continue; S.stroke(g, [[cx, top + 30 * s], [cx + 2, top + h - 40 * s - S.R(0, 90) * s]], { width: 9 * s, ink: 0.85, bristles: 6, dry: 0.55 }); }

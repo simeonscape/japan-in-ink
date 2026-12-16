@@ -28,7 +28,7 @@ if mood is None:   # parent: one Blender run per mood
         subprocess.run([sys.executable, __file__, blend, out, argv[2], '--mood', m, '--only', names] + (['--res', opt('--res')] if opt('--res') else []), check=True)
     sys.exit(0)
 
-import bpy
+import re, bpy
 from mathutils import Vector
 import numpy as np
 bpy.ops.wm.open_mainfile(filepath=blend)
@@ -48,13 +48,15 @@ def ground(x, y):
     hit, loc, *_ = sc.ray_cast(dg, Vector((x, y, 300.0)), Vector((0, 0, -1)))
     return loc.z if hit else 0.0
 
-movable = []   # every person, sprite, street prop and bit of dressing: candidates to hide in front of a plate's stage
-for c in ('Crowds', 'Chars', 'Dressing', 'Street props'):
+movable = []   # every person, sprite, street prop, tree and bit of dressing: candidates to hide in front of a plate's stage
+for c in ('Crowds', 'Chars', 'Dressing', 'Street props', 'Trees', 'Cherry park'):
     col = bpy.data.collections.get(c)
     if col: movable += [o for o in col.all_objects if not o.hide_render]
 chars = bpy.data.collections.get('Chars'); chars = set(chars.all_objects) if chars else set()
 for o in bpy.data.objects:   # crowd members may sit in sub-collections: any instanced crowd sprite counts
     if o.instance_type == 'COLLECTION' and o.instance_collection and o.instance_collection.name.startswith('crowd_') and not o.hide_render: movable.append(o)
+TREE = re.compile(r'^(pine|maple|sakura|leaf|ume|bamboo|keyaki|sugi|willow)')   # trees planted by other passes (river banks, parks)
+movable += [o for o in bpy.data.objects if TREE.match(o.name) and o.type in ('EMPTY', 'MESH') and not o.hide_render]
 movable = list({o.name: o for o in movable}.values())
 P = np.array([o.matrix_world.translation[:2] for o in movable])
 
