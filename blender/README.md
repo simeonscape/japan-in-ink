@@ -149,7 +149,18 @@ people may stand within 3 m of each other, `--density 0.6` keeps 60% of the crow
 their drawing. It thins packed spots, takes out people standing inside each other, walks every walker through the
 whole timeline so they look ahead, step aside and slow down for each other, then checks every frame and removes anyone
 still touching. Processions, the festival and the big hand-placed people keep their paths; the crowd gives way to them.
+The street props and the dressing (below) are obstacles too: walkers step round them and nobody stands inside one
+(grass, flowers, reeds and stepping stones are soft and don't count).
 It also works on a saved town: `python blender/town/declutter.py town.blend --out town_clean.blend`.
+
+### Dressing (the small things everywhere)
+
+`blender/town/dressing.py` places about 6,500 props from the prop library across the island during the build
+(`--no-dressing` skips it), all in the collection `Dressing`: tubs, buckets, rain barrels with fire-bucket pyramids,
+crates, barrels, baskets, potted plants, sign stands, drying umbrellas and vegetable and fish displays at the shop
+fronts; tea benches and food tables on the temple streets, the squares and in the cherry park; cargo at the port;
+firewood, straw and tools in the farm yards; Jizo, foxes and offering boxes at temples and shrines; rocks, shrubs,
+grass, wild flowers, ferns, stumps and logs along the roads, river banks, field edges and forest edges.
 
 ### Dressing a view for a Short
 
@@ -164,17 +175,17 @@ python blender/town/render_views.py short.blend out town/main_avenue --res 1080
 
 ## Prop library
 
-`blender/props/library.py` models 107 Edo things a Short is likely to need, in the same ink-wash style: money and trade
+`blender/props/library.py` models 139 Edo things a Short is likely to need, in the same ink-wash style: money and trade
 (koban, mon strings, money chests, abacus, scales, ledger, rice bales), containers (buckets, sake barrels, jars,
 baskets, chests), weapons and armour (swords, spears, naginata, bow and arrows, matchlock, armour, helmets, banners,
 drums), household things (lanterns, braziers, hearths, tea sets, screens, umbrellas, fans, footwear), food, tools and
-shrine pieces. Each one is real size, at the origin, standing on z = 0, front facing -y.
+shrine pieces, plus nature (rocks, shrubs, grass, flowers, reeds, ferns, stumps, logs, fences) and street dressing
+(food tables, tea benches, stacks of crates, barrels and baskets, firewood, laundry poles, rain barrels, stalls). The
+fine detail (nails, hoops, bindings, labels, cords, contents) is added by `library_detail.py`. Each one is real size, at the origin, standing on z = 0, front facing -y.
 
 ```
-python blender/props/build.py --out blender/out/props      # props_library.blend + catalogue.jpg + thumbs/ + cutouts/
+python blender/props/build.py --out blender/out/props      # props_library.blend + catalogue.jpg + thumbs/
 ```
 
 `props_library.blend` holds each prop as a collection `prop: <name>`, marked as an asset and tagged with its category
-(add the folder as an asset library to drag props in). `cutouts/<name>.png` is each prop drawn flat from the front with
-a transparent background: use these when a prop should look drawn, like the people (things held in a hand are best
-drawn into the character itself).
+(add the folder as an asset library to drag props in).

@@ -1,11 +1,10 @@
-"""Build the prop library into one .blend, render a catalogue and 2D cut-outs.
+"""Build the prop library into one .blend and render a catalogue.
 
-    python blender/props/build.py --out DIR [--only koban_tray,bucket] [--res 420] [--no-render] [--no-cutouts]
+    python blender/props/build.py --out DIR [--only koban_tray,bucket] [--res 420] [--no-render]
 
 DIR/props_library.blend   every prop in its own collection 'prop: <name>', marked as an asset (tags = category),
                           laid out in rows by category so the whole library can be browsed in the viewport
 DIR/thumbs/<name>.jpg     3/4 view of each prop through the ink pass
-DIR/cutouts/<name>.png    the prop drawn flat from the front side, with alpha, to use as a 2D cut-out next to the people
 DIR/catalogue.jpg         contact sheet of all the thumbnails with names, by category
 
 To use a prop in a set or the town: link or append the collection 'prop: <name>' from props_library.blend and instance it
@@ -85,18 +84,10 @@ def shot(name, view, path_jpg, w, h):
     return z
 
 if '--no-render' not in ARGV:
-    os.makedirs(f'{OUT}/thumbs', exist_ok=True); os.makedirs(f'{OUT}/cutouts', exist_ok=True)
+    os.makedirs(f'{OUT}/thumbs', exist_ok=True)
     for name, (col, tops, mins, maxs, cat) in cols.items():
         solo(name)
         frame(mins, maxs, 'three_quarter'); shot(name, '3q', f'{OUT}/thumbs/{name}.jpg', RES, RES)
-        if '--no-cutouts' not in ARGV:
-            ext = maxs - mins; aspect = max(0.2, min(5.0, ext[0] / max(1e-3, ext[2])))
-            w, h = (RES * 2, int(RES * 2 / aspect)) if aspect > 1 else (int(RES * 2 * aspect), RES * 2)
-            frame(mins, maxs, 'front'); z = shot(name, 'front', f'{OUT}/cutouts/{name}.jpg', max(64, w), max(64, h))
-            im = np.asarray(Image.open(f'{OUT}/cutouts/{name}.jpg').convert('RGB')); a = ndi.binary_dilation(z < 1e5, iterations=2)
-            a = ndi.gaussian_filter(a.astype(np.float32), 0.8)
-            Image.fromarray(np.dstack([im, (np.clip(a, 0, 1) * 255).astype(np.uint8)])).save(f'{OUT}/cutouts/{name}.png')
-            os.remove(f'{OUT}/cutouts/{name}.jpg')
         print('rendered', name, flush=True)
     for n, (col, *_r) in cols.items(): vl.layer_collection.children[col.name].exclude = False
 

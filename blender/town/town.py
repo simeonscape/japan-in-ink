@@ -953,6 +953,8 @@ def main():
     street_props(lib, taken)
     countryside(lib, taken)
     paddies(taken)
+    if '--no-dressing' not in ARGS:   # buckets, crates, food tables, rocks, shrubs, reeds: the small things everywhere
+        import dressing; dressing.scatter(sys.modules[__name__], taken)
     scatter(lib, taken)
     croot = bpy.data.collections.new('Library (crowd)'); libroot.children.link(croot); crowd.library(croot)
     T = sys.modules[__name__]

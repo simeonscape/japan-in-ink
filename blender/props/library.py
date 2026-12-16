@@ -3,8 +3,7 @@ the town (flat washes, fake sun, brush outlines from the ink pass).
 
 Every prop is built at the origin, front facing -y, standing on z = 0, at real size in metres, into its own collection
 'prop: <name>'. props/build.py puts them all in one .blend (marked as assets, so they can be dragged in from Blender's
-Asset Browser), renders a catalogue sheet, and renders each prop flat from the side as a 2D cut-out PNG (with alpha)
-for scenes where the prop should look drawn, like the people.
+Asset Browser) and renders a catalogue sheet.
 
 Add a prop: write a function that builds it from the helpers below, and decorate it with @prop(category, note).
 """
@@ -120,9 +119,15 @@ def arc(c, R, a0, a1, n=12, z=0.0, plane='xz'):
         out.append((u, z, v) if plane == 'xz' else (u, v, z))
     return out
 
-def bx(name, loc, size, mat, rot=(0, 0, 0)):
-    """A box of full size (w, d, h) centred on loc."""
-    return box(name, loc, size, mat, rot)
+def bx(name, loc, size, mat, rot=(0, 0, 0), bevel=None):
+    """A box of full size (w, d, h) centred on loc, its edges eased off with a small two-step bevel, as worn wood is:
+    the soft fake sun then catches every edge, which reads as craft at close range."""
+    w, d, h = size; b = min(w, d, h) * 0.18 if bevel is None else bevel; b = min(b, 0.012)
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = Vector((v.co.x * w, v.co.y * d, v.co.z * h))
+    if b > 0.0008:
+        bmesh.ops.bevel(bm, geom=list(bm.edges) + list(bm.verts), offset=b, segments=2, affect='EDGES', profile=0.5, clamp_overlap=True)
+    return _mesh(name, bm, mat, loc, rot, smooth=False)
 
 def cy(name, loc, r, h, mat, rot=(0, 0, 0), seg=20, r2=None):
     return cyl(name, loc, r, h, mat, rot, seg=seg, r2=r2)
@@ -1395,3 +1400,357 @@ def temple_instruments():
     for s in (-1, 1): sphere(f'ti_scale{s}', (0.35 + s * 0.08, -0.1, 0.2), 0.03, m('lacquer_gold'), scale=(1, 0.3, 0.6))
     rod('ti_mallet', (0.15, -0.25, 0.01), (0.4, -0.25, 0.01), 0.008, m('wood'), segs=6); sphere('ti_mh', (0.43, -0.25, 0.02), 0.025, m('brown_cloth'))
     rod('ti_stick', (-0.15, -0.2, 0.01), (0.05, -0.2, 0.01), 0.008, m('wood_light'), segs=6)
+
+
+# the second detail pass (library_detail.py) runs after each base model
+import library_detail as _D
+for _n, (_fn, _cat, _note) in list(PROPS.items()):
+    if _n in _D.MORE:
+        PROPS[_n] = ((lambda f, g: (lambda: (f(), g())))(_fn, _D.MORE[_n]), _cat, _note)
+
+
+# ================================================================== NATURE (ground dressing for the town and countryside)
+CATS += ['nature', 'dressing']
+
+def lump(name, loc, size, mat, seed=0, rough=0.22, sub=3, flat_bottom=True, rz=0.0):
+    """An irregular rounded lump (rocks, bush masses): an icosphere pushed in and out by low-frequency noise."""
+    rnd = random.Random(seed); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
+    waves = [(Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))).normalized(), rnd.uniform(1.5, 3.5), rnd.uniform(0, 6.28)) for _ in range(5)]
+    for v in bm.verts:
+        n = v.co.normalized(); k = 1 + sum(rough * math.sin(n.dot(d) * f + p) / 3 for d, f, p in waves)
+        v.co = Vector((n.x * size[0] / 2 * k, n.y * size[1] / 2 * k, n.z * size[2] / 2 * k))
+        if flat_bottom and v.co.z < -size[2] * 0.25: v.co.z = -size[2] * 0.25
+    o = _mesh(name, bm, mat, (loc[0], loc[1], loc[2] + size[2] * 0.25), (0, 0, rz), smooth=False)
+    return o
+
+@prop('nature', 'river rock, grey granite with a lichen patch')
+def rock_small():
+    lump('rs', (0, 0, 0), (0.6, 0.45, 0.35), m('stone'), seed=1)
+    lump('rs_lichen', (0.05, -0.08, 0.18), (0.22, 0.16, 0.06), m('leaf_light'), seed=2, rough=0.3, sub=2)
+
+@prop('nature', 'big boulder with moss on top and a smaller stone at its foot')
+def rock_large():
+    lump('rl', (0, 0, 0), (1.8, 1.3, 1.1), m('stone'), seed=3, rough=0.28)
+    lump('rl_moss', (0.1, 0.05, 0.68), (1.0, 0.8, 0.22), m('leaf'), seed=4, rough=0.35, sub=2)
+    lump('rl_b', (0.95, -0.5, 0), (0.5, 0.4, 0.3), m('stone'), seed=5)
+    for k in range(5): lump(f'rl_tuft{k}', (math.cos(k) * 0.9, math.sin(k) * 0.7, 0), (0.25, 0.25, 0.12), m('leaf_light'), seed=10 + k, sub=1)
+
+@prop('nature', 'a cluster of three rocks as set in a garden, with moss between')
+def rock_group():
+    for k, (x, y, s) in enumerate([(0, 0, 1.0), (0.7, 0.3, 0.6), (-0.5, 0.35, 0.45)]):
+        lump(f'rg{k}', (x, y, 0), (0.9 * s, 0.7 * s, 0.75 * s), m('stone'), seed=20 + k, rough=0.25)
+    lump('rg_moss', (0.1, 0.1, 0), (1.8, 1.2, 0.06), m('leaf'), seed=24, rough=0.4, sub=2)
+
+def bush_at(name, loc, size, mat, seed, flowers=None, n=9):
+    rnd = random.Random(seed); x, y, z = loc
+    for k in range(n):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.35) * size[0]
+        lump(f'{name}{k}', (x + math.cos(a) * r, y + math.sin(a) * r * size[1] / size[0], z + rnd.uniform(0, 0.25) * size[2]),
+             (size[0] * rnd.uniform(0.45, 0.7), size[1] * rnd.uniform(0.45, 0.7), size[2] * rnd.uniform(0.5, 0.8)), mat, seed=seed * 31 + k, rough=0.35, sub=2)
+    if flowers:
+        for k in range(int(size[0] * size[1] * 60)):
+            a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.45) * size[0]
+            sphere(f'{name}_fl{k}', (x + math.cos(a) * r, y + math.sin(a) * r * size[1] / size[0], z + size[2] * rnd.uniform(0.35, 0.75)), 0.035 * max(1, size[0]), m(flowers), sub=1)
+
+@prop('nature', 'clipped round shrub (tamamono), dark evergreen')
+def bush_round():
+    bush_at('br', (0, 0, 0), (1.2, 1.1, 0.9), m('leaf'), 3)
+
+@prop('nature', 'azalea bush in flower, pink-red')
+def bush_azalea():
+    bush_at('ba', (0, 0, 0), (1.4, 1.0, 0.8), m('leaf'), 5, flowers='dango_p')
+
+@prop('nature', 'hydrangea bush with big blue flower heads')
+def bush_hydrangea():
+    bush_at('bh', (0, 0, 0), (1.2, 1.0, 1.0), m('leaf'), 7)
+    rnd = random.Random(8)
+    for k in range(9):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0.1, 0.45)
+        lump(f'bh_head{k}', (math.cos(a) * r, math.sin(a) * r * 0.8, rnd.uniform(0.45, 0.75)), (0.24, 0.24, 0.2), m('glaze_blue') if k % 3 else m('purple'), seed=40 + k, rough=0.3, sub=2)
+
+@prop('nature', 'tuft of tall grass (susuki pampas) with feathery heads')
+def grass_tuft():
+    rnd = random.Random(9)
+    for k in range(18):
+        a = rnd.uniform(0, 6.28); h = rnd.uniform(0.5, 0.95); lean = rnd.uniform(0.1, 0.35)
+        tube(f'gt{k}', [(0, 0, 0), (math.cos(a) * lean * 0.3, math.sin(a) * lean * 0.3, h * 0.5), (math.cos(a) * lean, math.sin(a) * lean, h)], 0.006, m('leaf_light' if k % 3 else 'leaf'), seg=3, r1=0.001)
+        if k % 3 == 0:
+            tube(f'gt_head{k}', [(math.cos(a) * lean, math.sin(a) * lean, h), (math.cos(a) * lean * 1.3, math.sin(a) * lean * 1.3, h + 0.15)], 0.015, m('straw'), seg=4, r1=0.003)
+
+@prop('nature', 'low grass clump for verges and yards')
+def grass_low():
+    rnd = random.Random(10)
+    for k in range(26):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.25); h = rnd.uniform(0.12, 0.3)
+        tube(f'gl{k}', [(math.cos(a) * r, math.sin(a) * r, 0), (math.cos(a) * (r + 0.06), math.sin(a) * (r + 0.06), h)], 0.006, m('leaf_light' if k % 2 else 'leaf'), seg=3, r1=0.001)
+
+@prop('nature', 'wild flowers: a patch of cosmos and bellflowers among grass')
+def wildflowers():
+    rnd = random.Random(11)
+    for k in range(20):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.45); h = rnd.uniform(0.2, 0.55); x, y = math.cos(a) * r, math.sin(a) * r
+        tube(f'wf{k}', [(x, y, 0), (x + 0.02, y, h)], 0.004, m('leaf'), seg=3)
+        c = ['dango_p', 'white', 'purple', 'persimmon', 'dango_p'][k % 5]
+        for j in range(5): sphere(f'wf_p{k}{j}', (x + 0.02 + math.cos(j * 1.26) * 0.025, y + math.sin(j * 1.26) * 0.025, h), 0.018, m(c), scale=(1, 1, 0.4), sub=1)
+        sphere(f'wf_c{k}', (x + 0.02, y, h + 0.005), 0.01, m('egg'), sub=1)
+    for k in range(14):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.5)
+        tube(f'wf_g{k}', [(math.cos(a) * r, math.sin(a) * r, 0), (math.cos(a) * r + 0.04, math.sin(a) * r, 0.22)], 0.005, m('leaf_light'), seg=3, r1=0.001)
+
+@prop('nature', 'irises in flower at the water\'s edge (hanashobu)')
+def iris_clump():
+    rnd = random.Random(12)
+    for k in range(16):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.3); x, y = math.cos(a) * r, math.sin(a) * r; h = rnd.uniform(0.4, 0.7)
+        prism(f'ir_leaf{k}', [(0, 0), (0.025, 0), (0.005, h)], 0.004, m('leaf'), loc=(x, y, 0), rot=(0, 0, a), plane='xz')
+        if k % 3 == 0:
+            tube(f'ir_stem{k}', [(x, y, 0), (x, y, h + 0.1)], 0.004, m('leaf'), seg=3)
+            for j in range(3):
+                o = sphere(f'ir_pet{k}{j}', (x + math.cos(j * 2.09) * 0.035, y + math.sin(j * 2.09) * 0.035, h + 0.1), 0.04, m('purple'), scale=(1, 0.4, 0.35), sub=1); o.rotation_euler = (0, 0, j * 2.09)
+            sphere(f'ir_y{k}', (x, y, h + 0.11), 0.012, m('egg'), sub=1)
+
+@prop('nature', 'reeds and rushes for river banks and ponds')
+def reeds():
+    rnd = random.Random(13)
+    for k in range(30):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.5); x, y = math.cos(a) * r, math.sin(a) * r; h = rnd.uniform(0.8, 1.6)
+        tube(f'rd{k}', [(x, y, 0), (x + 0.05, y, h * 0.6), (x + 0.12, y + 0.03, h)], 0.006, m('leaf_light' if k % 2 else 'straw'), seg=3, r1=0.002)
+        if k % 4 == 0: cy(f'rd_head{k}', (x + 0.12, y + 0.03, h - 0.06), 0.012, 0.12, m('brown_cloth'), seg=6)
+
+@prop('nature', 'fern clump for shady ground under trees')
+def fern():
+    rnd = random.Random(14)
+    for k in range(9):
+        a = k * 0.7 + rnd.uniform(0, 0.3); L_ = rnd.uniform(0.35, 0.55)
+        pts = [(math.cos(a) * L_ * t, math.sin(a) * L_ * t, 0.3 * math.sin(math.pi * t * 0.8)) for t in [j / 6 for j in range(7)]]
+        tube(f'fn{k}', pts, 0.004, m('leaf'), seg=3)
+        for j in range(1, 6):
+            px, py, pz = pts[j]
+            for s in (-1, 1):
+                o = sphere(f'fn_l{k}{j}{s}', (px - math.sin(a) * s * 0.04, py + math.cos(a) * s * 0.04, pz), 0.045 * (1 - j / 8), m('leaf'), scale=(0.35, 1, 0.12), sub=1); o.rotation_euler = (0, 0, a + s * 0.6)
+
+@prop('nature', 'old tree stump with a cut top, roots and a mushroom cluster')
+def stump():
+    lathe('st', [(0, 0.0), (0.35, 0.0), (0.26, 0.08), (0.22, 0.3), (0.215, 0.45), (0, 0.45)], m('wood'), seg=14)
+    cy('st_top', (0, 0, 0.452), 0.2, 0.004, m('wood_light'), seg=14)
+    for k in range(4): ring(f'st_ring{k}', 0.04 + k * 0.04, 0.003, m('wood_dark'), loc=(0, 0, 0.455), seg=14, seg2=3)
+    for k in range(5):
+        a = k * 1.25; tube(f'st_root{k}', [(math.cos(a) * 0.18, math.sin(a) * 0.18, 0.16), (math.cos(a) * 0.34, math.sin(a) * 0.34, 0.05), (math.cos(a) * 0.48, math.sin(a) * 0.48, -0.01)], 0.085, m('wood'), r1=0.035)
+    for k in range(3): lathe(f'st_mush{k}', [(0, 0.0), (0.008, 0.0), (0.008, 0.04), (0.03, 0.04), (0.02, 0.055), (0, 0.06)], m('clay'), loc=(0.2 + k * 0.03, -0.1, 0.0), seg=10)
+
+@prop('nature', 'fallen log, bark and a broken end, ferns at its side')
+def log_fallen():
+    cy('lf', (0, 0, 0.16), 0.16, 1.8, m('wood'), rot=(0, math.pi / 2, 0.1), seg=14)
+    for s in (-1, 1): cy(f'lf_end{s}', (s * 0.9, s * 0.09, 0.16), 0.15, 0.01, m('wood_light'), rot=(0, math.pi / 2, 0.1), seg=14)
+    for k in range(8): rod(f'lf_bark{k}', (-0.8 + k * 0.2, -0.16, 0.12), (-0.7 + k * 0.2, -0.155, 0.22), 0.006, m('wood_dark'), segs=3)
+    lump('lf_moss', (0.2, 0.0, 0.26), (0.7, 0.25, 0.08), m('leaf'), seed=33, sub=2)
+
+@prop('nature', 'stepping stones across moss, as in a temple garden')
+def stepping_stones():
+    for k in range(6):
+        lump(f'ss{k}', (k * 0.55 - 1.4, 0.15 * math.sin(k * 1.3), -0.02), (0.42, 0.36, 0.12), m('stone'), seed=50 + k, rough=0.15, sub=2)
+    lump('ss_moss', (0, 0, -0.03), (3.6, 1.0, 0.06), m('leaf'), seed=59, rough=0.4, sub=2)
+
+@prop('nature', 'yotsume-gaki: low bamboo garden fence tied with black cord')
+def bamboo_fence():
+    L_ = 2.4
+    for k in range(5): rod(f'bf_post{k}', (-L_ / 2 + k * L_ / 4, 0, 0), (-L_ / 2 + k * L_ / 4, 0, 1.0), 0.025, m('bamboo'), segs=8)
+    for z in (0.3, 0.6, 0.9): rod(f'bf_rail{z}', (-L_ / 2, -0.03, z), (L_ / 2, -0.03, z), 0.014, m('bamboo'), segs=6)
+    for k in range(9): rod(f'bf_v{k}', (-L_ / 2 + 0.15 + k * 0.265, 0.03, 0.05), (-L_ / 2 + 0.15 + k * 0.265, 0.03, 0.95), 0.012, m('bamboo'), segs=6)
+    for k in range(5):
+        for z in (0.3, 0.6, 0.9): ring(f'bf_tie{k}{z}', 0.03, 0.005, m('ink'), loc=(-L_ / 2 + k * L_ / 4, -0.01, z), rot=(math.pi / 2, 0, 0.6), seg=8, seg2=3)
+
+@prop('nature', 'potted bonsai pine on a stand, and morning glories climbing a bamboo frame (an Edo craze)')
+def potted_plants():
+    bx('pp_shelf', (0, 0, 0.35), (1.1, 0.35, 0.04), m('wood'))
+    for sx in (-1, 1): bx(f'pp_leg{sx}', (sx * 0.5, 0, 0.17), (0.04, 0.3, 0.34), m('wood'))
+    bx('pp_pot', (-0.25, 0, 0.42), (0.3, 0.2, 0.1), m('glaze_blue'))
+    tube('pp_trunk', [(-0.25, 0, 0.46), (-0.2, 0, 0.55), (-0.32, 0, 0.65), (-0.15, 0, 0.75)], 0.02, m('wood_dark'), r1=0.01)
+    for k, (x, z) in enumerate([(-0.33, 0.67), (-0.15, 0.77), (-0.22, 0.6)]): lump(f'pp_pad{k}', (x, 0, z), (0.2, 0.15, 0.07), m('leaf'), seed=60 + k, sub=2)
+    lathe('pp_pot2', [(0, 0.37), (0.08, 0.37), (0.11, 0.5), (0, 0.48)], m('clay'), loc=(0.28, 0, 0), seg=14)
+    for k in range(3): rod(f'pp_cane{k}', (0.28 + (k - 1) * 0.06, 0, 0.48), (0.28 + (k - 1) * 0.04, 0, 1.15), 0.005, m('bamboo'), segs=4)
+    ring('pp_hoop', 0.07, 0.004, m('bamboo'), loc=(0.28, 0, 1.05), seg=12, seg2=3)
+    rnd = random.Random(61)
+    for k in range(16):
+        z = 0.55 + k * 0.035; a = k * 1.3
+        lump(f'pp_mg{k}', (0.28 + math.cos(a) * 0.07, math.sin(a) * 0.07, z), (0.06, 0.06, 0.05), m('leaf'), seed=70 + k, sub=1)
+        if k % 3 == 0: lathe(f'pp_mgf{k}', [(0, 0), (0.008, 0.0), (0.04, 0.035), (0, 0.03)], m(['glaze_blue', 'purple', 'dango_p'][k % 3]), loc=(0.28 + math.cos(a) * 0.09, math.sin(a) * 0.09 - 0.02, z), rot=(1.2, 0, a), seg=10)
+
+
+# ================================================================== DRESSING (stacks, stalls and street furniture)
+@prop('dressing', 'yatai food table: a low stall with trays of skewers, a charcoal grill, cups and a lantern')
+def food_table():
+    bx('ft_top', (0, 0, 0.72), (1.5, 0.7, 0.04), m('wood_light'))
+    for sx in (-1, 1):
+        for sy in (-1, 1): bx(f'ft_leg{sx}{sy}', (sx * 0.7, sy * 0.3, 0.36), (0.05, 0.05, 0.72), m('wood'))
+    bx('ft_shelf', (0, 0, 0.2), (1.4, 0.6, 0.02), m('wood'))
+    bx('ft_grill', (-0.4, 0.05, 0.8), (0.45, 0.25, 0.12), m('clay'))
+    for k in range(8): rod(f'ft_bar{k}', (-0.6 + k * 0.055, -0.07, 0.865), (-0.6 + k * 0.055, 0.17, 0.865), 0.003, m('iron'), segs=3)
+    for k in range(6):
+        rod(f'ft_sk{k}', (-0.56 + k * 0.06, -0.1, 0.875), (-0.56 + k * 0.06, 0.2, 0.875), 0.0025, m('bamboo'), segs=3)
+        for j in range(3): sphere(f'ft_mt{k}{j}', (-0.56 + k * 0.06, -0.02 + j * 0.05, 0.88), 0.016, m('broth' if k % 2 else 'fish'), scale=(1, 1.2, 0.8), sub=1)
+    for k in range(4): sphere(f'ft_coal{k}', (-0.5 + k * 0.08, 0.05, 0.86), 0.025, m('ember'), scale=(1, 1, 0.5), sub=1)
+    bx('ft_tray', (0.3, 0.05, 0.75), (0.45, 0.3, 0.02), m('lacquer_red'))
+    for k in range(6):
+        for j in range(2):
+            rod(f'ft_dg{k}{j}', (0.12 + k * 0.07, -0.05 + j * 0.12, 0.765), (0.12 + k * 0.07, 0.05 + j * 0.12, 0.765), 0.002, m('bamboo'), segs=3)
+            for c, cc in enumerate(('dango_p', 'dango_w', 'dango_g')): sphere(f'ft_d{k}{j}{c}', (0.12 + k * 0.07, -0.03 + j * 0.12 + c * 0.025, 0.775), 0.011, m(cc), sub=1)
+    for k in range(4): lathe(f'ft_cup{k}', [(0, 0.74), (0.025, 0.74), (0.03, 0.8), (0, 0.75)], m('glaze_white'), loc=(0.6, -0.2 + k * 0.08, 0), seg=12)
+    lathe('ft_jar', [(0, 0.22), (0.1, 0.22), (0.13, 0.35), (0.08, 0.45), (0, 0.45)], m('glaze_brown'), loc=(-0.3, 0, 0), seg=16)
+    rod('ft_pole', (0.72, 0.3, 0.0), (0.72, 0.3, 1.9), 0.02, m('bamboo'), segs=6)
+    lathe('ft_lantern', [(0, 0), (0.09, 0.02), (0.11, 0.15), (0.09, 0.28), (0, 0.3)], ink('p_lan_d', (0.98, 0.9, 0.7), shade=0.05), loc=(0.72, 0.3, 1.5), seg=14)
+    for k in range(3): bx(f'ft_lch{k}', (0.72, 0.19, 1.6 + k * 0.05), (0.04, 0.002, 0.012), m('ink'), bevel=0)
+    pillow('ft_noren', 1.5, 0.02, 0.3, m('indigo'), loc=(0, -0.36, 1.55))
+
+@prop('dressing', 'teahouse bench (shogi) with red felt, tea tray and a big red parasol')
+def tea_bench():
+    bx('tb_seat', (0, 0, 0.42), (1.6, 0.6, 0.05), m('wood_light'))
+    for sx in (-1, 1):
+        for sy in (-1, 1): bx(f'tb_leg{sx}{sy}', (sx * 0.72, sy * 0.24, 0.2), (0.05, 0.05, 0.4), m('wood'))
+    bx('tb_felt', (0, 0, 0.452), (1.5, 0.62, 0.012), m('red'), bevel=0.003)
+    bx('tb_tray', (0.4, 0, 0.47), (0.3, 0.22, 0.02), m('lacquer'))
+    for k in range(2): lathe(f'tb_cup{k}', [(0, 0.48), (0.025, 0.48), (0.03, 0.54), (0, 0.49)], m('glaze_white'), loc=(0.35 + k * 0.08, 0, 0), seg=12)
+    with Capture() as cp: wagasa_at('tb_um', (0, 0, 0), mat='red')
+    pv = pivot('tb_um_pv', cp.objs, loc=(-0.5, 0.35, 0)); pv.scale = (2.4, 2.4, 2.4)
+    rod('tb_pole', (-0.5, 0.35, 0.0), (-0.5, 0.35, 2.05), 0.022, m('bamboo'), segs=8)
+    cy('tb_pole_foot', (-0.5, 0.35, 0.06), 0.13, 0.12, m('stone'), seg=10)
+
+@prop('dressing', 'stack of wooden crates, roped, with a merchant mark and a straw mat over the top')
+def crate_stack():
+    for k, (x, y, z, r) in enumerate([(0, 0, 0, 0), (0.62, 0.02, 0, 0.05), (0.3, 0, 0.4, -0.08), (-0.05, 0.45, 0, 0.1)]):
+        bx(f'cs{k}', (x, y, z + 0.2), (0.6, 0.42, 0.4), m('wood_light'), rot=(0, 0, r))
+        for zz in (0.08, 0.32): bx(f'cs_sl{k}{zz}', (x, y, z + zz), (0.61, 0.43, 0.015), m('wood'), rot=(0, 0, r), bevel=0.002)
+        label(f'cs_lb{k}', (x, y - 0.215, z + 0.2), 0.12, 0.12, rot=(0, 0, r))
+    bx('cs_mat', (0.3, 0, 0.81), (0.7, 0.5, 0.015), m('straw'), rot=(0, 0, -0.08), bevel=0.002)
+    for x in (0.15, 0.45): bx(f'cs_rope{x}', (x, 0, 0.6), (0.016, 0.44, 0.42), m('rope'), rot=(0, 0, -0.08), bevel=0.002)
+
+def label(name, loc, w, h, rot=(0, 0, 0)):
+    bx(name, loc, (w, 0.002, h), m('paper'), rot, bevel=0)
+    for k in range(2): bx(f'{name}_s{k}', (loc[0] + (k - 0.5) * w * 0.35, loc[1] - 0.0015, loc[2]), (w * 0.12, 0.001, h * 0.6), m('ink'), rot, bevel=0)
+
+@prop('dressing', 'stacked sake and soy barrels on their sides, three high, wedged with chocks')
+def barrel_stack():
+    for row, n in enumerate((3, 2, 1)):
+        for k in range(n):
+            x = (k - (n - 1) / 2) * 0.58; z = 0.27 + row * 0.47
+            cy(f'bs{row}{k}', (x, 0, z), 0.27, 0.62, m('straw'), rot=(math.pi / 2, 0, 0), seg=20)
+            for y in (-0.22, 0.0, 0.22): ring(f'bs_r{row}{k}{y}', 0.275, 0.01, m('rope'), loc=(x, y, z), rot=(math.pi / 2, 0, 0), seg=20, seg2=3)
+            cy(f'bs_lid{row}{k}', (x, -0.31, z), 0.24, 0.01, m('cypress'), rot=(math.pi / 2, 0, 0), seg=20)
+            label(f'bs_lb{row}{k}', (x, -0.318, z), 0.12, 0.16)
+    for s in (-1, 1): bx(f'bs_chock{s}', (s * 0.88, 0, 0.06), (0.1, 0.5, 0.12), m('wood'))
+
+@prop('dressing', 'tower of nested bamboo baskets and a winnowing basket leaning on it')
+def basket_stack():
+    for k in range(5):
+        lathe(f'bks{k}', [(0, 0), (0.18 - k * 0.01, 0), (0.22 - k * 0.01, 0.12), (0.21 - k * 0.01, 0.12), (0.17 - k * 0.01, 0.01), (0, 0.01)], m('bamboo'), loc=(0, 0, k * 0.09), seg=22)
+        ring(f'bks_rim{k}', 0.22 - k * 0.01, 0.007, m('wood_light'), loc=(0, 0, k * 0.09 + 0.12), seg=22, seg2=3)
+    prism('bks_mi', [(math.cos(a) * 0.3, math.sin(a) * 0.28) for a in [k * 6.283 / 20 for k in range(20)]], 0.008, m('bamboo'), loc=(0.35, 0.1, 0.3), rot=(0, -1.2, 0), plane='xy')
+
+@prop('dressing', 'firewood stack under a little shingle roof, split logs end-on')
+def firewood_stack():
+    for row in range(6):
+        for k in range(9):
+            x = -0.8 + k * 0.2 + (row % 2) * 0.1; z = 0.09 + row * 0.17
+            prism(f'fw{row}{k}', [(0, 0), (0.17, 0), (0.12, 0.15), (0.03, 0.16)], 0.8, m('wood_light'), loc=(x, 0, z - 0.08), rot=(0, 0, math.pi / 2), plane='xz')
+    for s in (-1, 1): bx(f'fw_post{s}', (s * 1.0, 0, 0.6), (0.06, 0.06, 1.2), m('wood_dark'))
+    bx('fw_roof', (0, 0, 1.25), (2.2, 1.0, 0.04), m('wood_dark'), rot=(0.12, 0, 0))
+
+@prop('dressing', 'bundles of rice straw stood up to dry, and a coil of straw rope')
+def straw_bundles():
+    rnd = random.Random(80)
+    for k in range(6):
+        x = -0.8 + k * 0.32 + rnd.uniform(-0.05, 0.05)
+        lathe(f'sb{k}', [(0, 0), (0.14, 0.0), (0.08, 0.5), (0.1, 0.75), (0.02, 0.85), (0, 0.85)], m('straw'), loc=(x, 0, 0), seg=14, rot=(rnd.uniform(-0.1, 0.1), rnd.uniform(-0.1, 0.1), 0))
+        ring(f'sb_tie{k}', 0.085, 0.01, m('rope'), loc=(x, 0, 0.5), seg=12, seg2=3)
+    for k in range(4): ring(f'sb_coil{k}', 0.2, 0.02, m('rope'), loc=(0.2, -0.5, 0.02 + k * 0.035), seg=20, seg2=4)
+
+@prop('dressing', 'laundry drying on a bamboo pole between two posts: kimono, towels, a child\'s jacket')
+def laundry_pole():
+    for s in (-1, 1): rod(f'lp_post{s}', (s * 1.4, 0, 0), (s * 1.4, 0, 1.9), 0.03, m('wood'), segs=6)
+    rod('lp_pole', (-1.5, 0, 1.85), (1.5, 0, 1.85), 0.02, m('bamboo'), segs=6)
+    pillow('lp_kimono', 1.3, 0.03, 1.1, m('indigo'), loc=(-0.5, 0, 0.72))
+    for k in range(5): ring(f'lp_pat{k}', 0.06, 0.008, m('white'), loc=(-0.9 + k * 0.2, -0.018, 1.3 - (k % 2) * 0.3), rot=(math.pi / 2, 0, 0), seg=12, seg2=3)
+    for k, (x, c) in enumerate([(0.4, 'white'), (0.65, 'white'), (1.05, 'red')]):
+        pillow(f'lp_cloth{k}', 0.22 if k < 2 else 0.4, 0.02, 0.5 if k < 2 else 0.45, m(c), loc=(x, 0, 1.35 if k < 2 else 1.38))
+
+@prop('dressing', 'tensui-oke: rain barrel on a stand with fire buckets stacked on top, as on every Edo street corner')
+def rain_barrel():
+    bx('rbw_stand', (0, 0, 0.2), (0.9, 0.9, 0.4), m('wood_dark'))
+    stave_bucket('rbw', 0.4, 0.42, 0.7, m('wood'), hoops=(0.15, 0.5, 0.85))
+    for o in [ob for ob in bpy.data.objects if ob.name.startswith('rbw') and ob.name != 'rbw_stand' and ob.parent is None]: o.location.z += 0.4
+    cy('rbw_water', (0, 0, 1.03), 0.4, 0.005, m('water'), seg=24)
+    for row, n in enumerate((3, 2, 1)):
+        for k in range(n):
+            x = (k - (n - 1) / 2) * 0.24
+            for o in stave_bucket(f'rbw_b{row}{k}', 0.1, 0.11, 0.18, m('wood'), hoops=(0.2, 0.8), staves=False): o.location = o.location + Vector((x, -0.0, 1.12 + row * 0.18))
+            bx(f'rbw_bm{row}{k}', (x, -0.112, 1.21 + row * 0.18), (0.05, 0.002, 0.05), m('red'), bevel=0)
+    label('rbw_lb', (0, -0.425, 0.75), 0.2, 0.25)
+
+@prop('dressing', 'umbrella maker\'s yard: oiled paper umbrellas opened in rows to dry in the sun')
+def umbrellas_drying():
+    for k in range(6):
+        with Capture() as cp: wagasa_at(f'ud{k}', (0, 0, 0), mat=['red', 'indigo', 'brown_cloth', 'egg', 'red', 'white'][k])
+        piv = pivot(f'ud_p{k}', cp.objs, ((k % 3) * 1.1 - 1.1, (k // 3) * 1.0, -0.2), (1.25, 0, (k % 3) * 0.3 - 0.3))
+
+@prop('dressing', 'greengrocer\'s display: tiered stand of baskets with daikon, eggplant, persimmons, gourds')
+def vegetable_stall():
+    for k in range(3): bx(f'vs_tier{k}', (0, k * 0.25, 0.2 + k * 0.25), (1.6, 0.3, 0.04), m('wood_light'))
+    for sx in (-1, 1): prism(f'vs_side{sx}', [(0, 0), (0.75, 0), (0.75, 0.75)], 0.04, m('wood'), loc=(sx * 0.8, -0.15, 0), rot=(0, 0, math.pi / 2), plane='xz')
+    rnd = random.Random(90)
+    goods = [('persimmon', 0.04, (1, 1, 0.8)), ('purple', 0.035, (1.7, 1, 1)), ('daikon', 0.04, (5, 1, 1)), ('leaf_light', 0.06, (1, 1, 0.8)), ('egg', 0.05, (1, 1, 1.3)), ('dango_g', 0.05, (1.4, 1, 1))]
+    for k in range(3):
+        for j in range(5):
+            x = -0.64 + j * 0.32; y = k * 0.25; z = 0.22 + k * 0.25
+            lathe(f'vs_bk{k}{j}', [(0, 0), (0.1, 0), (0.13, 0.06), (0.12, 0.06), (0.09, 0.005), (0, 0.005)], m('bamboo'), loc=(x, y, z), seg=14)
+            c, r, sc_ = goods[(k * 5 + j) % len(goods)]
+            for q in range(5): o = sphere(f'vs_g{k}{j}{q}', (x + rnd.uniform(-0.05, 0.05), y + rnd.uniform(-0.04, 0.04), z + 0.06 + q * 0.01), r, m(c), scale=sc_, sub=1); o.rotation_euler = (0, 0, rnd.uniform(0, 3))
+
+@prop('dressing', 'fishmonger\'s board: whole fish on ice-less wet boards, a tub of shellfish, a scale')
+def fish_display():
+    bx('fd_board', (0, 0, 0.55), (1.4, 0.7, 0.04), m('cypress'))
+    for sx in (-1, 1): bx(f'fd_trestle{sx}', (sx * 0.6, 0, 0.27), (0.06, 0.6, 0.54), m('wood'))
+    rnd = random.Random(91)
+    for k in range(10):
+        x = -0.55 + (k % 5) * 0.27; y = -0.15 + (k // 5) * 0.3
+        o = lathe(f'fd_f{k}', [(0, -0.14), (0.02, -0.12), (0.035, -0.04), (0.03, 0.06), (0.012, 0.11), (0, 0.13)], m('fish' if k % 3 else 'fish_red'), loc=(x, y, 0.59), rot=(0, math.pi / 2, rnd.uniform(-0.3, 0.3)), seg=12, sy=0.45)
+        prism(f'fd_tail{k}', [(0.12, 0), (0.18, 0.035), (0.17, 0.0), (0.18, -0.035)], 0.004, m('fish'), loc=(x, y, 0.59), rot=(math.pi / 2, 0, rnd.uniform(-0.3, 0.3)), plane='xz')
+    stave_bucket('fd_tub', 0.22, 0.24, 0.2, m('cypress'), hoops=(0.3, 0.8))
+    for o in [ob for ob in bpy.data.objects if ob.name.startswith('fd_tub') and ob.parent is None]: o.location = o.location + Vector((0.9, 0.2, 0))
+    for k in range(12): sphere(f'fd_shell{k}', (0.9 + rnd.uniform(-0.15, 0.15), 0.2 + rnd.uniform(-0.15, 0.15), 0.18), 0.025, m('shell'), scale=(1, 0.7, 0.5), sub=1)
+
+@prop('dressing', 'kanban: a standing shop sign board on a little roofed stand, brushed with the shop\'s goods')
+def sign_stand():
+    bx('ss_board', (0, 0, 0.85), (0.4, 0.06, 1.3), m('wood_light'))
+    bx('ss_roof', (0, 0, 1.54), (0.55, 0.22, 0.05), m('wood_dark'), rot=(0, 0, 0))
+    for s in (-1, 1): bx(f'ss_roofs{s}', (0, s * 0.08, 1.56), (0.58, 0.12, 0.03), m('wood_dark'), rot=(s * 0.4, 0, 0))
+    bx('ss_foot', (0, 0, 0.1), (0.5, 0.4, 0.2), m('wood_dark'))
+    for k in range(4): bx(f'ss_ch{k}', (0, -0.032, 1.25 - k * 0.22), (0.18, 0.002, 0.12), m('ink'), bevel=0)
+    bx('ss_red', (0, -0.033, 0.3), (0.1, 0.002, 0.1), m('red'), bevel=0)
+
+@prop('dressing', 'wooden water trough (mizuoke) on legs with ladles, at a well or shrine')
+def water_trough():
+    bx('wt_box', (0, 0, 0.55), (1.2, 0.45, 0.3), m('cypress'))
+    bx('wt_water', (0, 0, 0.68), (1.12, 0.37, 0.01), m('water'), bevel=0)
+    for sx in (-1, 1):
+        for sy in (-1, 1): bx(f'wt_leg{sx}{sy}', (sx * 0.5, sy * 0.17, 0.2), (0.06, 0.06, 0.4), m('wood'))
+    for k in range(4):
+        rod(f'wt_ladle{k}', (-0.45 + k * 0.3, 0.12, 0.72), (-0.45 + k * 0.3, -0.25, 0.72), 0.006, m('bamboo'), segs=4)
+        cy(f'wt_cup{k}', (-0.45 + k * 0.3, 0.16, 0.73), 0.035, 0.06, m('bamboo'), seg=10)
+    tube('wt_spout', [(0.7, 0.0, 1.3), (0.55, 0, 1.2), (0.45, 0, 1.05)], 0.03, m('bamboo'))
+    rod('wt_post', (0.75, 0, 0), (0.75, 0, 1.35), 0.04, m('wood'), segs=6)
+
+@prop('dressing', 'loaded handcart (daihachi) piled with rice bales and boxes, roped down')
+def handcart_loaded():
+    bx('hl_bed', (0, 0, 0.62), (2.2, 0.9, 0.06), m('wood'))
+    for s in (-1, 1):
+        rod(f'hl_shaft{s}', (1.1, s * 0.4, 0.62), (2.2, s * 0.3, 0.45), 0.03, m('wood'), segs=6)
+        ring(f'hl_wheel{s}', 0.55, 0.04, m('wood_dark'), loc=(-0.1, s * 0.5, 0.58), rot=(math.pi / 2, 0, 0), seg=24, seg2=5)
+        for k in range(8):
+            a = k * math.pi / 4; rod(f'hl_spoke{s}{k}', (-0.1, s * 0.5, 0.58), (-0.1 + math.cos(a) * 0.53, s * 0.5, 0.58 + math.sin(a) * 0.53), 0.016, m('wood'), segs=4)
+        cy(f'hl_hub{s}', (-0.1, s * 0.5, 0.58), 0.08, 0.1, m('wood_dark'), rot=(math.pi / 2, 0, 0), seg=12)
+    rod('hl_bar', (2.2, -0.35, 0.45), (2.2, 0.35, 0.45), 0.025, m('wood'), segs=6)
+    for k, x in enumerate((-0.6, 0.0, 0.6)):
+        cy(f'hl_bale{k}', (x, 0, 0.88), 0.21, 0.75, m('straw'), rot=(math.pi / 2, 0, 0), seg=16)
+        for y in (-0.25, 0.25): ring(f'hl_tie{k}{y}', 0.215, 0.01, m('rope'), loc=(x, y, 0.88), rot=(math.pi / 2, 0, 0), seg=16, seg2=3)
+    bx('hl_box', (-0.3, 0, 1.25), (0.5, 0.4, 0.3), m('wood_light'))
+    for x in (-0.8, 0.8): tube(f'hl_rope{x}', [(x, -0.45, 0.65), (x * 0.5, -0.2, 1.4), (x * 0.5, 0.2, 1.4), (x, 0.45, 0.65)], 0.012, m('rope'))

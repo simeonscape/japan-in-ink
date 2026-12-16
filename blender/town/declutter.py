@@ -31,8 +31,10 @@ from scipy.spatial import cKDTree
 
 FPS = 24
 SPEED = 1.36
-SCRIPTED = ('yakko_spear', 'banner_bearer', 'box_bearer', 'kago', 'mikoshi', 'festival_man', 'char')  # move in formation
+SCRIPTED = ('yakko_spear', 'banner_bearer', 'box_bearer', 'kago', 'mikoshi', 'festival_man', 'char')
+KEEP = ('mikoshi', 'kago', 'horse', 'char')   # never removed: the crowd makes way for these  # move in formation
 SKY = ('crow',)
+SHADOW_RE = re.compile(r'_sh(\.\d+)?$')   # a sprite's ground shadow (copies get .001, .002)
 POSE_RE = re.compile(r'^crowd_(.+)_(walk|run|stand|talk|bow|kneel|plant|sit|carry|cheer|shock|point|work)(\d*)$')
 
 
@@ -51,7 +53,7 @@ def _half_width(coll, cache={}):
     if coll.name in cache: return cache[coll.name]
     hw = 0.3
     for o in coll.objects:
-        if o.type == 'MESH' and not o.name.endswith('_sh'):
+        if o.type == 'MESH' and not SHADOW_RE.search(o.name):
             xs = [v.co.x for v in o.data.vertices]; hw = (max(xs) - min(xs)) / 2
     cache[coll.name] = hw
     return hw
@@ -63,7 +65,7 @@ def gather(scene):
     chars = bpy.data.collections.get('Chars'); chars = {o.name for o in chars.all_objects} if chars else set()
     for ob in scene.objects:
         ic = ob.instance_collection
-        if ob.name in chars and ob.type == 'MESH' and not ob.name.endswith('_sh'):
+        if ob.name in chars and ob.type == 'MESH' and not SHADOW_RE.search(ob.name):
             # the town's big hand-placed people (inklib sprites): they keep their paths, the crowd gives way to them
             xs = [v.co.x for v in ob.data.vertices]; kind, pose = 'char', 'stand'
             r = min(0.6, max(0.27, 0.5 * (max(xs) - min(xs)) / 2 * ob.scale[0]))
@@ -73,7 +75,7 @@ def gather(scene):
             kind, pose = (m.group(1), m.group(2)) if m else (ic.name[6:], 'stand')
             if kind in SKY: continue
             s = ob.scale[0]; hw = _half_width(ic) * s
-            r = min(1.1, max(0.24 if kind.startswith('dog') else 0.27, 0.5 * hw))
+            r = min(1.2, max(0.26 if kind.startswith('dog') else 0.30, 0.8 * hw))   # about the drawing's half width: closer, two cut-outs cut into each other
         fcs = {fc.array_index: fc for fc in _fcurves(ob) if fc.data_path == 'location'}
         if fcs and 0 in fcs:
             n = len(fcs[0].keyframe_points); co = np.zeros(n * 2); fcs[0].keyframe_points.foreach_get('co', co)
@@ -85,6 +87,9 @@ def gather(scene):
                     xyz[:, a] = ob.location[a]
         else:
             fr = np.array([1.0]); xyz = np.array([ob.location[:]])
+        if ob.parent is not None:   # set sprites hang under their set's root: keys are local, the plan is world
+            M = np.array(ob.parent.matrix_world @ ob.matrix_parent_inverse)
+            xyz = xyz @ M[:3, :3].T + M[:3, 3]
         out.append(dict(ob=ob, kind=kind, pose=pose, r=r, fr=fr, xyz=xyz, moving=len(fr) > 1 and np.ptp(xyz[:, :2], axis=0).max() > 0.05))
     return out
 
@@ -114,7 +119,43 @@ def obstacles(names):
     return pts
 
 
-def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, seed=5, log=print, sight_from=()):
+PROP_COLLS = ('Dressing', 'Street props')   # the town's own street furniture: people step round it, nobody stands in it
+
+
+def _world(o):
+    """World matrix from the parent chain (library objects outside the scene are never evaluated, so matrix_world is stale)."""
+    m = o.matrix_basis.copy()
+    while o.parent is not None:
+        m = o.parent.matrix_basis @ o.matrix_parent_inverse @ m; o = o.parent
+    return m
+
+
+def prop_discs(names=PROP_COLLS, cache={}):
+    """(x, y, z, r) for every hard prop instance in the named collections: a disc round its ground footprint."""
+    out = []
+    for cn in names:
+        c = bpy.data.collections.get(cn)
+        if c is None: continue
+        for o in c.all_objects:
+            ic = o.instance_collection
+            if o.instance_type != 'COLLECTION' or ic is None or ic.get('soft'): continue
+            if ic.name not in cache:
+                off = Vector(ic.instance_offset); xs, ys = [], []
+                for q in ic.all_objects:
+                    if q.type != 'MESH': continue
+                    w = _world(q)
+                    for b in q.bound_box:
+                        v = w @ Vector(b) - off; xs.append(v.x); ys.append(v.y)
+                cache[ic.name] = None if not xs else ((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2,
+                                                      0.5 * max(max(xs) - min(xs), max(ys) - min(ys)))
+            loc = cache[ic.name]
+            if loc is None: continue
+            w = o.matrix_world; c0 = w @ Vector((loc[0], loc[1], 0.0))
+            out.append((c0.x, c0.y, w.translation.z, min(3.0, max(0.2, loc[2] * o.scale[0]))))
+    return np.array(out).reshape(-1, 4)
+
+
+def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, seed=5, log=print, sight_from=(), props=PROP_COLLS):
     """sight_from: camera ground positions (x, y) that must see the Short's set: the lines of sight to it are cleared too."""
     scene = scene or bpy.context.scene; rnd = random.Random(seed)
     bpy.context.view_layer.update()   # objects just added have no world matrix until the scene is evaluated
@@ -130,7 +171,7 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
 
     # 1. thin: global density, clear circles, Short obstacles, then any spot packed tighter than `cap` within 3 m
     P0 = np.array([a['xyz'][0] for a in A]); R = np.array([a['r'] for a in A])
-    protected = np.array([a['kind'] in SCRIPTED or a['kind'] in ('horse',) for a in A])
+    protected = np.array([a['kind'] in KEEP for a in A])
     for i in range(n0):
         if density < 1.0 and not protected[i] and rnd.random() > density: gone.add(i)
     if obs:
@@ -150,10 +191,17 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
     # 2. standing people on top of standing people
     still = [i for i in range(n0) if not A[i]['moving'] and i not in gone]
     st = cKDTree(P0[still, :2])
-    for p, q in sorted(st.query_pairs(0.9)):
+    for p, q in sorted(st.query_pairs(2.5)):
         i, j = still[p], still[q]
-        if i in gone or j in gone or abs(P0[i, 2] - P0[j, 2]) > 1.0: continue
-        if np.hypot(*(P0[i, :2] - P0[j, :2])) < 0.85 * (R[i] + R[j]): gone.add(j if not protected[j] else i)
+        if i in gone or j in gone or abs(P0[i, 2] - P0[j, 2]) > 1.0 or (protected[i] and protected[j]): continue
+        if np.hypot(*(P0[i, :2] - P0[j, :2])) < 1.0 * (R[i] + R[j]): gone.add(j if not protected[j] else i)
+    PD = prop_discs(props); inprop = 0
+    if len(PD):
+        ptree = cKDTree(PD[:, :2]); pmax = PD[:, 3].max()
+        for i in still:
+            if i in gone or protected[i]: continue
+            for j in ptree.query_ball_point(P0[i, :2], R[i] + pmax):
+                if abs(PD[j, 2] - P0[i, 2]) < 1.2 and np.hypot(*(PD[j, :2] - P0[i, :2])) < R[i] + PD[j, 3]: gone.add(i); inprop += 1; break
     overl = len(gone) - thinned
 
     # 3. steer the walkers through the timeline
@@ -167,6 +215,8 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
     rm = R[mov]; x = x0.copy(); v = v0.copy(); hist = np.zeros((nf, m, 2))
     stillP = np.array([P0[i, :2] for i in live if not A[i]['moving']]); stillR = np.array([R[i] for i in live if not A[i]['moving']])
     stillZ = np.array([P0[i, 2] for i in live if not A[i]['moving']])
+    if len(PD):   # props stand still like standing people
+        stillP = np.concatenate([stillP.reshape(-1, 2), PD[:, :2]]); stillR = np.concatenate([stillR, PD[:, 3]]); stillZ = np.concatenate([stillZ, PD[:, 2]])
     st_tree = cKDTree(stillP) if len(stillP) else None
     fx_ids = list(fixed_paths); fxR = np.array([R[i] for i in fx_ids])
     for f in range(nf):
@@ -215,13 +265,19 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
     Rid = R[ids]; prot = protected[ids]; dead = np.zeros(len(ids), bool); late = 0
     for f in range(0, nf, 2):
         P = Tr[f]; tq = cKDTree(P[:, :2])
-        for p, q in tq.query_pairs(2.3):
+        for p, q in tq.query_pairs(2.6):
             if dead[p] or dead[q] or abs(P[p, 2] - P[q, 2]) > 1.0: continue
-            if np.hypot(*(P[p, :2] - P[q, :2])) < 0.85 * (Rid[p] + Rid[q]):
+            if np.hypot(*(P[p, :2] - P[q, :2])) < 1.0 * (Rid[p] + Rid[q]):
                 mp, mq = ids[p] in full and A[ids[p]]['moving'], A[ids[q]]['moving']
                 kill = q if (prot[p] or (mq and not mp)) else p if (prot[q] or mp) else q
                 if prot[kill]: continue
                 dead[kill] = True; late += 1
+    if len(PD):   # a walker that could not get round a prop goes too
+        for k, i in enumerate(ids):
+            if dead[k] or prot[k] or not A[i]['moving']: continue
+            P = Tr[::2, k]; d = ptree.query(P[:, :2], k=4, distance_upper_bound=Rid[k] + pmax)
+            for dd, jj in zip(d[0].ravel(), d[1].ravel()):
+                if np.isfinite(dd) and dd < Rid[k] + PD[jj, 3] - 0.05: dead[k] = True; late += 1; break
     for k in np.nonzero(dead)[0]: gone.add(ids[k])
 
     # write back: removed people go, steered walkers get a key every 6 frames
@@ -241,7 +297,7 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
         ob = A[i]['ob']
         for ch in list(ob.children): bpy.data.objects.remove(ch, do_unlink=True)   # its ground shadow
         bpy.data.objects.remove(ob, do_unlink=True)
-    log(f'declutter: thinned {thinned}, overlapping standers {overl}, still touching after steering {late}, '
+    log(f'declutter: {len(PD)} props, people standing in props {inprop}, thinned {thinned}, overlapping standers {overl}, still touching after steering {late}, '
         f'paths bent {bent}; {n0 - len(gone)} people left')
     return dict(before=n0, after=n0 - len(gone), thinned=thinned, overlap=overl, late=late, bent=bent)
 
@@ -252,8 +308,8 @@ def count_contacts(scene=None, nf=None, step=4):
     A = gather(scene); Tr = np.stack([track(a, frames) for a in A], 1); R = np.array([a['r'] for a in A]); hits = set()
     for f in range(len(frames)):
         P = Tr[f]; tq = cKDTree(P[:, :2])
-        for p, q in tq.query_pairs(2.3):
-            if abs(P[p, 2] - P[q, 2]) < 1.0 and np.hypot(*(P[p, :2] - P[q, :2])) < 0.85 * (R[p] + R[q]): hits.add((p, q))
+        for p, q in tq.query_pairs(2.5):
+            if abs(P[p, 2] - P[q, 2]) < 1.0 and np.hypot(*(P[p, :2] - P[q, :2])) < 1.0 * (R[p] + R[q]): hits.add((p, q))
     return len(hits), len(A)
 
 
