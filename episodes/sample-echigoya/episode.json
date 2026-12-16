@@ -56,7 +56,7 @@
    "cast": [
     {
      "id": "mitsui",
-     "x": 0.36,
+     "x": 0.4,
      "pose": "give",
      "face": "sly",
      "facing": "right",
@@ -64,7 +64,7 @@
     },
     {
      "id": "woman",
-     "x": 0.66,
+     "x": 0.62,
      "pose": "shock",
      "face": "shock",
      "facing": "left"
@@ -78,8 +78,7 @@
    ],
    "fx": [
     "splash"
-   ],
-   "focus": "mitsui"
+   ]
   },
   {
    "words": "right in the pouring rain.",
@@ -161,17 +160,10 @@
    "cast": [
     {
      "id": "rival",
-     "x": 0.45,
+     "x": 0.5,
      "pose": "shock",
      "face": "angry",
      "facing": "right"
-    },
-    {
-     "id": "rival2",
-     "x": 0.7,
-     "pose": "angry",
-     "face": "angry",
-     "facing": "left"
     }
    ],
    "props": [],
@@ -218,21 +210,21 @@
    "cast": [
     {
      "id": "samurai",
-     "x": 0.25,
+     "x": 0.3,
      "pose": "walk",
      "face": "neutral",
      "facing": "right"
     },
     {
      "id": "woman",
-     "x": 0.5,
-     "pose": "walk",
+     "x": 0.55,
+     "pose": "stand",
      "face": "happy",
      "facing": "right"
     },
     {
      "id": "mitsui",
-     "x": 0.78,
+     "x": 0.8,
      "pose": "wave",
      "face": "happy",
      "facing": "left"
@@ -301,14 +293,14 @@
    "cast": [
     {
      "id": "rival",
-     "x": 0.22,
+     "x": 0.28,
      "pose": "point",
      "face": "angry",
      "facing": "right"
     },
     {
      "id": "rival2",
-     "x": 0.44,
+     "x": 0.48,
      "pose": "angry",
      "face": "angry",
      "facing": "right"
@@ -536,17 +528,17 @@
    "cast": [
     {
      "id": "woman",
-     "x": 0.3,
+     "x": 0.36,
      "pose": "scared",
      "face": "worried",
      "facing": "right"
     },
     {
      "id": "samurai",
-     "x": 0.6,
+     "x": 0.56,
      "pose": "run",
      "face": "shock",
-     "facing": "left"
+     "facing": "right"
     }
    ],
    "props": [
@@ -756,7 +748,7 @@
    "cast": [
     {
      "id": "samurai",
-     "x": 0.34,
+     "x": 0.16,
      "pose": "walk",
      "face": "proud",
      "facing": "right",
@@ -764,10 +756,10 @@
     },
     {
      "id": "woman",
-     "x": 0.66,
+     "x": 0.42,
      "pose": "walk",
      "face": "happy",
-     "facing": "left",
+     "facing": "right",
      "holds": "umbrella"
     }
    ],
