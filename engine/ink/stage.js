@@ -8,6 +8,10 @@ const ep = await (await fetch(Q.get('ep') + '/episode.json')).json();
 let words = null; try { const r = await fetch(Q.get('ep') + '/words.json'); words = r.ok ? await r.json() : null; } catch (e) { words = null; }
 await document.fonts.load('100px Potta'); await document.fonts.load('100px Mincho');
 const S = Sumi; const FPS = 30;
+// "art": "film" + "film": "<folder in the episode>": every shot was filmed in the Blender town (blender/film/film.py: moving
+// camera, walking crowds, the cast standing in the town); the stage only lays the words, titles, effects and paper over those
+// frames. <folder>/frames.json = {"fps": 24, "shots": {"<shot index>": [frame numbers rendered]}}, frames <folder>/<i>/NNNN.jpg.
+const FILM = ep.art === 'film' && ep.film ? await (await fetch(Q.get('ep') + '/' + ep.film + '/frames.json')).json() : null; const FILMC = {};
 // "art": "higgsfield" paints the scenes with the AI plates in art/plates and the people with the cut-outs in art/sprites
 // "art": "town" paints every scene with a backdrop rendered from the Blender town (art/town/<scene>.jpg, see blender/town/plates.py);
 // the people stay brush-painted by figure.js
@@ -590,11 +594,22 @@ function droplets(shot, since) { if (since > 0.75) return; const ox = W * (0.2 +
 
 // ---------- frame ----------
 let lastKey = null;
-window.frame = (t, q = 0.92) => {
+function filmSrc(shot, t) { const fr = FILM.shots[String(shot.i)] || [1]; const want = 1 + Math.floor((t - shot.start) * (FILM.fps || 24) + 1e-6);
+  let f = fr[0]; for (const v of fr) { if (v <= want) f = v; else break; } return Q.get('ep') + '/' + ep.film + '/' + shot.i + '/' + String(f).padStart(4, '0') + '.jpg'; }
+async function filmLoad(t) { const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx]; const src = filmSrc(shot, t);
+  if (!FILMC[src]) { for (const k of Object.keys(FILMC)) delete FILMC[k]; FILMC[src] = await loadImg(src); } return FILMC[src]; }
+const frameSync = (t, q = 0.92) => {
   const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx];
   const ph = Math.floor(t * FPS / 2) % 3; const key = shot.i + ':' + Math.floor(t * FPS / 2); // characters re-inked on twos = living line
-  const pl = plate(shot.scene || 'field'); const anchors = {};
+  const pl = FILM ? null : plate(shot.scene || 'field'); const anchors = {};
   const PR = window.PROF || (window.PROF = { layer: 0, comp: 0, enc: 0, n: 0 }); let tA = performance.now();
+  if (FILM) { const cap = (() => { let c = null; for (const ch of chunks) { if (ch.start <= t) c = ch; else break; } return c && t <= c.end + 0.6 ? c.text : null; })();
+    window.LAST = { t, shot: { i: shot.i, n: shot.wn, part: shot.part || 0, scene: shot.scene || 'film', shot: shot.shot || 'medium', focus: null, start: shot.start, end: shot.end, words: shot.words || '' }, cam: { cx: PW / 2, cy: PH / 2, z: 1 }, W, H, PW, PH, ground: 0, ents: [], film: true,
+      caption: cap ? { text: cap, cx: W / 2, cy: 1520, w: 900, h: 150 } : null, callout: CALLOUTS.some(x => x.t <= t && t < x.t + 1.15) ? { cx: W / 2, cy: 400, w: 900, h: 300 } : null };
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H); const im = FILMC[filmSrc(shot, t)];
+    if (im) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, 0, 0, W, H); }
+    fx(shot, t); finish(t); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t);
+    octx.drawImage(main, 0, 0, OW, OH); return out.toDataURL('image/jpeg', q).split(',')[1]; }
   if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = []; PEOPLE = [];
     for (const p of shot.props || []) { const a = drawProp(lctx, p, t, shot); anchors[p.id || p.type] = { x: a.x, y: a.y }; }
     for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: a.foot != null && VIEWS[shot.scene] ? a.foot - 150 * a.sc / 1.15 : groundY(shot.scene) - 150, headY: a.y + 40, person: true, hand: a.hand, foot: a.foot, sc: a.sc }; }
@@ -613,6 +628,7 @@ window.frame = (t, q = 0.92) => {
   fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
   octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };
-for (const s of new Set(shots.map(s => s.scene || 'field'))) plate(s); // paint every plate up front
+window.frame = FILM ? async (t, q) => { await filmLoad(t); return frameSync(t, q); } : frameSync;
+if (!FILM) for (const s of new Set(shots.map(s => s.scene || 'field'))) plate(s); // paint every plate up front
 window.READY = true;
 })();

@@ -34,10 +34,15 @@ window.drawTown = (spec, T, kind, k, n) => {
   const BD = spec.name === spec.type ? (DETAIL[spec.type] || {}) : {};  // the plain base types keep their own cloth (sakura, kasuri, stripes, crests)
   // talking: the same relaxed stance with the near hand raised in a gesture and a smile (used for people chatting in groups)
   const talk = kind === 'talk' ? ((spec.hat || def.hat) === 'bun' ? { arms: [98, 56, 66, -28], legs: RELAX.woman.legs } : { arms: [102, 93, 64, -34], legs: RELAX.man.legs }) : null;
-  const P0 = talk || relax || (spec.custom && spec.custom[kind]) || POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
+  const P0 = (spec.custom && spec.custom[kind]) || talk || relax || POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
+  // still poses drawn as a loop of n frames (Blender cast): the arms sway a little and talkers move their mouths
+  const loop = !cyc && n > 1, ph = loop ? k / n * Math.PI * 2 : 0, amp = loop ? (spec.gesture ?? (kind === 'talk' || kind === 'laugh' || kind === 'point' || kind === 'give' ? 7 : 2.5)) : 0;
+  window.HAND = null;
   S.person2(g, 500, 1460, s, { robe: hex(spec.robe || def.robe), obi: hex(spec.obi || def.obi), hat: spec.hat || (spec.type === 'child' ? 'child' : def.hat), long: spec.long ?? def.long, daisho: spec.daisho ?? def.daisho,
     spear: L.spear || (spec.spear ?? def.spear), fan: spec.fan, legwear: spec.legwear, band: spec.band ? hex(spec.band) : null,
-    arms: [...(P0.arms || POSES.stand.arms)], legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right', lean: P0.lean || 0, face: kind === 'talk' ? 'happy' : 'neutral', dry: 0.3,
+    arms: (P0.arms || POSES.stand.arms).map((a, i) => a + (i < 2 ? amp * 0.3 : amp) * Math.sin(ph + i * 0.9)), legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right',
+    lean: (P0.lean || 0) + (loop ? (kind === 'laugh' ? 4 : 1) * Math.sin(ph * (kind === 'laugh' ? 2 : 1)) : 0), face: spec.faces?.[kind] || spec.face || (kind === 'talk' ? 'happy' : 'neutral'),
+    mouth: loop && (spec.talks || []).includes(kind) && Math.floor(k / 3) % 2 === 0 ? 'o' : undefined, dry: 0.3,
     cycle: cyc ? { kind, phase: k / n } : null, detail: true, pattern: spec.pattern || BD.pattern || 'plain', crest: spec.crest ?? BD.crest, kesa: spec.kesa ? hex(spec.kesa) : (BD.kesa || null),
     armHold: L.armHold, farHold: L.farHold, behind: L.behind, holdItem: L.holdItem, headScale: spec.type === 'child' ? 1.22 : 1 });
   return half(c);

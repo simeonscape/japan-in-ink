@@ -17,7 +17,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | `shots` | list of shots, in order. Joined together, their `words` must equal `voiceover` exactly |
 | `first_comment` | posted under the video right after upload: one short question or extra true detail that makes people reply, under 200 characters, no links |
 | `title_options`, `description`, `hashtags`, `facts` | as before. `description` is 2-3 sentences (what happened, who, when) ending with 3-5 hashtags. `facts` lists every claim the script makes, each one checkable |
-| `art` | optional. `"higgsfield"` paints every scene with the Higgsfield plates in `art/plates/` and the people with the cut-outs in `art/sprites/` (see below). `"town"` paints each scene with a backdrop rendered from the Blender town (`art/town/<scene>.jpg`, made by `blender/town/plates.py` from `art/town/plates.json`) and keeps the code-painted people. Leave it out for the code-painted look |
+| `art` | optional. `"higgsfield"` paints every scene with the Higgsfield plates in `art/plates/` and the people with the cut-outs in `art/sprites/` (see below). `"town"` paints each scene with a backdrop rendered from the Blender town (`art/town/<scene>.jpg`, made by `blender/town/plates.py` from `art/town/plates.json`) and keeps the code-painted people. `"film"` (with `"film": "<folder>"`) plays frames filmed in the Blender town under the words, titles and effects (see Film below). Leave it out for the code-painted look |
 | `umbrella_mark` | optional, with umbrellas: the one or two characters painted on oiled paper umbrellas (default `越`) |
 | `temple_built` | 0-1, how finished the Great Buddha in the `temple` scene is (below 1 shows scaffolding) |
 
@@ -49,6 +49,10 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 ## Higgsfield art (`"art": "higgsfield"`, test stage)
 
 Plates: `field`, `village`, `sea`, `road` (mountain path), `castle`, `shrine`, `temple`, `room` (also used for `court`), `night`, `bamboo`, `market`, `battlefield`. People are cut-outs chosen by type, pose and held object: samurai `stand`, `walk`, `run`, `point`/`give`/`wave`/`angry`, `bow`, `kneel`/`think`, and `holds: "torch"`; farmer `stand`, `shock`/`scared`/`angry`/`wave`, `cheer`/`laugh`, `holds: "yoke"`, and in a `close` shot on the farmer the face follows `face` (worried, angry, happy); every other type has one standing drawing. Faces of other types and robe colours don't change yet. Props `dummy`/`dummies` (straw men in armour) and `rocks` (`moving: true` drops them) work in both looks. `scripts/cut_sprites.py` cuts the sheets (boxes in `art/library.json` "cuts").
+
+## Film (`"art": "film"`, test stage)
+
+The whole Short is filmed inside the animated Blender town by `blender/film/film.py`: a moving camera per shot, the crowds walking, the cast standing in the town as animated ink sprite cards (drawn by the figure code with `blender/film/cast_sprites.mjs`, gestures and talking mouths loop over 24 frames) holding real 3D props (umbrellas with the shop's mark, `blender/film/mark_tex.py`). The shot list is a Python file that writes film.json (see `blender/film/umbrellas_shots.py`: one entry per episode shot, same words; cameras, cast positions in metres, props, mood groups). Render: `python blender/film/film.py town.blend film.json <episode>/film --res 1080`, then `python blender/film/manifest.py <episode>/film`. The frames are not committed (gitignored). The stage then only lays the voice, captions, callouts, title, fx and paper over the frames; `scene`, `cast` and `props` in episode.json are ignored in this mode.
 
 ## Town art (`"art": "town"`, test stage)
 
