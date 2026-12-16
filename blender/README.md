@@ -96,6 +96,9 @@ named "<Set>: <part>"; F12 renders with Freestyle lines (the clips use ink_post.
   stacked rice bales and barrels, porters and sailors; a fishing beach with boats drawn up and nets drying on poles;
 - a shrine festival on the shrine approach: men in white with red headbands carrying a portable shrine (mikoshi),
   banners, children running alongside, the lane lined with onlookers and strung with red and white paper lanterns;
+- the countryside round the town: 28 farm hamlets (thatched farmhouses round a yard, sheds, a well, rice-drying
+  racks, haystacks, scarecrows, a bamboo windbreak, vegetable plots in rows, a footpath to the nearest road) with
+  farmers, children and dogs, and about 760 paddies;
 - real Japanese trees (`trees.py`): black pines with flat cloud pads, tall cedars, cherries, zelkovas, maples, bamboo
   and plum;
 - about 24,000 people (`crowd.py`): street crowds, vendors with shoulder-pole baskets (fish, vegetables, water,
@@ -131,9 +134,10 @@ python blender/town/render_views.py town.blend out town/print_nihonbashi,town/ma
 python blender/town/render_views.py town.blend out town/samurai_row --snow             # snow, grey sky, falling snow
 python blender/town/render_views.py town.blend out town/temple_approach --season autumn # or summer
 python blender/town/render_views.py town.blend out town/main_avenue --night            # dusk, glowing lanterns, moon
+python blender/town/render_views.py town.blend out town/print_bridge --rain            # rain lines, dark cloud, umbrellas
 python blender/town/render_views.py town.blend out town/plaza_south --clip 1-72        # animated clip + mp4
 python blender/town/render_views.py town.blend out "" --look "mine=0,-196,2,0,-262,4,24"  # any camera: x,y,z,target,lens
 ```
 
 The ink pass (`ink_post.py`) adds the woodblock-print sky (blue graded top, `--sky dawn|snow|night|none`), mist bands
-in the distance (`--mist`), falling snow and skeins of geese (`--birds 2`, 0 for none).
+in the distance (`--mist`), falling snow and rain (both fall frame by frame in clips), and skeins of geese (`--birds 2`, 0 for none).
