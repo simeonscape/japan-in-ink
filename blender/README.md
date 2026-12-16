@@ -145,7 +145,7 @@ in the distance (`--mist`), falling snow and rain (both fall frame by frame in c
 ### Crowd spacing (no one walks through anyone)
 
 `blender/town/declutter.py` runs at the end of every town build (`--no-declutter` skips it, `--cap N` sets how many
-people may stand within 3 m of each other, `--density 0.6` keeps 60% of the crowd). Every person is a disc sized from
+people may stand within 3 m of each other, `--density` sets the share of the crowd kept, 0.6 by default since 2026-12-16, 1.0 keeps everyone). Every person is a disc sized from
 their drawing. It thins packed spots, takes out people standing inside each other, walks every walker through the
 whole timeline so they look ahead, step aside and slow down for each other, then checks every frame and removes anyone
 still touching. Processions, the festival and the big hand-placed people keep their paths; the crowd gives way to them.

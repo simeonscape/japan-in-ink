@@ -1,0 +1,8 @@
+[
+  {"name": "rain_street", "stage": [0.5, -452], "toward": [0.5, -300], "mood": "rain"},
+  {"name": "bridge_rain", "stage": [-14, -206], "toward": [0, -230], "mood": "rain"},
+  {"name": "shop", "stage": [-1.0, -412], "toward": [-6, -400], "mood": "day"},
+  {"name": "suruga", "stage": [-180, -330.3], "toward": [-100, -330.3], "mood": "day"},
+  {"name": "guild", "stage": [-170.2, 168.6], "toward": [-171.5, 170.5], "lens": 18, "mood": "day", "mist": 0.0, "clear": 1.0},
+  {"name": "fire_night", "stage": [0.5, 110], "toward": [0.5, 300], "mood": "night"}
+]
