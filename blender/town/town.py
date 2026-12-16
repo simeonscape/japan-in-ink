@@ -240,7 +240,7 @@ def ripples(name, pts, width, density, seed):
         L, w = rnd.uniform(0.8, 3.2), rnd.uniform(0.05, 0.12); a, b = c - u * L / 2, c + u * L / 2; i = len(vs)
         vs += [(*(a - nrm * w), -0.92), (*(b - nrm * w * 0.3), -0.92), (*(b + nrm * w * 0.3), -0.92), (*(a + nrm * w), -0.92)]; fs.append((i, i + 1, i + 2, i + 3))
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
-    me.materials.append(ink('t_ripple', (0.50, 0.58, 0.63), shade=0.0, wash=0.05))
+    me.materials.append(ink('t_ripple', (0.42, 0.56, 0.68), shade=0.0, wash=0.05))  # a darker blue of the water, not grey
     ob = bpy.data.objects.new('noline_' + name, me); link(ob, 'Land'); return ob
 
 def castle_hill(lib):
@@ -907,7 +907,7 @@ def town_bookmarks(shots):
     B.update({  # views composed like the woodblock prints
         'town/print_nihonbashi': [(0, g(0.5, -196, 2.4), (0, -262, 2.0), 34), (1, g(0.5, -199, 2.4), (0, -262, 2.0), 34)],
         'town/print_ferry': [(0, (161.0, -257.6, 1.8), (177, -271.6, -0.2), 30), (1, (163.0, -258.4, 1.8), (179, -272.4, -0.2), 30)],
-        'town/print_procession': [(0, (-124, -108.6, 9), (-45, -110, 1), 30), (1, (-120, -108.6, 9), (-41, -110, 1), 30)],
+        'town/print_procession': [(0, (-88, -111.8, 2.4), (-50, -109.6, 1.0), 30), (1, (-90, -111.8, 2.4), (-52, -109.6, 1.0), 30)],
         'town/print_harbour': [(0, (470, -609, 10), (340, -618, 0), 30), (1, (466, -609, 10), (336, -618, 0), 30)],
         'town/matsuri': [(0, (248.6, -66, 5.6), (250.4, -22, 0.6), 34), (1, (248.6, -62.5, 5.5), (250.4, -20, 0.6), 34)],
         'town/print_bridge': [(0, (-30, -226.5, 1.4), (0, -229, 1.0), 34), (1, (-27, -226.8, 1.4), (0, -229, 1.0), 34)],
@@ -967,7 +967,13 @@ def main():
     print('trees cleared from camera paths', nt, flush=True)
     crowd.populate(T)
     hamlet_folk(T)
+    n0 = crowd.COUNT['n']
     crowd.procession(T, -70, -110, d=-1)
+    gone = 0   # the road ahead of the daimyo train is cleared: townspeople kneel at the sides, nobody walks in its way
+    for o in [o for o in bpy.data.objects if o.name.startswith('crowd') and o.name[5:].isdigit() and int(o.name[5:]) < n0]:
+        if -125 < o.location.x < 0 and abs(o.location.y + 110) < 2.9 and o.location.z > -0.5:
+            bpy.data.objects.remove(o); gone += 1
+    print('procession road cleared of', gone, flush=True)
     crowd.festival(T, 250, -22, d=-1)
     festival_lanterns()
     crowd.procession(T, 420, -596.5, d=-1, rnd=random.Random(9))  # a second train along the harbour shore, as at Hyogo
