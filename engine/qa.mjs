@@ -15,7 +15,7 @@ const out = path.join(epDir, 'out'); fs.mkdirSync(out, { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok)); const port = server.address().port;
-const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] });
+const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] });
 const page = await browser.newPage({ viewport: { width: 540, height: 960 } }); page.on('pageerror', e => console.error('[page error]', e.message));
 await page.goto(`http://127.0.0.1:${port}/engine/ink.html?ep=${encodeURIComponent(epRel)}&scale=0.5${args.includes('--oldground') ? '&oldground=1' : ''}`);
 await page.waitForFunction(() => window.READY === true, null, { timeout: 120000 });

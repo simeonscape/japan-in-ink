@@ -378,10 +378,14 @@ function drawProp(g, p, t, shot) {
     S.wash(g, [[x - 150 * s, y - 420 * s], [x + 150 * s, y - 420 * s], [x + 150 * s, y - 230 * s], [x - 150 * s, y - 230 * s]], { alpha: 0.35, color: [170, 140, 90], blur: 1, layers: 1, mid: 0.9 }); S.stroke(g, [[x - 180 * s, y - 430 * s], [x, y - 470 * s], [x + 180 * s, y - 430 * s]], { width: 14 * s, ink: 1, bristles: 14 });
     for (let k = 0; k < 8; k++) S.stroke(g, [[x + (110 - k * 30) * s, y - 400 * s], [x + (110 - k * 30) * s, y - 250 * s - S.R(0, 40) * s]], { width: 6 * s, ink: 0.85, bristles: 5, dry: 0.5 }); }
   else if (p.type === 'umbrella') { const up = p.moving ? Math.min(1, ease(lt / 0.5)) : 1; S.stroke(g, [[x + 8 * s, y], [x, y - 460 * s]], { width: 7 * s, ink: 1, bristles: 5 }); wagasa(g, x, y - 470 * s - (1 - up) * 80 * s, 1.5 * s * (0.7 + 0.3 * up), (p.tilt || 0), true); }
-  else if (p.type === 'umbrellas') { const n = p.n || 9; for (let k = 0; k < n; k++) { const bx = x + (k - (n - 1) / 2) * 26 * s, a = (k - (n - 1) / 2) * 0.035; // a bundle of closed umbrellas, leaning, marks showing
-      S.wash(g, [[bx - 16 * s, y - 20 * s], [bx + Math.sin(a) * 520 * s - 5 * s, y - 520 * s], [bx + Math.sin(a) * 520 * s + 5 * s, y - 520 * s], [bx + 16 * s, y - 20 * s]], { alpha: 1.1, color: k % 3 ? [196, 150, 84] : [172, 124, 66], blur: 1, layers: 1, mid: 0.85 });
-      S.stroke(g, [[bx, y], [bx + Math.sin(a) * 560 * s, y - 560 * s]], { width: 3 * s, ink: 0.9, bristles: 3 }); }
-    S.stroke(g, [[x - n * 15 * s, y - 250 * s], [x + n * 15 * s, y - 250 * s]], { width: 7 * s, ink: 1, bristles: 6, color: [150, 40, 30] }); }
+  else if (p.type === 'umbrellas') { const n = p.n || 7; // closed oiled-paper umbrellas standing in a tub, ready to hand out
+    for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) / Math.max(1, (n - 1) / 2), a = u * 0.22, bx = x + u * 34 * s, by = y - 90 * s, L = 420 * s, tx = bx + Math.sin(a) * L, ty = by - Math.cos(a) * L;
+      const px = Math.cos(a), py = Math.sin(a), at = (f, w) => [bx + (tx - bx) * f + px * w, by + (ty - by) * f + py * w];
+      S.stroke(g, [[bx, by + 10 * s], at(0.3, 0)], { width: 6 * s, ink: 1, bristles: 4 });
+      const body = [at(0.28, -6 * s), at(0.42, -22 * s), at(0.8, -18 * s), at(1, -3 * s), at(1, 3 * s), at(0.8, 18 * s), at(0.42, 22 * s), at(0.28, 6 * s)];
+      S.wash(g, body, { alpha: 1.2, color: k % 3 === 1 ? [176, 128, 70] : [204, 158, 88], blur: 1, layers: 1, mid: 0.85 }); inkShape(g, body, null, 3.5 * s);
+      S.stroke(g, [at(0.55, -20 * s), at(0.55, 20 * s)], { width: 5 * s, ink: 0.9, bristles: 4 }); g.fillStyle = 'rgb(28,22,18)'; g.beginPath(); g.arc(...at(1.02, 0), 6 * s, 0, 6.283); g.fill(); }
+    pail(g, x, y, 1.25 * s); }
   else if (p.type === 'sign' && p.text) { const ch = [...p.text].slice(0, 8), h = 120 * s * ch.length + 90 * s; S.stroke(g, [[x, y - h - 60 * s], [x, y - h]], { width: 5 * s, ink: 1, bristles: 4 });
     inkShape(g, [[x - 95 * s, y - h], [x + 95 * s, y - h], [x + 95 * s, y - 40 * s], [x - 95 * s, y - 40 * s]], 'rgba(58,40,28,.97)', 7 * s);
     g.fillStyle = 'rgba(244,236,214,.97)'; g.font = `${Math.round(104 * s)}px Mincho`; g.textAlign = 'center'; g.textBaseline = 'middle'; ch.forEach((c, k) => g.fillText(c, x, y - h + 100 * s + k * 120 * s)); }

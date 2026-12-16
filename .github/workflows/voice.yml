@@ -1,7 +1,8 @@
 name: Voice a sample episode
 
-# Makes only the narration (voice.mp3 + words.json) for an episode folder and keeps it as a download, so a sample or test
-# episode can be voiced with the channel's voice without the publish workflow (which never runs for non-dated folders).
+# Makes only the narration (voice.mp3 + words.json) for an episode folder, keeps it as a download and commits it back to
+# the same branch (sample-* folders only), so a sample or test episode can be voiced with the channel's voice without the
+# publish workflow (which never runs for non-dated folders). Never touches YouTube.
 on:
   push:
     branches: ["claude/**"]
@@ -13,7 +14,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   voice:
@@ -53,3 +54,12 @@ jobs:
             ${{ env.EP }}/voice.mp3
             ${{ env.EP }}/words.json
           retention-days: 14
+      - name: Commit the voice back to the branch (sample folders only)
+        if: startsWith(env.EP, 'episodes/sample-') && !startsWith(github.ref_name, 'main')
+        run: |
+          git config user.name "ink-bot"
+          git config user.email "ink-bot@users.noreply.github.com"
+          git add -f "$EP/voice.mp3" "$EP/words.json"
+          git commit -m "Voice for $EP" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done
+          exit 1
