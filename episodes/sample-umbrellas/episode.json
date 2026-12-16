@@ -1,0 +1,336 @@
+{
+ "engine": "ink",
+ "art": "town",
+ "umbrella_mark": "越",
+ "hero": "mitsui",
+ "place": "Edo",
+ "year": 1683,
+ "seal": "傘",
+ "music_mood": "edo",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#edo",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Mitsui Takatoshi opened the Echigoya kimono-cloth shop in Edo (Nihonbashi) in 1673 [the-shashi.com 8231 genkin-kakene-nashi-1683; intojapanwaraku.com/culture/163320].",
+  "Echigoya sold in the shop for cash at fixed, marked prices (genkin kakene nashi, shofuda), to anyone [media.moneyforward.com/articles/444; en.wikipedia.org/wiki/Mitsui_Takatoshi].",
+  "Drapers before him mostly sold on credit, visiting rich houses with samples, and were paid twice a year, at Bon and at the year end [media.moneyforward.com/articles/444].",
+  "Threatened by his low prices, the established drapers obstructed him and left him out of their trade circle (nakama-hazure) [the-shashi.com 8231].",
+  "In 1683 two of his shops in Honcho burned, and he moved to Suruga-cho, a quarter of money changers, doctors and Confucian scholars and a poor spot for a draper [the-shashi.com 8231].",
+  "There he put up a \"cash, no markup\" sign and handed out printed flyers (hikifuda) [the-shashi.com 8231].",
+  "When sudden rain fell, Echigoya lent umbrellas free, not only to customers but to people passing by, each with the shop's big mark on it [intojapanwaraku.com/culture/163320].",
+  "An Edo senryu says: \"furidasu to Edo e hirogaru Suruga-cho\" (when it starts to rain, Suruga-cho spreads out over Edo) [intojapanwaraku.com/culture/163320]."
+ ],
+ "title": "He Lent Umbrellas to Total Strangers",
+ "title_options": [
+  "He Lent Umbrellas to Total Strangers",
+  "Why He Gave Strangers Umbrellas",
+  "The Shop That Spread in the Rain"
+ ],
+ "voiceover": "He lent free umbrellas to total strangers in the pouring rain. You see, his cloth shop just burned to the ground. So he reopens on the worst street in Edo for selling cloth. Money changers. Doctors. And the old drapers already hate him, because he sells for cash, at one fixed price, to anyone who walks in. One rival strolls past his empty shop and laughs. \"Cash only, on a street full of doctors? You'll be broke by summer.\" But it gets weirder. He orders stacks of oiled paper umbrellas, and paints every single one with his shop's mark. Huge. Black. Impossible to miss. Then one afternoon, the sky goes black. His clerks run into the street and hand them to anyone. A samurai. A fish seller. A kid who's never bought anything in his life. Not one of them pays. And the umbrellas walk off in every direction. The rival can't stop laughing. \"He's giving his shop away!\" Well, he is. Every umbrella carries his mark down a different street, like a paper lantern bobbing across the city. And every one has to come back. Straight to his counter, where the cloth is cheap and the price is fixed. So whenever it rains, Edo jokes that his street spreads across the whole city.",
+ "cast": {
+  "mitsui": {
+   "type": "merchant",
+   "robe": "#2c3e66",
+   "obi": "#c9a23a"
+  },
+  "clerk": {
+   "type": "child",
+   "robe": "#3f6f5a"
+  },
+  "rival": {
+   "type": "merchant",
+   "robe": "#6b3a26"
+  },
+  "rival2": {
+   "type": "merchant",
+   "robe": "#55603c"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "samurai": {
+   "type": "samurai",
+   "robe": "#3a3a48"
+  },
+  "changer": {
+   "type": "merchant",
+   "robe": "#5a4a6a"
+  },
+  "doctor": {
+   "type": "monk",
+   "robe": "#6a6258"
+  },
+  "child": {
+   "type": "child",
+   "robe": "#8a6a2a"
+  }
+ },
+ "shots": [
+  {
+   "words": "He lent free umbrellas",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "to total strangers in the pouring rain.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "You see, his cloth shop",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "just burned to the ground.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "So he reopens on the worst street",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "in Edo for selling cloth.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Money changers.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Doctors.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "And the old drapers already hate him,",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "because he sells for cash, at one fixed price,",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "to anyone who walks in.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "One rival strolls past his empty shop and laughs.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "\"Cash only, on a street full of doctors?",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "You'll be broke by summer.\"",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "But it gets weirder.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "He orders stacks of oiled paper umbrellas,",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "and paints every single one with his shop's mark.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Huge. Black.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Impossible to miss.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Then one afternoon, the sky goes black.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "His clerks run into the street",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "and hand them to anyone.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "A samurai.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "A fish seller.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "A kid who's never bought anything in his life.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Not one of them pays.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "And the umbrellas walk off in every direction.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "The rival can't stop laughing.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "\"He's giving his shop away!\"",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Well, he is.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Every umbrella carries his mark down a different street,",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "like a paper lantern bobbing across the city.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "And every one has to come back.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "Straight to his counter,",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "where the cloth is cheap and the price is fixed.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "So whenever it rains, Edo jokes",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  },
+  {
+   "words": "that his street spreads across the whole city.",
+   "scene": "e_shop",
+   "shot": "wide",
+   "cast": [],
+   "props": []
+  }
+ ],
+ "description": "In 1683 Mitsui Takatoshi's Echigoya moved to Suruga-cho in Edo after a fire. It sold for cash at fixed prices, and on rainy days it lent umbrellas with its big mark to customers and passers-by alike, who carried the mark across the city and brought the umbrellas back.\n\n#japan #japanesehistory #edo #history #shorts",
+ "first_comment": "Echigoya grew into Mitsukoshi, which still stands in Nihonbashi today. Would you have given the umbrella back?"
+}
