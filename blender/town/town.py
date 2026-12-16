@@ -743,8 +743,8 @@ def countryside(lib, taken):
     rice drying racks and straw stacks, a bamboo windbreak and old trees, vegetable plots in rows, a footpath to the road."""
     col = bpy.data.collections.new('Countryside'); sc.collection.children.link(col)
     rnd = random.Random(404); nh = nb = 0
-    soil = ink('t_hatake_soil', (0.66, 0.56, 0.43), shade=0.0, wash=0.10)
-    greens = [ink('t_hatake_g%d' % i, c, shade=0.2, wash=0.12) for i, c in enumerate([(0.45, 0.56, 0.36), (0.55, 0.62, 0.40), (0.40, 0.50, 0.38)])]
+    soil = ink('t_hatake_soil', (0.71, 0.62, 0.49), shade=0.0, wash=0.14)
+    greens = [ink('t_hatake_g%d' % i, c, shade=0.2, wash=0.12) for i, c in enumerate([(0.53, 0.60, 0.43), (0.60, 0.65, 0.46), (0.49, 0.56, 0.44)])]
     path = ink('t_footpath', (0.83, 0.77, 0.64), shade=0.0, wash=0.10)
     def flat(x, y, r):
         zz = [hz(x + dx, y + dy) for dx, dy in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))]
@@ -796,8 +796,8 @@ def countryside(lib, taken):
             g = rnd.choice(greens); rv, rf = [], []
             v = -ph / 2 + 0.6
             while v < ph / 2 - 0.6:
-                k = len(rv); rv += [(*P(-pw / 2 + 0.5, v), z + 0.12), (*P(pw / 2 - 0.5, v), z + 0.12), (*P(pw / 2 - 0.5, v + 0.55), z + 0.12), (*P(-pw / 2 + 0.5, v + 0.55), z + 0.12)]
-                rf.append((k, k + 1, k + 2, k + 3)); v += 1.25
+                k = len(rv); rv += [(*P(-pw / 2 + 0.5, v), z + 0.12), (*P(pw / 2 - 0.5, v), z + 0.12), (*P(pw / 2 - 0.5, v + 0.4), z + 0.12), (*P(-pw / 2 + 0.5, v + 0.4), z + 0.12)]
+                rf.append((k, k + 1, k + 2, k + 3)); v += 0.95
             poly('noline_hatake_rows', rv, rf, g)
             for f_ in (-0.32, 0.0, 0.32): take(taken, *P(f_ * pw if pw > ph else 0, f_ * ph if ph >= pw else 0), min(pw, ph) / 2)
             if rnd.random() < 0.35: put('scarecrow', px + rnd.uniform(-2, 2), py + rnd.uniform(-2, 2), rnd.uniform(-0.4, 0.4), 0.6)
@@ -885,7 +885,7 @@ def town_bookmarks(shots):
         'town/river_bridge': [(0, g(-34, -212, 2.0), (0, -232, 2.5), 28), (1, g(-32, -214, 2.0), (0, -232, 2.5), 28)],
         'town/east_west_road': [(0, g(-480, -111.5, 1.7), (0, -110, 3), 26), (1, g(-472, -111.5, 1.7), (0, -110, 3), 26)],
         'town/samurai_row': [(0, g(-430, 231.0, 1.7), (0, 230, 3), 26), (1, g(-422, 231.0, 1.7), (0, 230, 3), 26)],
-        'town/hamlet': [(0, g(-606, 146, 11), (-658, 212, 2.0), 32), (1, g(-610, 151, 10.5), (-660, 214, 2.0), 32)],
+        'town/hamlet': [(0, g(-626, 172, 5.5), (-660, 214, 2.4), 30), (1, g(-629, 176, 5.3), (-661, 216, 2.4), 30)],
         'town/rice_fields': [(0, g(-870, 290, 16), (-720, 420, 0), 28), (1, g(-866, 294, 16), (-716, 424, 0), 28)],
         'town/print_paddies': [(0, g(-843, 333, 1.6), (-780, 352, 0.3), 30), (1, g(-840, 334, 1.6), (-777, 353, 0.3), 30)],
         'town/highway_hills': [(0, g(760, 450, 3), (1150, 820, 20), 26), (1, g(766, 456, 3), (1150, 820, 20), 26)],
