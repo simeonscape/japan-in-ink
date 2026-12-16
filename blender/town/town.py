@@ -205,9 +205,9 @@ def road_mat():
     vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 2.2; L.new(tc.outputs['Object'], vo.inputs['Vector'])
     peb = math_('LESS_THAN', vo.outputs['Distance'], 0.09)
     n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 0.08; n2.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], n2.inputs['Vector'])
-    f = math_('SUBTRACT', 1.0, math_('MULTIPLY', rut, 0.22))
-    f = math_('MULTIPLY', f, math_('SUBTRACT', 1.0, math_('MULTIPLY', peb, 0.18)))
-    f = math_('MULTIPLY', f, math_('MULTIPLY_ADD', n2.outputs['Fac'], 0.16, 0.92))
+    f = math_('SUBTRACT', 1.0, math_('MULTIPLY', rut, 0.30))
+    f = math_('MULTIPLY', f, math_('SUBTRACT', 1.0, math_('MULTIPLY', peb, 0.22)))
+    f = math_('MULTIPLY', f, math_('MULTIPLY_ADD', n2.outputs['Fac'], 0.26, 0.88))
     f = math_('MULTIPLY', f, math_('MULTIPLY_ADD', math_('SUBTRACT', 1.0, ay), 0.05, 0.97))
     L.new(math_('MULTIPLY', src, f), cm.inputs['B'])
     return m
@@ -737,11 +737,108 @@ def street_props(lib, taken):
             put(v, c, math.atan2(-dx, dy) if v != 'fire_tower' else 0.0, 2.0)
     print('props', n, flush=True)
 
+HAMLET_SPOTS = []   # (x, y): yards of the farm hamlets, filled with farm folk once the crowd library exists
+def countryside(lib, taken):
+    """Farm hamlets in the open country round the town: thatched farmhouses round a yard, a shed or storehouse, a well,
+    rice drying racks and straw stacks, a bamboo windbreak and old trees, vegetable plots in rows, a footpath to the road."""
+    col = bpy.data.collections.new('Countryside'); sc.collection.children.link(col)
+    rnd = random.Random(404); nh = nb = 0
+    soil = ink('t_hatake_soil', (0.66, 0.56, 0.43), shade=0.0, wash=0.10)
+    greens = [ink('t_hatake_g%d' % i, c, shade=0.2, wash=0.12) for i, c in enumerate([(0.45, 0.56, 0.36), (0.55, 0.62, 0.40), (0.40, 0.50, 0.38)])]
+    path = ink('t_footpath', (0.83, 0.77, 0.64), shade=0.0, wash=0.10)
+    def flat(x, y, r):
+        zz = [hz(x + dx, y + dy) for dx, dy in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))]
+        return min(zz) > -0.25 and max(zz) - min(zz) < 1.2 and max(zz) < 14
+    def lane_area(x, y):
+        return any(x0 - 20 < x < x1 + 20 and y0 - 20 < y < y1 + 20 for (x0, x1, y0, y1, *_ ) in LANE_AREAS)
+    cams = cam_clear()
+    def put(v, x, y, ang, r, scale=1.0):
+        if blocked((x, y), r, taken, margin=2.0) or not flat(x, y, r) or near_cam((x, y), cams, r + 4.0): return False
+        models.instance(lib, v, (x, y, hz(x, y) + 0.05), ang, scale, coll=col); take(taken, x, y, r); return True
+    cands = [(x + rnd.uniform(-40, 40), y + rnd.uniform(-40, 40)) for x in range(-1100, 1101, 150) for y in range(-520, 901, 150)]
+    rnd.shuffle(cands)
+    for cx, cy in cands:
+        r0 = math.hypot(cx, cy - 100)
+        if not (560 < r0 < 1050) or lane_area(cx, cy) or blocked((cx, cy), 30, taken, margin=8) or not flat(cx, cy, 25): continue
+        houses = 0; face = rnd.uniform(-0.35, 0.35)   # houses open to the south, round a shared yard
+        for k in range(rnd.randint(3, 6)):
+            for _ in range(14):
+                a = rnd.uniform(0, 6.283); d = rnd.uniform(14, 30); x, y = cx + math.cos(a) * d, cy + math.sin(a) * d
+                v = rnd.choice(['farmhouse_a', 'farmhouse_b', 'farmhouse_a'])
+                ang = math.atan2(-(cx - x), (cy - y)) if rnd.random() < 0.5 else face + rnd.uniform(-0.2, 0.2)
+                if put(v, x, y, ang, 7.5):
+                    houses += 1
+                    if rnd.random() < 0.6:
+                        sx, sy = x + math.cos(ang) * 9 * rnd.choice((-1, 1)), y + math.sin(ang) * 9
+                        put(rnd.choice(['shed', 'shed', 'kura']), sx, sy, ang, 3.6)
+                    break
+        if houses < 2: continue
+        nh += 1; HAMLET_SPOTS.append((cx, cy))
+        put('well', cx + rnd.uniform(-4, 4), cy + rnd.uniform(-4, 4), rnd.uniform(0, 6.28), 1.6)
+        for _ in range(rnd.randint(1, 3)):
+            a = rnd.uniform(0, 6.283); put('hasa', cx + math.cos(a) * rnd.uniform(8, 16), cy + math.sin(a) * rnd.uniform(8, 16), rnd.uniform(0, 3.14), 4.8)
+        for _ in range(rnd.randint(2, 5)):
+            a = rnd.uniform(0, 6.283); put('haystack', cx + math.cos(a) * rnd.uniform(6, 18), cy + math.sin(a) * rnd.uniform(6, 18), 0, 1.4, rnd.uniform(0.8, 1.2))
+        bx, by = cx + rnd.uniform(-15, 15), cy + rnd.uniform(34, 44)   # bamboo windbreak behind the houses (north)
+        for _ in range(rnd.randint(10, 18)):
+            put(rnd.choice(['bamboo_0', 'bamboo_1']), bx + rnd.gauss(0, 9), by + rnd.gauss(0, 4), rnd.uniform(0, 6.28), 2.2, rnd.uniform(0.9, 1.3))
+        for _ in range(rnd.randint(5, 10)):   # persimmon, zelkova and pine round the yard
+            a = rnd.uniform(0, 6.283); dd = rnd.uniform(18, 38)
+            put(rnd.choice(['leaf_0', 'keyaki_0', 'keyaki_1', 'pine_0', 'pine_3', 'ume_0', 'sakura_2', 'maple_0']), cx + math.cos(a) * dd, cy + math.sin(a) * dd, rnd.uniform(0, 6.28), 3.0, rnd.uniform(0.9, 1.4))
+        for _ in range(rnd.randint(3, 6)):   # vegetable plots: green ridges on dark soil
+            a = rnd.uniform(0, 6.283); dd = rnd.uniform(40, 70); px, py = cx + math.cos(a) * dd, cy + math.sin(a) * dd
+            pw, ph = rnd.uniform(10, 20), rnd.uniform(8, 16)
+            if blocked((px, py), max(pw, ph) / 2, taken, margin=2) or not flat(px, py, max(pw, ph) / 2): continue
+            z = hz(px, py) + 0.03; ang = rnd.uniform(-0.3, 0.3); ca, sa = math.cos(ang), math.sin(ang)
+            def P(u, v): return (px + u * ca - v * sa, py + u * sa + v * ca)
+            vs = [(*P(-pw / 2, -ph / 2), z), (*P(pw / 2, -ph / 2), z), (*P(pw / 2, ph / 2), z), (*P(-pw / 2, ph / 2), z)]
+            poly('noline_hatake_soil', vs, [(0, 1, 2, 3)], soil)
+            g = rnd.choice(greens); rv, rf = [], []
+            v = -ph / 2 + 0.6
+            while v < ph / 2 - 0.6:
+                k = len(rv); rv += [(*P(-pw / 2 + 0.5, v), z + 0.12), (*P(pw / 2 - 0.5, v), z + 0.12), (*P(pw / 2 - 0.5, v + 0.55), z + 0.12), (*P(-pw / 2 + 0.5, v + 0.55), z + 0.12)]
+                rf.append((k, k + 1, k + 2, k + 3)); v += 1.25
+            poly('noline_hatake_rows', rv, rf, g)
+            for f_ in (-0.32, 0.0, 0.32): take(taken, *P(f_ * pw if pw > ph else 0, f_ * ph if ph >= pw else 0), min(pw, ph) / 2)
+            if rnd.random() < 0.35: put('scarecrow', px + rnd.uniform(-2, 2), py + rnd.uniform(-2, 2), rnd.uniform(-0.4, 0.4), 0.6)
+        best = None   # a footpath from the yard to the nearest road
+        for name, pts, w, kind in ROADS:
+            if kind in ('none', 'bailey'): continue
+            for i in range(len(pts) - 1):
+                A, B = np.array(pts[i], float), np.array(pts[i + 1], float); dv = B - A; t = np.clip(((np.array([cx, cy]) - A) @ dv) / (dv @ dv), 0, 1); q = A + t * dv
+                dist = math.hypot(q[0] - cx, q[1] - cy)
+                if best is None or dist < best[0]: best = (dist, q)
+        if best and best[0] < 260:
+            q = best[1]; mid = ((cx + q[0]) / 2 + rnd.uniform(-12, 12), (cy + q[1]) / 2 + rnd.uniform(-12, 12))
+            fp = [(cx, cy), mid, (float(q[0]), float(q[1]))]
+            if min(poly_dist(np.array([p_ for p_, _ in road_points(fp, 3.0)]), L_)[0:].min() for L_ in (RIVER, MOAT)) < RIVER_W / 2 + 3: continue
+            strip('noline_footpath', fp, 2.2, 0.03, path, step=3.0); nb += 1
+            for p_, _ in road_points(fp, 5.0): take(taken, p_[0], p_[1], 1.6)
+    print('hamlets', nh, 'footpaths', nb, flush=True)
+
+def hamlet_folk(T):
+    """Farm families in the hamlet yards: talking, working, children and dogs."""
+    col = bpy.data.collections.get('Crowds'); rnd = random.Random(808); n = 0; cams = cam_clear()
+    for cx, cy in HAMLET_SPOTS:
+        for _ in range(rnd.randint(5, 10)):
+            x, y = cx + rnd.uniform(-10, 10), cy + rnd.uniform(-10, 10)
+            if near_cam((x, y), cams, 2.0): continue
+            k = rnd.choice(['farmer', 'farmer', 'farmer_mino', 'woman_brown', 'woman_bundle', 'old_man', 'child_red', 'child_blue', 'wood_porter'])
+            pose = rnd.choice(['stand', 'talk', 'bow', 'talk']) if crowd.has(k, 'talk') else 'stand'
+            a = rnd.uniform(0, 6.283); h = 1.2 if k.startswith('child') else rnd.uniform(1.55, 1.68)
+            crowd.spawn(k, pose, x, y, hz(x, y), (math.cos(a), math.sin(a)), h, col, rnd=rnd); n += 1
+        if rnd.random() < 0.6:
+            x, y = cx + rnd.uniform(-10, 10), cy + rnd.uniform(-10, 10); a = rnd.uniform(0, 6.283)
+            crowd.spawn(rnd.choice(['dog_brown', 'dog_white', 'dog_black']), 'stand', x, y, hz(x, y), (math.cos(a), math.sin(a)), 1.0, col, rnd=rnd); n += 1
+    print('hamlet folk', n, flush=True)
+
+
 PADDIES = []
 def paddies(taken):
     water = ink('t_paddy', (0.74, 0.81, 0.80), shade=0.0, wash=0.06, grain='water'); rnd = random.Random(5)
-    vs, fs = [], []
-    for (X0, X1, Y0, Y1) in [(-1150, -380, 250, 760), (380, 1000, -60, 260), (-700, -250, -560, -230), (500, 950, -560, -150)]:
+    vs, fs, later = [], [], []
+    for (X0, X1, Y0, Y1) in [(-1150, -380, 250, 760), (380, 1000, -60, 260), (-700, -250, -560, -230), (500, 950, -560, -150),
+                             (-950, -460, -135, 245), (-950, -700, -560, -190), (560, 950, 260, 700), (-450, 450, 790, 1000)]:
         y = Y0
         while y < Y1:
             x = X0; ph = rnd.uniform(16, 22)
@@ -751,8 +848,11 @@ def paddies(taken):
                     z = float(height(np.array([c[0]]), np.array([c[1]]))[0])
                     if abs(z + 0.08) < 0.3:
                         k = len(vs); vs += [(x, y, 0.02), (x + pw, y, 0.02), (x + pw, y + ph, 0.02), (x, y + ph, 0.02)]; fs.append((k, k + 1, k + 2, k + 3)); PADDIES.append((x, y, pw, ph))
+                        for f_ in (-0.32, 0.0, 0.32):   # no garden tree standing in a flooded paddy (taken after the loop: paddies may touch)
+                            later.append((c[0] + (f_ * pw if pw > ph else 0), c[1] + (f_ * ph if ph >= pw else 0), min(pw, ph) / 2))
                 x += pw + 2.5
             y += ph + 2.5
+    for q in later: take(taken, *q)
     link_coll(poly('paddies', vs, fs, water), 'Land')
     print('paddies', len(fs), flush=True)
 
@@ -785,6 +885,7 @@ def town_bookmarks(shots):
         'town/river_bridge': [(0, g(-34, -212, 2.0), (0, -232, 2.5), 28), (1, g(-32, -214, 2.0), (0, -232, 2.5), 28)],
         'town/east_west_road': [(0, g(-480, -111.5, 1.7), (0, -110, 3), 26), (1, g(-472, -111.5, 1.7), (0, -110, 3), 26)],
         'town/samurai_row': [(0, g(-430, 231.0, 1.7), (0, 230, 3), 26), (1, g(-422, 231.0, 1.7), (0, 230, 3), 26)],
+        'town/hamlet': [(0, g(-606, 146, 11), (-658, 212, 2.0), 32), (1, g(-610, 151, 10.5), (-660, 214, 2.0), 32)],
         'town/rice_fields': [(0, g(-870, 290, 16), (-720, 420, 0), 28), (1, g(-866, 294, 16), (-716, 424, 0), 28)],
         'town/print_paddies': [(0, g(-843, 333, 1.6), (-780, 352, 0.3), 30), (1, g(-840, 334, 1.6), (-777, 353, 0.3), 30)],
         'town/highway_hills': [(0, g(760, 450, 3), (1150, 820, 20), 26), (1, g(766, 456, 3), (1150, 820, 20), 26)],
@@ -850,13 +951,14 @@ def main():
     line_houses(lib, taken)
     interiors(lib, taken)
     street_props(lib, taken)
+    countryside(lib, taken)
     paddies(taken)
     scatter(lib, taken)
     croot = bpy.data.collections.new('Library (crowd)'); libroot.children.link(croot); crowd.library(croot)
     T = sys.modules[__name__]
     cams = cam_clear(); nt = 0  # no tree right in front of a bookmark camera
     for nm, keys in town_bookmarks({}).items():  # open country views: keep the first 40 m of the line of sight clear too
-        if 'paddies' in nm or 'rice' in nm:
+        if 'paddies' in nm or 'rice' in nm or 'hamlet' in nm:
             a, t = np.array(keys[0][1][:2]), np.array(keys[0][2][:2]); u = (t - a) / np.linalg.norm(t - a)
             cams = np.vstack([cams, [a + u * k for k in np.arange(0, 40, 3.0)]])
     for o in list(bpy.data.objects):
@@ -864,6 +966,7 @@ def main():
             bpy.data.objects.remove(o); nt += 1
     print('trees cleared from camera paths', nt, flush=True)
     crowd.populate(T)
+    hamlet_folk(T)
     crowd.procession(T, -70, -110, d=-1)
     crowd.festival(T, 250, -22, d=-1)
     festival_lanterns()

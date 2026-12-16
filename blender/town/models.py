@@ -233,9 +233,33 @@ def barrels():
         for dz in (0.1, 0.52): cyl(f'b_hoop{i}{dz}', (x, y, z + dz), 0.31, 0.035, m['black'], seg=14)
     box('b_crate', (1.3, 0.2, 0.3), (0.7, 0.6, 0.6), m['wood'])
 
+def hasa(L=9.0):
+    """Rice drying rack (hasa): posts in a row, three rails hung with straw sheaves."""
+    m = mats(); straw = ink('t_sheaf', (0.80, 0.70, 0.45), shade=0.35, grain='thatch', wash=0.12); r = random.Random(3)
+    n = int(L / 1.8)
+    for i in range(n + 1):
+        x = -L / 2 + i * L / n; seg(f'hs_post{i}', (x, 0, 0), (x, 0, 2.5), 0.05, m['wood'], segs=6)
+    for k, z in enumerate((0.9, 1.5, 2.1)):
+        seg(f'hs_rail{k}', (-L / 2 - 0.2, 0, z), (L / 2 + 0.2, 0, z), 0.03, m['wood'], segs=5)
+        box(f'hs_sheaf{k}', (0, 0, z - 0.25 + r.uniform(-0.03, 0.03)), (L - 0.3, 0.34, 0.55), straw)
+
+def haystack(s=1.0):
+    """Conical straw stack (nio) with a little cap."""
+    straw = ink('t_stack', (0.78, 0.68, 0.46), shade=0.4, grain='thatch', wash=0.12)
+    cyl('hy_body', (0, 0, 0.8 * s), 0.9 * s, 1.6 * s, straw, seg=14, r2=0.75 * s)
+    cyl('hy_cap', (0, 0, 2.0 * s), 0.95 * s, 0.8 * s, straw, seg=14, r2=0.05)
+
+def scarecrow():
+    """Kakashi: a post, a cross-arm with an old robe, a straw hat."""
+    m = mats(); robe = ink('t_kakashi', (0.36, 0.42, 0.55), shade=0.3, wash=0.15); straw = ink('t_khat', (0.82, 0.72, 0.48), shade=0.35, grain='thatch')
+    seg('kk_post', (0, 0, 0), (0, 0, 1.9), 0.04, m['wood'], segs=6); seg('kk_arm', (-0.8, 0, 1.45), (0.8, 0, 1.45), 0.035, m['wood'], segs=6)
+    box('kk_robe', (0, 0, 1.15), (0.55, 0.18, 0.7), robe); sphere('kk_head', (0, 0, 1.72), 0.15, ink('t_khead', (0.90, 0.86, 0.76), shade=0.3))
+    cyl('kk_hat', (0, 0, 1.86), 0.42, 0.16, straw, seg=14, r2=0.04)
+
 PROPS = {'handcart': (handcart, dict(), 1.2, 3.0), 'water_tubs': (water_tubs, dict(), 1.0, 1.0), 'stall': (stall, dict(), 2.6, 1.8),
          'well': (well, dict(), 2.0, 1.8), 'fire_tower': (fire_tower, dict(), 2.6, 2.6), 'noticeboard': (noticeboard, dict(), 3.6, 1.2),
-         'barrels': (barrels, dict(), 2.4, 1.0)}
+         'barrels': (barrels, dict(), 2.4, 1.0), 'hasa': (hasa, dict(), 9.0, 0.6), 'haystack': (haystack, dict(), 1.8, 1.8),
+         'scarecrow': (scarecrow, dict(), 1.6, 0.4)}
 
 VARIANTS = {
     # name: (builder, kwargs, width along the road, depth)
