@@ -12,7 +12,10 @@ const S = Sumi; const FPS = 30;
 // "art": "town" paints every scene with a backdrop rendered from the Blender town (art/town/<scene>.jpg, see blender/town/plates.py);
 // the people stay brush-painted by figure.js
 const TOWN = ep.art === 'town' && !Q.get('noart'); const ART = (ep.art === 'higgsfield' || TOWN) && !Q.get('noart'); const IMG = {}; const loadImg = (src) => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
-let SPRITES = {}; if (TOWN) await Promise.all([...new Set(ep.shots.map(x => x.scene || 'field'))].map(async n => { IMG['plate:' + n] = await loadImg('../art/town/' + n + '.jpg'); }));
+let SPRITES = {}; const VIEWS = {}; if (TOWN) await Promise.all([...new Set(ep.shots.map(x => x.scene || 'field'))].map(async n => { IMG['plate:' + n] = await loadImg('../art/town/' + n + '.jpg');
+  // a free view from blender/town/plates.py: named spots where people stand (foot u, v and a 1.6 m person's height, shares of the
+  // plate) and a foreground layer (the parts of the town nearer than the cast), drawn over the people
+  try { const r = await fetch('../art/town/' + n + '.json'); if (r.ok) { VIEWS[n] = await r.json(); IMG['fg:' + n] = await loadImg('../art/town/' + n + '_fg.png'); } } catch (e) {} }));
 else if (ART) { try { for (const e of await (await fetch('../art/sprites/index.json')).json()) SPRITES[e.name] = e; } catch (e) { SPRITES = {}; }
   await Promise.all(Object.keys(SPRITES).map(async n => { IMG['spr:' + n] = await loadImg('../art/sprites/' + SPRITES[n].file); }));
   await Promise.all([...new Set(ep.shots.map(x => x.scene || 'field'))].map(async n => { IMG['plate:' + n] = await loadImg('../art/plates/' + (n === 'court' ? 'room' : n) + '.jpg'); })); }
@@ -235,33 +238,36 @@ function drawSpritePerson(c, t, shot, def) {
   ENT.push({ kind: 'person', holds: held ? 'torch' : null, hand: held, sc, id: c.id, type, x, footY: fy, top, headY, w: Math.min(w, 260 * sc), pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle, sprite: name });
   return { x, y: headY, hand: held };
 }
+const spotOf = (shot, name) => name && VIEWS[shot.scene]?.spots?.[name] || null;
 function drawPerson(g, c, t, shot, ph) {
   const def = CAST[c.id] || { ...TYPES[c.type || 'farmer'], robe: hex(null, (TYPES[c.type || 'farmer']).robe), obi: hex(null, '#b4302a') };
   if (ART && !TOWN) { const r = drawSpritePerson(c, t, shot, { ...def, type: ep.cast?.[c.id]?.type || c.type }); if (r) return r; }
   const pose = POSES[c.pose] || POSES.stand; let arms = [...(pose.arms || POSES.stand.arms)], legs = [...(pose.legs || POSES.stand.legs)];
   const lt = t - shot.start, seed = hash(c.id) % 7; let x = P(c.x ?? 0.5); let cyc = 0;
+  const sp = spotOf(shot, c.at || c.id), kS = sp ? sp.h * PH / 540 * (c.zoom || 1) : 1; if (sp) x = sp.u * PW + (c.dx || 0) * PW;
   if (pose.cycle) { const sp = pose.cycle * 7; cyc = Math.floor(((t * sp) / (2 * Math.PI)) * 8) % 8; const a = Math.sin(cyc / 8 * 2 * Math.PI) * (pose.cycle > 1 ? 32 : 20);
-    legs = [90 + a, 95 + a * 0.4, 90 - a, 95 - a * 0.4]; if (pose.cycle > 1) { arms[0] += a; arms[2] -= a; } x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110); }
-  // idle life: alternate between two arm settings with the boil drawing, plus a body bob and sway at blit time
-  const wob = ph === 1 ? 5 : ph === 2 ? -4 : 0; arms[2] += wob; arms[0] -= wob * 0.6;
+    legs = [90 + a, 95 + a * 0.4, 90 - a, 95 - a * 0.4]; if (pose.cycle > 1) { arms[0] += a; arms[2] -= a; } x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110) * kS * (c.pace ?? 1); }
+  // idle life comes only from a slow, smooth breathing bob and sway at blit time. The old version re-drew the figure on twos
+  // with a different seed and arm angle (+5, -4 degrees) each time, which read as twitching hands; ?boil=1 brings it back
+  if (Q.get('boil')) { const wob = ph === 1 ? 5 : ph === 2 ? -4 : 0; arms[2] += wob; arms[0] -= wob * 0.6; } else ph = 0;
   if (c.facing === 'left') { arms = [mirror(arms[2]), mirror(arms[3]), mirror(arms[0]), mirror(arms[1])]; legs = [mirror(legs[2]), mirror(legs[3]), mirror(legs[0]), mirror(legs[1])]; }
-  const face = FACES[c.face] || {}; const sc = (c.scale || def.scale || 1) * 1.15;
+  const face = FACES[c.face] || {}; const sc = (c.scale || def.scale || 1) * 1.15 * kS;
   // sprites are painted at the resolution the camera will show them (close shots zoom in up to ~3x), so they stay sharp
   const RS = shot.shot === 'close' || shot.shot === 'insert' ? 3 : shot.shot === 'medium' ? 2 : 1.25;
-  const key = [c.id, c.pose, c.face, c.facing, c.holds, sc, ph, cyc, RS].join('|');
+  const key = [c.id, c.pose, c.face, c.facing, c.holds, sc, ph, cyc, RS, kS].join('|'); const KS = Math.max(1, kS);
   let spr = SPR.get(key);
-  if (!spr) { spr = document.createElement('canvas'); spr.width = Math.round(SW * RS); spr.height = Math.round(SH * RS); const sg = spr.getContext('2d');
+  if (!spr) { spr = document.createElement('canvas'); spr.width = Math.round(SW * RS * KS); spr.height = Math.round(SH * RS * KS); spr.k = KS; const sg = spr.getContext('2d');
     const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
       kneel: c.pose === 'kneel', cycle: pose.cycle && !Q.get('oldfig') ? { kind: pose.cycle > 1 ? 'run' : 'walk', phase: cyc / 8 } : null, arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
     if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
-    S.setSeed(hash(c.id) % 1000 + ph * 7919); const res = (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS, SFY * RS, sc * RS, { ...o, face: c.face });
-    const hh = res && res.hand && (c.facing === 'left' ? res.hand.L : res.hand.R); spr.hold = hh ? [hh[0] / RS - SFX, hh[1] / RS - SFY] : null;
+    S.setSeed(hash(c.id) % 1000 + ph * 7919); const res = (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS * KS, SFY * RS * KS, sc * RS, { ...o, face: c.face });
+    const hh = res && res.hand && (c.facing === 'left' ? res.hand.L : res.hand.R); spr.hold = hh ? [hh[0] / RS - SFX * KS, hh[1] / RS - SFY * KS] : null;
     sg.getImageData(0, 0, 1, 1); // force the raster now, once
     SPR.set(key, spr); if (SPR.size > 40) SPR.delete(SPR.keys().next().value); }
-  const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = standY(shot.scene) + 5 + (c.y || 0) * PH;
-  PEOPLE.push({ spr, x, y: fy - Math.abs(bob), sway }); // blitted later at camera resolution
-  ENT.push({ kind: 'person', holds: c.holds || null, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null, sc, id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
-  return { x, y: fy - 360 * sc, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null };
+  const bob = pose.cycle ? Math.abs(Math.sin(t * 7 + seed)) * 4 : (Math.sin(t * 2.4 + seed) + 1) * 2.5 * kS, sway = pose.cycle ? Math.sin(t * 3 + seed) * 0.018 : Math.sin(t * 1.1 + seed) * 0.006, fy = sp ? sp.v * PH + (c.dy || 0) * PH : standY(shot.scene) + 5 + (c.y || 0) * PH;
+  PEOPLE.push({ spr, x, y: fy - bob, sway }); // blitted later at camera resolution
+  ENT.push({ kind: 'person', spot: !!sp, holds: c.holds || null, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null, sc, id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
+  return { x, y: fy - 360 * sc, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null, foot: fy, sc };
 }
 function propInHand(g, type, e, s, dir) {
   if (type === 'sword') { const a = dir > 0 ? -18 : 198; const r = a * Math.PI / 180, t = [e[0] + Math.cos(r) * 190 * s, e[1] + Math.sin(r) * 190 * s]; S.stroke(g, [[e[0] - Math.cos(r) * 40 * s, e[1] - Math.sin(r) * 40 * s], e], { width: 13 * s, ink: 1, bristles: 10 }); S.stroke(g, [e, t], { width: 8 * s, ink: 0.75, bristles: 10, taper: [0.02, 0.6] }); }
@@ -276,7 +282,7 @@ function propInHand(g, type, e, s, dir) {
   else if (type === 'cane') { const b = [e[0] + 60 * s * dir, e[1] + 230 * s]; S.stroke(g, [[e[0] - 22 * s * dir, e[1] - 26 * s], [e[0] - 4 * s * dir, e[1] - 34 * s], [e[0] + 6 * s * dir, e[1] - 10 * s], b], { width: 15 * s, ink: 1, bristles: 9, taper: [0.1, 0.95] }); S.stroke(g, [[e[0] - 2 * s * dir, e[1] + 30 * s], [e[0] + 2 * s * dir, e[1] + 36 * s]], { width: 12 * s, ink: 1, bristles: 4 }); }
   else if (type === 'torch') { const t = [e[0] + 40 * s * dir, e[1] - 150 * s]; S.stroke(g, [[e[0] - 16 * s * dir, e[1] + 40 * s], t], { width: 11 * s, ink: 1, bristles: 8, taper: [0.2, 0.1] }); // a pine torch: a stick with a flame on top
     for (let k = 0; k < 3; k++) { const fx = t[0] + (k - 1) * 12 * s, h = (90 - Math.abs(k - 1) * 30) * s; S.wash(g, [[fx - 20 * s, t[1] + 6 * s], [fx + 4 * s * dir, t[1] - h], [fx + 20 * s, t[1] + 6 * s]], { alpha: 1.3, color: k === 1 ? [232, 160, 52] : [205, 70, 36], blur: 0, layers: 1, mid: 0.8 }); } }
-  else if (type === 'umbrella') { const top = [e[0] + 14 * s * dir, e[1] - 330 * s]; S.stroke(g, [[e[0] - 4 * s * dir, e[1] + 30 * s], top], { width: 6 * s, ink: 1, bristles: 5 }); wagasa(g, top[0], top[1], 1.15 * s, -0.12 * dir, true); }
+  else if (type === 'umbrella') { const top = [e[0] + 10 * s * dir, e[1] - 255 * s]; S.stroke(g, [[e[0] - 3 * s * dir, e[1] + 26 * s], top], { width: 5 * s, ink: 1, bristles: 5 }); wagasa(g, top[0], top[1], 0.82 * s, -0.12 * dir, true); }   // a real bangasa is about 1.1 m across: a bit narrower than the person is tall
   else if (type === 'lantern') { S.stroke(g, [e, [e[0], e[1] + 40 * s]], { width: 3 * s, ink: 1, bristles: 3 }); S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [e[0] + Math.cos(a) * 24 * s, e[1] + 76 * s + Math.sin(a) * 34 * s]; }), { alpha: 1.3, color: [200, 60, 36], blur: 1, layers: 1, mid: 0.9 }); }
 }
 // ---------- prop helpers ----------
@@ -367,7 +373,7 @@ function boulder(g, x, y, s, seed) { S.setSeed(seed); const n = 11, pts = Array.
   g.strokeStyle = 'rgba(30,28,26,0.7)'; g.lineWidth = 3 * s; g.beginPath(); g.moveTo(x - 30 * s, y - 130 * s); g.lineTo(x - 6 * s, y - 96 * s); g.lineTo(x + 22 * s, y - 104 * s); g.stroke(); }
 // ---------- props ----------
 function drawProp(g, p, t, shot) {
-  const x = P(p.x ?? 0.5), y = standY(shot.scene) + 5 + (p.y || 0) * PH, s = p.size || 1, lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
+  const psp = spotOf(shot, p.at), x = psp ? psp.u * PW + (p.dx || 0) * PW : P(p.x ?? 0.5), y = psp ? psp.v * PH + (p.dy || 0) * PH : standY(shot.scene) + 5 + (p.y || 0) * PH, s = (p.size || 1) * (psp ? psp.h * PH / 540 : 1), lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
   if (p.type === 'cart' || p.type === 'cart_swords') { S.wash(g, [[x - 170 * s, y - 120 * s], [x + 170 * s, y - 120 * s], [x + 150 * s, y - 60 * s], [x - 150 * s, y - 60 * s]], { alpha: 0.7, color: [92, 64, 40], blur: 1.5, layers: 1, mid: 0.8 });
     S.stroke(g, [[x - 172 * s, y - 120 * s], [x + 172 * s, y - 120 * s]], { width: 9 * s, ink: 0.95, bristles: 12, dry: 0.3 }); S.stroke(g, [[x - 150 * s, y - 60 * s], [x + 150 * s, y - 60 * s]], { width: 8 * s, ink: 0.95, bristles: 12 }); S.stroke(g, [[x + 165 * s, y - 100 * s], [x + 320 * s, y - 62 * s]], { width: 9 * s, ink: 0.95, bristles: 10 });
     if (p.type === 'cart_swords') { const n = Math.round(lerp(p.from ?? 14, p.to ?? 14, ease(lt / 1.2))); for (let i = 0; i < n; i++) { const x0 = x + S.R(-140, 140) * s, a = (S.rnd() < 0.5 ? S.R(-2.85, -2.4) : S.R(-0.75, -0.3)), l = S.R(150, 220) * s, y0 = y - 122 * s - S.R(0, 24) * s; S.stroke(g, [[x0, y0], [x0 + Math.cos(a) * l, y0 + Math.sin(a) * l]], { width: 7 * s, ink: 0.9, bristles: 8, taper: [0.03, 0.6] }); } }
@@ -415,7 +421,7 @@ function drawProp(g, p, t, shot) {
   else if (p.type === 'rocks') { const n = p.n || 5; for (let k = 0; k < n; k++) { const bx = x + (k - (n - 1) / 2) * 170 * s + ((k * 37) % 50 - 25) * s, delay = k * 0.12, u = p.moving ? Math.min(1, Math.max(0, (lt - delay) / 0.55)) : 1, fall = (1 - u * u) * 950 * s;
       boulder(g, bx, y - fall - (k % 2) * 20 * s, s * (0.8 + (k % 3) * 0.18), k * 13 + 5);
       if (p.moving && u >= 1 && lt - delay < 0.9) { const d = (lt - delay - 0.55) / 0.35; S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [bx + Math.cos(a) * (90 + d * 80) * s, y - 20 * s + Math.sin(a) * (24 + d * 20) * s]; }), { alpha: 0.35 * (1 - d), color: [150, 140, 120], blur: 4, layers: 1, mid: 0.7 }); } } }
-  const PW_ = PROP_BOX[p.type] || [200, 200]; ENT.push({ kind: 'prop', id: p.id || p.type, type: p.type, x, footY: y, top: y - PW_[1] * s, w: PW_[0] * s, grounded: !NOT_GROUNDED.has(p.type) && !p.y });
+  const PW_ = PROP_BOX[p.type] || [200, 200]; ENT.push({ kind: 'prop', spot: !!psp, id: p.id || p.type, type: p.type, x, footY: y, top: y - PW_[1] * s, w: PW_[0] * s, grounded: !NOT_GROUNDED.has(p.type) && !p.y });
   return { x, y: y - 160 * s };
 }
 // approximate footprint [width, height] of each prop at size 1, for the post-render tester (engine/qa.mjs)
@@ -426,6 +432,7 @@ let ENT = [];
 // ---------- camera ----------
 const SIZES = { wide: 1.12, medium: 1.9, close: 3.1, insert: 2.8, title: 1.0 }, ART_SIZES = { wide: 1.12, medium: 1.7, close: 2.3, insert: 2.4, title: 1.0 };
 function camera(shot, t, anchors) {
+  if (VIEWS[shot.scene]) return viewCamera(shot, t, anchors);
   const z0 = (ART ? ART_SIZES : SIZES)[shot.shot] || 1.9; const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start));
   const G0 = standY(shot.scene); let fx = PW / 2, fy = G0 - 300, footScreen = shot.shot === 'wide' ? 1280 : 1360; let zFit = 99;
   const a = anchors[shot.focus] || (shot.shot === 'close' ? Object.values(anchors).find(v => v.person) : null);
@@ -438,6 +445,25 @@ function camera(shot, t, anchors) {
   let cx, cy; if (shot.shot === 'close' || shot.shot === 'insert') { cx = fx + pan / z; cy = fy - (footScreen - H / 2) / z; } else { cx = fx + pan / z; cy = (G0 + 5) - (footScreen - H / 2) / z; }
   if (shot.shake || (shot.fx || []).includes('shake')) { const sk = Math.max(0, 1 - since / 0.4) * 7; cx += Math.sin(t * 90) * sk; cy += Math.cos(t * 77) * sk; }
   const hw = W / 2 / z, hh = H / 2 / z; cx = clamp(cx, hw, PW - hw); cy = clamp(cy, hh, PH - hh); return { cx, cy, z };
+}
+// a rendered town view is already composed: the camera keeps that framing and only moves through it (Rick-style: never still),
+// pushing in for a medium shot and onto the focus person's face for a close one
+function viewCamera(shot, t, anchors) {
+  const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start)), since = t - shot.start, dir = shot.i % 2 ? 1 : -1;
+  const drift = shot.move || ['push', 'pan', 'pull', 'push', 'rise'][shot.i % 5];
+  const people = Object.values(anchors).filter(a => a.person), f = anchors[shot.focus] || (shot.shot === 'close' || shot.shot === 'insert' ? people[0] || Object.values(anchors)[0] : null);
+  const Z0 = W / PW; let z = (shot.zoom || ({ wide: 1.08, medium: 1.7, close: 1.0, insert: 1.6 })[shot.shot] || 1.0) * Z0, cx = PW / 2, cy = PH / 2;
+  if (f && (shot.shot === 'close' || shot.shot === 'insert')) { const hgt = f.person ? 470 * (f.sc || 1.15) : 300; z = shot.zoom ? shot.zoom * Z0 : clamp(H * (shot.shot === 'close' ? 0.62 : 0.5) / hgt, Z0, 2.6); if (!f.person && !shot.zoom) z = 2.6; cx = f.x; cy = f.person ? f.foot - hgt * 0.62 : f.y; }
+  else if (shot.shot === 'wide' && people.length) { const ys = people.map(a => a.foot - 235 * (a.sc || 1.15)); cy = ys.reduce((p, q) => p + q, 0) / ys.length; }
+  else if (shot.shot === 'medium' && people.length) { const xs = people.map(a => a.x), ys = people.map(a => a.foot); cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = Math.max(...ys) - 470 * (people[0].sc || 1.15) * 0.5;
+    // a medium shot is about the people: zoom until the tallest fills ~45% of the screen, but keep them all in and the plate sharp
+    const tall = Math.max(...people.map(a => 470 * (a.sc || 1.15))); if (!shot.zoom) z = clamp(Math.min(H * 0.45 / tall, W * 0.85 / (Math.max(...xs) - Math.min(...xs) + 300)), 1.7 * Z0, 2.3); }
+  if (shot.center) { cx = shot.center[0] * PW; cy = shot.center[1] * PH; }
+  z *= drift === 'push' ? lerp(1, 1.12, k) : drift === 'pull' ? lerp(1.12, 1, k) : 1.05;
+  if (drift === 'pan') cx += lerp(-50, 50, k) * dir / z; if (drift === 'rise') cy += lerp(60, -60, k) / z; else cy += lerp(-10, 10, k) / z;
+  if (!shot.part || shot.part % 2 === 0) z *= 1 + 0.04 * Math.pow(Math.max(0, 1 - since / 0.22), 2);
+  if (shot.shake || (shot.fx || []).includes('shake')) { const sk = Math.max(0, 1 - since / 0.4) * 7; cx += Math.sin(t * 90) * sk; cy += Math.cos(t * 77) * sk; }
+  const hw = W / 2 / z, hh = H / 2 / z; return { cx: clamp(cx, hw, PW - hw), cy: clamp(cy, hh, PH - hh), z };
 }
 // ---------- captions (cached per chunk) ----------
 const chunks = []; for (let i = 0; i < words.length;) { const a = words[i], b = words[i + 1]; const cl = w => w.word.replace(/^["“(]|["”),]$/g, '').replace(/[.!?;:]$/, m => m === '?' || m === '!' ? m : '');
@@ -571,7 +597,7 @@ window.frame = (t, q = 0.92) => {
   const PR = window.PROF || (window.PROF = { layer: 0, comp: 0, enc: 0, n: 0 }); let tA = performance.now();
   if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = []; PEOPLE = [];
     for (const p of shot.props || []) { const a = drawProp(lctx, p, t, shot); anchors[p.id || p.type] = { x: a.x, y: a.y }; }
-    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: groundY(shot.scene) - 150, headY: a.y + 40, person: true, hand: a.hand }; }
+    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: a.foot != null && VIEWS[shot.scene] ? a.foot - 150 * a.sc / 1.15 : groundY(shot.scene) - 150, headY: a.y + 40, person: true, hand: a.hand, foot: a.foot, sc: a.sc }; }
     lastKey = key; layer.anchors = anchors; layer.ents = ENT; layer.people = PEOPLE; }
   let tB = performance.now(); PR.layer += tB - tA;
   const cam = camera(shot, t, layer.anchors || anchors);
@@ -582,7 +608,8 @@ window.frame = (t, q = 0.92) => {
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pl, 0, 0, PW, PH); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); for (const pp of layer.people || []) { ctx.save(); ctx.translate(pp.x, pp.y); ctx.rotate(pp.sway);
     if (pp.img) { if (pp.shadow) { ctx.save(); ctx.fillStyle = 'rgba(70,60,48,0.16)'; ctx.filter = 'blur(6px)'; ctx.beginPath(); ctx.ellipse(0, -4, pp.w * 0.42, 16, 0, 0, 6.283); ctx.fill(); ctx.restore(); }
       if (pp.flip) ctx.scale(-1, 1); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pp.img, -pp.w / 2, -pp.h, pp.w, pp.h); }
-    else ctx.drawImage(pp.spr, -SFX, -SFY, SW, SH); ctx.restore(); } ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
+    else { const k = pp.spr.k || 1; ctx.drawImage(pp.spr, -SFX * k, -SFY * k, SW * k, SH * k); } ctx.restore(); }
+    const fg = TOWN && IMG['fg:' + (shot.scene || 'field')]; if (fg) ctx.drawImage(fg, 0, 0, PW, PH); ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
   fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
   octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };

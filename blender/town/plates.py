@@ -45,6 +45,8 @@ sc.frame_set(int(opt('--frame', 36))); bpy.context.view_layer.update()
 dg = bpy.context.evaluated_depsgraph_get()
 
 def ground(x, y):
+    """The first surface straight down at x, y: right for open streets, squares and decks. Under eaves or roofs give heights
+    in plates.json instead (a third number on a spot, "cam_z" / "look_z" for a view)."""
     hit, loc, *_ = sc.ray_cast(dg, Vector((x, y, 300.0)), Vector((0, 0, -1)))
     return loc.z if hit else 0.0
 
@@ -60,23 +62,44 @@ movable += [o for o in bpy.data.objects if TREE.match(o.name) and o.type in ('EM
 movable = list({o.name: o for o in movable}.values())
 P = np.array([o.matrix_world.translation[:2] for o in movable])
 
+def spot_info(cam, spots):
+    """Where each named spot lands in the plate: foot (u, v from the top, 0-1), the height of a 1.6 m person as a share of
+    the plate height, and the depth along the view, for the engine to stand and scale its painted people there."""
+    from bpy_extras.object_utils import world_to_camera_view
+    out = {}; fwd = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))
+    for k, sp in spots.items():
+        x, y = sp[:2]; z = sp[2] if len(sp) > 2 else ground(x, y)   # a third number gives the ground height (bridge decks)
+        f = world_to_camera_view(sc, cam, Vector((x, y, z))); h = world_to_camera_view(sc, cam, Vector((x, y, z + EYE)))
+        out[k] = {'u': round(f.x, 4), 'v': round(1 - f.y, 4), 'h': round(h.y - f.y, 4), 'depth': round((Vector((x, y, z + 0.8)) - cam.location).dot(fwd), 2)}
+    return out
+
 for p in spec:
     lens = p.get('lens', 30.0); fpx = (ENGINE_PH / 2) * lens / (SENSOR_H / 2)
-    d = fpx * EYE / PERSON_PX   # metres from camera to the stage: a 1.6 m person there is PERSON_PX tall
-    st = np.array(p['stage'], float); u = np.array(p['toward'], float) - st; u /= np.linalg.norm(u); n = np.array([-u[1], u[0]])
-    eye = st - u * d; zg = ground(*st); ze = zg + EYE
-    # hide everything standing in the wedge from the camera to just behind the stage (sprites, props, dressing)
-    rel = P - eye; along = rel @ u; side = np.abs(rel @ n); half = (along + 1.0) * (SENSOR_H / 2 * 9 / 16 * 1.3) / lens + 1.2
-    hide = [movable[i] for i in np.nonzero((along > -1.5) & (along < d + p.get('clear', 2.5)) & (side < half))[0]]
+    cd = bpy.data.cameras.new('plate ' + p['name']); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = SENSOR_H; cd.lens = lens; cd.clip_end = 8000; cd.clip_start = 0.1
+    cam = bpy.data.objects.new('plate ' + p['name'], cd); sc.collection.objects.link(cam)
+    if 'cam' in p:   # a free view: camera and target in metres, heights above the ground under each; people stand on named spots
+        cx, cy, ch = p['cam']; tx, ty, th = p['look']; d = 0.0
+        cam.location = (cx, cy, p['cam_z'] + ch if 'cam_z' in p else ground(cx, cy) + ch); look = Vector((tx, ty, p['look_z'] + th if 'look_z' in p else ground(tx, ty) + th))
+        eye = np.array([cx, cy]); hide = []
+        for k, xy in p.get('spots', {}).items():   # clear the spot itself and the line of sight to it
+            sp = np.array(xy[:2], float); v = sp - eye; L = np.linalg.norm(v); v = v / max(L, 1e-6); rel = P - eye; al = rel @ v; sd = np.abs(rel @ np.array([-v[1], v[0]]))
+            near = np.linalg.norm(P - sp, axis=1) < p.get('clear', 1.4)
+            hide += [movable[i] for i in np.nonzero(near | ((al > 0) & (al < L) & (sd < 0.7)))[0]]
+        for x, y, r in p.get('keep_clear', []): hide += [movable[i] for i in np.nonzero(np.linalg.norm(P - np.array([x, y]), axis=1) < r)[0]]
+    else:
+        d = fpx * EYE / PERSON_PX   # metres from camera to the stage: a 1.6 m person there is PERSON_PX tall
+        st = np.array(p['stage'], float); u = np.array(p['toward'], float) - st; u /= np.linalg.norm(u); n = np.array([-u[1], u[0]])
+        eye = st - u * d; zg = ground(*st); ze = zg + EYE
+        # hide everything standing in the wedge from the camera to just behind the stage (sprites, props, dressing)
+        rel = P - eye; along = rel @ u; side = np.abs(rel @ n); half = (along + 1.0) * (SENSOR_H / 2 * 9 / 16 * 1.3) / lens + 1.2
+        hide = [movable[i] for i in np.nonzero((along > -1.5) & (along < d + p.get('clear', 2.5)) & (side < half))[0]]
+        # level camera: the horizon is the middle of the plate and feet d metres away sit EYE * fpx / d = PERSON_PX below it,
+        # 0.5 + 540 / 2496 = 72% down: the engine's ground line
+        cam.location = (eye[0], eye[1], ze)
+        look = Vector((st[0] + u[0] * 50, st[1] + u[1] * 50, ze))
     hide += [o for o in chars if not o.hide_render]   # the sets' hand-placed people would stand where the cast goes
     hide = list({o.name: o for o in hide}.values())
     for o in hide: o.hide_render = True
-    cd = bpy.data.cameras.new('plate ' + p['name']); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = SENSOR_H; cd.lens = lens; cd.clip_end = 8000; cd.clip_start = 0.1
-    # level camera: the horizon is the middle of the plate and feet d metres away sit EYE * fpx / d = PERSON_PX below it,
-    # 0.5 + 540 / 2496 = 72% down: the engine's ground line
-    cam = bpy.data.objects.new('plate ' + p['name'], cd); sc.collection.objects.link(cam)
-    cam.location = (eye[0], eye[1], ze)
-    look = Vector((st[0] + u[0] * 50, st[1] + u[1] * 50, ze))
     cam.rotation_euler = (look - cam.location).to_track_quat('-Z', 'Y').to_euler()
     sc.camera = cam
     if 'cam' in bpy.data.objects:
@@ -84,7 +107,17 @@ for p in spec:
     bpy.context.view_layer.update()
     ex = os.path.join(out, p['name'] + '.exr'); sc.render.filepath = ex; bpy.ops.render.render(write_still=True)
     sky = {'rain': 'rain', 'night': 'night'}.get(mood, p.get('sky', 'bokashi'))
-    ink_post.ink(ex, os.path.join(out, p['name'] + '.jpg'), sc.frame_current, sky=sky, mist=p.get('mist', 0.25), birds=0, rain=1.0 if mood == 'rain' else 0.0)
+    jpg = os.path.join(out, p['name'] + '.jpg')
+    ink_post.ink(ex, jpg, sc.frame_current, sky=sky, mist=p.get('mist', 0.25), birds=p.get('birds', 0), rain=1.0 if mood == 'rain' else 0.0)
+    if p.get('spots'):   # spots for the engine, and the parts of the town nearer than the cast as a foreground layer drawn over them
+        info = spot_info(cam, p['spots']); json.dump({'spots': info, 'lens': lens}, open(os.path.join(out, p['name'] + '.json'), 'w'), indent=1)
+        from PIL import Image, ImageFilter
+        z = ink_post.load(ex)[1]; z = z[..., 0] if z.ndim == 3 else z
+        near = min(v['depth'] for v in info.values()) - p.get('fg_gap', 0.8)
+        m = Image.fromarray(((z < near) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
+        im = Image.open(jpg).convert('RGBA'); im.putalpha(m.resize(im.size)); fgp = os.path.join(out, p['name'] + '_fg.png')
+        if np.asarray(m).max() > 0: im.save(fgp)
+        elif os.path.exists(fgp): os.remove(fgp)
     os.remove(ex)
     for o in hide: o.hide_render = False
-    print('plate', p['name'], 'camera', [round(v, 1) for v in cam.location], 'stage', d.__round__(1), 'm away, hid', len(hide), flush=True)
+    print('plate', p['name'], 'camera', [round(v, 1) for v in cam.location], 'stage', round(d, 1), 'm away, hid', len(hide), flush=True)
