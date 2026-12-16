@@ -293,7 +293,7 @@ def sprite(name, typ, path, anim='walk', height=1.65, mirror=False, phase=0, sho
     """path: [(frame, (x, y)), ...] linear. anim: 'walk'/'run' cycles (24 frames = 1 s) or a still pose name."""
     seq = anim in ('walk', 'run')
     fn = f'{SPR}/{typ}/{anim}_0001.png' if seq else f'{SPR}/{typ}/{anim}.png'
-    img = bpy.data.images.load(fn)
+    img = bpy.data.images.load(fn, check_existing=True)  # one image per pose, shared by every person using it
     if seq: img.source = 'SEQUENCE'
     H = height * 1500 / 1090; W = H * 1000 / 1500; zfoot = H * (36 / 1500)
     v = [(-W / 2, 0, -zfoot), (W / 2, 0, -zfoot), (W / 2, 0, H - zfoot), (-W / 2, 0, H - zfoot)]
@@ -341,16 +341,17 @@ def walk(name, typ, x0, y, f0, f1, dirn=1, speed=SPEED, **kw):
 # ------------------------------------------------------------------ render
 def finish(out):
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = False
-    sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 8; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
+    sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 48; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
     sc.render.resolution_x = RES; sc.render.resolution_y = RES * 16 // 9; sc.render.fps = FPS
     sc.view_settings.view_transform = 'Standard'
     world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb(PAPER), 1)
     sc.render.use_freestyle = False
     vl = sc.view_layers[0]; vl.use_pass_z = True; vl.use_pass_normal = True; vl.use_pass_object_index = True
+    chars = {o.name for c in bpy.data.collections if c.name.startswith('Chars') for o in c.objects}  # (users_collection is slow on big scenes)
     for i, ob in enumerate([o for o in bpy.data.objects if o.type == 'MESH']):
-        nol = ob.users_collection and ob.users_collection[0].name == 'Chars' or ob.name.startswith(('petal', 'noline'))
-        ob.pass_index = (20000 + i) if nol else (1 + i % 19000)
+        nol = ob.name in chars or ob.name.startswith(('petal', 'noline'))
+        ob.pass_index = (20000 + i % 10000) if nol else (1 + i % 19000)
     ims = sc.render.image_settings; ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'; ims.color_depth = '32'; ims.exr_codec = 'ZIP'
     os.makedirs(out, exist_ok=True)
     if '--still' in ARGS:
