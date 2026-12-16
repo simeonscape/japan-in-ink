@@ -170,6 +170,16 @@ def build(T, lib):
     for j, k in enumerate(['samurai_kasa', 'woman_umbrella', 'merchant_grey', 'woman', 'traveller', 'monk', 'woman_bundle', 'farmer_mino']):
         q = np.array([fx, fy]) + u * (-2.6 + j * 0.72) + n * (0.35 if j % 2 else -0.35)
         crowd.spawn(k if k in crowd.POSES else 'merchant', 'kneel' if crowd.has(k, 'kneel') else 'stand', q[0], q[1], -0.62 if crowd.has(k, 'kneel') else -0.45, u * (1 if j % 3 else -1), 1.6, bpy.data.collections['Crowds'], move=tuple(v), rnd=rnd)
+    # second boats low in the frame of the two river prints, as in the woodblock views: a cargo boat beside the ferry,
+    # a small ferry with passengers passing under the camera of print_bridge
+    for (bx, by, kind, sp, people) in ((166.0, -270.8, 'cargo_boat_0', 0.35, []), (-19.5, -230.6, 'ferry_0', 0.5, ['woman_umbrella', 'merchant', 'farmer_mino', 'woman'])):
+        ang = math.atan2(-60, 280) if bx > 0 else 0.0; u = np.array([math.cos(ang), math.sin(ang)]); n_ = np.array([-u[1], u[0]]); v = u * sp
+        ob = T.place(lib, kind, bx, by, ang, col, z=-1.05)
+        ob.keyframe_insert('location', frame=1); ob.location = (bx + v[0] * T0, by + v[1] * T0, -1.05); ob.keyframe_insert('location', frame=T.NF); ob.location = (bx, by, -1.05)
+        st = np.array([bx, by]) - u * 3.7; boatman(st[0], st[1], -0.5, u, move=tuple(v))
+        for j, k in enumerate(people):
+            q = np.array([bx, by]) + u * (-1.8 + j * 0.9) + n_ * (0.3 if j % 2 else -0.3)
+            crowd.spawn(k if k in crowd.POSES else 'merchant', 'kneel' if crowd.has(k, 'kneel') else 'stand', q[0], q[1], -0.62 if crowd.has(k, 'kneel') else -0.45, u, 1.6, bpy.data.collections['Crowds'], move=tuple(v), rnd=rnd)
     # the harbour: coastal ships at anchor and under sail, small boats between them
     ns = 0
     for _ in range(400):
