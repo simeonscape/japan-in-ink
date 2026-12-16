@@ -172,7 +172,7 @@ def build(T, lib):
         crowd.spawn(k if k in crowd.POSES else 'merchant', 'kneel' if crowd.has(k, 'kneel') else 'stand', q[0], q[1], -0.62 if crowd.has(k, 'kneel') else -0.45, u * (1 if j % 3 else -1), 1.6, bpy.data.collections['Crowds'], move=tuple(v), rnd=rnd)
     # second boats low in the frame of the two river prints, as in the woodblock views: a cargo boat beside the ferry,
     # a small ferry with passengers passing under the camera of print_bridge
-    for (bx, by, kind, sp, people) in ((166.0, -270.8, 'cargo_boat_0', 0.35, []), (-19.5, -230.6, 'ferry_0', 0.5, ['woman_umbrella', 'merchant', 'farmer_mino', 'woman'])):
+    for (bx, by, kind, sp, people) in ((166.0, -270.8, 'cargo_boat_0', 0.35, []), (-18.5, -228.7, 'ferry_0', 0.5, ['woman_umbrella', 'merchant', 'farmer_mino', 'woman'])):
         ang = math.atan2(-60, 280) if bx > 0 else 0.0; u = np.array([math.cos(ang), math.sin(ang)]); n_ = np.array([-u[1], u[0]]); v = u * sp
         ob = T.place(lib, kind, bx, by, ang, col, z=-1.05)
         ob.keyframe_insert('location', frame=1); ob.location = (bx + v[0] * T0, by + v[1] * T0, -1.05); ob.keyframe_insert('location', frame=T.NF); ob.location = (bx, by, -1.05)
