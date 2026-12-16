@@ -141,3 +141,40 @@ python blender/town/render_views.py town.blend out "" --look "mine=0,-196,2,0,-2
 
 The ink pass (`ink_post.py`) adds the woodblock-print sky (blue graded top, `--sky dawn|snow|night|none`), mist bands
 in the distance (`--mist`), falling snow and rain (both fall frame by frame in clips), and skeins of geese (`--birds 2`, 0 for none).
+
+### Crowd spacing (no one walks through anyone)
+
+`blender/town/declutter.py` runs at the end of every town build (`--no-declutter` skips it, `--cap N` sets how many
+people may stand within 3 m of each other, `--density 0.6` keeps 60% of the crowd). Every person is a disc sized from
+their drawing. It thins packed spots, takes out people standing inside each other, walks every walker through the
+whole timeline so they look ahead, step aside and slow down for each other, then checks every frame and removes anyone
+still touching. Processions, the festival and the big hand-placed people keep their paths; the crowd gives way to them.
+It also works on a saved town: `python blender/town/declutter.py town.blend --out town_clean.blend`.
+
+### Dressing a view for a Short
+
+Put the Short's cast and props in a collection whose name starts with `Short` (or pass `--avoid NAME`): the crowd
+clears room round them, and `sight_from` keeps the camera's line of sight to them free. `blender/town/short_scene.py`
+is a worked example (a sake merchant and a samurai with barrels, rice bales and an open money chest on the main avenue):
+
+```
+python blender/town/short_scene.py town.blend props_library.blend short.blend town/main_avenue
+python blender/town/render_views.py short.blend out town/main_avenue --res 1080
+```
+
+## Prop library
+
+`blender/props/library.py` models 107 Edo things a Short is likely to need, in the same ink-wash style: money and trade
+(koban, mon strings, money chests, abacus, scales, ledger, rice bales), containers (buckets, sake barrels, jars,
+baskets, chests), weapons and armour (swords, spears, naginata, bow and arrows, matchlock, armour, helmets, banners,
+drums), household things (lanterns, braziers, hearths, tea sets, screens, umbrellas, fans, footwear), food, tools and
+shrine pieces. Each one is real size, at the origin, standing on z = 0, front facing -y.
+
+```
+python blender/props/build.py --out blender/out/props      # props_library.blend + catalogue.jpg + thumbs/ + cutouts/
+```
+
+`props_library.blend` holds each prop as a collection `prop: <name>`, marked as an asset and tagged with its category
+(add the folder as an asset library to drag props in). `cutouts/<name>.png` is each prop drawn flat from the front with
+a transparent background: use these when a prop should look drawn, like the people (things held in a hand are best
+drawn into the character itself).
