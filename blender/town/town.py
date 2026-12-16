@@ -982,6 +982,8 @@ def main():
     for k, sx in enumerate((-1, 1)):  # gate guards at the south gate of the castle hill
         crowd.spawn('soldier', 'stand', sx * 4.6, MOAT[0][1] + 6.5, 0.0, (-sx, 0), 1.66, bpy.data.collections['Crowds'])
     print('people', crowd.COUNT['n'], flush=True)
+    if '--no-declutter' not in ARGS:  # personal space: thin packed spots, walkers steer round people, no one walks through anyone
+        import declutter; declutter.resolve(bpy.context.scene, cap=int(arg('--cap', 7)), density=float(arg('--density', 1.0)), nf=NF)
     for o in bpy.data.objects:  # the town is seen from every side: turn people about their vertical axis only, never tip them over
         if o.constraints and o.constraints[0].type == 'DAMPED_TRACK':
             t = o.constraints[0].target; o.constraints.remove(o.constraints[0])
