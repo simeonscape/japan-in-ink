@@ -30,10 +30,11 @@ def paper(h, w):
         _PAPER[(h, w)] = (p * vig).astype(np.float32)[..., None]
     return _PAPER[(h, w)]
 
-def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0):
+def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0, rain=0.0):
     """zscale > 1 for far cameras (town aerials): line weights and crease lines treat depth as z / zscale.
     sky='bokashi': woodblock-print sky, deep blue at the top of the frame fading into the paper ('dawn' adds a rose band
-    above the horizon); mist > 0: long horizontal mist bands (kasumi) drifting across the distance; snow > 0: falling snow."""
+    above the horizon); mist > 0: long horizontal mist bands (kasumi) drifting across the distance; snow > 0: falling snow;
+    sky='rain' + rain > 0: a sudden shower as in Hiroshige's Ohashi print, a dark cloud band and fine slanting rain lines."""
     col, z, n, idx = load(path); h, w = z.shape
     col = to_srgb(col)
     z = np.where(z > 1e5, 1e5, z)
@@ -78,6 +79,8 @@ def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0):
         blue = np.array([0.20, 0.33, 0.50], np.float32); paperc = np.array([0.93, 0.90, 0.83], np.float32)
         k = np.clip(1 - t / 0.30, 0, 1) ** 1.6
         g = paperc * (1 - k) + blue * k
+        if sky == 'rain':  # the dark cloud of a sudden summer shower, heavy at the top of the frame
+            kr = np.clip(1 - t / 0.42, 0, 1) ** 1.3; g = paperc * 0.92 * (1 - kr) + np.array([0.17, 0.18, 0.21], np.float32) * kr
         if sky == 'snow':  # heavy grey snow sky
             g = paperc * (1 - k) + np.array([0.42, 0.44, 0.48], np.float32) * k
         if sky == 'night':  # deep indigo dusk with a pale full moon
@@ -111,6 +114,17 @@ def ink(path, out, frame=0, zscale=1.0, sky=None, mist=0.0, snow=0.0, birds=0):
     inkc = np.array([0.10, 0.09, 0.085], np.float32)
     a = np.clip(line, 0, 1)[..., None] * 0.92
     col = col * (1 - a) + inkc * a
+    if rain > 0:  # rain: two layers of fine straight slanting lines, the near layer darker and longer, falling frame by frame
+        from PIL import ImageDraw
+        col = col * 0.94
+        rl = np.zeros((h, w), np.float32)
+        for seed, cnt, (l0, l1), wd, al, sp in ((11, 1250, (50, 130), 1.0, 0.30, 38), (12, 360, (120, 260), 1.6, 0.48, 70)):
+            rr = np.random.default_rng(seed); m = Image.new('L', (w, h), 0); dr = ImageDraw.Draw(m); ang = np.radians(9)
+            for _ in range(int(cnt * rain)):
+                L = rr.uniform(l0, l1) * s; x0 = rr.uniform(-0.1, 1.1) * w; y0 = (rr.uniform(0, 1) * (h + L) + frame * sp * s) % (h + L) - L
+                dr.line([(x0, y0), (x0 - L * np.sin(ang), y0 + L * np.cos(ang))], fill=int(255 * al), width=max(1, round(wd * s)))
+            rl = np.maximum(rl, np.asarray(m, np.float32) / 255)
+        col = col * (1 - rl[..., None]) + np.array([0.20, 0.21, 0.24], np.float32) * rl[..., None]
     if snow > 0:  # falling snow: soft white flakes of a few sizes, nearer ones bigger
         r2 = np.random.default_rng(77 + frame); fl = np.zeros((h, w), np.float32)
         for size, cnt in ((0.8, 2600), (1.4, 900), (2.4, 220)):

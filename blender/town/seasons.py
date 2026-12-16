@@ -46,6 +46,23 @@ def snow(amount=1.0, white=(0.95, 0.95, 0.96)):
     if w and w.node_tree: w.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb((0.86, 0.86, 0.85)), 1)
     print('snow on', n, 'materials', flush=True)
 
+def rain():
+    """A sudden shower: fewer people out, most of the rest under umbrellas, straw hats or straw rain capes (the rain lines are drawn by ink_post)."""
+    import random
+    r = random.Random(6); WET = {'walk': ['woman_umbrella', 'man_umbrella', 'samurai_janome', 'samurai_kasa', 'farmer_mino', 'man_umbrella', 'woman_umbrella'],
+                                 'stand': ['woman_umbrella', 'man_umbrella', 'farmer_mino', 'woman_umbrella']}
+    cols = {c.name: c for c in bpy.data.collections if c.name.startswith('crowd_')}; nh = ns = 0
+    for ob in bpy.data.objects:
+        ic = ob.instance_collection if ob.instance_type == 'COLLECTION' else None
+        if ic is None or not ic.name.startswith('crowd_') or ic.name[6:].startswith(('crow_', 'dog', 'horse', 'kago', 'boatman', 'yakko', 'banner', 'box_bearer', 'mikoshi', 'festival', 'rice_planter')): continue
+        if r.random() < 0.3: ob.hide_render = True; nh += 1; continue
+        pose = 'walk' if '_walk' in ic.name else 'stand' if ic.name.endswith('_stand') else None
+        if pose and r.random() < 0.8:
+            for _ in range(4):
+                k = r.choice(WET[pose]); name = f'crowd_{k}_{pose}' + (ic.name[-1] if pose == 'walk' else '')
+                if name in cols: ob.instance_collection = cols[name]; ns += 1; break
+    print('rain: indoors', nh, 'under umbrellas or capes', ns, flush=True)
+
 def _rgb(m):
     return next((nd for nd in m.node_tree.nodes if nd.type == 'RGB'), None) if m.use_nodes and m.node_tree else None
 
