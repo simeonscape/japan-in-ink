@@ -8,7 +8,7 @@ front of them) and real 3D props (umbrellas with the shop's mark), then the ink 
 film.json: {"fps": 24, "cast_dir": "/tmp/castspr", "mark": "mark.png", "groups": {name: {"mood": "day"|"rain"|"night",
 "center": [x, y], "radius": 300}}, "shots": [{"id": 0, "group": name, "start": s, "end": s, "lens": 24,
 "cam": [[t, [x, y, z], [lx, ly, lz]], ...] (t 0..1 along the shot, smoothed), "lens_to": 30,
-"cast": [{"who": "mitsui", "pose": "give_h", "at": [x, y, z?], "to": [x, y] (walks there over the shot), "face": [dx, dy] | "cam" | who,
+"cast": [{"who": "mitsui", "pose": "give_h", "at": [x, y, z?], "to": [x, y] (walks there over the shot), "face": [dx, dy] | "cam" | who, "side": 1|-1 (screen side for a camera-facing person),
 "hold": "open" | "closed", "phase": 0}], "props": [{"kind": "umbrella_open" | "umbrella_closed" | "fire", "at": [x, y, z], "rot": deg, "s": 1}],
 "clear": 1.0}]}
 Frames go to OUTDIR/<id>/NNNN.jpg (frame 1 = the shot's start); one Blender run per group (a trimmed copy of the town).
@@ -326,7 +326,13 @@ for S in SPEC['shots']:
             elif isinstance(fc, str): other = next((r for r in people if r['c']['who'] == fc), None); fv = (other['e'].location - q['e'].location) if other else (pos - q['e'].location)
             else: fv = Vector((fc[0], fc[1], 0))
             if (q['b'] - q['a']).length > 0.05 and 'face' not in c: fv = q['b'] - q['a']
-            fv.z = 0; fv.normalize(); q['e']['face'] = (fv.x, fv.y, 0.0); q['fv'] = fv
+            fv.z = 0; fv.normalize()
+            # a card faces the camera, so a person looking at (or away from) the camera sits on the mirror line: tiny camera moves
+            # flip the drawing left/right every frame. Lean such a face toward one screen side, fixed for the whole shot.
+            R = (CAM.matrix_world.to_3x3() @ Vector((1, 0, 0))); R.z = 0; R.normalize(); dr = fv.dot(R)
+            if 'side' not in q: q['side'] = c.get('side', 1 if dr >= 0.35 else -1 if dr <= -0.35 else 1)
+            if abs(dr) < 0.35: fv = (fv - R * dr + R * q['side'] * 0.6); fv.z = 0; fv.normalize()
+            q['e']['face'] = (fv.x, fv.y, 0.0); q['fv'] = fv
         bpy.context.view_layer.update()
         for q in people:   # held umbrellas go to the drawn hand, mirrored with the drawing
             if not q['hold'] or not q['hands']: continue
