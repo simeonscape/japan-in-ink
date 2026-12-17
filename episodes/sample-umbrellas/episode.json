@@ -1,0 +1,1152 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "umbrella_mark": "越",
+ "hero": "mitsui",
+ "place": "Edo",
+ "year": 1683,
+ "seal": "傘",
+ "music_mood": "edo",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#edo",
+  "#history",
+  "#shorts"
+ ],
+ "facts": [
+  "Mitsui Takatoshi opened the Echigoya kimono-cloth shop in Edo (Nihonbashi) in 1673 [the-shashi.com 8231 genkin-kakene-nashi-1683; intojapanwaraku.com/culture/163320].",
+  "Echigoya sold in the shop for cash at fixed, marked prices (genkin kakene nashi, shofuda), to anyone [media.moneyforward.com/articles/444; en.wikipedia.org/wiki/Mitsui_Takatoshi].",
+  "Drapers before him mostly sold on credit, visiting rich houses with samples, and were paid twice a year, at Bon and at the year end [media.moneyforward.com/articles/444].",
+  "Threatened by his low prices, the established drapers obstructed him and left him out of their trade circle (nakama-hazure) [the-shashi.com 8231].",
+  "In 1683 two of his shops in Honcho burned, and he moved to Suruga-cho, a quarter of money changers, doctors and Confucian scholars and a poor spot for a draper [the-shashi.com 8231].",
+  "There he put up a \"cash, no markup\" sign and handed out printed flyers (hikifuda) [the-shashi.com 8231].",
+  "When sudden rain fell, Echigoya lent umbrellas free, not only to customers but to people passing by, each with the shop's big mark on it [intojapanwaraku.com/culture/163320].",
+  "An Edo senryu says: \"furidasu to Edo e hirogaru Suruga-cho\" (when it starts to rain, Suruga-cho spreads out over Edo) [intojapanwaraku.com/culture/163320].",
+  "On rainy days Echigoya lent umbrellas bearing its large mark free to customers and passers-by; borrowers brought them back to the shop, and the umbrellas worked like walking advertisements [intojapanwaraku.com/culture/163320]."
+ ],
+ "title": "He Lent Umbrellas to Total Strangers",
+ "title_options": [
+  "He Lent Umbrellas to Total Strangers",
+  "Why He Gave Strangers Umbrellas",
+  "The Shop That Spread in the Rain"
+ ],
+ "voiceover": "He lent free umbrellas to total strangers in the pouring rain. You see, his cloth shop just burned to the ground. So he reopens on the worst street in Edo for selling cloth. Money changers. Doctors. And the old drapers already hate him, because he sells for cash, at one fixed price, to anyone who walks in. One rival strolls past his empty shop and laughs. \"Cash only, on a street full of doctors? You'll be broke by summer.\" But it gets weirder. He orders stacks of oiled paper umbrellas, and paints every single one with his shop's mark. Huge. Black. Impossible to miss. Then one afternoon, the sky goes black. His clerks run into the street and hand them to anyone. A samurai. A fish seller. A kid who's never bought anything in his life. Not one of them pays. And the umbrellas walk off in every direction. The rival can't stop laughing. \"He's giving his shop away!\" Well, he is. Every umbrella carries his mark down a different street, like a paper lantern bobbing across the city. And every one has to come back. Straight to his counter, where the cloth is cheap and the price is fixed. So whenever it rains, Edo jokes that his street spreads across the whole city.",
+ "cast": {
+  "mitsui": {
+   "type": "merchant",
+   "robe": "#2c3e66",
+   "obi": "#c9a23a"
+  },
+  "clerk": {
+   "type": "child",
+   "robe": "#3f6f5a"
+  },
+  "clerk2": {
+   "type": "child",
+   "robe": "#6a5a2a"
+  },
+  "rival": {
+   "type": "merchant",
+   "robe": "#6b3a26"
+  },
+  "rival2": {
+   "type": "merchant",
+   "robe": "#55603c"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#a8455a"
+  },
+  "woman2": {
+   "type": "woman",
+   "robe": "#3d5a7a"
+  },
+  "samurai": {
+   "type": "samurai",
+   "robe": "#3a3a48"
+  },
+  "fish": {
+   "type": "farmer",
+   "robe": "#4a6a7a"
+  },
+  "kid": {
+   "type": "child",
+   "robe": "#8a6a2a"
+  },
+  "changer": {
+   "type": "merchant",
+   "robe": "#5a4a6a"
+  },
+  "doctor": {
+   "type": "monk",
+   "robe": "#6a6258"
+  },
+  "man": {
+   "type": "farmer",
+   "robe": "#7a4a3a"
+  },
+  "w1": {
+   "type": "woman",
+   "robe": "#7a3a5a"
+  },
+  "w2": {
+   "type": "samurai",
+   "robe": "#2e3a4a"
+  },
+  "w3": {
+   "type": "farmer",
+   "robe": "#5a6a3a"
+  },
+  "w4": {
+   "type": "merchant",
+   "robe": "#6a4a2a"
+  },
+  "w5": {
+   "type": "woman",
+   "robe": "#3a6a6a"
+  },
+  "w6": {
+   "type": "child",
+   "robe": "#8a5a2a"
+  }
+ },
+ "shots": [
+  {
+   "words": "He lent free umbrellas",
+   "scene": "u_rain_shop",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "give",
+     "facing": "right",
+     "face": "sly",
+     "holds": "umbrella"
+    },
+    {
+     "id": "woman",
+     "at": "w",
+     "pose": "shock",
+     "facing": "left",
+     "face": "shock",
+     "dx": 0.06
+    }
+   ],
+   "props": [],
+   "focus": "mitsui",
+   "fx": [
+    "splash"
+   ],
+   "callout": "Edo, 1683"
+  },
+  {
+   "words": "to total strangers in the pouring rain.",
+   "scene": "u_rain_street",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "clerk",
+     "at": "c1",
+     "pose": "give",
+     "facing": "right",
+     "face": "happy",
+     "holds": "umbrella",
+     "dx": 0.06
+    },
+    {
+     "id": "samurai",
+     "at": "s",
+     "pose": "stand",
+     "facing": "left",
+     "face": "shock",
+     "holds": "umbrella"
+    },
+    {
+     "id": "kid",
+     "at": "k",
+     "pose": "walk",
+     "facing": "right",
+     "face": "happy",
+     "holds": "umbrella"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "You see, his cloth shop",
+   "scene": "u_fire",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "scared",
+     "facing": "left",
+     "face": "shock"
+    },
+    {
+     "id": "clerk",
+     "at": "c",
+     "pose": "scared",
+     "facing": "left",
+     "face": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "at": "fire",
+     "size": 5
+    }
+   ],
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "words": "just burned to the ground.",
+   "scene": "u_fire",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "shock",
+     "facing": "left",
+     "face": "shock"
+    },
+    {
+     "id": "clerk",
+     "at": "c",
+     "pose": "scared",
+     "facing": "left",
+     "face": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "fire",
+     "at": "fire",
+     "size": 5
+    }
+   ],
+   "focus": "mitsui",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "So he reopens on the worst street",
+   "scene": "u_air",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "walk",
+     "facing": "right",
+     "face": "worried"
+    },
+    {
+     "id": "clerk",
+     "at": "c",
+     "pose": "walk",
+     "facing": "right",
+     "face": "neutral"
+    }
+   ],
+   "props": [],
+   "move": "push"
+  },
+  {
+   "words": "in Edo for selling cloth.",
+   "scene": "u_shop",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "think",
+     "facing": "right",
+     "face": "worried"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "Money changers.",
+   "scene": "u_changer",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "changer",
+     "at": "ch",
+     "pose": "hold",
+     "facing": "right",
+     "face": "bored",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "at": "ch",
+     "dx": -0.12
+    }
+   ]
+  },
+  {
+   "words": "Doctors.",
+   "scene": "u_doctor",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "doctor",
+     "at": "dr",
+     "pose": "think",
+     "facing": "right",
+     "face": "neutral"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "And the old drapers already hate him,",
+   "scene": "u_rival",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "rival",
+     "at": "r",
+     "pose": "angry",
+     "facing": "left",
+     "face": "angry"
+    },
+    {
+     "id": "rival2",
+     "at": "r",
+     "pose": "point",
+     "facing": "left",
+     "face": "angry",
+     "dx": 0.2,
+     "dy": 0.02
+    },
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "stand",
+     "facing": "right",
+     "face": "neutral"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "because he sells for cash, at one fixed price,",
+   "scene": "u_shop",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "give",
+     "facing": "right",
+     "face": "happy",
+     "holds": "coin"
+    },
+    {
+     "id": "woman",
+     "at": "w",
+     "pose": "hold",
+     "facing": "left",
+     "face": "happy",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "現金掛値なし",
+     "at": "m",
+     "dx": -0.13
+    }
+   ]
+  },
+  {
+   "words": "to anyone who walks in.",
+   "scene": "u_shop",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman",
+     "at": "w",
+     "pose": "walk",
+     "facing": "left",
+     "face": "happy"
+    },
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "wave",
+     "facing": "right",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "現金掛値なし",
+     "at": "m",
+     "dx": -0.13
+    }
+   ]
+  },
+  {
+   "words": "One rival strolls past his empty shop and laughs.",
+   "scene": "u_shop",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "rival",
+     "at": "r",
+     "pose": "walk",
+     "facing": "left",
+     "face": "sly",
+     "pace": 0.5
+    },
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "stand",
+     "facing": "right",
+     "face": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "現金掛値なし",
+     "at": "m",
+     "dx": -0.13
+    }
+   ],
+   "move": "pan"
+  },
+  {
+   "words": "\"Cash only, on a street full of doctors?",
+   "scene": "u_rival",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "rival",
+     "at": "r",
+     "pose": "laugh",
+     "facing": "left",
+     "face": "happy"
+    }
+   ],
+   "props": [],
+   "focus": "rival"
+  },
+  {
+   "words": "You'll be broke by summer.\"",
+   "scene": "u_rival",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "rival",
+     "at": "r",
+     "pose": "point",
+     "facing": "left",
+     "face": "sly"
+    }
+   ],
+   "props": [],
+   "focus": "rival",
+   "move": "push"
+  },
+  {
+   "words": "But it gets weirder.",
+   "scene": "u_shop",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "think",
+     "facing": "right",
+     "face": "sly"
+    },
+    {
+     "id": "clerk",
+     "at": "c",
+     "pose": "stand",
+     "facing": "right",
+     "face": "neutral"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "He orders stacks of oiled paper umbrellas,",
+   "scene": "u_shop",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "clerk",
+     "at": "c",
+     "pose": "walk",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella"
+    },
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "point",
+     "facing": "right",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "umbrellas",
+     "at": "c",
+     "dx": -0.1
+    }
+   ]
+  },
+  {
+   "words": "and paints every single one with his shop's mark.",
+   "scene": "u_shop",
+   "shot": "insert",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "hold",
+     "facing": "right",
+     "face": "proud"
+    }
+   ],
+   "props": [
+    {
+     "type": "umbrella",
+     "at": "w",
+     "id": "brolly"
+    }
+   ],
+   "focus": "brolly"
+  },
+  {
+   "words": "Huge. Black.",
+   "scene": "u_shop",
+   "shot": "insert",
+   "cast": [],
+   "props": [
+    {
+     "type": "umbrella",
+     "at": "w",
+     "id": "brolly",
+     "moving": true
+    }
+   ],
+   "focus": "brolly",
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "Impossible to miss.",
+   "scene": "u_shop",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "hold",
+     "facing": "right",
+     "face": "proud",
+     "holds": "umbrella"
+    }
+   ],
+   "props": [],
+   "focus": "mitsui"
+  },
+  {
+   "words": "Then one afternoon, the sky goes black.",
+   "scene": "u_rain_shop",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "shock",
+     "facing": "right",
+     "face": "shock"
+    },
+    {
+     "id": "clerk",
+     "at": "r2",
+     "pose": "scared",
+     "facing": "left",
+     "face": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "umbrellas",
+     "at": "tub"
+    }
+   ],
+   "move": "rise",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "His clerks run into the street",
+   "scene": "u_rain_street",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "clerk",
+     "at": "c1",
+     "pose": "run",
+     "facing": "right",
+     "face": "happy",
+     "holds": "umbrella",
+     "dx": 0.06
+    },
+    {
+     "id": "clerk2",
+     "at": "c2",
+     "pose": "run",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "and hand them to anyone.",
+   "scene": "u_rain_street",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "clerk",
+     "at": "c1",
+     "pose": "give",
+     "facing": "right",
+     "face": "happy",
+     "holds": "umbrella",
+     "dx": 0.06
+    },
+    {
+     "id": "samurai",
+     "at": "s",
+     "pose": "stand",
+     "facing": "left",
+     "face": "neutral"
+    }
+   ],
+   "props": []
+  },
+  {
+   "words": "A samurai.",
+   "scene": "u_rain_street",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "samurai",
+     "at": "s",
+     "pose": "hold",
+     "facing": "left",
+     "face": "shock",
+     "holds": "umbrella"
+    }
+   ],
+   "props": [],
+   "focus": "samurai"
+  },
+  {
+   "words": "A fish seller.",
+   "scene": "u_rain_street",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "fish",
+     "at": "f",
+     "pose": "hold",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella",
+     "dx": -0.12
+    }
+   ],
+   "props": [],
+   "focus": "fish"
+  },
+  {
+   "words": "A kid who's never bought anything in his life.",
+   "scene": "u_rain_street",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "kid",
+     "at": "k",
+     "pose": "cheer",
+     "facing": "right",
+     "face": "happy",
+     "holds": "umbrella"
+    }
+   ],
+   "props": [],
+   "focus": "kid"
+  },
+  {
+   "words": "Not one of them pays.",
+   "scene": "u_rain_shop",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "stand",
+     "facing": "right",
+     "face": "proud"
+    },
+    {
+     "id": "woman",
+     "at": "w",
+     "pose": "walk",
+     "facing": "right",
+     "face": "happy",
+     "holds": "umbrella",
+     "dx": 0.14
+    }
+   ],
+   "props": [
+    {
+     "type": "umbrellas",
+     "at": "tub"
+    }
+   ]
+  },
+  {
+   "words": "And the umbrellas walk off in every direction.",
+   "scene": "u_bridge",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "w1",
+     "at": "a",
+     "pose": "walk",
+     "facing": "right",
+     "face": "happy",
+     "holds": "umbrella",
+     "pace": 0.35
+    },
+    {
+     "id": "w2",
+     "at": "a",
+     "pose": "walk",
+     "facing": "left",
+     "face": "neutral",
+     "holds": "umbrella",
+     "pace": 0.35,
+     "dx": -0.15,
+     "dy": -0.03
+    },
+    {
+     "id": "w4",
+     "at": "c",
+     "pose": "walk",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella",
+     "pace": 0.35,
+     "dx": -0.17
+    }
+   ],
+   "props": [],
+   "move": "pull"
+  },
+  {
+   "words": "The rival can't stop laughing.",
+   "scene": "u_rain_rival",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "rival",
+     "at": "r",
+     "pose": "laugh",
+     "facing": "left",
+     "face": "happy"
+    }
+   ],
+   "props": [],
+   "focus": "rival"
+  },
+  {
+   "words": "\"He's giving his shop away!\"",
+   "scene": "u_rain_rival",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "rival",
+     "at": "r",
+     "pose": "point",
+     "facing": "left",
+     "face": "sly"
+    }
+   ],
+   "props": [],
+   "focus": "rival",
+   "move": "push"
+  },
+  {
+   "words": "Well, he is.",
+   "scene": "u_rain_shop",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "stand",
+     "facing": "right",
+     "face": "sly"
+    }
+   ],
+   "props": [
+    {
+     "type": "umbrellas",
+     "at": "tub"
+    }
+   ],
+   "focus": "mitsui",
+   "move": "push"
+  },
+  {
+   "words": "Every umbrella carries his mark down a different street,",
+   "scene": "u_city",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "w1",
+     "at": "a",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w2",
+     "at": "b",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w3",
+     "at": "c",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w4",
+     "at": "d",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w5",
+     "at": "e",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w6",
+     "at": "f",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    }
+   ],
+   "props": [],
+   "move": "push"
+  },
+  {
+   "words": "like a paper lantern bobbing across the city.",
+   "scene": "u_city",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "w1",
+     "at": "a",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w2",
+     "at": "b",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w3",
+     "at": "c",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w4",
+     "at": "d",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w5",
+     "at": "e",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w6",
+     "at": "f",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    }
+   ],
+   "props": [],
+   "zoom": 1.8,
+   "center": [
+    0.5,
+    0.78
+   ]
+  },
+  {
+   "words": "And every one has to come back.",
+   "scene": "u_rain_shop",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "woman2",
+     "at": "r1",
+     "pose": "walk",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella",
+     "dx": -0.24
+    },
+    {
+     "id": "man",
+     "at": "r2",
+     "pose": "walk",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella"
+    },
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "bow",
+     "facing": "right",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "umbrellas",
+     "at": "tub"
+    }
+   ]
+  },
+  {
+   "words": "Straight to his counter,",
+   "scene": "u_rain_shop",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "give",
+     "facing": "right",
+     "face": "happy",
+     "holds": "coin"
+    },
+    {
+     "id": "woman2",
+     "at": "w",
+     "pose": "give",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella",
+     "dx": 0.14
+    }
+   ],
+   "props": [
+    {
+     "type": "umbrellas",
+     "at": "tub"
+    }
+   ]
+  },
+  {
+   "words": "where the cloth is cheap and the price is fixed.",
+   "scene": "u_shop",
+   "shot": "medium",
+   "cast": [
+    {
+     "id": "mitsui",
+     "at": "m",
+     "pose": "give",
+     "facing": "right",
+     "face": "happy"
+    },
+    {
+     "id": "woman",
+     "at": "w",
+     "pose": "hold",
+     "facing": "left",
+     "face": "happy",
+     "holds": "coin"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "現金掛値なし",
+     "at": "m",
+     "dx": -0.13
+    },
+    {
+     "type": "coins",
+     "at": "w",
+     "dx": 0.08
+    }
+   ]
+  },
+  {
+   "words": "So whenever it rains, Edo jokes",
+   "scene": "u_bridge",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "w5",
+     "at": "a",
+     "pose": "wave",
+     "facing": "right",
+     "face": "happy"
+    },
+    {
+     "id": "w3",
+     "at": "c",
+     "pose": "laugh",
+     "facing": "right",
+     "face": "happy",
+     "dx": -0.1
+    },
+    {
+     "id": "w1",
+     "at": "a",
+     "pose": "walk",
+     "facing": "left",
+     "face": "happy",
+     "holds": "umbrella",
+     "pace": 0.35,
+     "dx": -0.24,
+     "dy": -0.03
+    }
+   ],
+   "props": [],
+   "move": "pull"
+  },
+  {
+   "words": "that his street spreads across the whole city.",
+   "scene": "u_city",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "w1",
+     "at": "a",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w2",
+     "at": "b",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w3",
+     "at": "c",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w4",
+     "at": "d",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w5",
+     "at": "e",
+     "pose": "walk",
+     "facing": "left",
+     "holds": "umbrella",
+     "zoom": 2.4
+    },
+    {
+     "id": "w6",
+     "at": "f",
+     "pose": "walk",
+     "facing": "right",
+     "holds": "umbrella",
+     "zoom": 2.4
+    }
+   ],
+   "props": [],
+   "move": "pull",
+   "fx": [
+    "splash"
+   ]
+  }
+ ],
+ "description": "In 1683 Mitsui Takatoshi's Echigoya moved to Suruga-cho in Edo after a fire. It sold for cash at fixed prices, and on rainy days it lent umbrellas with its big mark to customers and passers-by alike, who carried the mark across the city and brought the umbrellas back.\n\n#japan #japanesehistory #edo #history #shorts",
+ "first_comment": "Echigoya grew into Mitsukoshi, which still stands in Nihonbashi today. Would you have given the umbrella back?",
+ "film": "film"
+}

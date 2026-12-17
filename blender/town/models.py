@@ -51,22 +51,28 @@ def pent(name, w, y0, z0, depth, drop, mat, th=0.08):
     vs += [(x, y, z - th) for x, y, z in vs]
     return poly(name, vs, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], mat)
 
-def machiya(w, d, two=False, shop=True, noren='n_indigo', roof='tile', udatsu=False, lantern_=False, balcony=False, seed=0):
+def machiya(w, d, two=False, shop=True, noren='n_indigo', roof='tile', udatsu=False, lantern_=False, balcony=False, seed=0, open_d=0.0):
+    """Townhouse. open_d > 0: the ground floor front is an open shop room that deep (districts.shop furnishes it)."""
     m = mats(); r = random.Random(seed)
     H = 5.4 if two else 3.3
     fy = -d / 2
-    box('m_body', (0, 0, H / 2), (w, d, H), m['plaster'])
+    if open_d:
+        box('m_body', (0, (fy + open_d + d / 2) / 2, 1.35), (w, d / 2 - fy - open_d, 2.7), m['plaster'])
+        box('m_upper', (0, 0, (2.7 + H) / 2), (w, d, H - 2.7), m['plaster'])
+    else:
+        box('m_body', (0, 0, H / 2), (w, d, H), m['plaster'])
     box('m_base', (0, 0, 0.12), (w + 0.06, d + 0.06, 0.24), m['stone'])
     for sx in (-1, 1):
         for sy in (-1, 1): box('m_post', (sx * (w / 2 - 0.07), sy * (d / 2 - 0.07), H / 2), (0.17, 0.17, H), m['dark'])
     # ground floor front: wood wall, lattice, door with curtain
-    box('m_front', (0, fy - 0.02, 1.32), (w - 0.25, 0.05, 2.4), m['wood'])
     door = r.uniform(-w / 4, w / 4)
-    box('m_door', (door, fy - 0.05, 1.05), (1.3, 0.04, 2.0), m['black'])
-    slats('m_lattice', -w / 2 + 0.3, door - 0.8, 0.35, 2.35, fy - 0.07, 0.12, 0.045, m['dark'])
-    slats('m_lattice2', door + 0.8, w / 2 - 0.3, 0.35, 2.35, fy - 0.07, 0.12, 0.045, m['dark'])
+    if not open_d:
+        box('m_front', (0, fy - 0.02, 1.32), (w - 0.25, 0.05, 2.4), m['wood'])
+        box('m_door', (door, fy - 0.05, 1.05), (1.3, 0.04, 2.0), m['black'])
+        slats('m_lattice', -w / 2 + 0.3, door - 0.8, 0.35, 2.35, fy - 0.07, 0.12, 0.045, m['dark'])
+        slats('m_lattice2', door + 0.8, w / 2 - 0.3, 0.35, 2.35, fy - 0.07, 0.12, 0.045, m['dark'])
     box('m_beam', (0, fy - 0.06, 2.58), (w, 0.14, 0.18), m['dark'])
-    if shop:
+    if shop and not open_d:
         box('m_noren', (door, fy - 0.11, 2.05), (1.4, 0.02, 0.75), m[noren])
         for k in (-1, 0, 1): box('m_noren_slit', (door + k * 0.35, fy - 0.125, 1.85), (0.03, 0.01, 0.4), m['plaster'])
     pent('m_hisashi', w + 0.3, fy, 2.95, 1.0, 0.35, m['tile2' if roof == 'tile' else 'shingle'])
@@ -85,7 +91,7 @@ def machiya(w, d, two=False, shop=True, noren='n_indigo', roof='tile', udatsu=Fa
             box('m_shoji_up', (0, fy - 0.02, 4.3), (w * 0.7, 0.04, 1.4), m['shoji'])
     else:
         box('m_band', (0, fy - 0.03, 3.0), (w, 0.04, 0.5), m['plaster'])
-    if shop and r.random() < 0.7:
+    if shop and r.random() < 0.7 and not open_d:
         box('m_sign', (r.uniform(-w / 4, w / 4), fy - 1.05, 2.45 if not two else 3.35), (1.4 if not two else 1.8, 0.06, 0.45), m['sign'])
     if lantern_:
         lantern(door + 0.9, fy - 0.75, 2.1, red=r.random() < 0.5, hang=True, s=0.8)

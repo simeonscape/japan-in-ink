@@ -15,7 +15,7 @@ const out = path.join(epDir, 'out'); fs.mkdirSync(out, { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok)); const port = server.address().port;
-const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] });
+const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] });
 const page = await browser.newPage({ viewport: { width: 540, height: 960 } }); page.on('pageerror', e => console.error('[page error]', e.message));
 await page.goto(`http://127.0.0.1:${port}/engine/ink.html?ep=${encodeURIComponent(epRel)}&scale=0.5${args.includes('--oldground') ? '&oldground=1' : ''}`);
 await page.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
@@ -38,7 +38,7 @@ for (const t of times) {
   const people = ents.filter(e => e.kind === 'person'), props = ents.filter(e => e.kind === 'prop');
   // 1. floating or sunk: feet versus the ground the engine expects and the ground actually painted on the plate
   for (const e of [...people, ...props.filter(p => p.grounded)]) {
-    if (onScreen(e) < 0.2) continue;
+    if (onScreen(e) < 0.2 || e.spot) continue;   // stood on a spot of a rendered town view: on the ground by construction
     const what = e.kind === 'person' ? `${e.id}` : `prop ${e.type}`, gap = L.ground - (e.footY - 5);
     if (Math.abs(gap) > TOL) add('ERROR', 'floating', t, label, `${what} ${gap > 0 ? 'floats' : 'is sunk'} ${Math.abs(Math.round(gap))} px ${gap > 0 ? 'above' : 'into'} the ground painted in ${shot.scene}`, [box(e)]);
   }
@@ -53,8 +53,9 @@ for (const t of times) {
   if (!ents.some(e => onScreen(e) > 0.3)) add('ERROR', 'empty', t, label, 'nobody and nothing is on screen (only the background)');
   // 3. people inside each other, people standing in fire
   for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) { const a = people[i], b = people[j]; const ov = Math.min(a.sx1, b.sx1) - Math.max(a.sx0, b.sx0);
+    if (a.spot && b.spot && Math.abs(a.sy1 - b.sy1) > 0.2 * Math.min(a.sy1 - a.sy0, b.sy1 - b.sy0)) continue;   // one stands well behind the other in the view
     if (ov > 0.6 * Math.min(a.sx1 - a.sx0, b.sx1 - b.sx0) && onScreen(a) > 0.3 && onScreen(b) > 0.3) add('ERROR', 'overlap', t, label, `${a.id} and ${b.id} stand inside each other (move them apart on x)`, [box(a), box(b)]); }
-  for (const f of props.filter(p => p.type === 'fire')) for (const a of people) { const ov = Math.min(a.sx1, f.sx1) - Math.max(a.sx0, f.sx0); if (ov > 0.45 * (a.sx1 - a.sx0)) add('ERROR', 'in_fire', t, label, `${a.id} is standing in the fire`, [box(a), box(f)]); }
+  for (const f of props.filter(p => p.type === 'fire')) for (const a of people) { const ov = Math.min(a.sx1, f.sx1) - Math.max(a.sx0, f.sx0); if (a.spot && f.spot && Math.abs(a.sy1 - f.sy1) > 0.2 * (a.sy1 - a.sy0)) continue; if (ov > 0.45 * (a.sx1 - a.sx0)) add('ERROR', 'in_fire', t, label, `${a.id} is standing in the fire`, [box(a), box(f)]); }
   for (const a of people) for (const p of props.filter(p => p.grounded && p.type !== 'fire' && p.type !== 'crowd')) { const ov = Math.min(a.sx1, p.sx1) - Math.max(a.sx0, p.sx0); if (ov > 0.85 * (a.sx1 - a.sx0) && (p.sy1 - p.sy0) > 0.5 * (a.sy1 - a.sy0)) add('WARN', 'merged_prop', t, label, `${a.id} is drawn on top of the ${p.type}: move one of them`, [box(a), box(p)]); }
   // 4. two people facing away from each other in a talking shot
   // a held item (torch, sword, scroll...) whose hand is off screen, or whose tip runs off the frame: the viewer can't see what he holds

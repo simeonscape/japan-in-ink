@@ -6,3 +6,4 @@ client_secret*.json
 episodes/qa/
 episodes/*/voice.wav
 __pycache__/
+episodes/*/film

@@ -35,8 +35,10 @@
       form(ctx, rounded([W(F(-150), 140), W(F(-70), 140), W(F(-70), 70), W(F(-150), 70)], 4 * s), c || LACQ, s, { lw: 2.6, shade: false });
       S.fig.shape(ctx, [W(F(-118), 112), W(F(-102), 112), W(F(-102), 96), W(F(-118), 96)], [214, 182, 90], { s, shade: false, lw: 1 }); } }; },
     bearer() { return { armHold: [60, -95], holdItem(ctx, hand, s, W, dir) { } }; }, // shoulder pole drawn by the palanquin
+    // nothing drawn, the arm held as asked: the hand position is left in window.HAND for a 3D prop to be put there (Blender cast)
+    hand(c, o = {}) { return { armHold: o.arm || [72, -78], holdItem(ctx, hand, s, W, dir) { window.HAND = near(hand, dir); } }; },
     umbrella(c, o = {}) { const R = o.r || 104, tilt = o.tilt || 0; return { armHold: [72, -78], holdItem(ctx, hand, s, W, dir) {
-      const F = u => u * dir, e = near(hand, dir), ax = o.ax ?? 18, ap = W(F(ax), o.h || 300);
+      const F = u => u * dir, e = near(hand, dir), ax = o.ax ?? 18, ap = W(F(ax), o.h || 300); window.HAND = e;
       line(ctx, [[e[0], e[1] + 30 * s], ap], 3.2 * s, 0.9, [0.02, 0.02]); // shaft
       // canopy seen slightly from below: an outer shell from the apex to the rim, the ribs showing underneath
       const shell = [ap]; for (let k = 0; k <= 10; k++) { const side = 1 - k / 5, a = W(F(ax + side * R), (o.h || 300) - 50 + side * tilt); const t = 1; shell.push([ap[0] + (a[0] - ap[0]) * t, ap[1] + (a[1] - ap[1]) * t + (1 - side * side) * 10 * s]); }
