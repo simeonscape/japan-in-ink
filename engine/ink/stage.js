@@ -594,8 +594,8 @@ function droplets(shot, since) { if (since > 0.75) return; const ox = W * (0.2 +
 
 // ---------- frame ----------
 let lastKey = null;
-function filmSrc(shot, t) { const fr = FILM.shots[String(shot.i)] || [1]; const want = 1 + Math.floor((t - shot.start) * (FILM.fps || 24) + 1e-6);
-  let f = fr[0]; for (const v of fr) { if (v <= want) f = v; else break; } return Q.get('ep') + '/' + ep.film + '/' + shot.i + '/' + String(f).padStart(4, '0') + '.jpg'; }
+function filmSrc(shot, t) { const id = shot.wn ?? shot.i, t0 = shot.fxStart ?? shot.start; const fr = FILM.shots[String(id)] || [1]; const want = 1 + Math.floor((t - t0) * (FILM.fps || 24) + 1e-6);
+  let f = fr[0]; for (const v of fr) { if (v <= want) f = v; else break; } return Q.get('ep') + '/' + ep.film + '/' + id + '/' + String(f).padStart(4, '0') + '.jpg'; }
 async function filmLoad(t) { const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx]; const src = filmSrc(shot, t);
   if (!FILMC[src]) { for (const k of Object.keys(FILMC)) delete FILMC[k]; FILMC[src] = await loadImg(src); } return FILMC[src]; }
 const frameSync = (t, q = 0.92) => {

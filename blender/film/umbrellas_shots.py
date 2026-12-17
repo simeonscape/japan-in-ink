@@ -28,7 +28,7 @@ def walkers(n, y0, y1, xs=(-3.2, 3.2), seed=1, names=('w1', 'w2', 'w3', 'w4', 'w
 
 shots = [
  # 0 cold open: under his eave he hands a stranger an umbrella in the downpour
- dict(group='avenue_rain', lens=28, cam=[[0, [-1.2, -435.6, 1.0], [-4.3, -432.9, 1.55]], [1, [-1.8, -435.0, 1.05], [-4.3, -432.9, 1.6]]],
+ dict(group='avenue_rain', lens=24, cam=[[0, [-0.2, -436.9, 1.15], [-4.3, -433.0, 1.45]], [1, [-0.8, -436.3, 1.15], [-4.3, -433.0, 1.5]]],
       cast=[C('mitsui', 'give_h', [-5.0, -433.5, D], hold='open', face='woman'), C('woman', 'shock', [-3.6, -432.6], face='mitsui')], keep_clear=[[-2.8, -431, 1.6]]),
  # 1 the street in the rain, his clerk handing them out, people walking off under them
  dict(group='avenue_rain', lens=24, cam=[[0, [0.4, -452.0, 2.4], [-0.4, -426.0, 1.3]], [1, [0.5, -456.0, 2.9], [-0.4, -426.0, 1.2]]],
@@ -50,10 +50,10 @@ shots = [
  dict(group='avenue_day', lens=30, cam=[[0, [-1.0, -442.3, 1.25], [-6.5, -440.4, 1.15]], [1, [-2.0, -441.5, 1.25], [-6.5, -440.4, 1.15]]],
       cast=[C('changer', 'talk', [-6.4, -440.6, T], face=EAST)]),
  # 7 doctors up the street
- dict(group='avenue_day', lens=30, cam=[[0, [-1.0, -420.4, 1.2], [-6.4, -418.2, 1.3]], [1, [-1.9, -419.6, 1.25], [-6.4, -418.2, 1.3]]],
-      cast=[C('doctor', 'think', [-6.3, -418.4, T], face=EAST)]),
+ dict(group='avenue_day', lens=30, cam=[[0, [-1.0, -422.2, 1.2], [-6.4, -420.2, 1.3]], [1, [-1.9, -421.5, 1.25], [-6.4, -420.2, 1.3]]],
+      cast=[C('doctor', 'think', [-6.3, -420.4, T], face=EAST)]),
  # 8 the old drapers across the street glare at him
- dict(group='avenue_day', lens=24, cam=[[0, [5.8, -438.8, 1.7], [-6.0, -432.0, 1.3]], [1, [5.4, -437.8, 1.6], [-6.0, -432.0, 1.3]]],
+ dict(group='avenue_day', lens=20, cam=[[0, [5.8, -438.8, 1.7], [-1.6, -432.1, 1.3]], [1, [5.4, -437.8, 1.6], [-1.6, -431.6, 1.3]]],
       cast=[C('rival', 'angry', [3.0, -435.2], face=WEST), C('rival2', 'point', [2.1, -436.6], face=WEST), C('mitsui', 'stand', [-5.3, -433.5, D], face=EAST)], cam_clear=1.0),
  # 9 inside his shop looking out: cash, one fixed price
  dict(group='avenue_day', lens=20, cam=[[0, [-7.9, -435.7, 1.25], [-3.0, -430.6, 1.1]], [1, [-7.6, -434.8, 1.3], [-3.0, -430.8, 1.1]]],
@@ -73,18 +73,18 @@ shots = [
  # 14 but it gets weirder: push in on him thinking
  dict(group='avenue_day', lens=28, cam=[[0, [-3.9, -433.6, 1.35], [-6.6, -432.2, 1.45]], [1, [-4.9, -433.0, 1.4], [-6.6, -432.2, 1.5]]],
       cast=[C('mitsui', 'think', [-6.6, -432.2, T], face=EAST)], keep_clear=[[-2.8, -431, 1.6]]),
- # 15 stacks of oiled paper umbrellas arrive
- dict(group='avenue_day', lens=24, cam=[[0, [-0.6, -429.2, 1.3], [-5.5, -433.2, 0.9]], [1, [-1.1, -430.3, 1.25], [-5.5, -433.2, 0.9]]],
-      cast=[C('clerk', 'carry_h', [-1.0, -433.6], to=[-4.0, -433.9], hold='closed', tilt=25), C('clerk2', 'carry_h', [0.4, -434.8], to=[-2.6, -435.0], hold='closed', tilt=25, phase=7),
-            C('mitsui', 'point', [-6.4, -432.2, T], face=EAST)],
-      props=[dict(kind='umbrella_closed', at=[-5.2 - 0.12 * (i % 4), -435.2 + 0.2 * i, D], tilt=12 + (i % 3) * 4, face=[-1, 0.1 * (i % 3 - 1)]) for i in range(8)], keep_clear=[[-2.8, -431, 1.6]]),
+ # 15 stacks of oiled paper umbrellas arrive: his clerks carry them in past the camera
+ dict(group='avenue_day', lens=22, cam=[[0, [-0.4, -436.9, 1.3], [-5.4, -433.8, 1.0]], [1, [-0.8, -436.1, 1.25], [-5.4, -433.8, 1.0]]],
+      cast=[C('clerk', 'carry_h', [-0.6, -434.8], to=[-4.2, -434.5], hold='closed', tilt=25), C('clerk2', 'carry_h', [0.4, -436.0], to=[-3.4, -435.6], hold='closed', tilt=25, phase=7),
+            C('mitsui', 'point', [-6.4, -433.9, T], face=EAST)],
+      props=[dict(kind='umbrella_closed', at=[-5.2 - 0.12 * (i % 4), -435.4 + 0.2 * i, D], tilt=12 + (i % 3) * 4, face=[-1, 0.1 * (i % 3 - 1)]) for i in range(8)], keep_clear=[[-2.8, -431, 1.6]]),
  # 16 he brushes his shop's mark on every one
  dict(group='avenue_day', lens=28, cam=[[0, [-3.9, -431.0, 1.35], [-6.4, -431.7, 0.75]], [1, [-4.6, -431.2, 1.3], [-6.4, -431.7, 0.75]]],
       cast=[C('mitsui', 'give_h', [-6.9, -432.6, T], face=[1, 0.6])],
       props=[dict(kind='umbrella_open', at=[-6.0, -431.6, T], tilt=62, face=[1, 0.2]), dict(kind='umbrella_open', at=[-5.2, -430.4, D], tilt=55, face=[1, -0.3]),
              dict(kind='umbrella_open', at=[-7.3, -430.6, T], tilt=50, face=[1, 0])], keep_clear=[[-2.8, -431, 1.6]], cam_clear=0.8),
  # 17 huge, black: his mark fills the frame (camera square on to the mark of a tilted umbrella)
- dict(group='avenue_day', lens=30, cam=[[0, [-2.7, -430.6, 1.25], [-4.05, -430.6, 0.41]], [1, [-3.2, -430.6, 0.95], [-4.05, -430.6, 0.41]]],
+ dict(group='avenue_day', lens=30, cam=[[0, [-2.88, -430.6, 1.57], [-4.24, -430.6, 0.72]], [1, [-3.31, -430.6, 1.30], [-4.24, -430.6, 0.72]]],
       props=[dict(kind='umbrella_open', at=[-5.0, -430.6, D], tilt=58, face=[1, 0])], keep_clear=[[-2.8, -431, 1.6]], cam_clear=0.8),
  # 18 impossible to miss: a row of them along his shop front
  dict(group='avenue_day', lens=24, lens_to=21, cam=[[0, [-1.2, -432.2, 1.3], [-5.0, -432.2, 1.0]], [1, [3.0, -432.6, 2.0], [-5.0, -432.2, 1.0]]],
@@ -110,7 +110,7 @@ shots = [
  dict(group='avenue_rain', lens=26, cam=[[0, [1.9, -441.8, 0.6], [0.4, -440.2, 1.25]], [1, [1.6, -441.4, 0.65], [0.4, -440.2, 1.3]]],
       cast=[C('kid', 'cheer_h', [0.4, -440.2], hold='open', s=0.85)]),
  # 25 not one of them pays
- dict(group='avenue_rain', lens=24, cam=[[0, [-1.4, -436.4, 1.4], [-3.6, -432.0, 1.4]], [1, [-1.6, -435.6, 1.4], [-3.6, -432.0, 1.4]]],
+ dict(group='avenue_rain', lens=24, cam=[[0, [0.4, -437.4, 1.4], [-3.6, -432.6, 1.3]], [1, [0.2, -436.6, 1.4], [-3.6, -432.6, 1.3]]], lens_to=22,
       cast=[C('mitsui', 'stand', [-5.0, -433.6, D], face=EAST), C('woman', 'walk_h', [-2.2, -431.4], to=[-0.2, -430.0], hold='open')], keep_clear=[[-2.8, -431, 1.6]]),
  # 26 and the umbrellas walk off in every direction (high over the avenue)
  dict(group='avenue_rain', lens=24, cam=[[0, [6.5, -449.0, 6.0], [-2.0, -431.0, 0.0]], [1, [6.5, -453.0, 8.5], [-2.0, -430.0, 0.0]]],
