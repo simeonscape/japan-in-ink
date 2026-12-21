@@ -1,4 +1,4 @@
 {"spec": "episodes/sample-umbrellas/film_spec.json",
  "cast": "blender/film/cast_umbrellas.json",
  "marks": [{"text": "越", "out": "/tmp/mark_echigoya.png"}],
- "jobs": 20, "res": 1080, "samples": 5, "only": ""}
+ "jobs": 20, "res": 1080, "samples": 5, "only": "", "preview": true}
