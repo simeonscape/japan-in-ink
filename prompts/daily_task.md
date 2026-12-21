@@ -2,7 +2,7 @@
 
 You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watching, so don't ask questions.
 
-**Budget (Sonny's rule, 2026-12-21): this task must stay small: about 40 minutes of work, never more than 60.** It starts about 2 hours before the slot; the publish workflow renders the Short and waits for the slot time before uploading, so push as soon as the review passes. Read only the files named here (no browsing the repo), fact-check with at most 6 web searches, pick from the topic queue when it has one, and do at most 2 rounds of fixes after the first full review (check.mjs, qa.mjs, the contact sheet). Never render the full video yourself: the workflow does that.
+**Budget (Sonny's rule, 2026-12-21): this task must stay small: about 40 minutes of work, never more than 60.** It starts about 2 hours before the slot; the publish workflow renders the Short and waits for the slot time before uploading, so push as soon as the review passes. Read only the files named here (no browsing the repo), fact-check with at most 6 web searches, pick from the topic queue when it has one, and do at most 2 rounds of fixes after the first full review (check.mjs, kit.py, the optional preview). Never render the full video yourself: the workflow does that.
 
 Goal: every Short must beat the swipe. People scroll past anything that looks like a history lesson. Every episode is **one story scene with one hero, told in the present tense, where the strange move is shown first and explained last.** The plan behind these rules (with the data) is Sonny's "Japan in Ink: the plan to 10k views a Short" (2026-12-05).
 
@@ -25,7 +25,7 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
 
 3. **Study the model first:** open `episodes/example-inamura/episode.json`, the standard for the new formula (the same true story as `episodes/2026-12-05-1700`, retold). Compare the two to see the difference between a summary and a story. Never reuse its story or publish it.
 
-4. **Write `EP/episode.json`** (including `description`, `hashtags`, `title_options` and `first_comment`) in the format in `docs/ink_reference.md`, which is the only format the renderer understands.
+4. **Write `EP/episode.json`** (including `description`, `hashtags`, `title_options` and `first_comment`) in the format in `docs/ink_reference.md`. **Since 2026-12-22 every daily Short is filmed in the 3D town:** set `"art": "film"`, give `film_cast` and `film_mood`, and picture each shot with a `film` block instead of `scene`/`cast`/`props`, exactly as `docs/film_reference.md` describes (read it in full; `episodes/sample-umbrellas-kit/episode.json` is a finished example). Everything else (voiceover, words, fx, callouts, facts, titles) works as in `docs/ink_reference.md`.
 
    **The story formula (the same six beats every time):**
 
@@ -55,18 +55,18 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
    * At least one `insert` shot on the key object when the why is explained, so the mechanism is *seen*.
    * The last shot is the payoff: a `wide` or `medium` shot of the moment it works, with the biggest fx (`splash`, `shake` or `flash`), crowded with the people and props of the climax.
    * No more than 1 in 4 shots shows one person standing with nothing happening. Prefer 2 people per shot, facing each other, with a prop.
-   * One story scene means you can stay in the same `scene` plate for a while; change the framing, pose and face every shot instead. Use 3 or more scenes in total.
+   * In film Shorts: the `insert` frame shows the key object in the hero's hands (an umbrella, a prop) with the why in a callout; the payoff is a crowded `wide` or `aerial`. Stay in 2-5 places of the town, change the view, framing, angle and pose every shot, and open each new place with an `establish` shot.
    * 2-6 `fx` and 1-3 `callout`s in total. It must still feel premium, like a real old Japanese ink painting.
 
-5. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing, and `npx playwright install chromium` if no browser is found. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its gates exist because weak episodes went out). Then run `node engine/qa.mjs EP` (the post-render tester: people floating or sunk, cut off by the frame or walking out of it, standing inside each other or in a fire, empty shots, the close-up's focus off screen, text over faces) and fix every ERROR, looking at `EP/out/qa_issues.jpg`; the publish workflow runs it again on the finished video and **will not upload** an episode with errors. Then run `node engine/render.mjs EP --stills` and look at `EP/out/contact_sheet.jpg`, and run `node engine/render.mjs EP --at 0.6` and look at `EP/out/at_0.60.jpg`. Score each of these 1-5, fix anything below 4, then look again:
+5. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its gates exist because weak episodes went out), then `python3 blender/film/kit.py EP /tmp/kit --fake-timing` until it prints no errors (unknown views, poses or cast names). Do not run `engine/qa.mjs` or `engine/render.mjs` on a film Short: they draw the old 2D look. If there is time left in the budget, do the optional preview in `docs/film_reference.md` and fix what the sheet shows. Score each of these 1-5 and fix anything below 4:
    * **Hook:** read line 1 out loud. Present tense, about 2 seconds, starts with the hero doing something strange, and the answer is hidden? Would a stranger stop scrolling? Does frame 1 show that action at a glance on a phone?
    * **Story:** a clock in the first 10 s, a doubter by 12 s, three escalation beats that each raise the stakes, the why in the last 15 s, and the payoff as the very last line?
    * **Faces and action:** do the faces change with the story and match the words? Is the hero *doing* things, not standing?
-   * **Mechanism and payoff frames:** can you tell what is happening in the insert shot and the last shot from the contact sheet thumbnail alone?
+   * **Mechanism and payoff shots:** from the film blocks alone, would the insert shot and the last shot show what is happening (right view, framing, people and props)?
    * **Pace:** nothing to cut; no sentence repeats a point.
-   * **Readability:** captions and callouts never cover a face.
+   * **Readability:** callouts sit away from where people stand (`x` near 0 in close shots).
 
 6. Re-read `facts` once more. If one is shaky, fix the script.
 7. Add a line to `topics_used.md`: `SLOT | title | main person | era | scenes used | rubric score`.
-8. Commit `EP/episode.json`, `topics_used.md` and `prompts/topic_queue.md` if you took or skipped a queued topic (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main` (if the push is rejected because the stats bot pushed first, `git pull --rebase` and push again). The push starts the Publish Short workflow, which voices and renders the Short, waits for 17:00 UTC and uploads it.
+8. Commit `EP/episode.json`, `topics_used.md` and `prompts/topic_queue.md` if you took or skipped a queued topic (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main` (if the push is rejected because the stats bot pushed first, `git pull --rebase` and push again). The push starts the film workflow, which voices the Short, films it in the 3D town on 20 GitHub machines (about 40 minutes), then hands it to Publish Short, which waits for 17:00 UTC and uploads it.
 9. Finish with a 2-line summary: the title and rubric score, and the hook line.

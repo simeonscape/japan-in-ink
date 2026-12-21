@@ -15,7 +15,7 @@ episode.json (art "film"):
   "umbrella_mark": "越"                    optional, painted on held umbrellas
   every shot: "film": {
      "view": "street/shopfront",           a view from --views
-     "frame": "medium",                    close (face, 2.4 m) | medium (body, 4.5 m) | wide (group, 8 m)
+     "frame": "medium",                    insert (hands + object, 1.5 m) | close (face, 2.4 m) | medium (body, 4.5 m) | wide (group, 8 m)
                                            | establish (the view itself, no cast) | aerial (high views only)
      "angle": "front",                     front | left | right | low | high     (optional)
      "move": "push",                       push | pull | left | right | still   (optional, default push)
@@ -34,6 +34,7 @@ BM = json.load(open(os.path.join(ROOT, 'blender/town/bookmarks.json')))
 POSES = json.load(open(os.path.join(HERE, 'cast_umbrellas.json')))['poses']
 HIGH = re.compile(r'aerial|rooftops|overhead|keep_hero|rampart|grove_high|rice_fields|pagoda_up|moat_low|highway_hills|vista')
 FRAMES = {   # camera distance to the spot, height, look height, lens, metres per unit of x and d
+    'insert': dict(D=1.5, h=1.25, lh=1.05, lens=40, sx=0.3, sd=0.5),
     'close':  dict(D=2.4, h=1.45, lh=1.45, lens=32, sx=0.45, sd=0.8),
     'medium': dict(D=4.5, h=1.5, lh=1.2, lens=26, sx=1.1, sd=1.2),
     'wide':   dict(D=8.0, h=1.7, lh=1.3, lens=22, sx=2.4, sd=2.5)}
@@ -82,7 +83,7 @@ def build(ep_dir, fake=False):
             g = f"{place(v)}_{'aerial_' if hi else ''}{mood}"; cx, cy = keys[0][2][0], keys[0][2][1]
             groups.setdefault(g, dict(mood=mood, pts=[], aerial=hi))['pts'].append((cx, cy))
             sh['group'] = g; shots.append(sh); continue
-        if fr not in FRAMES: err.append(f'{n}: frame {fr} (close, medium, wide, establish, aerial)'); fr = 'medium'
+        if fr not in FRAMES: err.append(f'{n}: frame {fr} (insert, close, medium, wide, establish, aerial)'); fr = 'medium'
         F = FRAMES[fr]; (_, p, l, _) = keys[0]
         dx, dy = l[0] - p[0], l[1] - p[1]; L = math.hypot(dx, dy) or 1; dx, dy = dx / L, dy / L; rx, ry = dy, -dx   # forward, right
         A = (p[0] + dx * min(8.0, 0.6 * L), p[1] + dy * min(8.0, 0.6 * L))   # the spot the action happens on
