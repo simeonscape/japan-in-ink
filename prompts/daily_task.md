@@ -2,6 +2,8 @@
 
 You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watching, so don't ask questions.
 
+**Budget (Sonny's rule, 2026-12-21): this task must stay small: about 40 minutes of work, never more than 60.** It starts about 2 hours before the slot; the publish workflow renders the Short and waits for the slot time before uploading, so push as soon as the review passes. Read only the files named here (no browsing the repo), fact-check with at most 6 web searches, pick from the topic queue when it has one, and do at most 2 rounds of fixes after the first full review (check.mjs, qa.mjs, the contact sheet). Never render the full video yourself: the workflow does that.
+
 Goal: every Short must beat the swipe. People scroll past anything that looks like a history lesson. Every episode is **one story scene with one hero, told in the present tense, where the strange move is shown first and explained last.** The plan behind these rules (with the data) is Sonny's "Japan in Ink: the plan to 10k views a Short" (2026-12-05).
 
 1. `git pull`. We post **one Short a day, at 17:00 UTC** (noon in New York). If the current UTC time is not between 12:00 and 19:59, stop: there is nothing to do. Otherwise SLOT is today's date as `YYYY-MM-DD-1700` and EP is `episodes/SLOT`. If `EP/episode.json` already exists on main, stop: this slot is done.
@@ -66,5 +68,5 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
 
 6. Re-read `facts` once more. If one is shaky, fix the script.
 7. Add a line to `topics_used.md`: `SLOT | title | main person | era | scenes used | rubric score`.
-8. Commit `EP/episode.json`, `topics_used.md` and `prompts/topic_queue.md` if you took or skipped a queued topic (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main` (if the push is rejected because the stats bot pushed first, `git pull --rebase` and push again). The push starts the Publish Short workflow, which voices, renders and uploads the Short and sends the notification.
+8. Commit `EP/episode.json`, `topics_used.md` and `prompts/topic_queue.md` if you took or skipped a queued topic (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main` (if the push is rejected because the stats bot pushed first, `git pull --rebase` and push again). The push starts the Publish Short workflow, which voices and renders the Short, waits for 17:00 UTC and uploads it.
 9. Finish with a 2-line summary: the title and rubric score, and the hook line.

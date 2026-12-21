@@ -32,7 +32,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330   # the writer starts 2 h before the slot; the job waits for the slot time before uploading
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2, ref: "${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}" } # a dispatch on a branch tests that branch
@@ -47,6 +47,8 @@ jobs:
           [ -z "$EP" ] && { echo "No episode found"; exit 1; }
           if [ -f "$EP/upload.json" ]; then echo "$EP was already uploaded"; exit 1; fi
           echo "EP=$EP" >> "$GITHUB_ENV"; echo "Publishing $EP"
+          # a finished video committed with the episode (EP/video.mp4, e.g. a Short filmed in the 3D town) is posted as it is
+          if [ -f "$EP/video.mp4" ]; then echo "PREBUILT=1" >> "$GITHUB_ENV"; echo "Using the finished video $EP/video.mp4"; fi
 
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
@@ -62,6 +64,7 @@ jobs:
           pip install edge-tts faster-whisper
 
       - name: Check the episode
+        if: env.PREBUILT != '1'
         run: node scripts/check.mjs "$EP"
 
       - name: Cache the word-timing model (Whisper)
@@ -71,6 +74,7 @@ jobs:
           key: whisper-small-en-v1
 
       - name: Voice (Gemini, free; Edge voice as backup), with word timings
+        if: env.PREBUILT != '1'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
@@ -80,9 +84,21 @@ jobs:
             || python scripts/voice.py "$EP" --provider edge --voice en-US-AndrewMultilingualNeural
 
       - name: Render 1080x1920, 30 FPS, -14 LUFS (2D ink, all CPU cores)
+        if: env.PREBUILT != '1'
         run: node engine/render.mjs "$EP"
 
+      - name: Use the finished video
+        if: env.PREBUILT == '1'
+        run: |
+          mkdir -p "$EP/out" && cp "$EP/video.mp4" "$EP/out/episode.mp4"
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EP/out/episode.mp4")
+          S=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$EP/out/episode.mp4")
+          A=$(ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 "$EP/out/episode.mp4")
+          echo "duration $D s, size $S, audio $A"
+          python3 -c "import sys; d=float('$D'); sys.exit(0 if 15 <= d <= 180 and '$S' == '1080,1920' and '$A' else 1)" || { echo "The finished video is not a 1080x1920 Short with sound"; exit 1; }
+
       - name: Test the video (floating or cut-off people, misplaced props, blank frames, broken audio)
+        if: env.PREBUILT != '1'
         run: node engine/qa.mjs "$EP" --video
 
       - name: Keep the tester's report
@@ -114,6 +130,14 @@ jobs:
           git switch --orphan pv-tmp && git rm -rq --cached . >/dev/null 2>&1 || true
           D="previews/$(basename $EP)"; mkdir -p "$D" && cp /tmp/pv/* "$D/"
           git add "$D" && git commit -qm "Preview of $EP (run $GITHUB_RUN_ID)" && git push -fq origin pv-tmp:previews
+
+      - name: Wait for the posting time (the folder name, YYYY-MM-DD-HHMM in UTC)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: |
+          SLOT=$(basename "$EP")
+          T=$(python3 -c "import datetime as d,sys; s='$SLOT'; print(int(d.datetime.strptime(s,'%Y-%m-%d-%H%M').replace(tzinfo=d.timezone.utc).timestamp()))" 2>/dev/null || echo 0)
+          NOW=$(date +%s); W=$((T - NOW))
+          if [ "$W" -gt 0 ] && [ "$W" -lt 16200 ]; then echo "Waiting $((W / 60)) min for the $SLOT slot"; sleep "$W"; else echo "Posting now (slot $SLOT, $((W / 60)) min away)"; fi
 
       - name: Upload to YouTube
         id: upload
