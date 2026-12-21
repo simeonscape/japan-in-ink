@@ -26,7 +26,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write   # only to push the result to the 'films' branch (videos, sheets), never to code branches
   actions: read
 
 concurrency:
@@ -206,6 +206,14 @@ jobs:
           python3 blender/film/preview_sheet.py /tmp/film "$SPEC" /tmp/preview/preview_sheet.jpg
       - uses: actions/upload-artifact@v4
         with: { name: preview, path: /tmp/preview, retention-days: 14 }
+      - name: Put the result on the 'films' branch (easy to fetch with git)
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"; D="films/$(basename "$EP")/preview"
+          mkdir -p /tmp/fb && cd /tmp/fb && git init -q && git config user.name "ink-bot" && git config user.email "ink-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin films && git checkout -q FETCH_HEAD || git checkout -q --orphan films
+          rm -rf "$D" && mkdir -p "$D" && cp /tmp/preview/*.jpg "$D/" && git add -A "$D"
+          git commit -qm "$D (run $GITHUB_RUN_ID)" && git push -q origin HEAD:refs/heads/films
 
   cut:
     needs: [plan, render]
@@ -245,3 +253,11 @@ jobs:
           ls -la /tmp/video
       - uses: actions/upload-artifact@v4
         with: { name: video, path: /tmp/video, retention-days: 14, compression-level: 0 }
+      - name: Put the result on the 'films' branch (easy to fetch with git)
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"; D="films/$(basename "$EP")/video"
+          mkdir -p /tmp/fb && cd /tmp/fb && git init -q && git config user.name "ink-bot" && git config user.email "ink-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin films && git checkout -q FETCH_HEAD || git checkout -q --orphan films
+          rm -rf "$D" && mkdir -p "$D" && cp /tmp/video/*.mp4 /tmp/video/*.jpg "$D/" && git add -A "$D"
+          git commit -qm "$D (run $GITHUB_RUN_ID)" && git push -q origin HEAD:refs/heads/films
