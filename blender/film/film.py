@@ -222,6 +222,7 @@ def fire(name, coll, x, y, z, w=4.0):
 mood = G.get('mood', 'day')
 if mood == 'rain': seasons.rain()
 if mood == 'night': seasons.night(1.0)
+if mood == 'snow': seasons.snow(1.0)
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SAMPLES; sc.render.use_freestyle = False; sc.cycles.transparent_max_bounces = 24
 sc.render.resolution_x, sc.render.resolution_y = RES, RES * 16 // 9; sc.render.use_persistent_data = True
 vl = sc.view_layers[0]; vl.use_pass_z = True; vl.use_pass_normal = True; vl.use_pass_object_index = True
@@ -265,9 +266,54 @@ def push_fog(a, b):
             if nd.type == 'MAP_RANGE' and nd.inputs['Value'].is_linked and nd.inputs['Value'].links[0].from_node.type == 'CAMERA' and not nd.get('pushed'):
                 nd.inputs['From Min'].default_value += a; nd.inputs['From Max'].default_value += b; nd['pushed'] = 1
 STEP = int(G.get('step', STEP))
+# ground height anywhere in town: the terrain, then whatever floor (road, bridge deck, shop floor) lies just above it
+from mathutils.bvhtree import BVHTree
+_TER = bpy.data.objects.get('terrain'); _TBVH = BVHTree.FromObject(_TER, bpy.context.evaluated_depsgraph_get()) if _TER else None
+def ground(x, y):
+    tz = 0.0
+    if _TBVH:
+        M = _TER.matrix_world; Mi = M.inverted(); o = Mi @ Vector((x, y, 2000)); d = (Mi.to_3x3() @ Vector((0, 0, -1))).normalized()
+        hit = _TBVH.ray_cast(o, d)
+        if hit[0] is not None: tz = (M @ hit[0]).z
+    dg = bpy.context.evaluated_depsgraph_get()
+    ok, loc, *_ = sc.ray_cast(dg, Vector((x, y, tz + 1.2)), Vector((0, 0, -1)), distance=2.0)
+    return loc.z if ok else tz
+def resolve(S):
+    """Shots made by kit.py give 2D spots: put the cast on the ground there, and cameras relative to the ground at the anchor."""
+    for c in S.get('cast', []):
+        if len(c['at']) == 2: c['at'] = [*c['at'], ground(*c['at'])]
+    for p in S.get('props', []):
+        if len(p['at']) == 2: p['at'] = [*p['at'], ground(*p['at'])]
+    if S.get('cam_rel') and not S.get('_resolved'):
+        gz = ground(*S['anchor']); S['cam'] = [[t, [a[0], a[1], a[2] + gz], [b[0], b[1], b[2] + gz]] for t, a, b in S['cam']]; S['_resolved'] = 1
+        S['cam'] = [[t, unblock(a, b), b] for t, a, b in S['cam']]
+MOVN = {o.name for o in movable}
+def unblock(cam, look):
+    """A camera placed relative to a spot can end up inside a house or with a post or wall filling half the frame:
+    look from the spot back to the camera and to points round it (the edges of the view), and bring the camera in
+    front of the nearest solid thing (people, trees and props are skipped: they get hidden)."""
+    dg = bpy.context.evaluated_depsgraph_get(); c, l = Vector(cam), Vector(look); o = Vector((l.x, l.y, c.z))
+    v = c - o; D = v.length
+    if D < 0.5: return cam
+    d = v.normalized(); r = Vector((-d.y, d.x, 0)).normalized() if abs(d.z) < 0.99 else Vector((1, 0, 0))
+    best = D
+    for off in (Vector((0, 0, 0)), r * 0.6, -r * 0.6, Vector((0, 0, 0.5)), Vector((0, 0, -0.4))):
+        t = c + off; dv = t - o; L = dv.length; dv.normalize(); start = o
+        for _ in range(8):
+            ok, loc, _n, _i, ob, _m = sc.ray_cast(dg, start, dv, distance=max(0.01, L - (start - o).length))
+            if not ok: break
+            nm = ob.name if ob else ''
+            if nm in MOVN or 'crowd' in nm or (ob and ob.parent and ob.parent.name in MOVN):
+                start = loc + dv * 0.05; continue
+            best = min(best, (loc - o).length * (D / L) - 0.5); break
+    if best >= D - 0.01: return cam
+    if best < D * 0.35: return cam      # a wall right at the spot: leave it (better than a camera inside the cast)
+    print(f'  camera moved in front of a wall: {D:.1f} -> {best:.1f} m'); n = o + d * best
+    return [n.x, n.y, n.z]
 for S in SPEC['shots']:
     if S['group'] != group or (only and S['id'] not in only): continue
     ts = time.time(); random.seed(S['id'])
+    resolve(S)
     for o in list(collS.objects): bpy.data.objects.remove(o)
     nf = max(1, round((S['end'] - S['start']) * FPS)); F0 = S.get('frame0', 10)   # town frame of the shot's first frame
     cd.lens = S.get('lens', 24)

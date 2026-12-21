@@ -21,6 +21,7 @@ on:
   workflow_call:
     inputs:
       episode: { type: string, default: "" }
+      film: { type: boolean, default: false }   # called by film.yml: the video is its 'video' artifact
 
 permissions:
   contents: write
@@ -30,7 +31,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:   # a Short filmed in the 3D town ("art": "film") is made by film.yml, which calls this workflow when the video is ready
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2, ref: main }
+      - id: g
+        run: |
+          EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/*/episode.json' | tail -1 | xargs -r dirname)
+          if [ "${{ inputs.film }}" != "true" ] && [ "${{ github.event_name }}" = "push" ] && [ -n "$EP" ] && [ ! -f "$EP/video.mp4" ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('$EP/episode.json')).get('art')=='film' else 1)"; then
+            echo "$EP is filmed in the 3D town: film.yml renders it and calls this workflow"; echo "go=0" >> "$GITHUB_OUTPUT"
+          else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+
   publish:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 330   # the writer starts 2 h before the slot; the job waits for the slot time before uploading
     steps:
@@ -47,8 +64,18 @@ jobs:
           [ -z "$EP" ] && { echo "No episode found"; exit 1; }
           if [ -f "$EP/upload.json" ]; then echo "$EP was already uploaded"; exit 1; fi
           echo "EP=$EP" >> "$GITHUB_ENV"; echo "Publishing $EP"
-          # a finished video committed with the episode (EP/video.mp4, e.g. a Short filmed in the 3D town) is posted as it is
+          # a finished video committed with the episode (EP/video.mp4) or rendered by film.yml is posted as it is
           if [ -f "$EP/video.mp4" ]; then echo "PREBUILT=1" >> "$GITHUB_ENV"; echo "Using the finished video $EP/video.mp4"; fi
+
+      - name: The video film.yml rendered
+        if: inputs.film
+        uses: actions/download-artifact@v4
+        with: { name: video, path: /tmp/filmvideo }
+      - name: Use the film video
+        if: inputs.film
+        run: |
+          cp "/tmp/filmvideo/$(basename "$EP").mp4" "$EP/video.mp4" && cp /tmp/filmvideo/words.json "$EP/words.json"
+          echo "PREBUILT=1" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
