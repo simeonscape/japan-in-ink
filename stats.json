@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-21T11:09:04+00:00",
+  "updated": "2026-12-21T17:51:52+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
-    "subscribers": 5,
-    "views": 7161,
+    "subscribers": 6,
+    "views": 7592,
     "views_youtube_counter": 7161,
-    "likes": 220,
-    "videos": 9
+    "likes": 243,
+    "videos": 10
   },
   "videos": [
+    {
+      "id": "yH9wiZBTB5A",
+      "title": "He Lent Umbrellas to Total Strangers",
+      "published": "2026-12-21T17:00:44Z",
+      "episode": "2026-12-21-1700",
+      "url": "https://youtube.com/shorts/yH9wiZBTB5A",
+      "privacy": "public",
+      "views": 431,
+      "likes": 23,
+      "comments": 1
+    },
     {
       "id": "0fQ4eX0lZnM",
       "title": "Why He Burned His Own Harvest to Save a Village",
