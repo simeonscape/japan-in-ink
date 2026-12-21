@@ -8,7 +8,10 @@ name: Film a sample Short in the 3D town
 #   {"spec": "episodes/sample-x/film_spec.json",          shots, from blender/film/<story>_shots.py
 #    "cast": "blender/film/cast_x.json",                  the cast (drawn here with cast_sprites.mjs)
 #    "marks": [{"text": "越", "out": "/tmp/mark_echigoya.png"}],   umbrella/shop marks the spec uses
-#    "jobs": 20, "res": 1080, "samples": 5, "only": ""}   "only": re-render just these shot ids (the rest come from the last run)
+#    "jobs": 20, "res": 1080, "samples": 5, "only": "",   "only": re-render just these shot ids (the rest come from the last run)
+#    "preview": true}                                      quick test first: 3 frames a shot at 540p, 2 samples, one job per mood
+#                                                          group -> artifact "preview" (preview_sheet.jpg of every shot). Check the
+#                                                          framing there, then push again with "preview": false for the full render.
 #
 # The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 1.5 h) when the
 # town code changes or when no film was rendered for 7 days (GitHub drops unused caches).
@@ -23,7 +26,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write   # only to push the result to the 'films' branch (videos, sheets), never to code branches
   actions: read
 
 concurrency:
@@ -43,6 +46,7 @@ jobs:
       ep: ${{ steps.ep.outputs.ep }}
       matrix: ${{ steps.plan.outputs.matrix }}
       town_key: ${{ steps.ep.outputs.town_key }}
+      preview: ${{ steps.plan.outputs.preview }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -60,13 +64,16 @@ jobs:
         id: plan
         run: |
           EP="${{ steps.ep.outputs.ep }}"
-          read SPEC JOBS ONLY < <(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(j['spec'],j.get('jobs',20),j.get('only','') or '-')")
+          read SPEC JOBS ONLY PV < <(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(j['spec'],j.get('jobs',20),j.get('only','') or '-',int(bool(j.get('preview'))))")
           if [ "$ONLY" != "-" ]; then python3 - "$SPEC" "$ONLY" > /tmp/spec.json <<'E'
           import json, sys; s = json.load(open(sys.argv[1])); keep = {int(i) for i in sys.argv[2].split(',')}
           s['shots'] = [x for x in s['shots'] if x['id'] in keep]; print(json.dumps(s))
           E
           else cp "$SPEC" /tmp/spec.json; fi
+          # a preview renders 3 frames a shot: one job per mood group is enough (the town opens once per group)
+          [ "$PV" = "1" ] && JOBS=$(python3 -c "import json;print(len({s['group'] for s in json.load(open('/tmp/spec.json'))['shots']}))")
           M=$(python3 blender/film/plan.py /tmp/spec.json --jobs "$JOBS" --human)
+          echo "preview=$PV" >> "$GITHUB_OUTPUT"
           echo "matrix=$M" >> "$GITHUB_OUTPUT"
 
   town:
@@ -109,7 +116,8 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           python blender/town/shops_build.py /tmp/shops.blend
-          python blender/town/shops_swap.py /tmp/town_raw/scene.blend /tmp/shops.blend $TOWN/scene.blend
+          RAW=$(ls /tmp/town_raw/*/scene.blend | head -1); echo "town: $RAW"   # town.py saves into a folder named after its bookmark
+          python blender/town/shops_swap.py "$RAW" /tmp/shops.blend $TOWN/scene.blend
           ls -la $TOWN
       - name: Keep the town for the render jobs
         if: steps.cache.outputs.cache-hit != 'true'
@@ -176,13 +184,40 @@ jobs:
           CDIR=$(cat /tmp/castpack/CAST_DIR); mkdir -p "$(dirname "$CDIR")"; rm -rf "$CDIR"; cp -r /tmp/castpack/cast "$CDIR"
           for f in /tmp/castpack/*.png; do [ -f "$f" ] && cp "$f" /tmp/; done
           read SPEC RES SAMPLES < <(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(j['spec'],j.get('res',1080),j.get('samples',5))")
-          python blender/film/film.py $TOWN/scene.blend "$SPEC" /tmp/film --only "${{ matrix.job.only }}" --res "$RES" --samples "$SAMPLES"
+          if [ "${{ needs.plan.outputs.preview }}" = "1" ]; then EXTRA="--preview"; RES=540; SAMPLES=2; fi
+          python blender/film/film.py $TOWN/scene.blend "$SPEC" /tmp/film --only "${{ matrix.job.only }}" --res "$RES" --samples "$SAMPLES" $EXTRA
           ls /tmp/film
       - uses: actions/upload-artifact@v4
         with: { name: "frames-${{ matrix.job.k }}", path: /tmp/film, retention-days: 7, compression-level: 0 }
 
+  preview:
+    needs: [plan, render]
+    if: needs.plan.outputs.preview == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/film, merge-multiple: true }
+      - name: Contact sheet of every shot
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"; pip install -q pillow; mkdir -p /tmp/preview
+          SPEC=$(python3 -c "import json;print(json.load(open('$EP/film_job.json'))['spec'])")
+          python3 blender/film/preview_sheet.py /tmp/film "$SPEC" /tmp/preview/preview_sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with: { name: preview, path: /tmp/preview, retention-days: 14 }
+      - name: Put the result on the 'films' branch (easy to fetch with git)
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"; D="films/$(basename "$EP")/preview"
+          mkdir -p /tmp/fb && cd /tmp/fb && git init -q && git config user.name "ink-bot" && git config user.email "ink-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin films && git checkout -q FETCH_HEAD || git checkout -q --orphan films
+          rm -rf "$D" && mkdir -p "$D" && cp /tmp/preview/*.jpg "$D/" && git add -A "$D"
+          git commit -qm "$D (run $GITHUB_RUN_ID)" && git push -q origin HEAD:refs/heads/films
+
   cut:
     needs: [plan, render]
+    if: needs.plan.outputs.preview != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -218,3 +253,11 @@ jobs:
           ls -la /tmp/video
       - uses: actions/upload-artifact@v4
         with: { name: video, path: /tmp/video, retention-days: 14, compression-level: 0 }
+      - name: Put the result on the 'films' branch (easy to fetch with git)
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"; D="films/$(basename "$EP")/video"
+          mkdir -p /tmp/fb && cd /tmp/fb && git init -q && git config user.name "ink-bot" && git config user.email "ink-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin films && git checkout -q FETCH_HEAD || git checkout -q --orphan films
+          rm -rf "$D" && mkdir -p "$D" && cp /tmp/video/*.mp4 /tmp/video/*.jpg "$D/" && git add -A "$D"
+          git commit -qm "$D (run $GITHUB_RUN_ID)" && git push -q origin HEAD:refs/heads/films
