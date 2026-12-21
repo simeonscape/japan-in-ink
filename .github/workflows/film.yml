@@ -116,7 +116,8 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           python blender/town/shops_build.py /tmp/shops.blend
-          python blender/town/shops_swap.py /tmp/town_raw/scene.blend /tmp/shops.blend $TOWN/scene.blend
+          RAW=$(ls /tmp/town_raw/*/scene.blend | head -1); echo "town: $RAW"   # town.py saves into a folder named after its bookmark
+          python blender/town/shops_swap.py "$RAW" /tmp/shops.blend $TOWN/scene.blend
           ls -la $TOWN
       - name: Keep the town for the render jobs
         if: steps.cache.outputs.cache-hit != 'true'
