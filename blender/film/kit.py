@@ -34,7 +34,7 @@ BM = json.load(open(os.path.join(ROOT, 'blender/town/bookmarks.json')))
 POSES = json.load(open(os.path.join(HERE, 'cast_umbrellas.json')))['poses']
 HIGH = re.compile(r'aerial|rooftops|overhead|keep_hero|rampart|grove_high|rice_fields|pagoda_up|moat_low|highway_hills|vista')
 FRAMES = {   # camera distance to the spot, height, look height, lens, metres per unit of x and d
-    'insert': dict(D=1.5, h=1.25, lh=1.05, lens=40, sx=0.3, sd=0.5),
+    'insert': dict(D=2.2, h=1.55, lh=1.65, lens=26, sx=0.3, sd=0.5),   # face + the thing in hand (an umbrella overhead, a tool)
     'close':  dict(D=2.4, h=1.45, lh=1.45, lens=32, sx=0.45, sd=0.8),
     'medium': dict(D=4.5, h=1.5, lh=1.2, lens=26, sx=1.1, sd=1.2),
     'wide':   dict(D=8.0, h=1.7, lh=1.3, lens=22, sx=2.4, sd=2.5)}
@@ -90,7 +90,7 @@ def build(ep_dir, fake=False):
         ang = {'left': -30, 'right': 30}.get(f.get('angle'), 0); a = math.radians(ang)
         cdx, cdy = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a); crx, cry = cdy, -cdx
         h, lh = F['h'], F['lh']
-        if f.get('angle') == 'low': h, lh = 0.6, F['lh'] + 0.4
+        if f.get('angle') == 'low': h, lh = (0.8, F['lh'] + 0.1) if fr in ('close', 'insert') else (0.9, F['lh'] + 0.25)
         if f.get('angle') == 'high': h, lh = 3.6, 0.8
         D = F['D']; mv = f.get('move', 'push')
         def cam(dist, side=0.0): return [A[0] - cdx * dist + crx * side, A[1] - cdy * dist + cry * side, h]

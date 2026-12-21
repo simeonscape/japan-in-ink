@@ -17,5 +17,7 @@ else:
     ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
     j = dict(spec=os.path.join(out, 'film_spec.json'), cast=os.path.join(out, 'cast.json'),
              marks=[dict(text=ep.get('umbrella_mark', '') or ' ', out='/tmp/mark_film.png')], jobs=20, res=1080, samples=5, only='')
-if json.load(open(os.path.join(ep_dir, 'episode.json'))).get('film_preview'): j['preview'] = True
+sample = os.path.basename(os.path.normpath(ep_dir)).startswith('sample-')
+if sample and (json.load(open(os.path.join(ep_dir, 'episode.json'))).get('film_preview') or os.environ.get('FILM_PREVIEW') == 'true'): j['preview'] = True
+if not sample: j.pop('preview', None); j['only'] = ''   # a dated episode always gets its whole video
 json.dump(j, open(os.path.join(out, 'film_job.json'), 'w'), indent=1); print(json.dumps(j))

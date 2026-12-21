@@ -27,6 +27,10 @@ on:
       episode:
         description: "Episode folder, e.g. episodes/sample-umbrellas"
         required: true
+      preview:
+        description: "Quick preview sheet only (sample episodes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # the 'films' branch (videos, sheets) and, through publish.yml, the upload record
@@ -101,7 +105,7 @@ jobs:
         if: steps.ep.outputs.ep != ''
         run: |
           EP="${{ steps.ep.outputs.ep }}"
-          python3 blender/film/job.py "$EP" /tmp/filmspec
+          FILM_PREVIEW="${{ inputs.preview }}" python3 blender/film/job.py "$EP" /tmp/filmspec
           cp "$EP/voice.mp3" "$EP/words.json" /tmp/filmspec/
       - uses: actions/upload-artifact@v4
         if: steps.ep.outputs.ep != ''
