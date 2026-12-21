@@ -58,6 +58,12 @@ jobs:
         id: ep
         run: |
           EP="${{ inputs.episode }}"
+          # every file the push changed (a push can hold several commits or a merge), else the last commit's
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$EP" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            EP=$(GH_TOKEN="${{ github.token }}" gh api "repos/${{ github.repository }}/compare/$BEFORE...${{ github.sha }}" --jq '.files[].filename' 2>/dev/null \
+                 | grep -E '^episodes/(sample-[^/]+/(film_job|episode)|20[^/]+/episode)\.json$' | tail -1 | xargs -r dirname)
+          fi
           [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/sample-*/film_job.json' 'episodes/sample-*/episode.json' 'episodes/20*/episode.json' | tail -1 | xargs -r dirname)
           [ -z "$EP" ] && { echo "No episode found"; exit 0; }
           ART=$(python3 -c "import json;print(json.load(open('$EP/episode.json')).get('art',''))" 2>/dev/null)
