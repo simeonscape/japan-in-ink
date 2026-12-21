@@ -289,22 +289,27 @@ def resolve(S):
         S['cam'] = [[t, unblock(a, b), b] for t, a, b in S['cam']]
 MOVN = {o.name for o in movable}
 def unblock(cam, look):
-    """A camera placed relative to a spot can end up inside a house or behind a post: bring it in front of whatever
-    solid thing (not a person, tree or prop, those get hidden) stands between the spot and the camera."""
+    """A camera placed relative to a spot can end up inside a house or with a post or wall filling half the frame:
+    look from the spot back to the camera and to points round it (the edges of the view), and bring the camera in
+    front of the nearest solid thing (people, trees and props are skipped: they get hidden)."""
     dg = bpy.context.evaluated_depsgraph_get(); c, l = Vector(cam), Vector(look); o = Vector((l.x, l.y, c.z))
     v = c - o; D = v.length
     if D < 0.5: return cam
-    d = v.normalized(); start = o
-    for _ in range(6):
-        ok, loc, _n, _i, ob, _m = sc.ray_cast(dg, start, d, distance=max(0.01, D - (start - o).length))
-        if not ok: return cam
-        if ob is not None and (ob.name in MOVN or (ob.parent and ob.parent.name in MOVN)):
-            start = loc + d * 0.05; continue
-        dist = (loc - o).length - 0.4
-        if dist < D * 0.35: return cam      # a wall right at the spot: leave it (better than a camera inside the cast)
-        print(f'  camera moved in front of {ob.name if ob else "?"}: {D:.1f} -> {dist:.1f} m'); n = o + d * dist
-        return [n.x, n.y, n.z]
-    return cam
+    d = v.normalized(); r = Vector((-d.y, d.x, 0)).normalized() if abs(d.z) < 0.99 else Vector((1, 0, 0))
+    best = D
+    for off in (Vector((0, 0, 0)), r * 0.6, -r * 0.6, Vector((0, 0, 0.5)), Vector((0, 0, -0.4))):
+        t = c + off; dv = t - o; L = dv.length; dv.normalize(); start = o
+        for _ in range(8):
+            ok, loc, _n, _i, ob, _m = sc.ray_cast(dg, start, dv, distance=max(0.01, L - (start - o).length))
+            if not ok: break
+            nm = ob.name if ob else ''
+            if nm in MOVN or 'crowd' in nm or (ob and ob.parent and ob.parent.name in MOVN):
+                start = loc + dv * 0.05; continue
+            best = min(best, (loc - o).length * (D / L) - 0.5); break
+    if best >= D - 0.01: return cam
+    if best < D * 0.35: return cam      # a wall right at the spot: leave it (better than a camera inside the cast)
+    print(f'  camera moved in front of a wall: {D:.1f} -> {best:.1f} m'); n = o + d * best
+    return [n.x, n.y, n.z]
 for S in SPEC['shots']:
     if S['group'] != group or (only and S['id'] not in only): continue
     ts = time.time(); random.seed(S['id'])
