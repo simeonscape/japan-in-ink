@@ -1,13 +1,13 @@
 // Validate a Japan in Ink episode: node scripts/check.mjs <episode-dir>. Exit 1 on errors.
 import fs from 'node:fs'; import path from 'node:path';
 const dir = process.argv[2]; const ep = JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8'));
-const SCENES = ['valley', 'field', 'village', 'castle', 'temple', 'court', 'road', 'sea', 'night', 'snow', 'battlefield', 'market'];
+const SCENES = ['valley', 'field', 'village', 'castle', 'temple', 'court', 'road', 'sea', 'night', 'snow', 'battlefield', 'market', 'shrine', 'room', 'bamboo'];
 const SHOTS = ['wide', 'medium', 'close', 'insert'];
 const TYPES = ['farmer', 'samurai', 'lord', 'monk', 'merchant', 'woman', 'soldier', 'ninja', 'child', 'scribe', 'foreigner'];
-const POSES = ['stand', 'point', 'shock', 'think', 'laugh', 'give', 'hold', 'shrug', 'angry', 'cheer', 'bow', 'wave', 'scared', 'sneak', 'walk', 'run'];
+const POSES = ['stand', 'point', 'shock', 'think', 'laugh', 'give', 'hold', 'shrug', 'angry', 'cheer', 'bow', 'wave', 'scared', 'sneak', 'walk', 'run', 'kneel'];
 const FACES = ['neutral', 'worried', 'sly', 'shock', 'happy', 'angry', 'proud', 'bored', 'sad'];
-const PROPS = ['cart', 'cart_swords', 'swords_pile', 'weapons_pile', 'notice', 'sign', 'coins', 'rice', 'fire', 'buddha', 'castle', 'boat', 'table', 'banner', 'bucket', 'buckets', 'barrel', 'barrels', 'crowd', 'scroll', 'cormorant', 'cormorants'];
-const HOLDS = ['sword', 'scroll', 'coin', 'cup', 'gun', 'letter', 'lantern', 'bucket', 'yoke', 'cane', 'torch'];
+const PROPS = ['cart', 'cart_swords', 'swords_pile', 'weapons_pile', 'notice', 'sign', 'coins', 'rice', 'fire', 'buddha', 'castle', 'boat', 'table', 'banner', 'bucket', 'buckets', 'barrel', 'barrels', 'crowd', 'scroll', 'cormorant', 'cormorants', 'dummy', 'dummies', 'rocks', 'umbrella', 'umbrellas'];
+const HOLDS = ['sword', 'scroll', 'coin', 'cup', 'gun', 'letter', 'lantern', 'bucket', 'yoke', 'cane', 'torch', 'umbrella'];
 const FX = ['splash', 'flash', 'red', 'speed', 'snow', 'rain', 'shake'];
 const err = [], warn = [];
 const words = ep.voiceover.trim().split(/\s+/); const sents = ep.voiceover.split(/(?<=[.!?])\s+/);
@@ -63,7 +63,7 @@ let run = 1; ep.shots.forEach((s, i) => { const p = ep.shots[i - 1]; if (!p) ret
 for (const k of ['title', 'place', 'year', 'description', 'facts', 'hashtags', 'first_comment']) if (!ep[k]) err.push(`missing ${k}`);
 for (const [id, c] of Object.entries(ep.cast || {})) if (!TYPES.includes(c.type)) err.push(`cast ${id}: unknown type ${c.type}`);
 ep.shots.forEach((s, i) => { const n = `shot ${i + 1}`;
-  if (!SCENES.includes(s.scene)) err.push(`${n}: unknown scene ${s.scene}`);
+  if (ep.art === 'town' ? !fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'art', 'town', s.scene + '.jpg')) : !SCENES.includes(s.scene)) err.push(`${n}: unknown scene ${s.scene}` + (ep.art === 'town' ? ' (no art/town/' + s.scene + '.jpg: render it with blender/town/plates.py)' : ''));
   if (s.shot && !SHOTS.includes(s.shot)) err.push(`${n}: unknown shot ${s.shot}`);
   const wc = s.words.trim().split(/\s+/).length; if (wc > 12) warn.push(`${n}: ${wc} words in one shot (split it)`);
   for (const c of s.cast || []) { if (!ep.cast?.[c.id]) err.push(`${n}: cast id ${c.id} not in cast`); if (c.pose && !POSES.includes(c.pose)) err.push(`${n}: pose ${c.pose}`); if (c.face && !FACES.includes(c.face)) err.push(`${n}: face ${c.face}`); if (c.holds && !HOLDS.includes(c.holds)) err.push(`${n}: holds ${c.holds}`); if (c.x != null && (c.x < 0.1 || c.x > 0.9)) warn.push(`${n}: ${c.id} x=${c.x} near the edge`); }

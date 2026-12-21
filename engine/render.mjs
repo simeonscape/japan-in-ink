@@ -12,7 +12,7 @@ const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURI
 await new Promise(ok => server.listen(0, '127.0.0.1', ok)); const port = server.address().port;
 const INK = true; const STAGE = 'ink.html'; // the ink (sumi-e 2D) stage is the only engine
 // plain 2D canvas on the CPU (GitHub's machines have no GPU)
-const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] });
+const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-compositing'] });
 const page = await browser.newPage({ viewport: { width: Math.round(1080 * SCALE), height: Math.round(1920 * SCALE) } });
 page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) console.error('[page]', m.text()); }); page.on('pageerror', e => { console.error('[page error]', e.message); });
 const URL_ = `http://127.0.0.1:${port}/engine/${STAGE}?ep=${encodeURIComponent(epRel)}&scale=${SCALE}`;

@@ -1,0 +1,220 @@
+name: Film a sample Short in the 3D town
+
+# Renders an episode's shots inside the Blender town on many GitHub machines at once, then cuts the video with the ink
+# engine ("art": "film"). Free on this public repo (standard runners). It only renders: the video is kept as a download
+# (artifact "video"), nothing is committed and nothing goes to YouTube. Only sample-* folders.
+#
+# Start it by pushing episodes/sample-<name>/film_job.json on a claude/** branch, or by hand (Run workflow):
+#   {"spec": "episodes/sample-x/film_spec.json",          shots, from blender/film/<story>_shots.py
+#    "cast": "blender/film/cast_x.json",                  the cast (drawn here with cast_sprites.mjs)
+#    "marks": [{"text": "越", "out": "/tmp/mark_echigoya.png"}],   umbrella/shop marks the spec uses
+#    "jobs": 20, "res": 1080, "samples": 5, "only": ""}   "only": re-render just these shot ids (the rest come from the last run)
+#
+# The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 1.5 h) when the
+# town code changes or when no film was rendered for 7 days (GitHub drops unused caches).
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["episodes/sample-*/film_job.json"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder, e.g. episodes/sample-umbrellas"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: film-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PY_DEPS: bpy==5.3.1 numpy==2.5.5 scipy==1.18.1 OpenEXR==3.5.5 pillow==13.0.0
+  TOWN: /tmp/town
+  APT_DEPS: libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ep: ${{ steps.ep.outputs.ep }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      town_key: ${{ steps.ep.outputs.town_key }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Find the episode
+        id: ep
+        run: |
+          EP="${{ inputs.episode }}"
+          [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/sample-*/film_job.json' | tail -1 | xargs -r dirname)
+          [ -z "$EP" ] && { echo "No episode found"; exit 1; }
+          case "$EP" in episodes/sample-*) ;; *) echo "Only sample-* episodes are filmed here"; exit 1;; esac
+          [ -f "$EP/film_job.json" ] || { echo "$EP/film_job.json is missing"; exit 1; }
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "Filming $EP"
+          echo "town_key=town-v1-${{ hashFiles('blender/**/*.py', 'blender/**/*.json', 'blender/**/*.mjs', 'blender/town/signs/**', 'art/plates/**', 'engine/sprites.html', 'engine/ink/figure.js', 'engine/ink/loads.js', 'engine/ink/paint.js', '!blender/film/**') }}" >> "$GITHUB_OUTPUT"
+      - name: Split the shots into jobs
+        id: plan
+        run: |
+          EP="${{ steps.ep.outputs.ep }}"
+          read SPEC JOBS ONLY < <(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(j['spec'],j.get('jobs',20),j.get('only','') or '-')")
+          if [ "$ONLY" != "-" ]; then python3 - "$SPEC" "$ONLY" > /tmp/spec.json <<'E'
+          import json, sys; s = json.load(open(sys.argv[1])); keep = {int(i) for i in sys.argv[2].split(',')}
+          s['shots'] = [x for x in s['shots'] if x['id'] in keep]; print(json.dumps(s))
+          E
+          else cp "$SPEC" /tmp/spec.json; fi
+          M=$(python3 blender/film/plan.py /tmp/spec.json --jobs "$JOBS" --human)
+          echo "matrix=$M" >> "$GITHUB_OUTPUT"
+
+  town:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for the cached town
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ env.TOWN }}
+            blender/sprites
+          key: ${{ needs.plan.outputs.town_key }}
+          lookup-only: true
+      - uses: actions/setup-python@v5
+        if: steps.cache.outputs.cache-hit != 'true'
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with: { node-version: "22" }
+      - name: Install Blender (bpy), Node and Chromium
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq $APT_DEPS
+          pip install -q $PY_DEPS
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Draw the town's people
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          node blender/sprites.mjs blender/cast.json
+          node blender/town/crowd_sprites.mjs blender/sprites
+      - name: Build the town (about 1 h)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: python blender/town/town.py --save --out /tmp/town_raw
+      - name: Open the shops (interiors) and swap them in
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          python blender/town/shops_build.py /tmp/shops.blend
+          python blender/town/shops_swap.py /tmp/town_raw/scene.blend /tmp/shops.blend $TOWN/scene.blend
+          ls -la $TOWN
+      - name: Keep the town for the render jobs
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ env.TOWN }}
+            blender/sprites
+          key: ${{ needs.plan.outputs.town_key }}
+
+  cast:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Draw the cast and the marks
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"
+          npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          pip install -q pillow
+          CAST=$(python3 -c "import json;print(json.load(open('$EP/film_job.json'))['cast'])")
+          CDIR=$(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(json.load(open(j['spec']))['cast_dir'])")
+          node blender/film/cast_sprites.mjs "$CAST" "$CDIR"
+          mkdir -p /tmp/fonts && curl -sSfL -o /tmp/fonts/YujiSyuku-Regular.ttf https://github.com/google/fonts/raw/main/ofl/yujisyuku/YujiSyuku-Regular.ttf
+          python3 -c "import json;[print(m['text'],m['out']) for m in json.load(open('$EP/film_job.json')).get('marks',[])]" | while read T O; do python3 blender/film/mark_tex.py "$T" "$O"; done
+          mkdir -p /tmp/castpack && cp -r "$CDIR" /tmp/castpack/cast
+          python3 -c "import json;[print(m['out']) for m in json.load(open('$EP/film_job.json')).get('marks',[])]" | while read O; do cp "$O" /tmp/castpack/; done
+          echo "$CDIR" > /tmp/castpack/CAST_DIR
+      - uses: actions/upload-artifact@v4
+        with: { name: cast, path: /tmp/castpack, retention-days: 3 }
+
+  render:
+    needs: [plan, town, cast]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ env.TOWN }}
+            blender/sprites
+          key: ${{ needs.plan.outputs.town_key }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with: { name: cast, path: /tmp/castpack }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: blender/film/plan.py }
+      - name: Install Blender (bpy)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq $APT_DEPS
+          pip install -q $PY_DEPS
+      - name: Render shots ${{ matrix.job.only }} (about ${{ matrix.job.est }} s)
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"
+          CDIR=$(cat /tmp/castpack/CAST_DIR); mkdir -p "$(dirname "$CDIR")"; rm -rf "$CDIR"; cp -r /tmp/castpack/cast "$CDIR"
+          for f in /tmp/castpack/*.png; do [ -f "$f" ] && cp "$f" /tmp/; done
+          read SPEC RES SAMPLES < <(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(j['spec'],j.get('res',1080),j.get('samples',5))")
+          python blender/film/film.py $TOWN/scene.blend "$SPEC" /tmp/film --only "${{ matrix.job.only }}" --res "$RES" --samples "$SAMPLES"
+          ls /tmp/film
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.job.k }}", path: /tmp/film, retention-days: 7, compression-level: 0 }
+
+  cut:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Collect the frames
+        uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: /tmp/film, merge-multiple: true }
+      - name: Shots kept from the last run (when only some shots were re-rendered)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"
+          ONLY=$(python3 -c "import json;print(json.load(open('$EP/film_job.json')).get('only',''))")
+          [ -z "$ONLY" ] && exit 0
+          RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/film.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')
+          [ -z "$RUN" ] && { echo "No earlier successful film run"; exit 1; }
+          mkdir -p /tmp/prev && gh run download "$RUN" -R "${{ github.repository }}" -n video -D /tmp/prev
+          tar -xf /tmp/prev/film_frames.tar -C /tmp/prev
+          for d in /tmp/prev/film/*/; do id=$(basename "$d"); [ -d "/tmp/film/$id" ] || cp -r "$d" "/tmp/film/$id"; done
+      - name: Cut the video with the ink engine
+        run: |
+          EP="${{ needs.plan.outputs.ep }}"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          python3 blender/film/manifest.py /tmp/film
+          rm -rf "$EP/film" && ln -s /tmp/film "$EP/film"
+          node engine/render.mjs "$EP"
+          mkdir -p /tmp/video
+          ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -c:v libx264 -crf 28 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart /tmp/video/$(basename "$EP").mp4
+          ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -vf "fps=1,scale=180:320,tile=11x6" -frames:v 1 /tmp/video/contact_sheet_1fps.jpg
+          tar -cf /tmp/video/film_frames.tar -C /tmp film
+          ls -la /tmp/video
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: /tmp/video, retention-days: 14, compression-level: 0 }

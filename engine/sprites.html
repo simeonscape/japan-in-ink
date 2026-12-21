@@ -1,0 +1,52 @@
+<!doctype html><html><body><canvas id="c"></canvas>
+<script src="ink/paint.js"></script><script src="ink/figure.js"></script><script src="ink/loads.js"></script>
+<script>
+// One transparent character frame for the Blender sets. kind: walk|run (cycle) or any pose name.
+const DETAIL = { samurai: { pattern: 'plain', crest: true }, lord: { pattern: 'seigaiha', crest: true }, farmer: { pattern: 'kasuri' }, woman: { pattern: 'sakura' },
+  merchant: { pattern: 'stripes' }, monk: { pattern: 'plain', kesa: [176, 120, 60] }, scribe: { pattern: 'plain', kesa: [150, 70, 50] }, soldier: { pattern: 'plain', crest: true },
+  child: { pattern: 'kasuri' }, ninja: { pattern: 'plain' }, foreigner: { pattern: 'plain' } };
+window.drawFrame = (type, T, kind, k, n, face) => {
+  const { TYPES, POSES, FACES } = T; const S = Sumi; const def = TYPES[type];
+  const hex = c => { if (Array.isArray(c)) return c; const v = parseInt(c.replace('#', ''), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+  const c = document.getElementById('c'); c.width = 1000; c.height = 1500; const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+  const P0 = POSES[kind] || POSES.stand, cyc = kind === 'walk' || kind === 'run';
+  S.setSeed(11);
+  S.person2(g, 500, 1460, (def.scale || 1) * 2.6, { robe: hex(def.robe), obi: hex(def.obi), hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: def.fan,
+    arms: [...(P0.arms || POSES.stand.arms)], legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right', lean: P0.lean || 0, ...(FACES[face] || {}), face: face || 'neutral', dry: 0.3,
+    cycle: cyc ? { kind, phase: k / n } : null, detail: true, ...(DETAIL[type] || {}) });
+  return c.toDataURL('image/png');
+};
+// Town crowd variants (blender/town/crowd.json): a base type with its own robe, pattern, hat and a load (engine/ink/loads.js).
+// spec.k scales the drawing (tall loads, palanquins); kind 'kago' and 'horse' draw those instead of one person.
+window.drawTown = (spec, T, kind, k, n) => {
+  const { TYPES, POSES } = T; const S = Sumi; const def = TYPES[spec.type] || TYPES.farmer; S.cleanLines = !spec.dry;  // clean closed outlines for the crowds
+  const hex = c => { if (Array.isArray(c)) return c; const v = parseInt(c.replace('#', ''), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+  const c = document.getElementById('c'); c.width = 1000; c.height = 1500; const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+  const cyc = kind === 'walk' || kind === 'run', s = 2.6 * (spec.k || 1) * (def.scale || 1) * (spec.scale || 1); S.setSeed(11 + (spec.seed || 0));
+  if (spec.special === 'kago') { Loads.kago(g, 500, 1460, s, cyc ? k / n : 0, { robe: hex(spec.robe || '#3c4660') }); return half(c); }
+  if (spec.special === 'dog') { Loads.dog(g, 470, 1460, s, cyc ? k / n : 0.1, { coat: hex(spec.robe || '#e8e0ce'), patch: spec.patch ? hex(spec.patch) : null }); return half(c); }
+  if (spec.special === 'bird') { Loads.bird(g, 500, 750, s, cyc ? k / n : 0.25, { coat: hex(spec.robe || '#1e1c1e') }); return half(c); }
+  if (spec.special === 'mikoshi') { Loads.mikoshi(g, 500, 1460, s, cyc ? k / n : 0, {}); return half(c); }
+  if (spec.special === 'horse') { Loads.horse(g, 430, 1460, s * 1.4, cyc ? k / n : 0.1, { coat: hex(spec.robe || '#7a5c42'), load: spec.load }); return half(c); }
+  // relaxed standing: feet close, arms hanging easy; women stand with their hands folded in front at the obi
+  const RELAX = { woman: { arms: [98, 56, 92, 50], legs: [92, 90, 88, 90] }, man: { arms: [102, 93, 80, 87], legs: [96, 90, 84, 90] } };
+  const relax = kind === 'stand' && !(spec.custom && spec.custom.stand) && !spec.load ? ((spec.hat || def.hat) === 'bun' ? RELAX.woman : spec.type === 'child' ? null : RELAX.man) : null;
+  const BD = spec.name === spec.type ? (DETAIL[spec.type] || {}) : {};  // the plain base types keep their own cloth (sakura, kasuri, stripes, crests)
+  // talking: the same relaxed stance with the near hand raised in a gesture and a smile (used for people chatting in groups)
+  const talk = kind === 'talk' ? ((spec.hat || def.hat) === 'bun' ? { arms: [98, 56, 66, -28], legs: RELAX.woman.legs } : { arms: [102, 93, 64, -34], legs: RELAX.man.legs }) : null;
+  const P0 = (spec.custom && spec.custom[kind]) || talk || relax || POSES[kind] || POSES.stand, L = Loads.make(spec.load, spec.loadCol ? hex(spec.loadCol) : null, spec.loadOpt);
+  // still poses drawn as a loop of n frames (Blender cast): the arms sway a little and talkers move their mouths
+  const loop = !cyc && n > 1, ph = loop ? k / n * Math.PI * 2 : 0, amp = loop ? (spec.gesture ?? (kind === 'talk' || kind === 'laugh' || kind === 'point' || kind === 'give' ? 7 : 2.5)) : 0;
+  window.HAND = null;
+  S.person2(g, 500, 1460, s, { robe: hex(spec.robe || def.robe), obi: hex(spec.obi || def.obi), hat: spec.hat || (spec.type === 'child' ? 'child' : def.hat), long: spec.long ?? def.long, daisho: spec.daisho ?? def.daisho,
+    spear: L.spear || (spec.spear ?? def.spear), fan: spec.fan, legwear: spec.legwear, band: spec.band ? hex(spec.band) : null,
+    arms: (P0.arms || POSES.stand.arms).map((a, i) => a + (i < 2 ? amp * 0.3 : amp) * Math.sin(ph + i * 0.9)), legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right',
+    lean: (P0.lean || 0) + (loop ? (kind === 'laugh' ? 4 : 1) * Math.sin(ph * (kind === 'laugh' ? 2 : 1)) : 0), face: spec.faces?.[kind] || spec.face || (kind === 'talk' ? 'happy' : 'neutral'),
+    mouth: loop && (spec.talks || []).includes(kind) && Math.floor(k / 3) % 2 === 0 ? 'o' : undefined, dry: 0.3,
+    cycle: cyc ? { kind, phase: k / n } : null, detail: true, pattern: spec.pattern || BD.pattern || 'plain', crest: spec.crest ?? BD.crest, kesa: spec.kesa ? hex(spec.kesa) : (BD.kesa || null),
+    armHold: L.armHold, farHold: L.farHold, behind: L.behind, holdItem: L.holdItem, headScale: spec.type === 'child' ? 1.22 : 1 });
+  return half(c);
+};
+const half = c => { const h = document.createElement('canvas'); h.width = 500; h.height = 750; const q = h.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, 500, 750); return h.toDataURL('image/png'); };
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,32 @@
+{
+"note": "Cast of the sample Short 'He Lent Umbrellas to Total Strangers' as Blender sprite cards. pose: [drawTown kind, near-arm angles for a held 3D prop or null]. Faces per kind.",
+"poses": {
+  "stand": ["stand", null], "talk": ["talk", null], "think": ["think", null], "shock": ["shock", null], "scared": ["scared", null],
+  "bow": ["bow", null], "walk": ["walk", null], "run": ["run", null], "wave": ["wave", null], "point": ["point", null],
+  "laugh": ["laugh", null], "angry": ["angry", null], "cheer": ["cheer", null],
+  "give_h": ["give", [-15, -5]], "hold_h": ["stand", [72, -78]], "walk_h": ["walk", [72, -78]], "run_h": ["run", [40, -20]],
+  "cheer_h": ["cheer", [60, -95]], "talk_h": ["talk", [72, -78]], "carry_h": ["walk", [60, -95]]
+},
+"cast": {
+  "mitsui": {"type": "merchant", "robe": "#2c3e66", "obi": "#c9a23a", "pattern": "kasuri", "faces": {"stand": "proud", "talk": "happy", "think": "sly", "shock": "shock", "give_h": "happy", "bow": "happy", "wave": "happy", "point": "proud", "hold_h": "proud"}, "talks": ["talk", "give_h"],
+             "poses": ["stand", "talk", "think", "shock", "bow", "walk", "wave", "point", "give_h", "hold_h"]},
+  "clerk": {"type": "child", "robe": "#3f6f5a", "faces": {"run_h": "happy", "give_h": "happy", "scared": "scared", "carry_h": "happy"}, "talks": ["give_h"], "poses": ["stand", "walk", "run_h", "give_h", "scared", "carry_h"]},
+  "clerk2": {"type": "child", "robe": "#6a5a2a", "faces": {"run_h": "happy", "give_h": "happy"}, "talks": ["give_h"], "poses": ["stand", "run_h", "give_h", "carry_h"]},
+  "rival": {"type": "merchant", "robe": "#6b3a26", "obi": "#3a2a22", "pattern": "stripes", "faces": {"laugh": "happy", "point": "sly", "angry": "angry", "stand": "sly", "walk": "sly"}, "talks": ["laugh", "point"], "poses": ["stand", "walk", "laugh", "point", "angry"]},
+  "rival2": {"type": "merchant", "robe": "#55603c", "faces": {"point": "angry", "angry": "angry", "laugh": "happy"}, "talks": ["point", "laugh"], "poses": ["stand", "point", "angry", "laugh"]},
+  "woman": {"type": "woman", "robe": "#a8455a", "pattern": "sakura", "faces": {"shock": "shock", "talk": "happy", "give_h": "happy", "walk_h": "happy", "hold_h": "happy"}, "talks": ["talk"], "poses": ["stand", "walk", "shock", "talk", "give_h", "walk_h", "hold_h"]},
+  "woman2": {"type": "woman", "robe": "#3d5a7a", "pattern": "seigaiha", "faces": {"give_h": "happy", "walk_h": "happy"}, "talks": ["give_h"], "poses": ["stand", "walk_h", "give_h", "walk"]},
+  "samurai": {"type": "samurai", "robe": "#3a3a48", "faces": {"hold_h": "shock", "walk_h": "neutral"}, "poses": ["stand", "hold_h", "walk_h"]},
+  "fish": {"type": "farmer", "robe": "#4a6a7a", "faces": {"hold_h": "happy", "walk_h": "happy"}, "poses": ["stand", "hold_h", "walk_h"]},
+  "kid": {"type": "child", "robe": "#8a6a2a", "faces": {"cheer_h": "happy", "walk_h": "happy", "hold_h": "happy"}, "poses": ["cheer_h", "walk_h", "hold_h"]},
+  "changer": {"type": "merchant", "robe": "#5a4a6a", "faces": {"talk": "sly", "give_h": "sly"}, "talks": ["talk"], "poses": ["talk", "give_h", "stand"]},
+  "doctor": {"type": "monk", "robe": "#6a6258", "faces": {"think": "bored", "stand": "bored"}, "poses": ["think", "stand"]},
+  "man": {"type": "farmer", "robe": "#7a4a3a", "faces": {"walk_h": "happy"}, "poses": ["walk_h", "stand", "hold_h"]},
+  "w1": {"type": "woman", "robe": "#7a3a5a", "faces": {"walk_h": "happy", "laugh": "happy"}, "talks": ["laugh"], "poses": ["walk_h", "laugh", "hold_h"]},
+  "w2": {"type": "samurai", "robe": "#2e3a4a", "poses": ["walk_h"]},
+  "w3": {"type": "farmer", "robe": "#5a6a3a", "faces": {"laugh": "happy"}, "talks": ["laugh"], "poses": ["walk_h", "laugh"]},
+  "w4": {"type": "merchant", "robe": "#6a4a2a", "poses": ["walk_h"]},
+  "w5": {"type": "woman", "robe": "#3a6a6a", "faces": {"wave": "happy"}, "poses": ["walk_h", "wave"]},
+  "w6": {"type": "child", "robe": "#8a5a2a", "faces": {"walk_h": "happy"}, "poses": ["walk_h"]}
+}
+}

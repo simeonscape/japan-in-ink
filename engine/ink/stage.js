@@ -8,6 +8,21 @@ const ep = await (await fetch(Q.get('ep') + '/episode.json')).json();
 let words = null; try { const r = await fetch(Q.get('ep') + '/words.json'); words = r.ok ? await r.json() : null; } catch (e) { words = null; }
 await document.fonts.load('100px Potta'); await document.fonts.load('100px Mincho');
 const S = Sumi; const FPS = 30;
+// "art": "film" + "film": "<folder in the episode>": every shot was filmed in the Blender town (blender/film/film.py: moving
+// camera, walking crowds, the cast standing in the town); the stage only lays the words, titles, effects and paper over those
+// frames. <folder>/frames.json = {"fps": 24, "shots": {"<shot index>": [frame numbers rendered]}}, frames <folder>/<i>/NNNN.jpg.
+const FILM = ep.art === 'film' && ep.film ? await (await fetch(Q.get('ep') + '/' + ep.film + '/frames.json')).json() : null; const FILMC = {};
+// "art": "higgsfield" paints the scenes with the AI plates in art/plates and the people with the cut-outs in art/sprites
+// "art": "town" paints every scene with a backdrop rendered from the Blender town (art/town/<scene>.jpg, see blender/town/plates.py);
+// the people stay brush-painted by figure.js
+const TOWN = ep.art === 'town' && !Q.get('noart'); const ART = (ep.art === 'higgsfield' || TOWN) && !Q.get('noart'); const IMG = {}; const loadImg = (src) => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+let SPRITES = {}; const VIEWS = {}; if (TOWN) await Promise.all([...new Set(ep.shots.map(x => x.scene || 'field'))].map(async n => { IMG['plate:' + n] = await loadImg('../art/town/' + n + '.jpg');
+  // a free view from blender/town/plates.py: named spots where people stand (foot u, v and a 1.6 m person's height, shares of the
+  // plate) and a foreground layer (the parts of the town nearer than the cast), drawn over the people
+  try { const r = await fetch('../art/town/' + n + '.json'); if (r.ok) { VIEWS[n] = await r.json(); IMG['fg:' + n] = await loadImg('../art/town/' + n + '_fg.png'); } } catch (e) {} }));
+else if (ART) { try { for (const e of await (await fetch('../art/sprites/index.json')).json()) SPRITES[e.name] = e; } catch (e) { SPRITES = {}; }
+  await Promise.all(Object.keys(SPRITES).map(async n => { IMG['spr:' + n] = await loadImg('../art/sprites/' + SPRITES[n].file); }));
+  await Promise.all([...new Set(ep.shots.map(x => x.scene || 'field'))].map(async n => { IMG['plate:' + n] = await loadImg('../art/plates/' + (n === 'court' ? 'room' : n) + '.jpg'); })); }
 const ease = k => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3), lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const hash = (str) => { let h = 2166136261; for (const ch of String(str)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
 const hex = (c, d) => { c = c || d; if (Array.isArray(c)) return c; const n = parseInt(c.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -170,9 +185,13 @@ const SCENES = {
     groundLine(g, PW, GY); },
 };
 // where each plate's ground line is painted (people and props stand on it); valley and sea paint theirs lower
-const GROUND = { valley: GY + 140, sea: GY + 60 }; const groundY = (scene) => GROUND[scene] ?? GY;
+const GROUND = { valley: GY + 140, sea: GY + 60 }; const groundY = (scene) => (ART && IMG['plate:' + scene]) ? GY : (GROUND[scene] ?? GY);
 const standY = (scene) => Q.get('oldground') ? GY : groundY(scene); // ?oldground=1 reproduces the pre-2026-12-05 bug (people floated in valley and sea) so the tester can be checked against it window.GROUND_OF = (scene) => groundY(scene);
-const plates = {}; function plate(name) { if (!SCENES[name]) name = 'field'; if (plates[name]) return plates[name]; const c = mk(), g = c.getContext('2d'); S.setSeed(hash(name + (ep.title || '')) % 100000 + 1); S.paper(g, PW, PH); SCENES[name](g); plates[name] = c; return c; }
+const SCENE_FALLBACK = { shrine: 'road', room: 'court', bamboo: 'road' };
+const plates = {}; function plate(name) { const im = ART && IMG['plate:' + name];
+  if (im && TOWN) return im;
+  if (im) { if (plates[name]) return plates[name]; const c = mk(), g = c.getContext('2d'); g.drawImage(im, 0, 0, PW, PH); plates[name] = c; return c; }
+  if (!SCENES[name]) name = SCENE_FALLBACK[name] || 'field'; if (plates[name]) return plates[name]; const c = mk(), g = c.getContext('2d'); S.setSeed(hash(name + (ep.title || '')) % 100000 + 1); S.paper(g, PW, PH); SCENES[name](g); plates[name] = c; return c; }
 
 // ---------- cast ----------
 const TYPES = {
@@ -189,7 +208,7 @@ const POSES = { // facing right: arms [L upper, L lower, R upper, R lower], legs
   think: { arms: [115, 95, 40, -130] }, laugh: { arms: [160, 120, 20, 60] }, give: { arms: [130, 105, -15, -5] }, hold: { arms: [150, 115, -40, -60] },
   shrug: { arms: [160, -150, 20, -30] }, angry: { arms: [115, 95, -60, -100] }, cheer: { arms: [-140, -108, -40, -72] }, bow: { arms: [100, 90, 80, 90], lean: 38 },
   wave: { arms: [115, 95, -50, -95] }, scared: { arms: [150, -160, 30, -20], legs: [110, 100, 70, 80] }, sneak: { arms: [160, 130, 30, 10], lean: 20 },
-  walk: { arms: [100, 90, 80, 90], cycle: 1 }, run: { arms: [130, 60, 40, -30], cycle: 2, lean: 16 },
+  walk: { arms: [100, 90, 80, 90], cycle: 1 }, kneel: { arms: [115, 95, 65, 85], lean: 10 }, run: { arms: [130, 60, 40, -30], cycle: 2, lean: 16 },
 };
 const FACES = { neutral: {}, worried: { brow: 'worried', mouth: 'o' }, sly: { brow: 'sly', mouth: 'smirk' }, shock: { brow: 'worried', mouth: 'o' }, happy: { mouth: 'smile' },
   angry: { brow: 'angry', mouth: 'grit' }, proud: { brow: 'sly', mouth: 'smile' }, bored: { mouth: 'flat' }, sad: { brow: 'worried', mouth: 'flat' } };
@@ -197,32 +216,62 @@ const mirror = a => 180 - a;
 // Characters are painted once per (pose, face, boil drawing, walk phase) into a small sprite and reused:
 // rasterising thousands of bristle stamps every frame was 90% of the render time.
 let PEOPLE = []; const SPR = new Map(), SW = 760, SH = 1000, SFX = SW / 2, SFY = SH - 60;
+// which cut-out to use for a cast type, pose and held object; 'k' converts sheet pixels to world pixels,
+// 'dir' is the way the drawing faces (0 = to the viewer, never flipped)
+const SPRITE_FOR = (type, c, close) => {
+  const p = c.pose || 'stand', h = c.holds;
+  if (type === 'farmer') { if (close && ['worried', 'sad', 'shock', 'scared'].includes(c.face)) return 'farmer_face_worried'; if (close && c.face === 'angry') return 'farmer_face_angry'; if (close && ['happy', 'proud', 'sly'].includes(c.face)) return 'farmer_face_laugh';
+    if (['shock', 'scared', 'angry', 'wave'].includes(p)) return 'farmer_shock'; if (['cheer', 'laugh'].includes(p)) return 'farmer_cheer'; if (h === 'yoke' || h === 'bucket') return 'farmer_carry'; return 'farmer'; }
+  if (type === 'samurai') { if (h === 'torch') return 'samurai_torch'; if (p === 'walk') return 'samurai_walk'; if (p === 'run' || p === 'sneak') return 'samurai_run';
+    if (['point', 'give', 'wave', 'angry'].includes(p)) return 'samurai_point'; if (p === 'bow') return 'samurai_bow'; if (p === 'kneel' || p === 'think') return 'samurai_kneel'; return 'samurai'; }
+  return type; };
+const SPRITE_FIT = { samurai_walk: [1.6, 1], samurai_run: [1.6, -1], samurai_point: [1.6, 1], farmer_shock: [1.6, 0], samurai_bow: [1.6, 1], samurai_torch: [1.6, 0],
+  farmer_carry: [1.5, 0], samurai_kneel: [1.3, 0], farmer_cheer: [1.5, 0], farmer_face_worried: [0, 0], farmer_face_angry: [0, 0], farmer_face_laugh: [0, 0] };
+function drawSpritePerson(c, t, shot, def) {
+  const type = def.type || c.type || ep.cast?.[c.id]?.type || 'farmer', close = shot.shot === 'close' && (shot.focus === c.id);
+  let name = SPRITE_FOR(type, c, close); if (!IMG['spr:' + name]) name = type; const im = IMG['spr:' + name]; if (!im) return null;
+  const pose = POSES[c.pose] || POSES.stand, lt = t - shot.start, seed = hash(c.id) % 7, sc = (c.scale || def.scale || 1) * 1.15;
+  let x = P(c.x ?? 0.5); if (pose.cycle) x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110);
+  const [k0, dir] = SPRITE_FIT[name] || [0.98, 0], fy = standY(shot.scene) + 5 + (c.y || 0) * PH;
+  let w, h; if (k0 === 0) { h = 440 * sc; w = h * im.width / im.height; } else { h = im.height * k0 * sc; w = im.width * k0 * sc; }
+  const flip = dir !== 0 && ((c.facing === 'left') !== (dir < 0));
+  const bob = pose.cycle ? Math.abs(Math.sin(t * (pose.cycle > 1 ? 14 : 8))) * 10 : Math.sin(t * 2.2 + seed) * 2, sway = pose.cycle ? Math.sin(t * (pose.cycle > 1 ? 14 : 8)) * 0.025 : Math.sin(t * 1.6 + seed) * 0.008;
+  PEOPLE.push({ img: im, x, y: fy - bob, w, h, flip, sway, shadow: k0 !== 0 });
+  const headY = k0 === 0 ? fy - h * 0.62 : fy - h * (name === 'samurai_torch' ? 0.6 : name === 'samurai_kneel' ? 0.8 : 0.86), top = fy - h;
+  const held = name === 'samurai_torch' ? [x - w * 0.36 * (flip ? -1 : 1), fy - h * 0.7] : null;
+  ENT.push({ kind: 'person', holds: held ? 'torch' : null, hand: held, sc, id: c.id, type, x, footY: fy, top, headY, w: Math.min(w, 260 * sc), pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle, sprite: name });
+  return { x, y: headY, hand: held };
+}
+const spotOf = (shot, name) => name && VIEWS[shot.scene]?.spots?.[name] || null;
 function drawPerson(g, c, t, shot, ph) {
   const def = CAST[c.id] || { ...TYPES[c.type || 'farmer'], robe: hex(null, (TYPES[c.type || 'farmer']).robe), obi: hex(null, '#b4302a') };
+  if (ART && !TOWN) { const r = drawSpritePerson(c, t, shot, { ...def, type: ep.cast?.[c.id]?.type || c.type }); if (r) return r; }
   const pose = POSES[c.pose] || POSES.stand; let arms = [...(pose.arms || POSES.stand.arms)], legs = [...(pose.legs || POSES.stand.legs)];
   const lt = t - shot.start, seed = hash(c.id) % 7; let x = P(c.x ?? 0.5); let cyc = 0;
+  const sp = spotOf(shot, c.at || c.id), kS = sp ? sp.h * PH / 540 * (c.zoom || 1) : 1; if (sp) x = sp.u * PW + (c.dx || 0) * PW;
   if (pose.cycle) { const sp = pose.cycle * 7; cyc = Math.floor(((t * sp) / (2 * Math.PI)) * 8) % 8; const a = Math.sin(cyc / 8 * 2 * Math.PI) * (pose.cycle > 1 ? 32 : 20);
-    legs = [90 + a, 95 + a * 0.4, 90 - a, 95 - a * 0.4]; if (pose.cycle > 1) { arms[0] += a; arms[2] -= a; } x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110); }
-  // idle life: alternate between two arm settings with the boil drawing, plus a body bob and sway at blit time
-  const wob = ph === 1 ? 5 : ph === 2 ? -4 : 0; arms[2] += wob; arms[0] -= wob * 0.6;
+    legs = [90 + a, 95 + a * 0.4, 90 - a, 95 - a * 0.4]; if (pose.cycle > 1) { arms[0] += a; arms[2] -= a; } x += (c.facing === 'left' ? -1 : 1) * lt * (pose.cycle > 1 ? 260 : 110) * kS * (c.pace ?? 1); }
+  // idle life comes only from a slow, smooth breathing bob and sway at blit time. The old version re-drew the figure on twos
+  // with a different seed and arm angle (+5, -4 degrees) each time, which read as twitching hands; ?boil=1 brings it back
+  if (Q.get('boil')) { const wob = ph === 1 ? 5 : ph === 2 ? -4 : 0; arms[2] += wob; arms[0] -= wob * 0.6; } else ph = 0;
   if (c.facing === 'left') { arms = [mirror(arms[2]), mirror(arms[3]), mirror(arms[0]), mirror(arms[1])]; legs = [mirror(legs[2]), mirror(legs[3]), mirror(legs[0]), mirror(legs[1])]; }
-  const face = FACES[c.face] || {}; const sc = (c.scale || def.scale || 1) * 1.15;
+  const face = FACES[c.face] || {}; const sc = (c.scale || def.scale || 1) * 1.15 * kS;
   // sprites are painted at the resolution the camera will show them (close shots zoom in up to ~3x), so they stay sharp
   const RS = shot.shot === 'close' || shot.shot === 'insert' ? 3 : shot.shot === 'medium' ? 2 : 1.25;
-  const key = [c.id, c.pose, c.face, c.facing, c.holds, sc, ph, cyc, RS].join('|');
+  const key = [c.id, c.pose, c.face, c.facing, c.holds, sc, ph, cyc, RS, kS].join('|'); const KS = Math.max(1, kS);
   let spr = SPR.get(key);
-  if (!spr) { spr = document.createElement('canvas'); spr.width = Math.round(SW * RS); spr.height = Math.round(SH * RS); const sg = spr.getContext('2d');
+  if (!spr) { spr = document.createElement('canvas'); spr.width = Math.round(SW * RS * KS); spr.height = Math.round(SH * RS * KS); spr.k = KS; const sg = spr.getContext('2d');
     const o = { robe: def.robe, obi: def.obi, hat: def.hat, long: def.long, daisho: def.daisho, spear: def.spear, brush: def.brush, fan: c.fan ?? (def.fan && c.pose !== 'give' && c.pose !== 'hold'),
-      arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
+      kneel: c.pose === 'kneel', cycle: pose.cycle && !Q.get('oldfig') ? { kind: pose.cycle > 1 ? 'run' : 'walk', phase: cyc / 8 } : null, arms, legs, look: c.facing === 'left' ? 'left' : 'right', lean: (pose.lean || 0) * (c.facing === 'left' ? -1 : 1), ...face, dry: 0.3 };
     if (c.holds) o.holdItem = (gg, hand, s) => propInHand(gg, c.holds, c.facing === 'left' ? hand.L : hand.R, s, c.facing === 'left' ? -1 : 1);
-    S.setSeed(hash(c.id) % 1000 + ph * 7919); const res = (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS, SFY * RS, sc * RS, { ...o, face: c.face });
-    const hh = res && res.hand && (c.facing === 'left' ? res.hand.L : res.hand.R); spr.hold = hh ? [hh[0] / RS - SFX, hh[1] / RS - SFY] : null;
+    S.setSeed(hash(c.id) % 1000 + ph * 7919); const res = (Q.get('oldfig') ? S.person : S.person2)(sg, SFX * RS * KS, SFY * RS * KS, sc * RS, { ...o, face: c.face });
+    const hh = res && res.hand && (c.facing === 'left' ? res.hand.L : res.hand.R); spr.hold = hh ? [hh[0] / RS - SFX * KS, hh[1] / RS - SFY * KS] : null;
     sg.getImageData(0, 0, 1, 1); // force the raster now, once
     SPR.set(key, spr); if (SPR.size > 40) SPR.delete(SPR.keys().next().value); }
-  const bob = Math.sin(t * 7 + seed) * 4, sway = Math.sin(t * 3 + seed) * 0.018, fy = standY(shot.scene) + 5 + (c.y || 0) * PH;
-  PEOPLE.push({ spr, x, y: fy - Math.abs(bob), sway }); // blitted later at camera resolution
-  ENT.push({ kind: 'person', holds: c.holds || null, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null, sc, id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
-  return { x, y: fy - 360 * sc, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null };
+  const bob = pose.cycle ? Math.abs(Math.sin(t * 7 + seed)) * 4 : (Math.sin(t * 2.4 + seed) + 1) * 2.5 * kS, sway = pose.cycle ? Math.sin(t * 3 + seed) * 0.018 : Math.sin(t * 1.1 + seed) * 0.006, fy = sp ? sp.v * PH + (c.dy || 0) * PH : standY(shot.scene) + 5 + (c.y || 0) * PH;
+  PEOPLE.push({ spr, x, y: fy - bob, sway }); // blitted later at camera resolution
+  ENT.push({ kind: 'person', spot: !!sp, holds: c.holds || null, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null, sc, id: c.id, type: def.type || c.type, x, footY: fy, top: fy - 470 * sc, headY: fy - 360 * sc, w: 230 * sc, pose: c.pose || 'stand', facing: c.facing || 'right', moving: !!pose.cycle });
+  return { x, y: fy - 360 * sc, hand: c.holds && spr.hold ? [x + spr.hold[0], fy + spr.hold[1]] : null, foot: fy, sc };
 }
 function propInHand(g, type, e, s, dir) {
   if (type === 'sword') { const a = dir > 0 ? -18 : 198; const r = a * Math.PI / 180, t = [e[0] + Math.cos(r) * 190 * s, e[1] + Math.sin(r) * 190 * s]; S.stroke(g, [[e[0] - Math.cos(r) * 40 * s, e[1] - Math.sin(r) * 40 * s], e], { width: 13 * s, ink: 1, bristles: 10 }); S.stroke(g, [e, t], { width: 8 * s, ink: 0.75, bristles: 10, taper: [0.02, 0.6] }); }
@@ -237,6 +286,7 @@ function propInHand(g, type, e, s, dir) {
   else if (type === 'cane') { const b = [e[0] + 60 * s * dir, e[1] + 230 * s]; S.stroke(g, [[e[0] - 22 * s * dir, e[1] - 26 * s], [e[0] - 4 * s * dir, e[1] - 34 * s], [e[0] + 6 * s * dir, e[1] - 10 * s], b], { width: 15 * s, ink: 1, bristles: 9, taper: [0.1, 0.95] }); S.stroke(g, [[e[0] - 2 * s * dir, e[1] + 30 * s], [e[0] + 2 * s * dir, e[1] + 36 * s]], { width: 12 * s, ink: 1, bristles: 4 }); }
   else if (type === 'torch') { const t = [e[0] + 40 * s * dir, e[1] - 150 * s]; S.stroke(g, [[e[0] - 16 * s * dir, e[1] + 40 * s], t], { width: 11 * s, ink: 1, bristles: 8, taper: [0.2, 0.1] }); // a pine torch: a stick with a flame on top
     for (let k = 0; k < 3; k++) { const fx = t[0] + (k - 1) * 12 * s, h = (90 - Math.abs(k - 1) * 30) * s; S.wash(g, [[fx - 20 * s, t[1] + 6 * s], [fx + 4 * s * dir, t[1] - h], [fx + 20 * s, t[1] + 6 * s]], { alpha: 1.3, color: k === 1 ? [232, 160, 52] : [205, 70, 36], blur: 0, layers: 1, mid: 0.8 }); } }
+  else if (type === 'umbrella') { const top = [e[0] + 10 * s * dir, e[1] - 255 * s]; S.stroke(g, [[e[0] - 3 * s * dir, e[1] + 26 * s], top], { width: 5 * s, ink: 1, bristles: 5 }); wagasa(g, top[0], top[1], 0.82 * s, -0.12 * dir, true); }   // a real bangasa is about 1.1 m across: a bit narrower than the person is tall
   else if (type === 'lantern') { S.stroke(g, [e, [e[0], e[1] + 40 * s]], { width: 3 * s, ink: 1, bristles: 3 }); S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [e[0] + Math.cos(a) * 24 * s, e[1] + 76 * s + Math.sin(a) * 34 * s]; }), { alpha: 1.3, color: [200, 60, 36], blur: 1, layers: 1, mid: 0.9 }); }
 }
 // ---------- prop helpers ----------
@@ -255,6 +305,20 @@ function cormorant(g, x, y, s, d, t, ring, fish) { // ukai cormorant: black divi
   if (fish) { S.wash(g, Array.from({ length: 12 }, (_, k) => { const a = k / 12 * 6.283; return [X(150 + Math.cos(a) * 40), hy + 18 * s + Math.sin(a) * 12 * s]; }), { alpha: 0.9, color: [150, 160, 160], blur: 0.5, layers: 1, mid: 0.9 });
     S.wash(g, [[X(188), hy + 18 * s], [X(212), hy + 2 * s], [X(212), hy + 34 * s]], { alpha: 0.9, color: [130, 140, 140], blur: 0.5, layers: 1 }); }
 }
+const MARK = (ep.umbrella_mark || '越').slice(0, 2);
+function wagasa(g, x, y, s, tilt = 0, mark = true) { // open oiled-paper umbrella (bangasa), canopy apex at (x, y), with the shop's mark
+  g.save(); g.translate(x, y); g.rotate(tilt); const R = 210 * s, H = 92 * s;
+  const rim = Array.from({ length: 25 }, (_, k) => { const a = Math.PI - k / 24 * Math.PI; return [Math.cos(a) * R, H + Math.sin(a) * 18 * s]; });
+  const dome = [[0, 0], ...Array.from({ length: 13 }, (_, k) => { const u = k / 12; return [R * u, H * Math.pow(u, 0.8)]; })];
+  const shape = [...dome.slice().reverse().map(([a, b]) => [-a, b]), ...dome.slice(1), ...rim.slice().reverse()];
+  S.wash(g, shape, { alpha: 1.25, color: [206, 160, 88], blur: 1, layers: 2, mid: 0.85 });
+  S.wash(g, shape.filter(([a]) => a > R * 0.1), { alpha: 0.35, color: [150, 100, 50], blur: 2, layers: 1, mid: 0.7 });
+  for (let k = -6; k <= 6; k++) { const u = k / 6; S.stroke(g, [[0, 2 * s], [R * u * 0.55, H * Math.pow(Math.abs(u) * 0.55, 0.8) + 2 * s], [R * u, H + 6 * s]], { width: 2.6 * s, ink: 0.7, bristles: 3, dry: 0.3 }); }
+  S.stroke(g, rim, { width: 6 * s, ink: 1, bristles: 6 }); S.stroke(g, [...dome.slice().reverse().map(([a, b]) => [-a, b]), ...dome.slice(1)], { width: 5 * s, ink: 1, bristles: 6 });
+  g.fillStyle = 'rgb(30,24,20)'; g.beginPath(); g.ellipse(0, 0, 16 * s, 9 * s, 0, 0, 6.283); g.fill();
+  if (mark) { const mx = -R * 0.05, my = H * 0.6, mr = 58 * s; g.strokeStyle = 'rgba(18,14,12,.95)'; g.lineWidth = 9 * s; g.beginPath(); g.ellipse(mx, my, mr, mr * 0.62, 0, 0, 6.283); g.stroke();
+    g.fillStyle = 'rgba(18,14,12,.96)'; g.font = `${Math.round(74 * s)}px Mincho`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(mx, my); g.scale(1, 0.72); g.fillText(MARK, 0, 4 * s); g.restore(); }
+  g.restore(); }
 function pail(g, x, y, s) { // wooden pail with bamboo hoops and a rope handle, base at (x, y)
   S.wash(g, [[x - 52 * s, y - 120 * s], [x + 52 * s, y - 120 * s], [x + 44 * s, y], [x - 44 * s, y]], { alpha: 0.95, color: [122, 86, 52], blur: 1, layers: 2, mid: 0.85 });
   for (let k = 1; k < 5; k++) S.stroke(g, [[x - 50 * s + k * 20 * s, y - 116 * s], [x - 43 * s + k * 17 * s, y - 4 * s]], { width: 2.5 * s, ink: 0.55, bristles: 3, dry: 0.5 });
@@ -275,18 +339,70 @@ function crowd(g, x, y, s, n, width) { // a busy street of small ink figures, ba
     g.fillStyle = 'rgb(24,22,20)'; g.beginPath(); g.arc(px, py - 270 * sc, 34 * sc, 0, 6.283); g.fill();
     if ((k + r) % 3 === 0) { g.beginPath(); g.moveTo(px - 70 * sc, py - 268 * sc); g.lineTo(px, py - 330 * sc); g.lineTo(px + 70 * sc, py - 268 * sc); g.closePath(); g.fillStyle = 'rgb(150,124,80)'; g.fill(); }
     g.fillRect(px - 16 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.fillRect(px + 7 * sc, py - 40 * sc, 9 * sc, 40 * sc); g.restore(); } }
+// clean filled shape with a closed ink outline (matches the painted cut-outs)
+function inkShape(g, pts, fill, lw, close = true) { g.save(); g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); if (close) g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = lw; g.strokeStyle = 'rgba(24,22,20,0.92)'; g.stroke(); } g.restore(); }
+// a straw man dressed in armour: straw body on a stake, lacquered cuirass with lacing, shoulder guards, helmet with a crescent
+function strawSoldier(g, x, y, s, t, seed) {
+  const X = v => x + v * s, Y = v => y - v * s, sway = Math.sin(t * 1.3 + seed) * 3 * s, LW = 2.6 * s;
+  const W_ = (pts, col, alpha = 1.1) => S.wash(g, pts, { alpha, color: col, blur: 1, layers: 2, mid: 0.88 });
+  const line = (pts, col, w) => { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) g.lineTo(q[0], q[1]); g.stroke(); g.restore(); };
+  g.save(); g.translate(x, y); g.rotate(Math.sin(t * 1.3 + seed) * 0.01); g.translate(-x, -y); S.setSeed(seed * 97 + 3);
+  inkShape(g, [[X(-5), Y(0)], [X(5), Y(0)], [X(4), Y(240)], [X(-4), Y(240)]], 'rgb(110,84,56)', LW); // stake
+  // straw skirt: loose, uneven strands
+  for (let k = 0; k < 30; k++) { const xx = X(-62 + k * 4.3 + S.R(-2, 2)), len = 120 + S.R(0, 50); line([[xx, Y(232)], [xx + S.R(-6, 6) * s, Y(170)], [xx + S.R(-12, 12) * s + sway, Y(232 - len)]], k % 4 ? 'rgba(186,154,92,0.85)' : 'rgba(132,104,58,0.85)', S.R(2.2, 3.6) * s); }
+  // straw arms on the cross-bar
+  for (const d of [-1, 1]) { W_([[X(d * 70), Y(420)], [X(d * 146), Y(414)], [X(d * 146), Y(398)], [X(d * 70), Y(402)]], [196, 164, 100]);
+    for (let k = 0; k < 6; k++) line([[X(d * 140), Y(406)], [X(d * (152 + k * 3)), Y(384 + k * 6)]], 'rgba(150,120,66,0.8)', 2 * s); }
+  // cuirass (do): lacquered dark plates with thin silk lacing, tassets below
+  const body = [[X(-70), Y(420)], [X(70), Y(420)], [X(62), Y(252)], [X(-62), Y(252)]]; W_(body, [44, 46, 58], 1.35); inkShape(g, body, null, LW);
+  for (let r = 1; r < 6; r++) line([[X(-66 + r * 1.5), Y(420 - r * 28)], [X(66 - r * 1.5), Y(420 - r * 28)]], 'rgba(20,20,24,0.6)', 1.6 * s);
+  for (let r = 0; r < 6; r++) for (let k = -4; k <= 4; k++) line([[X(k * 14), Y(416 - r * 28)], [X(k * 14), Y(402 - r * 28)]], r % 3 === 1 ? 'rgba(170,70,52,0.85)' : 'rgba(120,130,160,0.7)', 2 * s);
+  for (let k = -2; k <= 2; k++) { const tp = [[X(k * 28 - 14), Y(252)], [X(k * 28 + 14), Y(252)], [X(k * 31 + 15), Y(182)], [X(k * 31 - 15), Y(182)]]; W_(tp, [52, 54, 64], 1.2); inkShape(g, tp, null, 2 * s);
+    line([[X(k * 29 - 12), Y(222)], [X(k * 29 + 12), Y(222)]], 'rgba(170,70,52,0.8)', 2 * s); }
+  for (const d of [-1, 1]) { const sd = [[X(d * 68), Y(428)], [X(d * 126), Y(420)], [X(d * 134), Y(336)], [X(d * 80), Y(342)]]; W_(sd, [50, 52, 62], 1.25); inkShape(g, sd, null, LW);
+    for (let r = 1; r < 4; r++) line([[X(d * (72 + r)), Y(428 - r * 22)], [X(d * (128 + r * 2)), Y(420 - r * 22)]], 'rgba(170,70,52,0.75)', 1.8 * s); }
+  // straw face: bound straw, no features
+  const fc = Array.from({ length: 20 }, (_, k) => { const a = k / 20 * 6.283; return [X(Math.cos(a) * 32), Y(468 + Math.sin(a) * 40)]; }); W_(fc, [208, 178, 112], 1.0); inkShape(g, fc, null, LW);
+  for (let k = -3; k <= 3; k++) line([[X(k * 8), Y(502)], [X(k * 9), Y(434)]], 'rgba(150,118,62,0.7)', 1.8 * s);
+  line([[X(-31), Y(448)], [X(31), Y(448)]], 'rgba(110,70,44,0.85)', 3 * s);
+  // helmet: bowl, flared neck guard, small gilt crest
+  const ng = [[X(-88), Y(474)], [X(-54), Y(510)], [X(54), Y(510)], [X(88), Y(474)], [X(66), Y(484)], [X(-66), Y(484)]]; W_(ng, [40, 42, 52], 1.4); inkShape(g, ng, null, LW);
+  const bowl = Array.from({ length: 16 }, (_, k) => { const a = Math.PI + k / 15 * Math.PI; return [X(Math.cos(a) * 50), Y(508 - Math.sin(a) * 46)]; }); W_(bowl, [46, 48, 58], 1.4); inkShape(g, bowl, null, LW);
+  for (let k = -3; k <= 3; k++) line([[X(k * 12), Y(510)], [X(k * 6), Y(550)]], 'rgba(20,20,24,0.5)', 1.4 * s);
+  inkShape(g, [[X(-7), Y(552)], [X(-40), Y(592)], [X(-30), Y(594)], [X(0), Y(562)], [X(30), Y(594)], [X(40), Y(592)], [X(7), Y(552)]], 'rgba(196,160,74,0.95)', 2 * s);
+  g.restore(); }
+function boulder(g, x, y, s, seed) { S.setSeed(seed); const n = 11, pts = Array.from({ length: n }, (_, k) => { const a = k / n * 6.283, r = (1 + S.R(-0.16, 0.12)) * 90 * s; return [x + Math.cos(a) * r * 1.15, y - 86 * s + Math.sin(a) * r * 0.92]; });
+  inkShape(g, pts, 'rgb(128,124,116)', 5 * s); inkShape(g, pts.slice(5, 10).map(([px, py]) => [px * 0.7 + x * 0.3, py * 0.7 + (y - 86 * s) * 0.3 + 14 * s]), 'rgba(92,88,82,0.7)', 0);
+  g.strokeStyle = 'rgba(30,28,26,0.7)'; g.lineWidth = 3 * s; g.beginPath(); g.moveTo(x - 30 * s, y - 130 * s); g.lineTo(x - 6 * s, y - 96 * s); g.lineTo(x + 22 * s, y - 104 * s); g.stroke(); }
 // ---------- props ----------
 function drawProp(g, p, t, shot) {
-  const x = P(p.x ?? 0.5), y = standY(shot.scene) + 5 + (p.y || 0) * PH, s = p.size || 1, lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
+  const psp = spotOf(shot, p.at), x = psp ? psp.u * PW + (p.dx || 0) * PW : P(p.x ?? 0.5), y = psp ? psp.v * PH + (p.dy || 0) * PH : standY(shot.scene) + 5 + (p.y || 0) * PH, s = (p.size || 1) * (psp ? psp.h * PH / 540 : 1), lt = t - (shot.fxStart ?? shot.start); S.setSeed(hash(p.type + (p.x ?? 0)) % 9999 + 1);
   if (p.type === 'cart' || p.type === 'cart_swords') { S.wash(g, [[x - 170 * s, y - 120 * s], [x + 170 * s, y - 120 * s], [x + 150 * s, y - 60 * s], [x - 150 * s, y - 60 * s]], { alpha: 0.7, color: [92, 64, 40], blur: 1.5, layers: 1, mid: 0.8 });
     S.stroke(g, [[x - 172 * s, y - 120 * s], [x + 172 * s, y - 120 * s]], { width: 9 * s, ink: 0.95, bristles: 12, dry: 0.3 }); S.stroke(g, [[x - 150 * s, y - 60 * s], [x + 150 * s, y - 60 * s]], { width: 8 * s, ink: 0.95, bristles: 12 }); S.stroke(g, [[x + 165 * s, y - 100 * s], [x + 320 * s, y - 62 * s]], { width: 9 * s, ink: 0.95, bristles: 10 });
     if (p.type === 'cart_swords') { const n = Math.round(lerp(p.from ?? 14, p.to ?? 14, ease(lt / 1.2))); for (let i = 0; i < n; i++) { const x0 = x + S.R(-140, 140) * s, a = (S.rnd() < 0.5 ? S.R(-2.85, -2.4) : S.R(-0.75, -0.3)), l = S.R(150, 220) * s, y0 = y - 122 * s - S.R(0, 24) * s; S.stroke(g, [[x0, y0], [x0 + Math.cos(a) * l, y0 + Math.sin(a) * l]], { width: 7 * s, ink: 0.9, bristles: 8, taper: [0.03, 0.6] }); } }
     const wr = 62 * s, wx = x - 80 * s, wy = y - 40 * s, rot = (p.moving ? lt * 4 : 0); S.stroke(g, Array.from({ length: 30 }, (_, i) => { const a = -1.5 + (i / 29) * 6.5; return [wx + Math.cos(a) * wr, wy + Math.sin(a) * wr]; }), { width: 12 * s, ink: 0.95, dry: 0.4, bristles: 14 });
     for (let k = 0; k < 4; k++) { const a = k * 0.785 + rot; S.stroke(g, [[wx - Math.cos(a) * wr, wy - Math.sin(a) * wr], [wx + Math.cos(a) * wr, wy + Math.sin(a) * wr]], { width: 5 * s, ink: 0.9, bristles: 5 }); } }
   else if (p.type === 'swords_pile' || p.type === 'weapons_pile') { const n = Math.round(lerp(p.from ?? 30, p.to ?? 30, ease(lt / 1.2))); for (let i = 0; i < n; i++) { const x0 = x + S.R(-260, 260) * s * (1 - i / n * 0.6), y0 = y - (i / n) * 220 * s, a = S.R(-0.4, 0.4) + (S.rnd() < 0.5 ? Math.PI : 0), l = S.R(180, 260) * s; S.stroke(g, [[x0, y0], [x0 + Math.cos(a) * l, y0 + Math.sin(a) * l]], { width: 8 * s, ink: S.R(0.7, 1), bristles: 8, taper: [0.03, 0.6] }); } }
-  else if (p.type === 'notice' || p.type === 'sign') { S.stroke(g, [[x - 120 * s, y], [x - 120 * s, y - 420 * s]], { width: 12 * s, ink: 0.9, bristles: 10 }); S.stroke(g, [[x + 120 * s, y], [x + 120 * s, y - 420 * s]], { width: 12 * s, ink: 0.9, bristles: 10 });
+  else if (p.type === 'notice' || (p.type === 'sign' && !p.text)) { S.stroke(g, [[x - 120 * s, y], [x - 120 * s, y - 420 * s]], { width: 12 * s, ink: 0.9, bristles: 10 }); S.stroke(g, [[x + 120 * s, y], [x + 120 * s, y - 420 * s]], { width: 12 * s, ink: 0.9, bristles: 10 });
     S.wash(g, [[x - 150 * s, y - 420 * s], [x + 150 * s, y - 420 * s], [x + 150 * s, y - 230 * s], [x - 150 * s, y - 230 * s]], { alpha: 0.35, color: [170, 140, 90], blur: 1, layers: 1, mid: 0.9 }); S.stroke(g, [[x - 180 * s, y - 430 * s], [x, y - 470 * s], [x + 180 * s, y - 430 * s]], { width: 14 * s, ink: 1, bristles: 14 });
     for (let k = 0; k < 8; k++) S.stroke(g, [[x + (110 - k * 30) * s, y - 400 * s], [x + (110 - k * 30) * s, y - 250 * s - S.R(0, 40) * s]], { width: 6 * s, ink: 0.85, bristles: 5, dry: 0.5 }); }
+  else if (p.type === 'umbrella') { const up = p.moving ? Math.min(1, ease(lt / 0.5)) : 1; S.stroke(g, [[x + 8 * s, y], [x, y - 460 * s]], { width: 7 * s, ink: 1, bristles: 5 }); wagasa(g, x, y - 470 * s - (1 - up) * 80 * s, 1.5 * s * (0.7 + 0.3 * up), (p.tilt || 0), true); }
+  else if (p.type === 'umbrellas') { const n = p.n || 6; // closed oiled-paper umbrellas standing in a tub, ready to hand out
+    const COL = [[196, 146, 74], [150, 64, 44], [208, 164, 92], [70, 78, 104], [182, 126, 62], [150, 64, 44], [204, 158, 88]];
+    for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) / Math.max(1, (n - 1) / 2), a = u * 0.13 + (k % 2 ? 0.02 : -0.02), bx = x + u * 40 * s, by = y - 100 * s, L = (440 + (k % 3) * 22) * s, tx = bx + Math.sin(a) * L, ty = by - Math.cos(a) * L;
+      const px = Math.cos(a), py = Math.sin(a), at = (f, w) => [bx + (tx - bx) * f + px * w, by + (ty - by) * f + py * w];
+      S.stroke(g, [[bx, by + 10 * s], at(0.3, 0)], { width: 6 * s, ink: 1, bristles: 4 });   // bamboo handle
+      const W = [[0.3, 4], [0.4, 11], [0.55, 14], [0.75, 13], [0.9, 8], [0.98, 3]];   // the folded canopy: a slim spindle
+      const body = [...W.map(([f, w]) => at(f, -w * s)), ...W.slice().reverse().map(([f, w]) => at(f, w * s))];
+      inkShape(g, body, `rgb(${COL[k % COL.length].join(',')})`, 3 * s);
+      for (const w of [-5, 4]) S.stroke(g, [at(0.36, w * 0.5 * s), at(0.6, w * s), at(0.93, w * 0.4 * s)], { width: 1.8 * s, ink: 0.55, bristles: 2 });   // paper folds
+      S.stroke(g, [at(0.66, -14 * s), at(0.66, 14 * s)], { width: 4 * s, ink: 0.9, bristles: 3 });   // tie
+      g.fillStyle = 'rgb(28,22,18)'; g.beginPath(); g.ellipse(...at(1.0, 0), 5 * s, 9 * s, a, 0, 6.283); g.fill(); }
+    pail(g, x, y, 1.25 * s); }
+  else if (p.type === 'sign' && p.text) { const ch = [...p.text].slice(0, 8), h = 120 * s * ch.length + 90 * s; S.stroke(g, [[x, y - h - 60 * s], [x, y - h]], { width: 5 * s, ink: 1, bristles: 4 });
+    inkShape(g, [[x - 95 * s, y - h], [x + 95 * s, y - h], [x + 95 * s, y - 40 * s], [x - 95 * s, y - 40 * s]], 'rgba(58,40,28,.97)', 7 * s);
+    g.fillStyle = 'rgba(244,236,214,.97)'; g.font = `${Math.round(104 * s)}px Mincho`; g.textAlign = 'center'; g.textBaseline = 'middle'; ch.forEach((c, k) => g.fillText(c, x, y - h + 100 * s + k * 120 * s)); }
   else if (p.type === 'coins') { for (let i = 0; i < 18; i++) { const cx = x + S.R(-110, 110) * s, cy = y - 20 * s - (i % 6) * 16 * s; g.fillStyle = 'rgba(214,170,60,.95)'; g.beginPath(); g.ellipse(cx, cy, 30 * s, 16 * s, 0, 0, 6.283); g.fill(); S.stroke(g, Array.from({ length: 14 }, (_, k) => [cx + Math.cos(k * 0.5) * 30 * s, cy + Math.sin(k * 0.5) * 16 * s]), { width: 3 * s, ink: 0.8, bristles: 3 }); } }
   else if (p.type === 'rice') { for (let i = 0; i < 6; i++) { const cx = x + ((i % 3) - 1) * 110 * s + (i > 2 ? 55 * s : 0), cy = y - 50 * s - (i > 2 ? 90 * s : 0); S.wash(g, Array.from({ length: 16 }, (_, k) => { const a = k / 16 * 6.283; return [cx + Math.cos(a) * 60 * s, cy + Math.sin(a) * 48 * s]; }), { alpha: 0.6, color: [170, 140, 80], blur: 1, layers: 1, mid: 0.9 }); S.stroke(g, Array.from({ length: 20 }, (_, k) => { const a = k / 19 * 6.283; return [cx + Math.cos(a) * 60 * s, cy + Math.sin(a) * 48 * s]; }), { width: 5 * s, ink: 0.85, bristles: 6, dry: 0.5 }); } }
   else if (p.type === 'fire') { for (let k = 0; k < 9; k++) { const fx = x + (k - 4) * 26 * s, h = (140 + Math.sin(t * 13 + k * 2) * 40) * s; S.wash(g, [[fx - 30 * s, y], [fx + Math.sin(t * 9 + k) * 20 * s, y - h], [fx + 30 * s, y]], { alpha: 1.2, color: k % 2 ? [205, 70, 36] : [226, 150, 50], blur: 0, layers: 1, mid: 0.8 }); } }
@@ -298,24 +414,30 @@ function drawProp(g, p, t, shot) {
   else if (p.type === 'barrel' || p.type === 'barrels') { const n = p.type === 'barrels' ? 3 : 1; for (let k = 0; k < n; k++) { const bx = x + (k - (n - 1) / 2) * 190 * s - (n === 3 && k === 1 ? 0 : 0), by = y - (n === 3 && k === 1 ? 0 : 0); barrel(g, bx, by, s); } if (n === 3) barrel(g, x, y - 200 * s, s * 0.95); }
   else if (p.type === 'crowd') { crowd(g, x, y, s, p.n || 14, p.width || 900); }
   else if (p.type === 'scroll') { const w = 460 * s, h = 300 * s, top = y - 520 * s, u = Math.min(1, ease(lt / 0.5)); // unrolls in the first half second
+    if (TOWN) inkShape(g, [[x - w / 2 * u, top], [x + w / 2 * u, top], [x + w / 2 * u, top + h], [x - w / 2 * u, top + h]], 'rgba(238,228,200,.97)', 2 * s);   // over a rendered town the paper must hide the street behind it
     S.wash(g, [[x - w / 2 * u, top], [x + w / 2 * u, top], [x + w / 2 * u, top + h], [x - w / 2 * u, top + h]], { alpha: 0.55, color: [226, 210, 170], blur: 1, layers: 1, mid: 0.95 });
     for (const k of [-1, 1]) S.stroke(g, [[x + k * w / 2 * u, top - 16 * s], [x + k * w / 2 * u, top + h + 16 * s]], { width: 20 * s, ink: 0.95, bristles: 12 });
     for (let k = 0; k < 9; k++) { const cx = x + (w / 2 - 50 * s - k * 45 * s) * u; if (Math.abs(cx - x) > w / 2 * u - 30 * s) continue; S.stroke(g, [[cx, top + 30 * s], [cx + 2, top + h - 40 * s - S.R(0, 90) * s]], { width: 9 * s, ink: 0.85, bristles: 6, dry: 0.55 }); }
     if (u > 0.9) S.seal(g, x - w / 2 + 40 * s, top + h - 90 * s, 54 * s, ep.seal || '墨', 'Mincho'); }
   else if (p.type === 'banner') { nobori(g, x, y, 520 * s, hex(p.color, '#b02c20'), 0); }
   else if (p.type === 'cormorant' || p.type === 'cormorants') { const n = p.type === 'cormorants' ? 3 : 1; for (let k = 0; k < n; k++) cormorant(g, x + (k - (n - 1) / 2) * 190 * s, y - (k % 2) * 30 * s, s * (k === 1 ? 1.06 : 0.95), p.facing === 'left' ? -1 : 1, t + k * 1.7, p.ring !== false, !!p.fish && k === (n === 3 ? 1 : 0)); }
-  const PW_ = PROP_BOX[p.type] || [200, 200]; ENT.push({ kind: 'prop', id: p.id || p.type, type: p.type, x, footY: y, top: y - PW_[1] * s, w: PW_[0] * s, grounded: !NOT_GROUNDED.has(p.type) && !p.y });
+  else if (p.type === 'dummy' || p.type === 'dummies') { const n = p.type === 'dummies' ? 3 : 1; for (let k = 0; k < n; k++) strawSoldier(g, x + (k - (n - 1) / 2) * 210 * s, y - (k === 1 ? 0 : 6 * s), s * (k === 1 ? 1.0 : 0.94) * 0.95, t, k + 1); }
+  else if (p.type === 'rocks') { const n = p.n || 5; for (let k = 0; k < n; k++) { const bx = x + (k - (n - 1) / 2) * 170 * s + ((k * 37) % 50 - 25) * s, delay = k * 0.12, u = p.moving ? Math.min(1, Math.max(0, (lt - delay) / 0.55)) : 1, fall = (1 - u * u) * 950 * s;
+      boulder(g, bx, y - fall - (k % 2) * 20 * s, s * (0.8 + (k % 3) * 0.18), k * 13 + 5);
+      if (p.moving && u >= 1 && lt - delay < 0.9) { const d = (lt - delay - 0.55) / 0.35; S.wash(g, Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 6.283; return [bx + Math.cos(a) * (90 + d * 80) * s, y - 20 * s + Math.sin(a) * (24 + d * 20) * s]; }), { alpha: 0.35 * (1 - d), color: [150, 140, 120], blur: 4, layers: 1, mid: 0.7 }); } } }
+  const PW_ = PROP_BOX[p.type] || [200, 200]; ENT.push({ kind: 'prop', spot: !!psp, id: p.id || p.type, type: p.type, x, footY: y, top: y - PW_[1] * s, w: PW_[0] * s, grounded: !NOT_GROUNDED.has(p.type) && !p.y });
   return { x, y: y - 160 * s };
 }
 // approximate footprint [width, height] of each prop at size 1, for the post-render tester (engine/qa.mjs)
-const PROP_BOX = { cart: [480, 300], cart_swords: [480, 380], swords_pile: [560, 260], weapons_pile: [560, 260], notice: [360, 470], sign: [360, 470], coins: [280, 120], rice: [400, 240], fire: [260, 180], buddha: [700, 900], castle: [700, 800], boat: [480, 420], table: [320, 120], teahouse_table: [320, 120], bucket: [130, 150], buckets: [430, 160], barrel: [170, 200], barrels: [560, 400], crowd: [900, 160], scroll: [480, 560], banner: [90, 520], cormorant: [160, 320], cormorants: [560, 330] };
-const NOT_GROUNDED = new Set(['scroll', 'crowd', 'buddha', 'castle']);
+const PROP_BOX = { umbrella: [640, 620], umbrellas: [360, 560], dummy: [300, 640], dummies: [760, 640], rocks: [900, 220], cart: [480, 300], cart_swords: [480, 380], swords_pile: [560, 260], weapons_pile: [560, 260], notice: [360, 470], sign: [360, 470], coins: [280, 120], rice: [400, 240], fire: [260, 180], buddha: [700, 900], castle: [700, 800], boat: [480, 420], table: [320, 120], teahouse_table: [320, 120], bucket: [130, 150], buckets: [430, 160], barrel: [170, 200], barrels: [560, 400], crowd: [900, 160], scroll: [480, 560], banner: [90, 520], cormorant: [160, 320], cormorants: [560, 330] };
+const NOT_GROUNDED = new Set(['scroll', 'crowd', 'buddha', 'castle', 'rocks']);
 let ENT = [];
 
 // ---------- camera ----------
-const SIZES = { wide: 1.12, medium: 1.9, close: 3.1, insert: 2.8, title: 1.0 };
+const SIZES = { wide: 1.12, medium: 1.9, close: 3.1, insert: 2.8, title: 1.0 }, ART_SIZES = { wide: 1.12, medium: 1.7, close: 2.3, insert: 2.4, title: 1.0 };
 function camera(shot, t, anchors) {
-  const z0 = SIZES[shot.shot] || 1.9; const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start));
+  if (VIEWS[shot.scene]) return viewCamera(shot, t, anchors);
+  const z0 = (ART ? ART_SIZES : SIZES)[shot.shot] || 1.9; const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start));
   const G0 = standY(shot.scene); let fx = PW / 2, fy = G0 - 300, footScreen = shot.shot === 'wide' ? 1280 : 1360; let zFit = 99;
   const a = anchors[shot.focus] || (shot.shot === 'close' ? Object.values(anchors).find(v => v.person) : null);
   // a person holding the story's object (torch, sword...) is framed so the object stays in the picture
@@ -327,6 +449,25 @@ function camera(shot, t, anchors) {
   let cx, cy; if (shot.shot === 'close' || shot.shot === 'insert') { cx = fx + pan / z; cy = fy - (footScreen - H / 2) / z; } else { cx = fx + pan / z; cy = (G0 + 5) - (footScreen - H / 2) / z; }
   if (shot.shake || (shot.fx || []).includes('shake')) { const sk = Math.max(0, 1 - since / 0.4) * 7; cx += Math.sin(t * 90) * sk; cy += Math.cos(t * 77) * sk; }
   const hw = W / 2 / z, hh = H / 2 / z; cx = clamp(cx, hw, PW - hw); cy = clamp(cy, hh, PH - hh); return { cx, cy, z };
+}
+// a rendered town view is already composed: the camera keeps that framing and only moves through it (Rick-style: never still),
+// pushing in for a medium shot and onto the focus person's face for a close one
+function viewCamera(shot, t, anchors) {
+  const k = ease((t - shot.start) / Math.max(0.3, shot.end - shot.start)), since = t - shot.start, dir = shot.i % 2 ? 1 : -1;
+  const drift = shot.move || ['push', 'pan', 'pull', 'push', 'rise'][shot.i % 5];
+  const people = Object.values(anchors).filter(a => a.person), f = anchors[shot.focus] || (shot.shot === 'close' || shot.shot === 'insert' ? people[0] || Object.values(anchors)[0] : null);
+  const Z0 = W / PW; let z = (shot.zoom || ({ wide: 1.08, medium: 1.7, close: 1.0, insert: 1.6 })[shot.shot] || 1.0) * Z0, cx = PW / 2, cy = PH / 2;
+  if (f && (shot.shot === 'close' || shot.shot === 'insert')) { const hgt = f.person ? 470 * (f.sc || 1.15) : 300; z = shot.zoom ? shot.zoom * Z0 : clamp(H * (shot.shot === 'close' ? 0.62 : 0.5) / hgt, Z0, 2.6); if (!f.person && !shot.zoom) z = 2.6; cx = f.x; cy = f.person ? f.foot - hgt * 0.62 : f.y; }
+  else if (shot.shot === 'wide' && people.length) { const ys = people.map(a => a.foot - 235 * (a.sc || 1.15)); cy = ys.reduce((p, q) => p + q, 0) / ys.length; }
+  else if (shot.shot === 'medium' && people.length) { const xs = people.map(a => a.x), ys = people.map(a => a.foot); cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = Math.max(...ys) - 470 * (people[0].sc || 1.15) * 0.5;
+    // a medium shot is about the people: zoom until the tallest fills ~45% of the screen, but keep them all in and the plate sharp
+    const tall = Math.max(...people.map(a => 470 * (a.sc || 1.15))); if (!shot.zoom) z = clamp(Math.min(H * 0.45 / tall, W * 0.85 / (Math.max(...xs) - Math.min(...xs) + 300)), 1.7 * Z0, 2.3); }
+  if (shot.center) { cx = shot.center[0] * PW; cy = shot.center[1] * PH; }
+  z *= drift === 'push' ? lerp(1, 1.12, k) : drift === 'pull' ? lerp(1.12, 1, k) : 1.05;
+  if (drift === 'pan') cx += lerp(-50, 50, k) * dir / z; if (drift === 'rise') cy += lerp(60, -60, k) / z; else cy += lerp(-10, 10, k) / z;
+  if (!shot.part || shot.part % 2 === 0) z *= 1 + 0.04 * Math.pow(Math.max(0, 1 - since / 0.22), 2);
+  if (shot.shake || (shot.fx || []).includes('shake')) { const sk = Math.max(0, 1 - since / 0.4) * 7; cx += Math.sin(t * 90) * sk; cy += Math.cos(t * 77) * sk; }
+  const hw = W / 2 / z, hh = H / 2 / z; return { cx: clamp(cx, hw, PW - hw), cy: clamp(cy, hh, PH - hh), z };
 }
 // ---------- captions (cached per chunk) ----------
 const chunks = []; for (let i = 0; i < words.length;) { const a = words[i], b = words[i + 1]; const cl = w => w.word.replace(/^["“(]|["”),]$/g, '').replace(/[.!?;:]$/, m => m === '?' || m === '!' ? m : '');
@@ -407,7 +548,7 @@ const fgCache = {}; function fgCanvas(kind) { if (fgCache[kind]) return fgCache[
     if (kind === 'bamboo') pts.forEach(([x, y], i) => { for (let k = 0; k < 3; k++) { const a = 0.6 + k * 0.35 + (i % 2) * 0.2, l = S.R(110, 160); S.stroke(g, [[x, y], [x + Math.cos(a) * l * 0.5, y + Math.sin(a) * l * 0.5 + 6], [x + Math.cos(a) * l, y + Math.sin(a) * l]], { width: 20, ink: 0.88, dry: 0.3, bristles: 14, taper: [0.05, 0.9] }); } }); }
   fgCache[kind] = c; return c; }
 let mistC = null; function mistCanvas() { if (mistC) return mistC; const c = mk(W * 2, 420), g = c.getContext('2d'); S.setSeed(31); S.mist(g, W * 2, 220, 190, 0.85); mistC = c; return c; }
-function foreground(shot, t, cam) { const scene = shot.scene || 'field', kind = FG_KIND[scene];
+function foreground(shot, t, cam) { const scene = shot.scene || 'field', kind = (ART && IMG['plate:' + scene]) ? null : FG_KIND[scene]; // the painted plates bring their own trees
   if (scene !== 'court' && shot.shot !== 'close') { const m = mistCanvas(), ox = -wrap(t * 26 + (cam.cx - PW / 2) * 0.5, W); ctx.globalAlpha = 0.4; ctx.drawImage(m, ox, H - 470); ctx.globalAlpha = 1; }
   if (!kind || shot.shot === 'insert') return; const c = fgCanvas(kind), left = hash(scene + ep.title) % 2 === 0, ox = -(cam.cx - PW / 2) * 0.25, sway = Math.sin(t * 1.2 + (left ? 0 : 1)) * 0.022, sc = 1 + Math.min(0.35, (cam.z - 1) * 0.12);
   ctx.save(); ctx.translate(left ? -30 + ox : W + 30 + ox, -20); ctx.rotate(left ? sway : -sway); ctx.scale(left ? sc : -sc, sc); ctx.drawImage(c, 0, 0); ctx.restore(); }
@@ -453,14 +594,25 @@ function droplets(shot, since) { if (since > 0.75) return; const ox = W * (0.2 +
 
 // ---------- frame ----------
 let lastKey = null;
-window.frame = (t, q = 0.92) => {
+function filmSrc(shot, t) { const id = shot.wn ?? shot.i, t0 = shot.fxStart ?? shot.start; const fr = FILM.shots[String(id)] || [1]; const want = 1 + Math.floor((t - t0) * (FILM.fps || 24) + 1e-6);
+  let f = fr[0]; for (const v of fr) { if (v <= want) f = v; else break; } return Q.get('ep') + '/' + ep.film + '/' + id + '/' + String(f).padStart(4, '0') + '.jpg'; }
+async function filmLoad(t) { const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx]; const src = filmSrc(shot, t);
+  if (!FILMC[src]) { for (const k of Object.keys(FILMC)) delete FILMC[k]; FILMC[src] = await loadImg(src); } return FILMC[src]; }
+const frameSync = (t, q = 0.92) => {
   const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx];
   const ph = Math.floor(t * FPS / 2) % 3; const key = shot.i + ':' + Math.floor(t * FPS / 2); // characters re-inked on twos = living line
-  const pl = plate(shot.scene || 'field'); const anchors = {};
+  const pl = FILM ? null : plate(shot.scene || 'field'); const anchors = {};
   const PR = window.PROF || (window.PROF = { layer: 0, comp: 0, enc: 0, n: 0 }); let tA = performance.now();
+  if (FILM) { const cap = (() => { let c = null; for (const ch of chunks) { if (ch.start <= t) c = ch; else break; } return c && t <= c.end + 0.6 ? c.text : null; })();
+    window.LAST = { t, shot: { i: shot.i, n: shot.wn, part: shot.part || 0, scene: shot.scene || 'film', shot: shot.shot || 'medium', focus: null, start: shot.start, end: shot.end, words: shot.words || '' }, cam: { cx: PW / 2, cy: PH / 2, z: 1 }, W, H, PW, PH, ground: 0, ents: [], film: true,
+      caption: cap ? { text: cap, cx: W / 2, cy: 1520, w: 900, h: 150 } : null, callout: CALLOUTS.some(x => x.t <= t && t < x.t + 1.15) ? { cx: W / 2, cy: 400, w: 900, h: 300 } : null };
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H); const im = FILMC[filmSrc(shot, t)];
+    if (im) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, 0, 0, W, H); }
+    fx(shot, t); finish(t); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t);
+    octx.drawImage(main, 0, 0, OW, OH); return out.toDataURL('image/jpeg', q).split(',')[1]; }
   if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = []; PEOPLE = [];
     for (const p of shot.props || []) { const a = drawProp(lctx, p, t, shot); anchors[p.id || p.type] = { x: a.x, y: a.y }; }
-    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: groundY(shot.scene) - 150, headY: a.y + 40, person: true, hand: a.hand }; }
+    for (const c of shot.cast || []) { const a = drawPerson(lctx, c, t, shot, ph); anchors[c.id] = { x: a.x, y: a.foot != null && VIEWS[shot.scene] ? a.foot - 150 * a.sc / 1.15 : groundY(shot.scene) - 150, headY: a.y + 40, person: true, hand: a.hand, foot: a.foot, sc: a.sc }; }
     lastKey = key; layer.anchors = anchors; layer.ents = ENT; layer.people = PEOPLE; }
   let tB = performance.now(); PR.layer += tB - tA;
   const cam = camera(shot, t, layer.anchors || anchors);
@@ -468,10 +620,15 @@ window.frame = (t, q = 0.92) => {
   const cap = (() => { let c = null; for (const ch of chunks) { if (ch.start <= t) c = ch; else break; } return c && t <= c.end + 0.6 ? c.text : null; })();
   window.LAST = { t, shot: { i: shot.i, n: shot.wn, part: shot.part || 0, scene: shot.scene || 'field', shot: shot.shot || 'medium', focus: shot.focus || null, start: shot.start, end: shot.end, words: shot.words || '' }, cam, W, H, PW, PH, ground: groundY(shot.scene), ents: layer.ents || [], caption: cap ? { text: cap, cx: W / 2, cy: 1520, w: 900, h: 150 } : null, callout: CALLOUTS.some(x => x.t <= t && t < x.t + 1.15) ? { cx: W / 2, cy: 400, w: 900, h: 300 } : null };
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.drawImage(pl, 0, 0); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); for (const pp of layer.people || []) { ctx.save(); ctx.translate(pp.x, pp.y); ctx.rotate(pp.sway); ctx.drawImage(pp.spr, -SFX, -SFY, SW, SH); ctx.restore(); } ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy); let q1 = performance.now(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pl, 0, 0, PW, PH); skyLife(shot.scene || 'field', t); let q2 = performance.now(); ctx.drawImage(layer, 0, 0); for (const pp of layer.people || []) { ctx.save(); ctx.translate(pp.x, pp.y); ctx.rotate(pp.sway);
+    if (pp.img) { if (pp.shadow) { ctx.save(); ctx.fillStyle = 'rgba(70,60,48,0.16)'; ctx.filter = 'blur(6px)'; ctx.beginPath(); ctx.ellipse(0, -4, pp.w * 0.42, 16, 0, 0, 6.283); ctx.fill(); ctx.restore(); }
+      if (pp.flip) ctx.scale(-1, 1); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pp.img, -pp.w / 2, -pp.h, pp.w, pp.h); }
+    else { const k = pp.spr.k || 1; ctx.drawImage(pp.spr, -SFX * k, -SFY * k, SW * k, SH * k); } ctx.restore(); }
+    const fg = TOWN && IMG['fg:' + (shot.scene || 'field')]; if (fg) ctx.drawImage(fg, 0, 0, PW, PH); ctx.restore(); ambient(shot.scene || 'field', t, cam); foreground(shot, t, cam); let q3 = performance.now();
   fx(shot, t); finish(t); let q4 = performance.now(); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t); let q5 = performance.now(); PR.pl = (PR.pl || 0) + q2 - q1; PR.ly = (PR.ly || 0) + q3 - q2; PR.fx = (PR.fx || 0) + q4 - q3; PR.cap = (PR.cap || 0) + q5 - q4;
   octx.drawImage(main, 0, 0, OW, OH); let tC = performance.now(); PR.comp += tC - tB; const d = out.toDataURL('image/jpeg', q).split(',')[1]; PR.enc += performance.now() - tC; PR.n++; return d;
 };
-for (const s of new Set(shots.map(s => s.scene || 'field'))) plate(s); // paint every plate up front
+window.frame = FILM ? async (t, q) => { await filmLoad(t); return frameSync(t, q); } : frameSync;
+if (!FILM) for (const s of new Set(shots.map(s => s.scene || 'field'))) plate(s); // paint every plate up front
 window.READY = true;
 })();

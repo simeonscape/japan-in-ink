@@ -1,0 +1,73 @@
+name: Voice a sample episode
+
+# Makes only the narration (voice.mp3 + words.json) for an episode folder, keeps it as a download and commits it back to
+# the same branch (sample-* folders only), so a sample or test episode can be voiced with the channel's voice without the
+# publish workflow (which never runs for non-dated folders). Never touches YouTube.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["episodes/sample-*/episode.json"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder, e.g. episodes/sample-echigoya"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Find the episode
+        run: |
+          EP="${{ inputs.episode }}"
+          [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/sample-*/episode.json' | tail -1 | xargs -r dirname)
+          [ -z "$EP" ] && { echo "No episode found"; exit 1; }
+          echo "EP=$EP" >> "$GITHUB_ENV"; echo "Voicing $EP"
+          # a later edit to the shots (not the narration) keeps the voice it already has
+          if [ -z "${{ inputs.episode }}" ] && [ -f "$EP/voice.mp3" ] && ! git diff HEAD~1 HEAD -- "$EP/episode.json" | grep -q '"voiceover"'; then
+            echo "Narration unchanged and already voiced: nothing to do"; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+      - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
+        with: { python-version: "3.12", cache: pip }
+      - name: Install tools
+        if: env.SKIP != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+          pip install edge-tts faster-whisper
+      - name: Cache the word-timing model (Whisper)
+        if: env.SKIP != '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en-v1
+      - name: Voice (Gemini, free; Edge voice as backup), with word timings
+        if: env.SKIP != '1'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/voice.py "$EP" \
+            || python scripts/voice.py "$EP" --provider edge --voice en-US-AndrewMultilingualNeural
+      - uses: actions/upload-artifact@v4
+        if: env.SKIP != '1'
+        with:
+          name: voice
+          path: |
+            ${{ env.EP }}/voice.mp3
+            ${{ env.EP }}/words.json
+          retention-days: 14
+      - name: Commit the voice back to the branch (sample folders only)
+        if: env.SKIP != '1' && startsWith(env.EP, 'episodes/sample-') && !startsWith(github.ref_name, 'main')
+        run: |
+          git config user.name "ink-bot"
+          git config user.email "ink-bot@users.noreply.github.com"
+          git add -f "$EP/voice.mp3" "$EP/words.json"
+          git commit -m "Voice for $EP" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done
+          exit 1
