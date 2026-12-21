@@ -1,6 +1,17 @@
 // Validate a Japan in Ink episode: node scripts/check.mjs <episode-dir>. Exit 1 on errors.
 import fs from 'node:fs'; import path from 'node:path';
 const dir = process.argv[2]; const ep = JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8'));
+// a Short filmed in the 3D town ("art": "film") describes each shot in a "film" block (blender/film/kit.py checks those):
+// map it onto the 2D fields so the story gates below work the same way
+const FILM = ep.art === 'film' && ep.film_cast;
+if (FILM) {
+  ep.cast = Object.fromEntries(Object.entries(ep.film_cast).map(([k, c]) => [k, { type: c.type }]));
+  for (const s of ep.shots) { const f = s.film || {};
+    s.scene = f.view || 'none'; s.shot = { establish: 'wide', aerial: 'wide' }[f.frame] || f.frame || 'medium';
+    s.cast = (f.cast || []).map(c => ({ id: c.who, pose: (c.pose || 'stand').replace(/_h$/, ''), face: ep.film_cast[c.who]?.faces?.[c.pose] || 'neutral' }));
+    s.props = (f.props || []).map(q => ({ type: q.kind === 'fire' ? 'fire' : 'umbrella' }));
+    s._est = ['establish', 'aerial'].includes(f.frame); }
+}
 const SCENES = ['valley', 'field', 'village', 'castle', 'temple', 'court', 'road', 'sea', 'night', 'snow', 'battlefield', 'market', 'shrine', 'room', 'bamboo'];
 const SHOTS = ['wide', 'medium', 'close', 'insert'];
 const TYPES = ['farmer', 'samurai', 'lord', 'monk', 'merchant', 'woman', 'soldier', 'ninja', 'child', 'scribe', 'foreigner'];
@@ -63,15 +74,15 @@ let run = 1; ep.shots.forEach((s, i) => { const p = ep.shots[i - 1]; if (!p) ret
 for (const k of ['title', 'place', 'year', 'description', 'facts', 'hashtags', 'first_comment']) if (!ep[k]) err.push(`missing ${k}`);
 for (const [id, c] of Object.entries(ep.cast || {})) if (!TYPES.includes(c.type)) err.push(`cast ${id}: unknown type ${c.type}`);
 ep.shots.forEach((s, i) => { const n = `shot ${i + 1}`;
-  if (ep.art === 'town' ? !fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'art', 'town', s.scene + '.jpg')) : !SCENES.includes(s.scene)) err.push(`${n}: unknown scene ${s.scene}` + (ep.art === 'town' ? ' (no art/town/' + s.scene + '.jpg: render it with blender/town/plates.py)' : ''));
+  if (FILM) { if (!s.film) err.push(`${n}: no "film" block`); } else if (ep.art === 'town' ? !fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'art', 'town', s.scene + '.jpg')) : !SCENES.includes(s.scene)) err.push(`${n}: unknown scene ${s.scene}` + (ep.art === 'town' ? ' (no art/town/' + s.scene + '.jpg: render it with blender/town/plates.py)' : ''));
   if (s.shot && !SHOTS.includes(s.shot)) err.push(`${n}: unknown shot ${s.shot}`);
   const wc = s.words.trim().split(/\s+/).length; if (wc > 12) warn.push(`${n}: ${wc} words in one shot (split it)`);
-  for (const c of s.cast || []) { if (!ep.cast?.[c.id]) err.push(`${n}: cast id ${c.id} not in cast`); if (c.pose && !POSES.includes(c.pose)) err.push(`${n}: pose ${c.pose}`); if (c.face && !FACES.includes(c.face)) err.push(`${n}: face ${c.face}`); if (c.holds && !HOLDS.includes(c.holds)) err.push(`${n}: holds ${c.holds}`); if (c.x != null && (c.x < 0.1 || c.x > 0.9)) warn.push(`${n}: ${c.id} x=${c.x} near the edge`); }
+  for (const c of s.cast || []) { if (!ep.cast?.[c.id]) err.push(`${n}: cast id ${c.id} not in cast`); if (FILM) continue; if (c.pose && !POSES.includes(c.pose)) err.push(`${n}: pose ${c.pose}`); if (c.face && !FACES.includes(c.face)) err.push(`${n}: face ${c.face}`); if (c.holds && !HOLDS.includes(c.holds)) err.push(`${n}: holds ${c.holds}`); if (c.x != null && (c.x < 0.1 || c.x > 0.9)) warn.push(`${n}: ${c.id} x=${c.x} near the edge`); }
   for (const p of s.props || []) if (!PROPS.includes(p.type)) err.push(`${n}: prop ${p.type}`);
   for (const f of s.fx || []) if (!FX.includes(f)) err.push(`${n}: fx ${f}`);
   if ((s.shot === 'close' || s.shot === 'insert') && s.focus && !(s.cast || []).some(c => c.id === s.focus) && !(s.props || []).some(p => (p.id || p.type) === s.focus)) err.push(`${n}: focus ${s.focus} is not in this shot`);
-  if (!(s.cast || []).length && !(s.props || []).length) err.push(`${n}: nobody and nothing in the shot (add the people or the prop the words are about)`);
-  if (s.shot === 'wide' && (s.cast || []).length === 1 && !(s.props || []).length) err.push(`${n}: one tiny person in a wide shot reads as empty (add people or a prop, or use medium)`);
+  if (!s._est && !(s.cast || []).length && !(s.props || []).length) err.push(`${n}: nobody and nothing in the shot (add the people or the prop the words are about)`);
+  if (!s._est && s.shot === 'wide' && (s.cast || []).length === 1 && !(s.props || []).length) err.push(`${n}: one tiny person in a wide shot reads as empty (add people or a prop, or use medium)`);
 });
 const scenes = new Set(ep.shots.map(s => s.scene)); if (scenes.size < 3) warn.push(`only ${scenes.size} different scenes`);
 console.log(`${words.length} words, ${ep.shots.length} shots, ${scenes.size} scenes, about ${(words.length / 210 * 60).toFixed(0)} s at 210 wpm`);

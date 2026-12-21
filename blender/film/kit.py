@@ -1,0 +1,153 @@
+"""Shot kit: turn an episode's simple per-shot "film" notes into the film spec that blender/film/film.py renders in the town.
+
+The writer never types coordinates. Each shot names a view of the town (a bookmark in blender/town/bookmarks.json, listed
+with `--views`), a framing, a mood, and who stands where in screen terms. This file works out the cameras, the spots on
+the ground (film.py drops them onto the terrain or floor), the mood groups, the shot times (from words.json) and the
+cast sheet that cast_sprites.mjs draws.
+
+    python blender/film/kit.py <episode dir> <out dir> [--fake-timing]    -> <out>/film_spec.json, <out>/cast.json
+    python blender/film/kit.py --views                                   -> the views a shot can use
+
+episode.json (art "film"):
+  "film_cast": {"hero": {"type": "merchant", "robe": "#2c3e66", "obi": "#c9a23a", "pattern": "kasuri",
+                         "faces": {"stand": "proud", "talk": "happy"}, "talks": ["talk"]}, ...}
+  "film_mood": "day"                       default mood: day | rain | night | snow
+  "umbrella_mark": "越"                    optional, painted on held umbrellas
+  every shot: "film": {
+     "view": "street/shopfront",           a view from --views
+     "frame": "medium",                    close (face, 2.4 m) | medium (body, 4.5 m) | wide (group, 8 m)
+                                           | establish (the view itself, no cast) | aerial (high views only)
+     "angle": "front",                     front | left | right | low | high     (optional)
+     "move": "push",                       push | pull | left | right | still   (optional, default push)
+     "mood": "rain",                       optional, overrides film_mood
+     "cast": [{"who": "hero", "pose": "point", "x": -0.5, "d": 0, "face": "right",
+               "to": [0.5, 0], "hold": "open"}],
+            x: -1 (left of frame) .. 1 (right); d: -1 (nearer) .. 1 (farther); to: walk there during the shot;
+            face: cam | left | right | <another cast name>; hold: open | closed (a paper umbrella, poses *_h only)
+     "props": [{"kind": "fire", "x": 0, "d": 1.5, "w": 5}]     fire | umbrella_closed | umbrella_open
+  }
+"""
+import json, math, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+BM = json.load(open(os.path.join(ROOT, 'blender/town/bookmarks.json')))
+POSES = json.load(open(os.path.join(HERE, 'cast_umbrellas.json')))['poses']
+HIGH = re.compile(r'aerial|rooftops|overhead|keep_hero|rampart|grove_high|rice_fields|pagoda_up|moat_low|highway_hills|vista')
+FRAMES = {   # camera distance to the spot, height, look height, lens, metres per unit of x and d
+    'close':  dict(D=2.4, h=1.45, lh=1.45, lens=32, sx=0.45, sd=0.8),
+    'medium': dict(D=4.5, h=1.5, lh=1.2, lens=26, sx=1.1, sd=1.2),
+    'wide':   dict(D=8.0, h=1.7, lh=1.3, lens=22, sx=2.4, sd=2.5)}
+MOODS = ('day', 'rain', 'night', 'snow')
+
+
+def views():
+    out = {}
+    for k, keys in BM.items():
+        (_, p, l, lens) = keys[0]; eye = not HIGH.search(k) and p[2] - l[2] < 6
+        out[k] = dict(eye=eye, keys=keys)
+    return out
+
+
+def place(view):
+    return view.replace('/', '_') if view.startswith('town/') else view.split('/')[0]
+
+
+def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def build(ep_dir, fake=False):
+    ep = json.load(open(os.path.join(ep_dir, 'episode.json'))); V = views(); err = []
+    words = [w for s in ep['shots'] for w in s['words'].split() if norm(w)]
+    if fake or not os.path.exists(os.path.join(ep_dir, 'words.json')):
+        W = [dict(start=i / 2.9, end=(i + 1) / 2.9) for i in range(len(words))]
+    else:
+        W = json.load(open(os.path.join(ep_dir, 'words.json')))
+    st, wi = [], 0
+    for s in ep['shots']:
+        st.append(W[min(wi, len(W) - 1)]['start']); wi += len([t for t in s['words'].split() if norm(t)])
+    st.append(W[-1]['end'] + 0.8)
+    cast_def = ep.get('film_cast', {}); used = {}; shots = []; groups = {}
+    mood0 = ep.get('film_mood', 'day')
+    for i, s in enumerate(ep['shots']):
+        f = s.get('film'); n = f'shot {i + 1}'
+        if not f: err.append(f'{n}: no "film" block'); continue
+        v = f.get('view'); fr = f.get('frame', 'medium'); mood = f.get('mood', mood0)
+        if v not in V: err.append(f'{n}: unknown view {v} (see kit.py --views)'); continue
+        if mood not in MOODS: err.append(f'{n}: mood {mood} (day, rain, night, snow)'); mood = 'day'
+        keys = V[v]['keys']; sh = dict(id=i, start=round(st[i], 3), end=round(st[i + 1], 3))
+        if fr in ('establish', 'aerial') or not V[v]['eye']:
+            if fr not in ('establish', 'aerial'): err.append(f'{n}: {v} is a high view: use frame "establish" or "aerial"')
+            hi = keys[0][1][2] - keys[0][2][2] > 12
+            sh.update(cam=[[k[0], k[1], k[2]] for k in keys], lens=keys[0][3], zscale=4 if hi else 1, cam_clear=4.0 if hi else 1.6)
+            g = f"{place(v)}_{'aerial_' if hi else ''}{mood}"; cx, cy = keys[0][2][0], keys[0][2][1]
+            groups.setdefault(g, dict(mood=mood, pts=[], aerial=hi))['pts'].append((cx, cy))
+            sh['group'] = g; shots.append(sh); continue
+        if fr not in FRAMES: err.append(f'{n}: frame {fr} (close, medium, wide, establish, aerial)'); fr = 'medium'
+        F = FRAMES[fr]; (_, p, l, _) = keys[0]
+        dx, dy = l[0] - p[0], l[1] - p[1]; L = math.hypot(dx, dy) or 1; dx, dy = dx / L, dy / L; rx, ry = dy, -dx   # forward, right
+        A = (p[0] + dx * min(8.0, 0.6 * L), p[1] + dy * min(8.0, 0.6 * L))   # the spot the action happens on
+        ang = {'left': -30, 'right': 30}.get(f.get('angle'), 0); a = math.radians(ang)
+        cdx, cdy = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a); crx, cry = cdy, -cdx
+        h, lh = F['h'], F['lh']
+        if f.get('angle') == 'low': h, lh = 0.6, F['lh'] + 0.4
+        if f.get('angle') == 'high': h, lh = 3.6, 0.8
+        D = F['D']; mv = f.get('move', 'push')
+        def cam(dist, side=0.0): return [A[0] - cdx * dist + crx * side, A[1] - cdy * dist + cry * side, h]
+        c0, c1 = cam(D), cam(D * {'push': 0.9, 'pull': 1.1}.get(mv, 1.0), {'left': -0.25, 'right': 0.25}.get(mv, 0.0) * D)
+        look = [A[0], A[1], lh]
+        sh.update(anchor=list(A), cam_rel=True, cam=[[0, c0, look], [1, c1, look]], lens=F['lens'], cam_clear=min(1.6, D * 0.4))
+        def spot(x, d): return [round(A[0] + crx * x * F['sx'] + cdx * d * F['sd'], 3), round(A[1] + cry * x * F['sx'] + cdy * d * F['sd'], 3)]
+        cast = []
+        for c in f.get('cast', []):
+            who, pose = c.get('who'), c.get('pose', 'stand')
+            if who not in cast_def: err.append(f'{n}: {who} is not in film_cast'); continue
+            if pose not in POSES: err.append(f'{n}: pose {pose} (one of {", ".join(POSES)})'); continue
+            if c.get('hold') and not pose.endswith('_h'): err.append(f'{n}: {who} holds an umbrella: use a *_h pose (give_h, hold_h, walk_h, run_h, cheer_h, talk_h, carry_h)')
+            used.setdefault(who, set()).add(pose)
+            e = dict(who=who, pose=pose, at=spot(c.get('x', 0), c.get('d', 0)))
+            if 'to' in c: e['to'] = spot(*c['to'])
+            fc = c.get('face', 'cam')
+            if fc == 'left': e['face'] = [-crx, -cry]
+            elif fc == 'right': e['face'] = [crx, cry]
+            elif fc != 'cam':
+                if fc not in cast_def: err.append(f'{n}: {who} faces {fc}, who is not in film_cast')
+                else: e['face'] = fc
+            if c.get('hold'): e['hold'] = c['hold']
+            if 'h' in c: e['h'] = c['h']
+            cast.append(e)
+        props = []
+        for pr in f.get('props', []):
+            if pr.get('kind') not in ('fire', 'umbrella_closed', 'umbrella_open'): err.append(f'{n}: prop {pr.get("kind")}'); continue
+            q = dict(kind=pr['kind'], at=spot(pr.get('x', 0), pr.get('d', 1)))
+            if 'w' in pr: q['w'] = pr['w']
+            props.append(q)
+        sh.update(cast=cast, props=props)
+        if any(p['kind'] == 'fire' for p in props): sh['keep_clear'] = [[*p['at'], p.get('w', 4) * 0.7] for p in props if p['kind'] == 'fire']
+        g = f'{place(v)}_{mood}'; groups.setdefault(g, dict(mood=mood, pts=[], aerial=False))['pts'].append(A)
+        sh['group'] = g; shots.append(sh)
+    G = {}
+    for g, d in groups.items():
+        xs = [p[0] for p in d['pts']]; ys = [p[1] for p in d['pts']]; cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+        spread = max(math.hypot(x - cx, y - cy) for x, y in d['pts'])
+        G[g] = dict(mood=d['mood'], center=[round(cx, 2), round(cy, 2)], radius=round((650 if d['aerial'] else 150) + spread))
+        if d['aerial']: G[g].update(fog=[60, 500], step=2)
+    spec = dict(fps=24, cast_dir='/tmp/castspr', mark='/tmp/mark_film.png', groups=G, shots=shots)
+    cast = dict(poses=POSES, cast={k: {**v, 'poses': sorted(used.get(k, {'stand'}))} for k, v in cast_def.items()})
+    for k, v in cast['cast'].items():
+        if v.get('type') not in ('farmer', 'samurai', 'lord', 'monk', 'merchant', 'woman', 'soldier', 'ninja', 'child', 'scribe', 'foreigner'):
+            err.append(f'film_cast {k}: type {v.get("type")}')
+    return spec, cast, err
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if '--views' in a:
+        for k, v in views().items(): print(('eye  ' if v['eye'] else 'high ') + k)
+        sys.exit(0)
+    spec, cast, err = build(a[0], '--fake-timing' in a)
+    for e in err: print('ERROR:', e)
+    if err: sys.exit(1)
+    os.makedirs(a[1], exist_ok=True)
+    json.dump(spec, open(os.path.join(a[1], 'film_spec.json'), 'w'), indent=1)
+    json.dump(cast, open(os.path.join(a[1], 'cast.json'), 'w'), indent=1)
+    print(len(spec['shots']), 'shots,', len(spec['groups']), 'groups:', ', '.join(spec['groups']), f"| {spec['shots'][-1]['end']:.1f} s")

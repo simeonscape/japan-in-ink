@@ -1,24 +1,27 @@
-name: Film a sample Short in the 3D town
+name: Film a Short in the 3D town
 
-# Renders an episode's shots inside the Blender town on many GitHub machines at once, then cuts the video with the ink
-# engine ("art": "film"). Free on this public repo (standard runners). It only renders: the video is kept as a download
-# (artifact "video"), nothing is committed and nothing goes to YouTube. Only sample-* folders.
+# Renders an episode's shots inside the Blender town on up to 20 GitHub machines at once, then cuts the video with the ink
+# engine ("art": "film"). Free on this public repo (standard runners).
 #
-# Start it by pushing episodes/sample-<name>/film_job.json on a claude/** branch, or by hand (Run workflow):
-#   {"spec": "episodes/sample-x/film_spec.json",          shots, from blender/film/<story>_shots.py
-#    "cast": "blender/film/cast_x.json",                  the cast (drawn here with cast_sprites.mjs)
-#    "marks": [{"text": "越", "out": "/tmp/mark_echigoya.png"}],   umbrella/shop marks the spec uses
-#    "jobs": 20, "res": 1080, "samples": 5, "only": "",   "only": re-render just these shot ids (the rest come from the last run)
-#    "preview": true}                                      quick test first: 3 frames a shot at 540p, 2 samples, one job per mood
-#                                                          group -> artifact "preview" (preview_sheet.jpg of every shot). Check the
-#                                                          framing there, then push again with "preview": false for the full render.
+# Daily Shorts: the writer pushes episodes/YYYY-MM-DD-HHMM/episode.json with "art": "film" to main. This workflow voices
+# it, builds the shots with blender/film/kit.py (the writer only names views, framings and who stands where), renders,
+# cuts, and hands the video to publish.yml, which waits for the slot time and uploads it. publish.yml skips film episodes
+# on its own push trigger.
 #
-# The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 1.5 h) when the
+# Samples: push episodes/sample-<name>/film_job.json (or a sample episode.json with "art": "film") on a claude/** branch,
+# or Run workflow by hand. Samples are never uploaded. A sample's own film_job.json:
+#   {"spec": "...film_spec.json", "cast": "...cast.json", "marks": [{"text": "越", "out": "/tmp/mark_echigoya.png"}],
+#    "jobs": 20, "res": 1080, "samples": 5, "only": "",   "only": re-render just these shot ids (the rest from the last run)
+#    "preview": true}                                      quick test: 3 frames a shot at 540p -> preview_sheet.jpg
+# A sample episode.json can also carry "film_preview": true to get the quick sheet instead of the video.
+# Results also go to the 'films' branch (films/<episode>/video or /preview), easy to fetch with git.
+#
+# The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 75 min) when the
 # town code changes or when no film was rendered for 7 days (GitHub drops unused caches).
 on:
   push:
-    branches: ["claude/**"]
-    paths: ["episodes/sample-*/film_job.json"]
+    branches: ["claude/**", "main"]
+    paths: ["episodes/sample-*/film_job.json", "episodes/sample-*/episode.json", "episodes/20*/episode.json"]
   workflow_dispatch:
     inputs:
       episode:
@@ -26,11 +29,11 @@ on:
         required: true
 
 permissions:
-  contents: write   # only to push the result to the 'films' branch (videos, sheets), never to code branches
+  contents: write   # the 'films' branch (videos, sheets) and, through publish.yml, the upload record
   actions: read
 
 concurrency:
-  group: film-${{ github.ref }}
+  group: film-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: false
 
 env:
@@ -41,12 +44,13 @@ env:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     outputs:
       ep: ${{ steps.ep.outputs.ep }}
+      publish: ${{ steps.ep.outputs.publish }}
       matrix: ${{ steps.plan.outputs.matrix }}
-      town_key: ${{ steps.ep.outputs.town_key }}
       preview: ${{ steps.plan.outputs.preview }}
+      town_key: ${{ steps.ep.outputs.town_key }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -54,30 +58,67 @@ jobs:
         id: ep
         run: |
           EP="${{ inputs.episode }}"
-          [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/sample-*/film_job.json' | tail -1 | xargs -r dirname)
-          [ -z "$EP" ] && { echo "No episode found"; exit 1; }
-          case "$EP" in episodes/sample-*) ;; *) echo "Only sample-* episodes are filmed here"; exit 1;; esac
-          [ -f "$EP/film_job.json" ] || { echo "$EP/film_job.json is missing"; exit 1; }
+          [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/sample-*/film_job.json' 'episodes/sample-*/episode.json' 'episodes/20*/episode.json' | tail -1 | xargs -r dirname)
+          [ -z "$EP" ] && { echo "No episode found"; exit 0; }
+          ART=$(python3 -c "import json;print(json.load(open('$EP/episode.json')).get('art',''))" 2>/dev/null)
+          case "$EP" in
+            episodes/sample-*) [ -f "$EP/film_job.json" ] || [ "$ART" = "film" ] || { echo "$EP is not a film"; exit 0; } ;;
+            episodes/20*) [ "$ART" = "film" ] || { echo "$EP is a 2D Short: publish.yml makes it"; exit 0; }
+                          [ -f "$EP/video.mp4" ] && { echo "$EP brings its finished video: publish.yml posts it"; exit 0; }
+                          [ "${{ github.ref }}" = "refs/heads/main" ] || { echo "Dated episodes are filmed from main only"; exit 0; }
+                          [ -f "$EP/upload.json" ] && { echo "$EP was already uploaded"; exit 0; }
+                          echo "publish=1" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Only sample-* and dated episodes are filmed"; exit 0 ;;
+          esac
           echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "Filming $EP"
           echo "town_key=town-v1-${{ hashFiles('blender/**/*.py', 'blender/**/*.json', 'blender/**/*.mjs', 'blender/town/signs/**', 'art/plates/**', 'engine/sprites.html', 'engine/ink/figure.js', 'engine/ink/loads.js', 'engine/ink/paint.js', '!blender/film/**') }}" >> "$GITHUB_OUTPUT"
-      - name: Split the shots into jobs
-        id: plan
+      - uses: actions/setup-python@v5
+        if: steps.ep.outputs.ep != ''
+        with: { python-version: "3.12", cache: pip }
+      - name: Cache the word-timing model (Whisper)
+        if: steps.ep.outputs.ep != ''
+        uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: whisper-small-en-v1 }
+      - name: Voice (when the episode has none yet), with word timings
+        if: steps.ep.outputs.ep != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           EP="${{ steps.ep.outputs.ep }}"
-          read SPEC JOBS ONLY PV < <(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(j['spec'],j.get('jobs',20),j.get('only','') or '-',int(bool(j.get('preview'))))")
-          if [ "$ONLY" != "-" ]; then python3 - "$SPEC" "$ONLY" > /tmp/spec.json <<'E'
+          if [ -f "$EP/voice.mp3" ] && [ -f "$EP/words.json" ]; then echo "Already voiced"; exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt edge-tts faster-whisper
+          python scripts/voice.py "$EP" || python scripts/voice.py "$EP" --provider edge --voice en-US-AndrewMultilingualNeural
+      - name: Build the shots and the render job
+        if: steps.ep.outputs.ep != ''
+        run: |
+          EP="${{ steps.ep.outputs.ep }}"
+          python3 blender/film/job.py "$EP" /tmp/filmspec
+          cp "$EP/voice.mp3" "$EP/words.json" /tmp/filmspec/
+      - uses: actions/upload-artifact@v4
+        if: steps.ep.outputs.ep != ''
+        with: { name: filmspec, path: /tmp/filmspec, retention-days: 7 }
+      - name: Split the shots into jobs
+        id: plan
+        if: steps.ep.outputs.ep != ''
+        run: |
+          J=/tmp/filmspec/film_job.json
+          read SPEC JOBS ONLY PV < <(python3 -c "import json;j=json.load(open('$J'));print(j['spec'],j.get('jobs',20),j.get('only','') or '-',int(bool(j.get('preview'))))")
+          if [ "$ONLY" != "-" ]; then python3 - "$SPEC" "$ONLY" > /tmp/spec.json <<'PY'
           import json, sys; s = json.load(open(sys.argv[1])); keep = {int(i) for i in sys.argv[2].split(',')}
           s['shots'] = [x for x in s['shots'] if x['id'] in keep]; print(json.dumps(s))
-          E
+          PY
           else cp "$SPEC" /tmp/spec.json; fi
           # a preview renders 3 frames a shot: one job per mood group is enough (the town opens once per group)
           [ "$PV" = "1" ] && JOBS=$(python3 -c "import json;print(len({s['group'] for s in json.load(open('/tmp/spec.json'))['shots']}))")
           M=$(python3 blender/film/plan.py /tmp/spec.json --jobs "$JOBS" --human)
-          echo "preview=$PV" >> "$GITHUB_OUTPUT"
-          echo "matrix=$M" >> "$GITHUB_OUTPUT"
+          echo "matrix=$M" >> "$GITHUB_OUTPUT"; echo "preview=$PV" >> "$GITHUB_OUTPUT"
 
   town:
     needs: plan
+    if: needs.plan.outputs.ep != ''
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -130,25 +171,30 @@ jobs:
 
   cast:
     needs: plan
+    if: needs.plan.outputs.ep != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - uses: actions/download-artifact@v4
+        with: { name: filmspec, path: /tmp/filmspec }
       - name: Draw the cast and the marks
         run: |
-          EP="${{ needs.plan.outputs.ep }}"
           npm install --no-audit --no-fund && npx playwright install --with-deps chromium
           pip install -q pillow
-          CAST=$(python3 -c "import json;print(json.load(open('$EP/film_job.json'))['cast'])")
-          CDIR=$(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(json.load(open(j['spec']))['cast_dir'])")
+          J=/tmp/filmspec/film_job.json
+          CAST=$(python3 -c "import json;print(json.load(open('$J'))['cast'])")
+          CDIR=$(python3 -c "import json;j=json.load(open('$J'));print(json.load(open(j['spec']))['cast_dir'])")
           node blender/film/cast_sprites.mjs "$CAST" "$CDIR"
           mkdir -p /tmp/fonts && curl -sSfL -o /tmp/fonts/YujiSyuku-Regular.ttf https://github.com/google/fonts/raw/main/ofl/yujisyuku/YujiSyuku-Regular.ttf
-          python3 -c "import json;[print(m['text'],m['out']) for m in json.load(open('$EP/film_job.json')).get('marks',[])]" | while read T O; do python3 blender/film/mark_tex.py "$T" "$O"; done
-          mkdir -p /tmp/castpack && cp -r "$CDIR" /tmp/castpack/cast
-          python3 -c "import json;[print(m['out']) for m in json.load(open('$EP/film_job.json')).get('marks',[])]" | while read O; do cp "$O" /tmp/castpack/; done
-          echo "$CDIR" > /tmp/castpack/CAST_DIR
+          mkdir -p /tmp/castpack && cp -r "$CDIR" /tmp/castpack/cast && echo "$CDIR" > /tmp/castpack/CAST_DIR
+          python3 - "$J" <<'PY'
+          import json, shutil, subprocess, sys
+          for m in json.load(open(sys.argv[1])).get('marks', []):
+              subprocess.run([sys.executable, 'blender/film/mark_tex.py', m['text'], m['out']], check=True); shutil.copy(m['out'], '/tmp/castpack/')
+          PY
       - uses: actions/upload-artifact@v4
         with: { name: cast, path: /tmp/castpack, retention-days: 3 }
 
@@ -172,6 +218,8 @@ jobs:
           fail-on-cache-miss: true
       - uses: actions/download-artifact@v4
         with: { name: cast, path: /tmp/castpack }
+      - uses: actions/download-artifact@v4
+        with: { name: filmspec, path: /tmp/filmspec }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13", cache: pip, cache-dependency-path: blender/film/plan.py }
       - name: Install Blender (bpy)
@@ -180,10 +228,9 @@ jobs:
           pip install -q $PY_DEPS
       - name: Render shots ${{ matrix.job.only }} (about ${{ matrix.job.est }} s)
         run: |
-          EP="${{ needs.plan.outputs.ep }}"
           CDIR=$(cat /tmp/castpack/CAST_DIR); mkdir -p "$(dirname "$CDIR")"; rm -rf "$CDIR"; cp -r /tmp/castpack/cast "$CDIR"
           for f in /tmp/castpack/*.png; do [ -f "$f" ] && cp "$f" /tmp/; done
-          read SPEC RES SAMPLES < <(python3 -c "import json;j=json.load(open('$EP/film_job.json'));print(j['spec'],j.get('res',1080),j.get('samples',5))")
+          read SPEC RES SAMPLES < <(python3 -c "import json;j=json.load(open('/tmp/filmspec/film_job.json'));print(j['spec'],j.get('res',1080),j.get('samples',5))")
           if [ "${{ needs.plan.outputs.preview }}" = "1" ]; then EXTRA="--preview"; RES=540; SAMPLES=2; fi
           python blender/film/film.py $TOWN/scene.blend "$SPEC" /tmp/film --only "${{ matrix.job.only }}" --res "$RES" --samples "$SAMPLES" $EXTRA
           ls /tmp/film
@@ -199,14 +246,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: "frames-*", path: /tmp/film, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: filmspec, path: /tmp/filmspec }
       - name: Contact sheet of every shot
         run: |
-          EP="${{ needs.plan.outputs.ep }}"; pip install -q pillow; mkdir -p /tmp/preview
-          SPEC=$(python3 -c "import json;print(json.load(open('$EP/film_job.json'))['spec'])")
+          pip install -q pillow; mkdir -p /tmp/preview
+          SPEC=$(python3 -c "import json;print(json.load(open('/tmp/filmspec/film_job.json'))['spec'])")
           python3 blender/film/preview_sheet.py /tmp/film "$SPEC" /tmp/preview/preview_sheet.jpg
       - uses: actions/upload-artifact@v4
         with: { name: preview, path: /tmp/preview, retention-days: 14 }
-      - name: Put the result on the 'films' branch (easy to fetch with git)
+      - name: Put the sheet on the 'films' branch
         run: |
           EP="${{ needs.plan.outputs.ep }}"; D="films/$(basename "$EP")/preview"
           mkdir -p /tmp/fb && cd /tmp/fb && git init -q && git config user.name "ink-bot" && git config user.email "ink-bot@users.noreply.github.com"
@@ -227,11 +276,12 @@ jobs:
       - name: Collect the frames
         uses: actions/download-artifact@v4
         with: { pattern: "frames-*", path: /tmp/film, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: filmspec, path: /tmp/filmspec }
       - name: Shots kept from the last run (when only some shots were re-rendered)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          EP="${{ needs.plan.outputs.ep }}"
-          ONLY=$(python3 -c "import json;print(json.load(open('$EP/film_job.json')).get('only',''))")
+          ONLY=$(python3 -c "import json;print(json.load(open('/tmp/filmspec/film_job.json')).get('only',''))")
           [ -z "$ONLY" ] && exit 0
           RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/film.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')
           [ -z "$RUN" ] && { echo "No earlier successful film run"; exit 1; }
@@ -243,12 +293,17 @@ jobs:
           EP="${{ needs.plan.outputs.ep }}"
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          cp /tmp/filmspec/voice.mp3 /tmp/filmspec/words.json "$EP/"
+          python3 - "$EP/episode.json" <<'PY'
+          import json, sys; p = sys.argv[1]; e = json.load(open(p)); e.update(art='film', film='film'); json.dump(e, open(p, 'w'))
+          PY
           python3 blender/film/manifest.py /tmp/film
           rm -rf "$EP/film" && ln -s /tmp/film "$EP/film"
           node engine/render.mjs "$EP"
           mkdir -p /tmp/video
           ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -c:v libx264 -crf 28 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart /tmp/video/$(basename "$EP").mp4
           ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -vf "fps=1,scale=180:320,tile=11x6" -frames:v 1 /tmp/video/contact_sheet_1fps.jpg
+          cp /tmp/filmspec/words.json /tmp/video/
           tar -cf /tmp/video/film_frames.tar -C /tmp film
           ls -la /tmp/video
       - uses: actions/upload-artifact@v4
@@ -261,3 +316,12 @@ jobs:
           git fetch -q --depth 1 origin films && git checkout -q FETCH_HEAD || git checkout -q --orphan films
           rm -rf "$D" && mkdir -p "$D" && cp /tmp/video/*.mp4 /tmp/video/*.jpg "$D/" && git add -A "$D"
           git commit -qm "$D (run $GITHUB_RUN_ID)" && git push -q origin HEAD:refs/heads/films
+
+  publish:
+    needs: [plan, cut]
+    if: needs.plan.outputs.publish == '1'
+    uses: ./.github/workflows/publish.yml
+    with:
+      episode: ${{ needs.plan.outputs.ep }}
+      film: true
+    secrets: inherit

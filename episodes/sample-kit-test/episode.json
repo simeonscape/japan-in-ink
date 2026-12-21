@@ -1,0 +1,179 @@
+{
+ "title": "Kit test",
+ "art": "film",
+ "film": "film",
+ "film_mood": "day",
+ "umbrella_mark": "",
+ "film_cast": {
+  "hero": {
+   "type": "samurai",
+   "robe": "#3a3f5c",
+   "faces": {
+    "stand": "proud",
+    "angry": "angry",
+    "point": "angry"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "monk": {
+   "type": "monk",
+   "robe": "#6b4a2a",
+   "faces": {
+    "stand": "neutral",
+    "talk": "happy"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "girl": {
+   "type": "woman",
+   "robe": "#a04a5a",
+   "pattern": "sakura",
+   "faces": {
+    "walk": "happy"
+   }
+  }
+ },
+ "shots": [
+  {
+   "words": "A samurai walks into the temple yard.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "He finds the old monk waiting for him.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "wide",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": -0.6,
+      "d": 0,
+      "to": [
+       0.2,
+       0
+      ]
+     },
+     {
+      "who": "monk",
+      "pose": "stand",
+      "x": 0.6,
+      "d": 0.3,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He points and shouts at the monk.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "medium",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": -0.4,
+      "face": "monk"
+     },
+     {
+      "who": "monk",
+      "pose": "talk",
+      "x": 0.4,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "His face burns with anger.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "angry",
+      "x": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "Down in town, a girl runs through the rain.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "rain",
+    "cast": [
+     {
+      "who": "girl",
+      "pose": "walk_h",
+      "x": -0.8,
+      "to": [
+       0.8,
+       0
+      ],
+      "hold": "open"
+     }
+    ]
+   }
+  },
+  {
+   "words": "At night, by the harbour, a fire burns.",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "wide",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0,
+      "face": "left"
+     }
+    ],
+    "props": [
+     {
+      "kind": "fire",
+      "x": 0.6,
+      "d": 1.5,
+      "w": 3
+     }
+    ]
+   }
+  },
+  {
+   "words": "Next morning he stands on the main street.",
+   "film": {
+    "view": "town/main_avenue",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "And the whole city wakes below.",
+   "film": {
+    "view": "town/aerial_south",
+    "frame": "aerial"
+   }
+  }
+ ],
+ "voiceover": "A samurai walks into the temple yard. He finds the old monk waiting for him. He points and shouts at the monk. His face burns with anger. Down in town, a girl runs through the rain. At night, by the harbour, a fire burns. Next morning he stands on the main street. And the whole city wakes below.",
+ "film_preview": true
+}
