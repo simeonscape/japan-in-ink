@@ -311,7 +311,7 @@
   {
    "words": "Noblewomen have done this for about a thousand years.",
    "film": {
-    "view": "room/wide_room",
+    "view": "room/garden_view",
     "frame": "wide",
     "cast": [
      {
@@ -320,28 +320,28 @@
       "x": -0.6,
       "d": 0,
       "to": [
-       0,
+       -0.1,
        0
       ]
      },
      {
       "who": "maid",
       "pose": "walk",
-      "x": -0.2,
-      "d": 0.5,
+      "x": -0.25,
+      "d": 0.4,
       "to": [
-       0.4,
-       0.5
+       0.25,
+       0.4
       ]
      },
      {
       "who": "bride",
       "pose": "walk",
-      "x": 0.2,
-      "d": 0.9,
+      "x": 0.1,
+      "d": 0.8,
       "to": [
-       0.7,
-       0.9
+       0.6,
+       0.8
       ]
      }
     ]
@@ -526,27 +526,20 @@
    "callout": "1870",
    "film": {
     "view": "town/castle_gate",
-    "frame": "wide",
+    "frame": "medium",
     "cast": [
      {
       "who": "official",
       "pose": "point",
-      "x": -0.5,
+      "x": -0.45,
       "d": 0,
       "face": "right"
      },
      {
       "who": "lady",
       "pose": "shock",
-      "x": 0.35,
+      "x": 0.45,
       "d": 0,
-      "face": "official"
-     },
-     {
-      "who": "maid",
-      "pose": "scared",
-      "x": 0.7,
-      "d": 0.4,
       "face": "official"
      }
     ]
@@ -556,27 +549,20 @@
    "words": "Still, ordinary families shrug.",
    "film": {
     "view": "town/merchant_south",
-    "frame": "wide",
+    "frame": "medium",
     "cast": [
      {
       "who": "mother",
       "pose": "laugh",
-      "x": -0.5,
+      "x": -0.45,
       "d": 0,
       "face": "bride"
      },
      {
       "who": "bride",
       "pose": "laugh",
-      "x": 0.1,
+      "x": 0.45,
       "d": 0,
-      "face": "mother"
-     },
-     {
-      "who": "groom",
-      "pose": "stand",
-      "x": 0.6,
-      "d": 0.3,
       "face": "mother"
      }
     ]
@@ -617,7 +603,7 @@
   {
    "words": "You see, it isn't really paint.",
    "film": {
-    "view": "room/garden_view",
+    "view": "room/meeting",
     "frame": "close",
     "cast": [
      {
@@ -633,14 +619,15 @@
    "words": "Iron soaks in vinegar until it turns brown.",
    "callout": "Iron + vinegar",
    "film": {
-    "view": "room/tokonoma",
+    "view": "room/garden_view",
     "frame": "insert",
     "cast": [
      {
       "who": "maid",
       "pose": "hold_h",
-      "x": 0,
-      "d": 0
+      "x": -0.5,
+      "d": 0,
+      "face": "right"
      }
     ]
    }
@@ -648,7 +635,7 @@
   {
    "words": "Mix in a powder made from tree galls,",
    "film": {
-    "view": "room/tokonoma",
+    "view": "room/garden_view",
     "frame": "medium",
     "cast": [
      {
@@ -709,7 +696,7 @@
     "cast": [
      {
       "who": "haruko",
-      "pose": "shock",
+      "pose": "think",
       "x": 0,
       "d": 0
      }
@@ -761,7 +748,7 @@
    "words": "She walks out in front of everyone.",
    "film": {
     "view": "town/castle_gate",
-    "frame": "wide",
+    "frame": "medium",
     "cast": [
      {
       "who": "haruko",
@@ -769,22 +756,22 @@
       "x": -0.6,
       "d": 0,
       "to": [
-       0.1,
+       0,
        0
       ]
      },
      {
       "who": "lady",
-      "pose": "shock",
+      "pose": "scared",
       "x": 0.6,
-      "d": 0.4,
+      "d": 0.5,
       "face": "haruko"
      },
      {
       "who": "official",
       "pose": "bow",
-      "x": 0.75,
-      "d": 0.8,
+      "x": -0.7,
+      "d": 0.9,
       "face": "haruko"
      }
     ]
@@ -797,13 +784,27 @@
    ],
    "film": {
     "view": "town/castle_gate",
-    "frame": "close",
+    "frame": "medium",
     "cast": [
      {
       "who": "haruko",
-      "pose": "talk",
+      "pose": "stand",
       "x": 0,
       "d": 0
+     },
+     {
+      "who": "lady",
+      "pose": "shock",
+      "x": -0.6,
+      "d": 0.5,
+      "face": "haruko"
+     },
+     {
+      "who": "official",
+      "pose": "shock",
+      "x": 0.65,
+      "d": 0.5,
+      "face": "haruko"
      }
     ]
    }
@@ -815,27 +816,20 @@
    ],
    "film": {
     "view": "town/castle_gate",
-    "frame": "medium",
+    "frame": "close",
     "move": "push",
     "cast": [
      {
       "who": "haruko",
-      "pose": "cheer",
+      "pose": "talk",
       "x": 0,
       "d": 0
      },
      {
       "who": "lady",
       "pose": "shock",
-      "x": -0.7,
-      "d": 0.5,
-      "face": "haruko"
-     },
-     {
-      "who": "official",
-      "pose": "shock",
-      "x": 0.7,
-      "d": 0.5,
+      "x": -0.75,
+      "d": 1,
       "face": "haruko"
      }
     ]
