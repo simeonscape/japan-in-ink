@@ -5,7 +5,7 @@
   "bow": ["bow", null], "walk": ["walk", null], "run": ["run", null], "wave": ["wave", null], "point": ["point", null],
   "laugh": ["laugh", null], "angry": ["angry", null], "cheer": ["cheer", null],
   "give_h": ["give", [-15, -5]], "hold_h": ["stand", [72, -78]], "walk_h": ["walk", [72, -78]], "run_h": ["run", [40, -20]],
-  "cheer_h": ["cheer", [60, -95]], "talk_h": ["talk", [72, -78]], "carry_h": ["walk", [60, -95]]
+  "cheer_h": ["cheer", [60, -95]], "talk_h": ["talk", [72, -78]], "carry_h": ["walk", [60, -95]], "paint_h": ["stand", [40, -100]]
 },
 "cast": {
   "mitsui": {"type": "merchant", "robe": "#2c3e66", "obi": "#c9a23a", "pattern": "kasuri", "faces": {"stand": "proud", "talk": "happy", "think": "sly", "shock": "shock", "give_h": "happy", "bow": "happy", "wave": "happy", "point": "proud", "hold_h": "proud"}, "talks": ["talk", "give_h"],

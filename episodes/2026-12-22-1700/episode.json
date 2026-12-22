@@ -1,0 +1,839 @@
+{
+ "art": "film",
+ "hero": "haruko",
+ "place": "Tokyo",
+ "year": 1873,
+ "seal": "歯",
+ "music_mood": "edo",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#meiji",
+  "#history",
+  "#shorts"
+ ],
+ "title": "The Empress Who Wouldn't Paint Her Teeth",
+ "title_options": [
+  "The Empress Who Wouldn't Paint Her Teeth",
+  "Her White Teeth Shocked Japan",
+  "The Empress Puts Down the Brush"
+ ],
+ "voiceover": "The Empress of Japan refuses to paint her teeth black. Her name is Haruko, and it's 1873. In her Japan, a married woman's smile is as dark as ink. And if she puts that brush down, the whole country will hear about it. An older lady holds out the brush. \"Only little girls have white teeth!\" Noblewomen have done this for about a thousand years. Black and shiny means grown up. Married. Beautiful. So brides brew the dye at home. It stinks, and it fades so fast they brush it on again every few days. But now foreign ships are in the harbour, and the visitors stare. One British diplomat writes that these mouths look like open graves. Then the government orders Japan's nobles to stop. Still, ordinary families shrug. \"My mother did it. Her mother did it. Why should I stop?\" You see, it isn't really paint. Iron soaks in vinegar until it turns brown. Mix in a powder made from tree galls, and it goes black as ink. But skip the brush for a few days, and it starts to fade. So somebody people admire has to go first. Haruko puts the brush down. She walks out in front of everyone. And the Empress of Japan smiles, with bare white teeth.",
+ "facts": [
+  "Ohaguro, blackening the teeth, was mainly worn by married women in Edo-period Japan and was a sign of adult womanhood and beauty [en.wikipedia.org/wiki/Ohaguro; intojapanwaraku.com/?p=272525].",
+  "It was a coming-of-age custom of Heian aristocrats (9th to 11th centuries), so noblewomen had done it for about a thousand years by 1873 [en.wikipedia.org/wiki/Ohaguro].",
+  "The dye (kanemizu) was iron dissolved in vinegar, a brown liquid, that turned black when mixed with tannin-rich gallnut powder [en.wikipedia.org/wiki/Ohaguro; japanesewiki.com/culture/Ohaguro (Tooth black)].",
+  "It smelled very bad, faded quickly and had to be reapplied every day or every few days [japanesewiki.com/culture/Ohaguro (Tooth black); en.wikipedia.org/wiki/Ohaguro].",
+  "British diplomat Rutherford Alcock wrote that married women's mouths were \"like open sepulchres\" [en.wikipedia.org/wiki/Ohaguro].",
+  "In 1870 the government banned tooth blackening among royalty and aristocrats [japanesewiki.com/culture/Ohaguro (Tooth black)].",
+  "Ordinary people were not moved by foreign criticism and the habit held on for years [ndl.go.jp/kaleido/entry/29/2.html].",
+  "In 1873 it was announced that the empress and empress dowager had stopped blackening their teeth, and Empress Shoken (personal name Haruko) appeared in public with white teeth; the custom then declined [ndl.go.jp/kaleido/entry/29/2.html; en.wikipedia.org/wiki/Ohaguro]."
+ ],
+ "description": "In 1873 Empress Haruko (later known as Empress Shoken) gave up ohaguro, the old custom of blackening the teeth with iron, vinegar and gallnut powder, and appeared in public with white teeth. The government had already told the nobles to stop in 1870, but the habit only slowly faded from there.\n\n#japan #japanesehistory #meiji #history #shorts",
+ "first_comment": "It didn't vanish overnight: Japan was still selling instant tooth-black powder years later. Would you have stopped?",
+ "film_mood": "day",
+ "film_cast": {
+  "haruko": {
+   "type": "woman",
+   "robe": "#b8323a",
+   "faces": {
+    "angry": "angry",
+    "hold_h": "worried",
+    "think": "sly",
+    "shock": "shock",
+    "stand": "proud",
+    "walk": "neutral",
+    "talk": "happy",
+    "cheer": "happy"
+   },
+   "obi": "#e0b84a",
+   "pattern": "seigaiha",
+   "teeth": "white",
+   "items": {
+    "hold_h": "brush"
+   }
+  },
+  "lady": {
+   "type": "woman",
+   "robe": "#4a5a7a",
+   "faces": {
+    "give_h": "neutral",
+    "stand": "neutral",
+    "laugh": "happy",
+    "angry": "angry",
+    "talk": "happy",
+    "walk": "proud",
+    "shock": "shock",
+    "paint_h": "happy",
+    "scared": "scared"
+   },
+   "teeth": "black",
+   "talks": [
+    "talk"
+   ],
+   "items": {
+    "give_h": "brush",
+    "paint_h": "brush_in"
+   }
+  },
+  "maid": {
+   "type": "woman",
+   "robe": "#5f7a52",
+   "faces": {
+    "talk": "happy",
+    "walk": "neutral",
+    "laugh": "happy",
+    "scared": "scared",
+    "hold_h": "neutral"
+   },
+   "teeth": "black",
+   "talks": [
+    "talk"
+   ],
+   "items": {
+    "hold_h": "bowl"
+   }
+  },
+  "bride": {
+   "type": "woman",
+   "robe": "#c98a4a",
+   "faces": {
+    "walk": "happy",
+    "talk": "happy",
+    "hold_h": "happy",
+    "shock": "shock",
+    "paint_h": "happy",
+    "laugh": "happy"
+   },
+   "teeth": "black",
+   "talks": [
+    "talk"
+   ],
+   "pattern": "sakura",
+   "items": {
+    "hold_h": "bowl",
+    "paint_h": "brush_in"
+   }
+  },
+  "mother": {
+   "type": "woman",
+   "robe": "#6d5470",
+   "faces": {
+    "talk": "happy",
+    "laugh": "happy",
+    "angry": "angry"
+   },
+   "teeth": "black",
+   "talks": [
+    "talk"
+   ]
+  },
+  "groom": {
+   "type": "merchant",
+   "robe": "#2c3e66",
+   "faces": {
+    "stand": "happy",
+    "scared": "scared"
+   }
+  },
+  "alcock": {
+   "type": "foreigner",
+   "robe": "#3b3b44",
+   "faces": {
+    "shock": "shock",
+    "think": "worried"
+   }
+  },
+  "official": {
+   "type": "lord",
+   "robe": "#3a3a48",
+   "faces": {
+    "point": "angry",
+    "angry": "angry",
+    "bow": "neutral",
+    "shock": "shock"
+   }
+  }
+ },
+ "shots": [
+  {
+   "words": "The Empress of Japan refuses",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "room/meeting",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "angry",
+      "x": -0.5,
+      "d": 0,
+      "face": "lady"
+     },
+     {
+      "who": "lady",
+      "pose": "give_h",
+      "x": 0.55,
+      "d": 0,
+      "face": "haruko"
+     }
+    ]
+   }
+  },
+  {
+   "words": "to paint her teeth black.",
+   "film": {
+    "view": "room/meeting",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Her name is Haruko, and it's 1873.",
+   "callout": "Empress Haruko",
+   "film": {
+    "view": "room/from_garden",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "In her Japan, a married woman's smile",
+   "film": {
+    "view": "room/wide_room",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "stand",
+      "x": -0.4,
+      "d": 0,
+      "face": "maid"
+     },
+     {
+      "who": "maid",
+      "pose": "talk",
+      "x": 0.4,
+      "d": 0,
+      "face": "lady"
+     }
+    ]
+   }
+  },
+  {
+   "words": "is as dark as ink.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "laugh",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "And if she puts that brush down,",
+   "film": {
+    "view": "room/meeting",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "the whole country will hear about it.",
+   "film": {
+    "view": "town/aerial_castle",
+    "frame": "aerial"
+   }
+  },
+  {
+   "words": "An older lady holds out the brush.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "give_h",
+      "x": -0.55,
+      "d": 0,
+      "face": "haruko"
+     },
+     {
+      "who": "haruko",
+      "pose": "think",
+      "x": 0.5,
+      "d": 0,
+      "face": "lady"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Only little girls have white teeth!\"",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Noblewomen have done this for about a thousand years.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "wide",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "walk",
+      "x": -0.6,
+      "d": 0,
+      "to": [
+       -0.1,
+       0
+      ]
+     },
+     {
+      "who": "maid",
+      "pose": "walk",
+      "x": -0.25,
+      "d": 0.4,
+      "to": [
+       0.25,
+       0.4
+      ]
+     },
+     {
+      "who": "bride",
+      "pose": "walk",
+      "x": 0.1,
+      "d": 0.8,
+      "to": [
+       0.6,
+       0.8
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Black and shiny means grown up.",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "maid",
+      "pose": "laugh",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Married. Beautiful.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "bride",
+      "pose": "talk",
+      "x": -0.4,
+      "d": 0,
+      "face": "groom"
+     },
+     {
+      "who": "groom",
+      "pose": "stand",
+      "x": 0.4,
+      "d": 0,
+      "face": "bride"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So brides brew the dye at home.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "bride",
+      "pose": "hold_h",
+      "x": -0.4,
+      "d": 0,
+      "face": "mother"
+     },
+     {
+      "who": "mother",
+      "pose": "talk",
+      "x": 0.4,
+      "d": 0,
+      "face": "bride"
+     }
+    ]
+   }
+  },
+  {
+   "words": "It stinks,",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "groom",
+      "pose": "scared",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "and it fades so fast",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "bride",
+      "pose": "shock",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "they brush it on again every few days.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "bride",
+      "pose": "paint_h",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "But now foreign ships are in the harbour,",
+   "film": {
+    "view": "harbour/sea_out",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "and the visitors stare.",
+   "film": {
+    "view": "harbour/pier",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "alcock",
+      "pose": "shock",
+      "x": -0.5,
+      "d": 0,
+      "face": "bride"
+     },
+     {
+      "who": "bride",
+      "pose": "laugh",
+      "x": 0.5,
+      "d": 0,
+      "face": "alcock"
+     }
+    ]
+   }
+  },
+  {
+   "words": "One British diplomat writes",
+   "film": {
+    "view": "harbour/pier",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "alcock",
+      "pose": "think",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "that these mouths look like open graves.",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "bride",
+      "pose": "laugh",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then the government orders Japan's nobles to stop.",
+   "callout": "1870",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "official",
+      "pose": "point",
+      "x": -0.45,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "lady",
+      "pose": "shock",
+      "x": 0.45,
+      "d": 0,
+      "face": "official"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Still, ordinary families shrug.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "mother",
+      "pose": "laugh",
+      "x": -0.45,
+      "d": 0,
+      "face": "bride"
+     },
+     {
+      "who": "bride",
+      "pose": "laugh",
+      "x": 0.45,
+      "d": 0,
+      "face": "mother"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"My mother did it. Her mother did it.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "mother",
+      "pose": "talk",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "Why should I stop?\"",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "mother",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, it isn't really paint.",
+   "film": {
+    "view": "room/meeting",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "think",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "Iron soaks in vinegar until it turns brown.",
+   "callout": "Iron + vinegar",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "maid",
+      "pose": "hold_h",
+      "x": -0.5,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Mix in a powder made from tree galls,",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "maid",
+      "pose": "hold_h",
+      "x": -0.4,
+      "d": 0,
+      "face": "lady"
+     },
+     {
+      "who": "lady",
+      "pose": "talk",
+      "x": 0.4,
+      "d": 0,
+      "face": "maid"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and it goes black as ink.",
+   "film": {
+    "view": "room/wide_room",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "paint_h",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "But skip the brush for a few days,",
+   "film": {
+    "view": "room/meeting",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and it starts to fade.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "think",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "So somebody people admire has to go first.",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "stand",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "Haruko puts the brush down.",
+   "film": {
+    "view": "room/meeting",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "walk",
+      "x": -0.5,
+      "d": 0,
+      "to": [
+       0.2,
+       0
+      ]
+     },
+     {
+      "who": "lady",
+      "pose": "scared",
+      "x": 0.7,
+      "d": 0.3,
+      "face": "haruko"
+     }
+    ]
+   }
+  },
+  {
+   "words": "She walks out in front of everyone.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "walk",
+      "x": -0.6,
+      "d": 0,
+      "to": [
+       0,
+       0
+      ]
+     },
+     {
+      "who": "lady",
+      "pose": "scared",
+      "x": 0.6,
+      "d": 0.5,
+      "face": "haruko"
+     },
+     {
+      "who": "official",
+      "pose": "bow",
+      "x": -0.7,
+      "d": 0.9,
+      "face": "haruko"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And the Empress of Japan smiles,",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "stand",
+      "x": 0,
+      "d": 0
+     },
+     {
+      "who": "lady",
+      "pose": "shock",
+      "x": -0.6,
+      "d": 0.5,
+      "face": "haruko"
+     },
+     {
+      "who": "official",
+      "pose": "shock",
+      "x": 0.65,
+      "d": 0.5,
+      "face": "haruko"
+     }
+    ]
+   }
+  },
+  {
+   "words": "with bare white teeth.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "close",
+    "move": "push",
+    "cast": [
+     {
+      "who": "haruko",
+      "pose": "talk",
+      "x": 0,
+      "d": 0
+     },
+     {
+      "who": "lady",
+      "pose": "shock",
+      "x": -0.75,
+      "d": 1,
+      "face": "haruko"
+     }
+    ]
+   }
+  }
+ ]
+}

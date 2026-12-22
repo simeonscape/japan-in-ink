@@ -45,7 +45,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Tone: respectful, about 30 people died; never playful about the disaster.
 - Scenes: village, sea, night, field, temple. Props: rice, fire, crowd.
 
-## [ ] 6. Why Japanese women painted their teeth black
+## [x] 2026-12-22-1700 6. Why Japanese women painted their teeth black
 *Adjusted: geisha weren't the main ones. Ohaguro was mostly married women (also nobles, samurai boys at coming of age, and some geisha); today only some maiko do it briefly before becoming geiko.*
 - Hook idea: "Japan's married women painted their teeth pitch black, to look beautiful."
 - Facts: ohaguro goes back to at least the Heian period (aristocrats). The dye, kanemizu, was iron filings soaked in vinegar or sake (iron acetate), painted on with powdered gall nuts (tannin); together they turn black, like ink. It faded, so it was redone every few days. In the Edo period it marked a married woman. The government banned it for nobles in 1870, and in 1873 the Empress appeared with white teeth, after which it died out. [en.wikipedia.org/wiki/Ohaguro, en.wikipedia.org/wiki/Teeth_blackening]

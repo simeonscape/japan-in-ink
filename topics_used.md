@@ -11,3 +11,4 @@ DATE | title | main person | era | scenes used
 2026-12-05-0000 | Why Japan's Fishing Birds Can't Swallow Their Catch | Nagara River cormorant masters (usho) | Ancient to today (1890 imperial) | night sea valley market court village castle
 2026-12-05-1700 | Why He Burned His Own Harvest to Save a Village | Hamaguchi Goryo | Late Edo (1854) | night court sea village road field valley
 2026-12-21-1700 | He Lent Umbrellas to Total Strangers | Mitsui Takatoshi (Echigoya) | Edo (1683) | 3D town film: avenue rain, night fire, aerials | hand-made sample
+2026-12-22-1700 | The Empress Who Wouldn't Paint Her Teeth | Empress Haruko (Shoken) | Meiji (1873) | 3D town film: room, castle gate, merchant avenue, street, harbour | 7
