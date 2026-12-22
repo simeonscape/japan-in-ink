@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-22T02:51:14+00:00",
+  "updated": "2026-12-22T10:43:23+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
-    "subscribers": 8,
-    "views": 8814,
-    "views_youtube_counter": 7161,
-    "likes": 296,
+    "subscribers": 9,
+    "views": 10342,
+    "views_youtube_counter": 8536,
+    "likes": 309,
     "videos": 10
   },
   "videos": [
@@ -18,8 +18,8 @@
       "episode": "2026-12-21-1700",
       "url": "https://youtube.com/shorts/yH9wiZBTB5A",
       "privacy": "public",
-      "views": 1652,
-      "likes": 76,
+      "views": 3175,
+      "likes": 89,
       "comments": 1
     },
     {
@@ -29,7 +29,7 @@
       "episode": "2026-12-05-1700",
       "url": "https://youtube.com/shorts/0fQ4eX0lZnM",
       "privacy": "public",
-      "views": 5,
+      "views": 6,
       "likes": 1,
       "comments": 1
     },
@@ -40,7 +40,7 @@
       "episode": "2026-12-05-0000",
       "url": "https://youtube.com/shorts/EYM9gA_4nnU",
       "privacy": "public",
-      "views": 9,
+      "views": 10,
       "likes": 1,
       "comments": 1
     },
@@ -62,7 +62,7 @@
       "episode": "2026-12-04-0000",
       "url": "https://youtube.com/shorts/xYtAhLVtEFM",
       "privacy": "public",
-      "views": 2079,
+      "views": 2080,
       "likes": 49,
       "comments": 2
     },
@@ -117,7 +117,7 @@
       "episode": "2026-12-01-1700",
       "url": "https://youtube.com/shorts/k0EgluAAqjk",
       "privacy": "public",
-      "views": 918,
+      "views": 920,
       "likes": 39,
       "comments": 3
     }
