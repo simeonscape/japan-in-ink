@@ -225,7 +225,7 @@
   {
    "words": "It's 1842, in Edo,",
    "film": {
-    "view": "town/aerial_south",
+    "view": "town/aerial_castle",
     "frame": "aerial"
    }
   },
@@ -446,7 +446,7 @@
     "red"
    ],
    "film": {
-    "view": "street/crossroads",
+    "view": "town/bugyosho",
     "frame": "medium",
     "cast": [
      {
@@ -459,15 +459,15 @@
      {
       "who": "officer",
       "pose": "angry",
-      "x": 0.65,
-      "d": 0.2,
+      "x": 0.6,
+      "d": 0.1,
       "face": "lady"
      },
      {
       "who": "guard",
       "pose": "stand",
-      "x": -0.65,
-      "d": 0.3,
+      "x": -0.6,
+      "d": 0.2,
       "face": "lady"
      }
     ]
@@ -626,7 +626,7 @@
   {
    "words": "and slides the door shut.",
    "film": {
-    "view": "room/from_garden",
+    "view": "room/garden_view",
     "frame": "establish"
    }
   },
@@ -656,14 +656,16 @@
   {
    "words": "only sees the outside of a coat.",
    "film": {
-    "view": "room/meeting",
+    "view": "town/merchant_south",
     "frame": "close",
+    "angle": "left",
     "cast": [
      {
       "who": "hero",
       "pose": "walk_h",
       "x": 0,
-      "d": 0
+      "d": 0,
+      "face": "right"
      }
     ]
    }
@@ -707,8 +709,9 @@
      {
       "who": "friend",
       "pose": "give_h",
-      "x": -0.7,
-      "d": 0
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
      }
     ]
    }
@@ -801,26 +804,27 @@
   {
    "words": "Now, behind that closed door,",
    "film": {
-    "view": "room/wide_room",
+    "view": "room/garden_view",
     "frame": "medium",
     "cast": [
      {
       "who": "hero",
-      "pose": "stand",
+      "pose": "think",
       "x": 0,
-      "d": 0
+      "d": -0.1,
+      "face": "right"
      },
      {
       "who": "friend",
       "pose": "stand",
-      "x": -0.65,
+      "x": -0.6,
       "d": 0.2,
       "face": "hero"
      },
      {
       "who": "lady",
       "pose": "stand",
-      "x": 0.65,
+      "x": 0.6,
       "d": 0.2,
       "face": "hero"
      }
@@ -830,14 +834,15 @@
   {
    "words": "everyone is dressed in boring brown.",
    "film": {
-    "view": "room/wide_room",
+    "view": "room/tokonoma",
     "frame": "close",
     "cast": [
      {
       "who": "hero",
-      "pose": "think",
+      "pose": "stand",
       "x": 0,
-      "d": 0
+      "d": 0,
+      "face": "right"
      }
     ]
    }
@@ -848,14 +853,15 @@
     "flash"
    ],
    "film": {
-    "view": "room/meeting",
+    "view": "room/garden_view",
     "frame": "medium",
     "cast": [
      {
       "who": "hero",
       "pose": "give_h",
       "x": -0.3,
-      "d": 0
+      "d": 0,
+      "face": "right"
      }
     ]
    }
@@ -863,14 +869,16 @@
   {
    "words": "Silk, blazing red!",
    "film": {
-    "view": "room/meeting",
+    "view": "room/garden_view",
     "frame": "close",
+    "angle": "left",
     "cast": [
      {
       "who": "hero",
       "pose": "give_h",
       "x": -0.45,
-      "d": 0
+      "d": 0,
+      "face": "right"
      }
     ]
    }
@@ -881,32 +889,36 @@
     "shake"
    ],
    "film": {
-    "view": "room/meeting",
+    "view": "room/garden_view",
     "frame": "wide",
     "cast": [
      {
       "who": "hero",
       "pose": "give_h",
-      "x": -0.15,
-      "d": -0.4
+      "x": -0.08,
+      "d": -0.1,
+      "face": "right"
      },
      {
       "who": "friend",
       "pose": "give_h",
-      "x": -0.62,
-      "d": 0.1
+      "x": -0.46,
+      "d": 0.5,
+      "face": "right"
      },
      {
       "who": "lady",
       "pose": "give_h",
-      "x": 0.3,
-      "d": 0.1
+      "x": 0.27,
+      "d": 0.5,
+      "face": "right"
      },
      {
       "who": "dyer",
       "pose": "give_h",
-      "x": -0.2,
-      "d": 0.6
+      "x": 0.12,
+      "d": 1.3,
+      "face": "right"
      }
     ]
    }
