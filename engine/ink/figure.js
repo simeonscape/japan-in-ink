@@ -66,6 +66,13 @@
     shape(ctx, pts, col, { ...o, s, sharp: true, line: false });
     if (o.robe && PAT) { ctx.save(); path(ctx, pts, true); ctx.clip(); const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); PAT(ctx, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], s, col); ctx.restore(); }
     line(ctx, [...pts, pts[0], pts[1]], lw, o.ink ?? 0.9, [0.02, 0.02]); }
+  const turn = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  // does a closed polygon cut through itself?
+  function crosses(pts) { const n = pts.length; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue;
+    const a = pts[i], b = pts[i + 1], c = pts[j], d = pts[(j + 1) % n]; if (turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0) return true; } return false; }
+  function hull(pts) { const q = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const half = list => { const h = []; for (const p of list) { while (h.length > 1 && turn(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); } h.pop(); return h; };
+    return [...half(q), ...half(q.reverse())]; }
   // kimono sleeve over the arm: upper arm and forearm inside a sleeve whose wide bag hangs down under the arm.
   // A raised forearm lets the sleeve slide back to the elbow and shows the bare forearm. Returns the hand point.
   function armGeom(sh, a1, a2, s) { const el = P(a1, 70, sh, s), wr = P(a2, 62, el, s); return { el, wr, hp: P(a2, 4, wr, s) }; }
@@ -81,7 +88,9 @@
       const poly = [add(sh, n1, 17 * s), add(el, n1, 15 * s), add(open, n2, 17 * s), add(open, n2, -17 * s),
         ...(lip[0] > mid ? [bag[3], bag[2], bag[1], bag[0]] : [bag[0], bag[1], bag[2], bag[3]]), add(sh, n1, -26 * s)];
       if (raised) { const skin = [add(open, n2, 9 * s), add(wr, n2, 8 * s), add(wr, n2, -8 * s), add(open, n2, -9 * s)]; form(ctx, rounded(skin, 4 * s), SKIN, s, { lw: 2.4, shade: false }); }
-      form(ctx, rounded(poly, [10, 10, 4, 4, 14, 14, 14, 14, 10].map(v => v * s)), col, s, { shadeDir: -dir, robe: true });
+      // a sharply bent elbow folds this outline over itself, which leaves a see-through gap between forearm and bag: use its outer hull then
+      if (crosses(poly)) { const h = hull(poly); form(ctx, rounded(h, 12 * s), col, s, { shadeDir: -dir, robe: true }); }
+      else form(ctx, rounded(poly, [10, 10, 4, 4, 14, 14, 14, 14, 10].map(v => v * s)), col, s, { shadeDir: -dir, robe: true });
       { const c0 = add(el, n1, -6 * s); line(ctx, [c0, [c0[0] + (mid - c0[0]) * 0.5, c0[1] + (low - c0[1]) * 0.55], [mid - 4 * s, low - 14 * s]], 1.5 * s, 0.32); line(ctx, [add(open, n2, -10 * s), [(open[0] + mid) / 2 + 6 * s, low - 22 * s]], 1.3 * s, 0.26); }
     } else { // arm hanging down: the sleeve falls straight beside it, a little wider behind the arm
       const bk = -dir, poly = [add(sh, [dir, 0], 16 * s), [el[0] + 16 * s * dir, el[1]], [wr[0] + 15 * s * dir, wr[1] - 2 * s], [wr[0] - 10 * s * dir, wr[1] + 6 * s], [wr[0] + bk * 30 * s, wr[1] + (long ? 26 : 10) * s], [el[0] + bk * 30 * s, el[1] + 10 * s], add(sh, [bk, 0.4], 22 * s)];
