@@ -52,7 +52,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Careful: the "it protected teeth from decay" claim is plausible but weak; say "some dentists think it may even have protected teeth", never as a sure fact. Skip the urban legends.
 - Scenes: court, village, market. Cast: woman, lord, child. Props: bucket, table.
 
-## [ ] 7. How Edo's townspeople beat the shogun's silk ban
+## [x] 2026-12-23-1700 7. How Edo's townspeople beat the shogun's silk ban
 *Adjusted: no single named merchant is documented. The clever move is a whole city's.*
 - Hook idea: "The shogun banned silk, so Edo's merchants wore it inside out."
 - Facts: Tokugawa sumptuary laws barred commoners from silk and bright colours (repeatedly; very strict in the Tenpō Reforms, 1841-1843, under Mizuno Tadakuni). Townspeople wore plain cotton or muted outer layers with expensive silk linings and undergarments where inspectors couldn't see. Banned from bright colours, dyers created so many subtle browns and greys that Edo called it "48 browns and 100 greys" (shijūhatcha hyakunezumi, a saying, not a real count). [samurai-archives.com/wiki/Sumptuary_law, web-japan.org/niponica/niponica30, library.metro.tokyo.lg.jp]

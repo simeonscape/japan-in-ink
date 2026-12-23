@@ -1,0 +1,842 @@
+{
+ "art": "film",
+ "hero": "hero",
+ "place": "Edo",
+ "year": 1842,
+ "seal": "絹",
+ "music_mood": "edo",
+ "title": "His Boring Brown Coat Was Illegal",
+ "title_options": [
+  "His Boring Brown Coat Was Illegal",
+  "The Police Missed What He Was Wearing",
+  "The Most Dangerous Coat in Edo"
+ ],
+ "voiceover": "He's strolling past the police in an illegal brown coat. It's 1842, in Edo, and the shogun's men are hunting for luxury. One wrong sleeve, and this merchant could lose his clothes on the spot. \"If they look closely, we're ruined!\" He only smiles. He's rich. But by law, a merchant mustn't look richer than a samurai. Fancy silk is out. Gold thread is out. Even bright colours are trouble. Then the news gets worse. One woman is arrested just for dressing too well. Edo's star actor is thrown out of the city, partly for owning real armour. Still, the merchant keeps walking. Until an officer blocks his way. He checks the collar. He checks the sleeves. \"Brown. Plain. Move along.\" So the merchant bows, goes to a friend's house, and slides the door shut. You see, an officer in the street only sees the outside of a coat. So Edo's townspeople wear plain cloth on top, and hide the luxury in the lining. Now, behind that closed door, everyone is dressed in boring brown and grey. He grabs his coat, and throws it open. Silk, blazing red! And one by one, every friend opens a coat too.",
+ "film_mood": "day",
+ "film_cast": {
+  "hero": {
+   "type": "merchant",
+   "robe": "#6b4a30",
+   "obi": "#3a2a20",
+   "pattern": "plain",
+   "items": {
+    "give_h": "silk"
+   },
+   "talks": [
+    "talk"
+   ],
+   "faces": {
+    "walk": "sly",
+    "walk_h": "sly",
+    "laugh": "happy",
+    "think": "sly",
+    "shock": "shock",
+    "stand": "proud",
+    "talk": "happy",
+    "bow": "neutral",
+    "give_h": "proud"
+   }
+  },
+  "wife": {
+   "type": "woman",
+   "robe": "#5f7a6a",
+   "obi": "#a8804a",
+   "talks": [
+    "talk"
+   ],
+   "faces": {
+    "scared": "worried",
+    "talk": "worried",
+    "laugh": "happy"
+   }
+  },
+  "officer": {
+   "type": "samurai",
+   "robe": "#2f3a55",
+   "obi": "#1f2430",
+   "talks": [
+    "talk"
+   ],
+   "faces": {
+    "think": "neutral",
+    "bow": "neutral",
+    "point": "angry",
+    "angry": "angry",
+    "talk": "bored",
+    "stand": "bored"
+   }
+  },
+  "guard": {
+   "type": "soldier",
+   "robe": "#4a4a50",
+   "faces": {
+    "stand": "angry",
+    "point": "angry",
+    "laugh": "happy"
+   }
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#3b3050",
+   "obi": "#c9a23a",
+   "faces": {
+    "point": "angry",
+    "angry": "angry"
+   }
+  },
+  "samurai": {
+   "type": "samurai",
+   "robe": "#7a2f35",
+   "obi": "#22222a",
+   "faces": {
+    "angry": "angry"
+   }
+  },
+  "actor": {
+   "type": "samurai",
+   "robe": "#c46a2c",
+   "obi": "#2a2a2a",
+   "pattern": "seigaiha",
+   "faces": {
+    "walk": "sad",
+    "shock": "shock"
+   }
+  },
+  "friend": {
+   "type": "merchant",
+   "robe": "#77706a",
+   "obi": "#3a3632",
+   "pattern": "plain",
+   "items": {
+    "give_h": "silk_blue"
+   },
+   "faces": {
+    "laugh": "happy",
+    "scared": "worried",
+    "wave": "happy",
+    "stand": "neutral",
+    "give_h": "happy",
+    "walk": "happy"
+   }
+  },
+  "lady": {
+   "type": "woman",
+   "robe": "#8a6a48",
+   "obi": "#4a3a2c",
+   "pattern": "plain",
+   "items": {
+    "give_h": "silk_gold"
+   },
+   "talks": [
+    "talk"
+   ],
+   "faces": {
+    "shock": "shock",
+    "scared": "worried",
+    "talk": "happy",
+    "laugh": "happy",
+    "walk": "happy",
+    "stand": "neutral",
+    "give_h": "happy"
+   }
+  },
+  "dyer": {
+   "type": "merchant",
+   "robe": "#9a7b52",
+   "obi": "#4a3524",
+   "pattern": "plain",
+   "items": {
+    "give_h": "silk"
+   },
+   "faces": {
+    "cheer": "happy",
+    "walk": "proud",
+    "give_h": "happy"
+   }
+  }
+ },
+ "facts": [
+  "Commoners were barred from wearing silk other than plain or lower grades; figured silk, crepe, twill and habutae were officially forbidden to townsmen [samurai-archives.com/wiki/Sumptuary_law; arc.ritsumei.ac.jp AR_vol18 Tothill].",
+  "The rules were meant to stop rich merchants competing with samurai in appearance [samurai-archives.com/wiki/Sumptuary_law].",
+  "Silk woven with gold thread and embroidery were banned from sale to townspeople in 1683 [japanesewiki.com/history/Sumptuary law].",
+  "A 1745 order told police constables to arrest townspeople in forbidden dress and confiscate the clothes on the spot [japanesewiki.com/history/Sumptuary law].",
+  "The Tenpo Reforms (1841-1843) under Mizuno Tadakuni enforced these laws especially strictly; in 1842 constables and ward headmen inspected shops for luxury goods [samurai-archives.com/wiki/Sumptuary_law; soumu.metro.tokyo.lg.jp 0601ooedo10.pdf].",
+  "In 1841 a woman named Sata, from Tsukui in Sagami, was arrested for wearing clothes above her station [arc.ritsumei.ac.jp AR_vol18 Tothill].",
+  "In 1842 the star kabuki actor Ichikawa Danjuro VII (Ebizo) was banished from Edo under the luxury laws; the listed offences included using real armour [bajs.org.uk guest post by Kimura Ryo; soumu.metro.tokyo.lg.jp 0601ooedo10.pdf].",
+  "Townspeople covered silks with rougher garments in public, and many garments of cheap cloth had lavish inner linings [samurai-archives.com/wiki/Sumptuary_law].",
+  "The merchant and his friends are representative townspeople, not named historical people."
+ ],
+ "description": "In 1842, during the Tenpo Reforms, Edo's townspeople were forbidden fancy silk and other luxuries. Many wore plain cloth on the outside and hid lavish linings inside. The merchant in this story stands in for the many townspeople who did it.\n\n#japan #japanesehistory #edo #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#edo",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "In 1718, officials were even told to watch townspeople's luxury down to their underwear. Would you have risked the silk?",
+ "shots": [
+  {
+   "words": "He's strolling past the police",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": -0.65,
+      "d": 0,
+      "to": [
+       0.1,
+       0
+      ]
+     },
+     {
+      "who": "officer",
+      "pose": "think",
+      "x": 0.65,
+      "d": 0.3,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "in an illegal brown coat.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "laugh",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "It's 1842, in Edo,",
+   "film": {
+    "view": "town/aerial_castle",
+    "frame": "aerial"
+   }
+  },
+  {
+   "words": "and the shogun's men are hunting for luxury.",
+   "film": {
+    "view": "town/bugyosho",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "point",
+      "x": -0.45,
+      "d": 0,
+      "face": "officer"
+     },
+     {
+      "who": "officer",
+      "pose": "bow",
+      "x": 0.45,
+      "d": 0,
+      "face": "lord"
+     }
+    ]
+   }
+  },
+  {
+   "words": "One wrong sleeve, and this merchant",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": -0.4,
+      "d": 0,
+      "face": "wife"
+     },
+     {
+      "who": "wife",
+      "pose": "scared",
+      "x": 0.4,
+      "d": 0,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "could lose his clothes on the spot.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"If they look closely, we're ruined!\"",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "wife",
+      "pose": "talk",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He only smiles.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "He's rich. But by law, a merchant",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "talk",
+      "x": -0.4,
+      "d": 0,
+      "face": "friend"
+     },
+     {
+      "who": "friend",
+      "pose": "laugh",
+      "x": 0.4,
+      "d": 0,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "mustn't look richer than a samurai.",
+   "film": {
+    "view": "street/gate_end",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "samurai",
+      "pose": "angry",
+      "x": -0.4,
+      "d": 0,
+      "face": "hero"
+     },
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": 0.45,
+      "d": 0,
+      "face": "samurai"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Fancy silk is out.",
+   "callout": "No fancy silk",
+   "film": {
+    "view": "town/bugyosho",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "angry",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "Gold thread is out.",
+   "film": {
+    "view": "town/bugyosho",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "point",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Even bright colours are trouble.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "shock",
+      "x": -0.4,
+      "d": 0,
+      "face": "officer"
+     },
+     {
+      "who": "officer",
+      "pose": "point",
+      "x": 0.4,
+      "d": 0,
+      "face": "lady"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then the news gets worse.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "friend",
+      "pose": "scared",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "One woman is arrested just for dressing too well.",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "town/bugyosho",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "lady",
+      "pose": "scared",
+      "x": 0,
+      "d": 0,
+      "face": "officer"
+     },
+     {
+      "who": "officer",
+      "pose": "angry",
+      "x": 0.6,
+      "d": 0.1,
+      "face": "lady"
+     },
+     {
+      "who": "guard",
+      "pose": "stand",
+      "x": -0.6,
+      "d": 0.2,
+      "face": "lady"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Edo's star actor is thrown out of the city,",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "actor",
+      "pose": "walk",
+      "x": 0.1,
+      "d": 0,
+      "to": [
+       -0.6,
+       0
+      ]
+     },
+     {
+      "who": "guard",
+      "pose": "point",
+      "x": 0.6,
+      "d": 0.2,
+      "face": "actor"
+     }
+    ]
+   }
+  },
+  {
+   "words": "partly for owning real armour.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "actor",
+      "pose": "shock",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "Still, the merchant keeps walking.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": -0.6,
+      "d": 0,
+      "to": [
+       0.3,
+       0
+      ]
+     },
+     {
+      "who": "friend",
+      "pose": "scared",
+      "x": 0.65,
+      "d": 0.6,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Until an officer blocks his way.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "officer",
+      "pose": "angry",
+      "x": 0.4,
+      "d": 0,
+      "face": "hero"
+     },
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": -0.4,
+      "d": 0,
+      "face": "officer"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He checks the collar. He checks the sleeves.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "officer",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Brown. Plain. Move along.\"",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "officer",
+      "pose": "talk",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So the merchant bows, goes to a friend's house,",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": -0.4,
+      "d": 0,
+      "face": "friend"
+     },
+     {
+      "who": "friend",
+      "pose": "wave",
+      "x": 0.4,
+      "d": 0,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and slides the door shut.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "You see, an officer in the street",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "officer",
+      "pose": "stand",
+      "x": -0.4,
+      "d": 0,
+      "face": "guard"
+     },
+     {
+      "who": "guard",
+      "pose": "laugh",
+      "x": 0.4,
+      "d": 0,
+      "face": "officer"
+     }
+    ]
+   }
+  },
+  {
+   "words": "only sees the outside of a coat.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "walk_h",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So Edo's townspeople wear plain cloth on top,",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "friend",
+      "pose": "stand",
+      "x": -0.6,
+      "d": 0,
+      "face": "lady"
+     },
+     {
+      "who": "hero",
+      "pose": "talk",
+      "x": 0,
+      "d": 0.2
+     },
+     {
+      "who": "lady",
+      "pose": "talk",
+      "x": 0.6,
+      "d": 0,
+      "face": "friend"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and hide the luxury in the lining.",
+   "callout": "Secret lining",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "friend",
+      "pose": "give_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now, behind that closed door,",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": 0,
+      "d": -0.1,
+      "face": "right"
+     },
+     {
+      "who": "friend",
+      "pose": "stand",
+      "x": -0.6,
+      "d": 0.2,
+      "face": "hero"
+     },
+     {
+      "who": "lady",
+      "pose": "stand",
+      "x": 0.6,
+      "d": 0.2,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "everyone is dressed in boring brown and grey.",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He grabs his coat, and throws it open.",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "give_h",
+      "x": -0.3,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Silk, blazing red!",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "give_h",
+      "x": -0.45,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And one by one, every friend opens a coat too.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "move": "pull",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "give_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "friend",
+      "pose": "give_h",
+      "x": -0.95,
+      "d": 0.5,
+      "face": "right"
+     },
+     {
+      "who": "lady",
+      "pose": "give_h",
+      "x": 0.36,
+      "d": 0.5,
+      "face": "right"
+     },
+     {
+      "who": "dyer",
+      "pose": "give_h",
+      "x": 0.02,
+      "d": 1.2,
+      "face": "right"
+     }
+    ]
+   }
+  }
+ ]
+}
