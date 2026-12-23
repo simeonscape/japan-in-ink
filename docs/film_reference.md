@@ -34,7 +34,8 @@ the slot time. You never type coordinates.
   `talks`: poses whose mouth moves.
   Optional: `teeth`: "black" | "white" shows the teeth in open mouths (happy, proud, angry, shock, talking); `items`:
   `{"hold_h": "bowl"}` paints a small thing in the hand of a *_h pose (then no `hold`): brush, bowl, or brush_in
-  (tip at the mouth, with the pose paint_h).
+  (tip at the mouth, with the pose paint_h), or silk / silk_blue / silk_gold
+  with give_h (a plain coat thrown open on a bright lining; also set `face`: "right" so the lining stays in frame).
 * `film_mood`: day | rain | night | snow (a shot's own `mood` overrides it).
 * `umbrella_mark`: one kanji painted on paper umbrellas, if any umbrellas appear.
 
