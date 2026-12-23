@@ -17,12 +17,20 @@ const TEETH = `if (window.TEETH) { const col = window.TEETH === 'black' ? 'rgb(1
         lip(); ctx.strokeStyle = 'rgb(150,36,36)'; ctx.lineWidth = 1.8 * s; ctx.stroke(); } }
     `;
 const withTeeth = js => { const at = '// cheek blush'; if (js.split(at).length !== 2) throw new Error('figure.js changed: no single "' + at + '" to add teeth before'); return js.replace(at, () => TEETH + at); };
-// cast "items": {pose: "brush" | "brush_in" (its tip at the mouth, with paint_h) | "bowl"} paints a small thing in the hand of a *_h pose (instead of a 3D umbrella)
+// cast "items": {pose: "brush" | "brush_in" (its tip at the mouth, with paint_h) | "bowl"
+// | "silk" / "silk_blue" / "silk_gold" (with give_h: the plain coat thrown open on a bright patterned lining)} paints a small thing in the hand of a *_h pose (instead of a 3D umbrella)
 const drawItem = kind => { const c = document.getElementById('c'), g = c.getContext('2d'), [x, y] = window.HAND; g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineJoin = 'round';
   const body = (path, fill) => { path(); g.fillStyle = fill; g.fill(); g.strokeStyle = 'rgb(26,20,20)'; g.lineWidth = 5; g.stroke(); };
   if (kind.startsWith('brush')) { g.rotate(kind === 'brush_in' ? Math.PI + 0.25 : x > 780 ? -1.45 : -0.5); body(() => { g.beginPath(); g.roundRect(-60, -7, 150, 14, 6); }, 'rgb(190,140,80)'); body(() => { g.beginPath(); g.moveTo(88, -13); g.quadraticCurveTo(125, -17, 150, 0); g.quadraticCurveTo(125, 17, 88, 13); g.closePath(); }, 'rgb(20,16,20)'); }
   if (kind === 'bowl') { body(() => { g.beginPath(); g.moveTo(-28, -34); g.quadraticCurveTo(-24, 30, 30, 32); g.quadraticCurveTo(84, 30, 88, -34); g.closePath(); }, 'rgb(158,44,36)'); body(() => { g.beginPath(); g.ellipse(30, -34, 58, 13, 0, 0, 6.283); }, 'rgb(20,16,20)'); }
-  g.restore(); return half(c); };
+  g.restore();
+  if (kind.startsWith('silk')) { const [cloth, wave] = { silk: ['rgb(196,34,40)', 'rgb(246,200,92)'], silk_blue: ['rgb(28,82,160)', 'rgb(232,226,206)'], silk_gold: ['rgb(226,160,34)', 'rgb(150,36,44)'] }[kind];
+    const panel = (pts) => { const p = new Path2D(pts); g.save(); g.lineJoin = 'round'; g.fillStyle = cloth; g.fill(p); g.clip(p); g.strokeStyle = wave; g.lineWidth = 5;  // seigaiha waves
+        for (let r = 0, yy = 640; yy < 1260; r++, yy += 30) for (let xx = 300 + (r % 2) * 34; xx < 1000; xx += 68) for (const q of [34, 20, 7]) { g.beginPath(); g.arc(xx, yy, q, Math.PI, 2 * Math.PI); g.stroke(); }
+        g.strokeStyle = 'rgba(40,10,10,.25)'; g.lineWidth = 12; for (const f of [0.35, 0.68]) { g.beginPath(); g.moveTo(620 + 200 * f, 700); g.lineTo(600 + 330 * f, 1180); g.stroke(); }
+        g.restore(); g.strokeStyle = 'rgb(26,20,20)'; g.lineWidth = 8; g.lineJoin = 'round'; g.stroke(p); };
+    panel(`M 612 690 Q 740 735 ${x - 20} ${y + 105} Q ${x + 12} 930 ${x - 25} 1120 Q 780 1200 622 1176 Q 604 930 612 690 Z`); }
+  return half(c); };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': p.endsWith('.html') ? 'text/html' : 'text/javascript' });
   if (p.endsWith('figure.js')) return r.end(withTeeth(fs.readFileSync(p, 'utf8'))); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
