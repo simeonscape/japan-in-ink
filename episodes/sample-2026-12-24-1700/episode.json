@@ -26,6 +26,7 @@
     "walk_h": "courier",
     "talk_h": "courier",
     "cheer_h": "courier",
+    "carry_h": "courier",
     "offer_h": "letterbox"
    },
    "faces": {
@@ -34,7 +35,7 @@
     "walk_h": "sad",
     "talk_h": "worried",
     "bow": "neutral",
-    "stand": "sly",
+    "carry_h": "sly",
     "offer_h": "happy",
     "laugh": "happy",
     "think": "worried"
@@ -55,6 +56,7 @@
     "walk_h": "goyo",
     "talk_h": "goyo",
     "cheer_h": "goyo",
+    "carry_h": "goyo",
     "offer_h": "goyo"
    },
    "faces": {
@@ -77,6 +79,7 @@
     "walk_h": "courier",
     "talk_h": "courier",
     "cheer_h": "courier",
+    "carry_h": "courier",
     "offer_h": "letterbox"
    },
    "faces": {
@@ -102,6 +105,7 @@
     "walk_h": "goyo",
     "talk_h": "goyo",
     "cheer_h": "goyo",
+    "carry_h": "goyo",
     "offer_h": "goyo"
    },
    "faces": {
@@ -130,6 +134,7 @@
     "walk_h": "courier",
     "talk_h": "courier",
     "cheer_h": "courier",
+    "carry_h": "courier",
     "offer_h": "letterbox"
    },
    "faces": {
@@ -155,6 +160,7 @@
     "walk_h": "goyo",
     "talk_h": "goyo",
     "cheer_h": "goyo",
+    "carry_h": "goyo",
     "offer_h": "goyo"
    },
    "faces": {
@@ -315,7 +321,7 @@
   {
    "words": "It's the 1820s, on the road from Edo to Kyoto.",
    "film": {
-    "view": "town/highway_hills",
+    "view": "town/print_harbour",
     "frame": "aerial"
    }
   },
@@ -635,14 +641,14 @@
      {
       "who": "guard",
       "pose": "bow",
-      "x": 0.6,
-      "d": 0.2,
+      "x": 0.85,
+      "d": 0.3,
       "face": "left"
      },
      {
       "who": "hero",
       "pose": "dash_h",
-      "x": -0.6,
+      "x": -0.7,
       "d": 0,
       "face": "right",
       "to": [
@@ -711,8 +717,8 @@
     "cast": [
      {
       "who": "hero",
-      "pose": "stand",
-      "x": 0,
+      "pose": "carry_h",
+      "x": 0.1,
       "d": 0,
       "face": "right"
      }
@@ -819,7 +825,7 @@
    "words": "There's a post station every few miles,",
    "callout": "Relay",
    "film": {
-    "view": "town/highway_hills",
+    "view": "town/rice_fields",
     "frame": "aerial",
     "move": "left"
    }
@@ -900,8 +906,9 @@
   {
    "words": "and crowds are stuck on the bank.",
    "film": {
-    "view": "town/river_bridge",
+    "view": "town/river_walk",
     "frame": "medium",
+    "angle": "right",
     "mood": "rain",
     "cast": [
      {
@@ -924,8 +931,9 @@
   {
    "words": "When it opens, the box crosses first.",
    "film": {
-    "view": "town/river_bridge",
+    "view": "town/river_walk",
     "frame": "medium",
+    "angle": "right",
     "mood": "rain",
     "cast": [
      {
@@ -949,8 +957,8 @@
      {
       "who": "woman",
       "pose": "stand",
-      "x": -0.2,
-      "d": 0.9,
+      "x": -0.5,
+      "d": 1.1,
       "face": "right"
      }
     ]
@@ -1027,35 +1035,35 @@
       "who": "last",
       "pose": "cheer_h",
       "x": -0.2,
-      "d": 0,
+      "d": -0.1,
       "face": "right"
      },
      {
       "who": "last2",
       "pose": "cheer_h",
-      "x": -0.65,
-      "d": 0.4,
+      "x": -0.75,
+      "d": 0.3,
       "face": "right"
      },
      {
       "who": "lord",
       "pose": "laugh",
       "x": 0.5,
-      "d": 0.2,
+      "d": 0.1,
       "face": "last"
      },
      {
       "who": "sam",
       "pose": "cheer",
-      "x": 0.85,
-      "d": 0.8,
+      "x": 1.0,
+      "d": 0.9,
       "face": "left"
      },
      {
       "who": "woman",
       "pose": "cheer",
-      "x": 0.12,
-      "d": 1.2,
+      "x": 0.2,
+      "d": 1.3,
       "face": "left"
      }
     ]
