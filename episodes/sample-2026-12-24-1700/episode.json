@@ -1,0 +1,1066 @@
+{
+ "art": "film",
+ "hero": "hero",
+ "place": "Tokaido Road",
+ "year": 1826,
+ "seal": "走",
+ "music_mood": "edo",
+ "title": "He Ran Straight at a Wall of Samurai",
+ "title_options": [
+  "He Ran Straight at a Wall of Samurai",
+  "Even Great Lords Moved for This Runner",
+  "The Box That Made Samurai Step Aside"
+ ],
+ "voiceover": "He's running straight at a wall of samurai, carrying one tiny box. It's the 1820s, on the road from Edo to Kyoto. Inside the box is a message from the shogun's government. It has to cross 300 miles in about three days. On foot, that takes two weeks. \"Stop! That's a great lord! Get down!\" The runner just speeds up. And the lord's whole procession moves aside for him. Then the sun goes down. Ahead is a checkpoint, and after dark its gate stays shut. His partner lifts a lantern with two words on it: official business. The guards open up. But his legs are giving out, and Kyoto is still days away. So he does the strangest thing yet. He hands the box to another man, and quits. \"You're stopping here?!\" You see, nobody runs the whole road. There's a post station every few miles, and fresh runners wait at each one, day and night. The men get tired. The box never stops. Now a river floods, and crowds are stuck on the bank. When it opens, the box crosses first. Station after station, hand to hand. Until, days later, two runners he's never met race into Kyoto, carrying his box.",
+ "film_mood": "day",
+ "film_cast": {
+  "hero": {
+   "type": "merchant",
+   "robe": "#2a63a8",
+   "obi": "#e8e0ce",
+   "pattern": "plain",
+   "band": "#f2ead8",
+   "items": {
+    "dash_h": "courier",
+    "hold_h": "courier",
+    "walk_h": "courier",
+    "talk_h": "courier",
+    "cheer_h": "courier",
+    "offer_h": "letterbox"
+   },
+   "faces": {
+    "dash_h": "angry",
+    "hold_h": "proud",
+    "walk_h": "sad",
+    "talk_h": "worried",
+    "bow": "neutral",
+    "stand": "sly",
+    "offer_h": "happy",
+    "laugh": "happy",
+    "think": "worried"
+   },
+   "talks": [
+    "laugh"
+   ]
+  },
+  "mate": {
+   "type": "merchant",
+   "robe": "#3f8a80",
+   "obi": "#e8e0ce",
+   "pattern": "plain",
+   "band": "#f2ead8",
+   "items": {
+    "dash_h": "goyo",
+    "hold_h": "goyo",
+    "walk_h": "goyo",
+    "talk_h": "goyo",
+    "cheer_h": "goyo",
+    "offer_h": "goyo"
+   },
+   "faces": {
+    "dash_h": "worried",
+    "hold_h": "proud",
+    "walk_h": "worried",
+    "offer_h": "proud",
+    "scared": "worried"
+   }
+  },
+  "next": {
+   "type": "merchant",
+   "robe": "#c0562c",
+   "obi": "#2a2a2a",
+   "pattern": "plain",
+   "band": "#f2ead8",
+   "items": {
+    "dash_h": "courier",
+    "hold_h": "courier",
+    "walk_h": "courier",
+    "talk_h": "courier",
+    "cheer_h": "courier",
+    "offer_h": "letterbox"
+   },
+   "faces": {
+    "dash_h": "proud",
+    "hold_h": "proud",
+    "offer_h": "happy",
+    "cheer_h": "happy",
+    "wave": "happy",
+    "stand": "proud",
+    "talk": "happy",
+    "walk_h": "worried"
+   }
+  },
+  "next2": {
+   "type": "merchant",
+   "robe": "#8a6a2c",
+   "obi": "#2a2a2a",
+   "pattern": "plain",
+   "band": "#f2ead8",
+   "items": {
+    "dash_h": "goyo",
+    "hold_h": "goyo",
+    "walk_h": "goyo",
+    "talk_h": "goyo",
+    "cheer_h": "goyo",
+    "offer_h": "goyo"
+   },
+   "faces": {
+    "dash_h": "proud",
+    "hold_h": "proud",
+    "offer_h": "happy",
+    "cheer_h": "happy",
+    "wave": "happy",
+    "stand": "proud",
+    "talk": "happy",
+    "walk_h": "worried"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "last": {
+   "type": "merchant",
+   "robe": "#6a3f86",
+   "obi": "#e0b44a",
+   "pattern": "plain",
+   "band": "#f2ead8",
+   "items": {
+    "dash_h": "courier",
+    "hold_h": "courier",
+    "walk_h": "courier",
+    "talk_h": "courier",
+    "cheer_h": "courier",
+    "offer_h": "letterbox"
+   },
+   "faces": {
+    "dash_h": "proud",
+    "hold_h": "proud",
+    "offer_h": "happy",
+    "cheer_h": "happy",
+    "wave": "happy",
+    "stand": "proud",
+    "talk": "happy",
+    "walk_h": "worried"
+   }
+  },
+  "last2": {
+   "type": "merchant",
+   "robe": "#4c7a3c",
+   "obi": "#2a2a2a",
+   "pattern": "plain",
+   "band": "#f2ead8",
+   "items": {
+    "dash_h": "goyo",
+    "hold_h": "goyo",
+    "walk_h": "goyo",
+    "talk_h": "goyo",
+    "cheer_h": "goyo",
+    "offer_h": "goyo"
+   },
+   "faces": {
+    "dash_h": "proud",
+    "hold_h": "proud",
+    "offer_h": "happy",
+    "cheer_h": "happy",
+    "wave": "happy",
+    "stand": "proud",
+    "talk": "happy",
+    "walk_h": "worried"
+   }
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#7a2430",
+   "obi": "#c9a23a",
+   "items": {
+    "offer_h": "letterbox"
+   },
+   "faces": {
+    "shock": "shock",
+    "laugh": "happy",
+    "stand": "proud",
+    "offer_h": "neutral"
+   }
+  },
+  "sam": {
+   "type": "samurai",
+   "robe": "#2f3440",
+   "obi": "#b4302a",
+   "faces": {
+    "angry": "angry",
+    "bow": "worried",
+    "cheer": "happy"
+   }
+  },
+  "sam2": {
+   "type": "samurai",
+   "robe": "#4a3d52",
+   "obi": "#22222a",
+   "faces": {
+    "angry": "angry",
+    "bow": "worried"
+   }
+  },
+  "guard": {
+   "type": "soldier",
+   "robe": "#4a4a50",
+   "faces": {
+    "stand": "bored",
+    "angry": "angry",
+    "shock": "shock",
+    "bow": "neutral"
+   }
+  },
+  "trav": {
+   "type": "farmer",
+   "robe": "#7d6a4a",
+   "obi": "#3a3a2a",
+   "talks": [
+    "shock",
+    "angry"
+   ],
+   "faces": {
+    "shock": "shock",
+    "scared": "worried",
+    "walk": "neutral",
+    "angry": "shock",
+    "think": "neutral"
+   }
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#8a3a52",
+   "obi": "#e0b44a",
+   "faces": {
+    "walk": "neutral",
+    "shock": "shock",
+    "stand": "shock",
+    "cheer": "happy"
+   }
+  }
+ },
+ "facts": [
+  "Shogunate couriers (tsugi-bikyaku) carried official letters along the Tokaido between Edo and Kyoto, relayed at the post stations [ktr.mlit.go.jp Tokaido Q&A 7; samurai-archives.com/wiki/Hikyaku].",
+  "Edo to Kyoto is about 492 km (about 300 miles); walking took about two weeks, couriers about 3 to 4 days [ktr.mlit.go.jp Tokaido Q&A 7].",
+  "Official couriers had right of way even over daimyo: Siebold, in Japan in the 1820s, wrote that the greatest prince must give way to them with his whole train [oldphotosjapan.substack.com/p/1890s-running-the-mail].",
+  "They were allowed through the sekisho checkpoints at night, which was forbidden to most people [same source].",
+  "They ran in pairs: one carried the box, the other a lantern, marked goyo, 'official business' [nakasendoway.com/express-post; samurai-archives.com/wiki/Hikyaku].",
+  "Each pair handed the box to a new pair at the next post station [samurai-archives.com/wiki/Hikyaku]. The Tokaido had 53 stations, so one every 5 to 6 miles on average.",
+  "They were allowed to cross flooded rivers before everyone else who was waiting [oldphotosjapan.substack.com/p/1890s-running-the-mail].",
+  "The runner is a representative courier, not a named historical person."
+ ],
+ "description": "In the Edo period, the shogunate's couriers relayed official letters some 300 miles between Edo and Kyoto in as little as three or four days, and even great lords had to make way for them. The runner in this story stands in for the many men who carried the box.\n\n#japan #japanesehistory #edo #samurai #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#edo",
+  "#samurai",
+  "#shorts"
+ ],
+ "first_comment": "Private couriers hung bells on their poles, so people would clear the road and the next runner could get ready. Would you have jumped aside?",
+ "shots": [
+  {
+   "words": "He's running straight at a wall of samurai,",
+   "fx": [
+    "speed"
+   ],
+   "film": {
+    "view": "town/print_procession",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "dash_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0.05,
+       0
+      ]
+     },
+     {
+      "who": "sam",
+      "pose": "angry",
+      "x": 0.62,
+      "d": 0.3,
+      "face": "left"
+     },
+     {
+      "who": "sam2",
+      "pose": "angry",
+      "x": 0.9,
+      "d": 0.9,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "carrying one tiny box.",
+   "film": {
+    "view": "town/print_procession",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": 0.1,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "It's the 1820s, on the road from Edo to Kyoto.",
+   "film": {
+    "view": "town/highway_hills",
+    "frame": "aerial"
+   }
+  },
+  {
+   "words": "Inside the box is a message",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "offer_h",
+      "x": -0.45,
+      "d": 0,
+      "face": "hero"
+     },
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": 0.45,
+      "d": 0,
+      "face": "lord"
+     }
+    ]
+   }
+  },
+  {
+   "words": "from the shogun's government.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "stand",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "It has to cross 300 miles in about three days.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "dash_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0.45,
+       0
+      ]
+     },
+     {
+      "who": "mate",
+      "pose": "dash_h",
+      "x": -1.1,
+      "d": 0.5,
+      "face": "right",
+      "to": [
+       -0.1,
+       0.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "On foot, that takes two weeks.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "trav",
+      "pose": "walk",
+      "x": -0.5,
+      "d": 0,
+      "face": "right",
+      "to": [
+       -0.1,
+       0
+      ]
+     },
+     {
+      "who": "woman",
+      "pose": "walk",
+      "x": 0.1,
+      "d": 0.3,
+      "face": "right",
+      "to": [
+       0.5,
+       0.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Stop! That's a great lord! Get down!\"",
+   "film": {
+    "view": "town/print_procession",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "trav",
+      "pose": "shock",
+      "x": 0,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "words": "The runner just speeds up.",
+   "film": {
+    "view": "town/print_procession",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "dash_h",
+      "x": -0.7,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0.6,
+       0
+      ]
+     },
+     {
+      "who": "trav",
+      "pose": "scared",
+      "x": -0.1,
+      "d": 0.8,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And the lord's whole procession",
+   "film": {
+    "view": "town/print_procession",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "shock",
+      "x": 0.05,
+      "d": 0,
+      "face": "left"
+     },
+     {
+      "who": "sam",
+      "pose": "angry",
+      "x": 0.62,
+      "d": 0.2,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "moves aside for him.",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "town/print_procession",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "dash_h",
+      "x": -0.65,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0.5,
+       0
+      ]
+     },
+     {
+      "who": "sam",
+      "pose": "bow",
+      "x": 0.75,
+      "d": 0.8,
+      "face": "left"
+     },
+     {
+      "who": "sam2",
+      "pose": "bow",
+      "x": -0.3,
+      "d": 0.9,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then the sun goes down.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "establish",
+    "mood": "night"
+   }
+  },
+  {
+   "words": "Ahead is a checkpoint, and after dark",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.55,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "mate",
+      "pose": "hold_h",
+      "x": -0.05,
+      "d": 0.2,
+      "face": "right"
+     },
+     {
+      "who": "guard",
+      "pose": "stand",
+      "x": 0.62,
+      "d": 0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "its gate stays shut.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "guard",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "His partner lifts a lantern",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "insert",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "mate",
+      "pose": "hold_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "with two words on it: official business.",
+   "callout": "Official business",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "mate",
+      "pose": "offer_h",
+      "x": -0.45,
+      "d": 0,
+      "face": "guard"
+     },
+     {
+      "who": "guard",
+      "pose": "shock",
+      "x": 0.5,
+      "d": 0,
+      "face": "mate"
+     }
+    ]
+   }
+  },
+  {
+   "words": "The guards open up.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "guard",
+      "pose": "bow",
+      "x": 0.6,
+      "d": 0.2,
+      "face": "left"
+     },
+     {
+      "who": "hero",
+      "pose": "dash_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0.2,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "But his legs are giving out,",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": 0.1,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and Kyoto is still days away.",
+   "film": {
+    "view": "street/gate_end",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "walk_h",
+      "x": -0.5,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0,
+       0
+      ]
+     },
+     {
+      "who": "mate",
+      "pose": "walk_h",
+      "x": -0.9,
+      "d": 0.5,
+      "face": "right",
+      "to": [
+       -0.45,
+       0.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "So he does the strangest thing yet.",
+   "film": {
+    "view": "street/gate_end",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He hands the box to another man,",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "offer_h",
+      "x": -0.5,
+      "d": 0,
+      "face": "next"
+     },
+     {
+      "who": "next",
+      "pose": "wave",
+      "x": 0.45,
+      "d": 0,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and quits.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": -0.4,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "next",
+      "pose": "dash_h",
+      "x": 0.1,
+      "d": 0.2,
+      "face": "right",
+      "to": [
+       0.7,
+       0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"You're stopping here?!\"",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "trav",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, nobody runs the whole road.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "laugh",
+      "x": -0.4,
+      "d": 0,
+      "face": "trav"
+     },
+     {
+      "who": "trav",
+      "pose": "think",
+      "x": 0.4,
+      "d": 0,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "There's a post station every few miles,",
+   "callout": "Relay",
+   "film": {
+    "view": "town/highway_hills",
+    "frame": "aerial",
+    "move": "left"
+   }
+  },
+  {
+   "words": "and fresh runners wait at each one, day and night.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "next",
+      "pose": "stand",
+      "x": -0.4,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "next2",
+      "pose": "talk",
+      "x": 0.4,
+      "d": 0,
+      "face": "next"
+     }
+    ]
+   }
+  },
+  {
+   "words": "The men get tired.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": -0.4,
+      "d": 0,
+      "face": "mate"
+     },
+     {
+      "who": "mate",
+      "pose": "scared",
+      "x": 0.4,
+      "d": 0,
+      "face": "hero"
+     }
+    ]
+   }
+  },
+  {
+   "words": "The box never stops.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "insert",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "next",
+      "pose": "offer_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now a river floods,",
+   "film": {
+    "view": "town/print_ferry",
+    "frame": "establish",
+    "mood": "rain"
+   }
+  },
+  {
+   "words": "and crowds are stuck on the bank.",
+   "film": {
+    "view": "town/river_bridge",
+    "frame": "medium",
+    "mood": "rain",
+    "cast": [
+     {
+      "who": "trav",
+      "pose": "scared",
+      "x": -0.45,
+      "d": 0,
+      "face": "woman"
+     },
+     {
+      "who": "woman",
+      "pose": "shock",
+      "x": 0.45,
+      "d": 0,
+      "face": "trav"
+     }
+    ]
+   }
+  },
+  {
+   "words": "When it opens, the box crosses first.",
+   "film": {
+    "view": "town/river_bridge",
+    "frame": "medium",
+    "mood": "rain",
+    "cast": [
+     {
+      "who": "next",
+      "pose": "dash_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0.5,
+       0
+      ]
+     },
+     {
+      "who": "trav",
+      "pose": "scared",
+      "x": 0.7,
+      "d": 0.8,
+      "face": "left"
+     },
+     {
+      "who": "woman",
+      "pose": "stand",
+      "x": -0.2,
+      "d": 0.9,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Station after station, hand to hand.",
+   "film": {
+    "view": "street/shopfront",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "next",
+      "pose": "offer_h",
+      "x": -0.5,
+      "d": 0,
+      "face": "last"
+     },
+     {
+      "who": "last",
+      "pose": "wave",
+      "x": 0.45,
+      "d": 0,
+      "face": "next"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Until, days later, two runners he's never met",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "last",
+      "pose": "dash_h",
+      "x": -0.55,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0,
+       0
+      ]
+     },
+     {
+      "who": "last2",
+      "pose": "dash_h",
+      "x": -1.0,
+      "d": 0.4,
+      "face": "right",
+      "to": [
+       -0.45,
+       0.4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "race into Kyoto, carrying his box.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "move": "pull",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "last",
+      "pose": "cheer_h",
+      "x": -0.2,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "last2",
+      "pose": "cheer_h",
+      "x": -0.65,
+      "d": 0.4,
+      "face": "right"
+     },
+     {
+      "who": "lord",
+      "pose": "laugh",
+      "x": 0.5,
+      "d": 0.2,
+      "face": "last"
+     },
+     {
+      "who": "sam",
+      "pose": "cheer",
+      "x": 0.85,
+      "d": 0.8,
+      "face": "left"
+     },
+     {
+      "who": "woman",
+      "pose": "cheer",
+      "x": 0.12,
+      "d": 1.2,
+      "face": "left"
+     }
+    ]
+   }
+  }
+ ],
+ "film_preview": true
+}
