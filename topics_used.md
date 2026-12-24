@@ -13,3 +13,4 @@ DATE | title | main person | era | scenes used
 2026-12-21-1700 | He Lent Umbrellas to Total Strangers | Mitsui Takatoshi (Echigoya) | Edo (1683) | 3D town film: avenue rain, night fire, aerials | hand-made sample
 2026-12-22-1700 | The Empress Who Wouldn't Paint Her Teeth | Empress Haruko (Shoken) | Meiji (1873) | 3D town film: room, castle gate, merchant avenue, street, harbour | 7
 2026-12-23-1700 | His Boring Brown Coat Was Illegal | representative Edo merchant (silk ban, hidden linings) | Edo (1842) | 3D town film: merchant avenue, magistrate's office, street, castle gate, room | 7
+2026-12-24-1700 | He Ran Straight at a Wall of Samurai | representative shogunate courier (tsugi-bikyaku relay) | Edo (1820s) | 3D town film: lord's procession, castle gate day/night, street, river bank rain, rice fields | 8

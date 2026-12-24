@@ -59,7 +59,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Careful: don't name a merchant or invent a punishment story. Don't use the 1681 Ishikawa story unless you verify it.
 - Scenes: market, court, road, village. Cast: merchant, woman, samurai inspector, lord. Props: notice, scroll, coins.
 
-## [ ] 8. The mail runners who carried a letter across Japan in days
+## [x] 2026-12-24-1700 8. The mail runners who carried a letter across Japan in days
 *Adjusted: they were never faster than cars. The real wonder is the relay system.*
 - Hook idea: "Edo's runners carried letters 500 km in days, and nobody ran far."
 - Facts: hikyaku were relay messengers. On the Tōkaidō (Edo to Kyoto, about 500 km, 53 post stations) each runner ran only to the next station and handed the box on, day and night. Regular private express took about 6 days in the late 1600s; the fastest super-express, running through the night, took about 3.5-5 days. Runners carried the box on a pole over the shoulder. Modern post replaced them from 1871. [en.wikipedia.org/wiki/Hikyaku, oldphotosjapan.substack.com/p/1890s-running-the-mail, nakasendoway.com/express-post]

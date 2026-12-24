@@ -35,7 +35,9 @@ the slot time. You never type coordinates.
   Optional: `teeth`: "black" | "white" shows the teeth in open mouths (happy, proud, angry, shock, talking); `items`:
   `{"hold_h": "bowl"}` paints a small thing in the hand of a *_h pose (then no `hold`): brush, bowl, or brush_in
   (tip at the mouth, with the pose paint_h), or silk / silk_blue / silk_gold
-  with give_h (a plain coat thrown open on a bright lining; also set `face`: "right" so the lining stays in frame).
+  with give_h (a plain coat thrown open on a bright lining; also set `face`: "right" so the lining stays in frame), or courier (a red letter box on
+  a pole over the shoulder), letterbox (the box alone, with offer_h) and goyo (a paper lantern marked 御用, "official business");
+  run with them in dash_h, not run_h (its hand leaves the picture). `band`: hex colour of a cloth headband.
 * `film_mood`: day | rain | night | snow (a shot's own `mood` overrides it).
 * `umbrella_mark`: one kanji painted on paper umbrellas, if any umbrellas appear.
 
@@ -68,7 +70,7 @@ the slot time. You never type coordinates.
   0), `to` ([x, d]: walks there during the shot: use with walk/run poses), `face` (cam, left, right, or another cast
   name: people talking face each other), `hold` (open | closed paper umbrella, with a *_h pose).
   Poses: stand talk think shock scared bow walk run wave point laugh angry cheer, and with an umbrella in hand
-  give_h hold_h walk_h run_h cheer_h talk_h carry_h paint_h.
+  give_h hold_h walk_h run_h cheer_h talk_h carry_h paint_h dash_h offer_h.
 * `props` (optional): `{"kind": "fire", "x": 0.5, "d": 1.5, "w": 4}` (w = width in metres), umbrella_closed, umbrella_open.
 
 ## Rules that make it look good
