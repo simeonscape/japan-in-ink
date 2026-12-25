@@ -66,7 +66,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Careful: don't use the "faster than a horse" story (Bälz) unless you verify it; give times as "about" and "as little as".
 - Scenes: road, night, snow, village, castle. Cast: runner (farmer or soldier type), merchant, lord. Holds: letter. Fx: speed.
 
-## [ ] 9. The sword nobody could own
+## [x] 2026-12-25-1700 9. The sword nobody could own
 *Adjusted: "could not be sold" means the Muramasa blades the Tokugawa were said to hate.*
 - Hook idea: "Owners filed the name off their best swords to keep them."
 - Facts: Muramasa was a swordsmith in Kuwana, Ise (oldest dated blade 1501). Tradition says Muramasa blades brought the Tokugawa bad luck: Ieyasu's grandfather Matsudaira Kiyoyasu was killed in 1535 with one, and his father was wounded with one. Legend grew that the shogunate banned them, but no ban edict has been found and Muramasa blades are even listed in Ieyasu's own estate. Still, owners didn't want a "cursed" blade: some had the signature changed, removing 村 ("Mura") to leave 正 ("Masa") and adding a character to make "Masamune" or "Masahiro". [en.wikipedia.org/wiki/Muramasa, markussesko.com/2014/03/14/the-muramasa-ban-and-signature-alterations]

@@ -37,7 +37,9 @@ the slot time. You never type coordinates.
   (tip at the mouth, with the pose paint_h), or silk / silk_blue / silk_gold
   with give_h (a plain coat thrown open on a bright lining; also set `face`: "right" so the lining stays in frame), or courier (a red letter box on
   a pole over the shoulder), letterbox (the box alone, with offer_h) and goyo (a paper lantern marked 御用, "official business");
-  run with them in dash_h, not run_h (its hand leaves the picture). `band`: hex colour of a cloth headband.
+  run with them in dash_h, not run_h (its hand leaves the picture). Swords: blade (a drawn katana), katana (in its scabbard, with offer_h),
+  hammer (with hold_h: the arm swings a hammer onto a bare sword on a block) and sword_mura / sword_masa / sword_masamune / sword_back
+  (a bare blade with the smith's name on its tang; face these right, or the characters are mirrored). `band`: hex colour of a cloth headband.
 * `film_mood`: day | rain | night | snow (a shot's own `mood` overrides it).
 * `umbrella_mark`: one kanji painted on paper umbrellas, if any umbrellas appear.
 

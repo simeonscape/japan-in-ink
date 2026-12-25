@@ -1,0 +1,820 @@
+{
+ "art": "film",
+ "hero": "hero",
+ "place": "Edo",
+ "year": 1790,
+ "seal": "刀",
+ "music_mood": "edo",
+ "title": "He's Hammering the Name Off His Best Sword",
+ "title_options": [
+  "He's Hammering the Name Off His Best Sword",
+  "The Sword Nobody Dared to Own",
+  "One Word Made This Sword Dangerous"
+ ],
+ "voiceover": "He's hammering the maker's name off the best sword he owns. This samurai has one night to do it. Tomorrow, his lord will slide off the handle and read what's carved underneath. \"Are you mad? That blade's worth a fortune!\" But the name on it is Muramasa. And in the shogun's Japan, that name is bad luck. They say a Muramasa killed the first shogun's grandfather. Then another one wounded his father. Then the shogun himself picked one up, legend says, and it sliced his hand. Now people whisper that the shogun banned them all. Nobody can show you that law. But nobody wants to be the one who asks. So he keeps swinging, until half the name is gone. Still, that bare patch looks guilty. \"He'll know you're hiding something!\" So he picks up a chisel, and starts carving. You see, Muramasa is written with two characters: Mura, and Masa. Hammer off Mura, and only Masa is left. Now add one new character underneath, and it's a completely different name. Morning comes. The lord slides off the handle. He tilts the steel to the light, and reads it slowly. The cursed sword now says Masamune: the most famous swordsmith in all of Japan.",
+ "film_mood": "day",
+ "film_cast": {
+  "hero": {
+   "type": "samurai",
+   "robe": "#2f6fb0",
+   "obi": "#d9b04a",
+   "items": {
+    "hold_h": "hammer",
+    "paint_h": "sword_mura",
+    "talk_h": "sword_masa"
+   },
+   "faces": {
+    "hold_h": "angry",
+    "paint_h": "worried",
+    "talk_h": "sly",
+    "bow": "neutral",
+    "scared": "worried",
+    "think": "worried",
+    "laugh": "happy",
+    "shock": "shock"
+   }
+  },
+  "hero2": {
+   "type": "samurai",
+   "robe": "#2f6fb0",
+   "obi": "#d9b04a",
+   "items": {
+    "hold_h": "hammer"
+   },
+   "faces": {
+    "hold_h": "sly"
+   }
+  },
+  "wife": {
+   "type": "woman",
+   "robe": "#b8455a",
+   "obi": "#e8d9a8",
+   "faces": {
+    "shock": "shock",
+    "angry": "angry",
+    "talk": "worried",
+    "think": "worried"
+   },
+   "talks": [
+    "angry",
+    "talk"
+   ]
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#5b3a7e",
+   "obi": "#c9a23a",
+   "items": {
+    "offer_h": "katana",
+    "hold_h": "sword_back",
+    "paint_h": "sword_masamune"
+   },
+   "faces": {
+    "offer_h": "proud",
+    "think": "neutral",
+    "hold_h": "neutral",
+    "paint_h": "happy"
+   }
+  },
+  "shogun": {
+   "type": "lord",
+   "robe": "#8c2a2a",
+   "obi": "#d9b04a",
+   "items": {
+    "hold_h": "blade"
+   },
+   "faces": {
+    "hold_h": "proud",
+    "shock": "shock"
+   }
+  },
+  "grand": {
+   "type": "samurai",
+   "robe": "#3f7a55",
+   "obi": "#d9b04a",
+   "faces": {
+    "shock": "shock"
+   }
+  },
+  "father": {
+   "type": "samurai",
+   "robe": "#a8702c",
+   "obi": "#2a2a2a",
+   "faces": {
+    "scared": "worried"
+   }
+  },
+  "killer": {
+   "type": "samurai",
+   "robe": "#33333d",
+   "obi": "#8c2a2a",
+   "items": {
+    "offer_h": "blade"
+   },
+   "faces": {
+    "offer_h": "angry"
+   }
+  },
+  "killer2": {
+   "type": "samurai",
+   "robe": "#4d3a55",
+   "obi": "#22222a",
+   "items": {
+    "hold_h": "blade"
+   },
+   "faces": {
+    "hold_h": "angry"
+   }
+  },
+  "guard": {
+   "type": "soldier",
+   "robe": "#4a4a50",
+   "faces": {
+    "stand": "bored",
+    "angry": "angry",
+    "cheer": "happy"
+   }
+  },
+  "gossip": {
+   "type": "merchant",
+   "robe": "#2f7f78",
+   "obi": "#e8d9a8",
+   "faces": {
+    "talk": "sly",
+    "scared": "worried",
+    "think": "neutral"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "merch": {
+   "type": "merchant",
+   "robe": "#c0702c",
+   "obi": "#2a2a2a",
+   "faces": {
+    "shock": "shock",
+    "think": "worried",
+    "scared": "worried"
+   }
+  }
+ },
+ "facts": [
+  "A swordsmith's signature is cut into the tang, the part hidden under the handle [markussesko.com, The Muramasa ban and signature alterations].",
+  "Muramasa blades were rumoured to bring the Tokugawa shoguns' family bad luck [en.wikipedia.org/wiki/Muramasa].",
+  "Tradition says Ieyasu's grandfather Matsudaira Kiyoyasu was killed with a Muramasa in 1535 and his father Hirotada was wounded with one [both sources]. The script says 'they say'.",
+  "Legend says Ieyasu himself was cut by a Muramasa blade [markussesko.com]. The script says 'legend says'.",
+  "Stories of a ban by Ieyasu spread, but owning a Muramasa was not strictly forbidden, and the ban story is considered a later invention [both sources].",
+  "Some Muramasa signatures were altered: the character Mura was removed, in one surviving case by rough hammering, and a character was added below Masa, giving names such as Masamune or Masahiro [markussesko.com].",
+  "Muramasa is written 村正 and Masamune 正宗; Masamune is widely regarded as Japan's most famous swordsmith [en.wikipedia.org/wiki/Masamune].",
+  "The samurai, his wife and his lord are representative people, not named historical figures; the inspection is a dramatized scene."
+ ],
+ "description": "In the Edo period, blades by the swordsmith Muramasa were rumoured to be cursed against the shogun's own family, and some had their signatures altered to hide the name. The samurai and the inspection in this story are dramatized; the altered signatures are real.\n\n#japan #japanesehistory #samurai #katana #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#katana",
+  "#shorts"
+ ],
+ "first_comment": "The twist: the first shogun, Tokugawa Ieyasu, owned Muramasa swords himself and left them to his family. Would you have kept the sword?",
+ "shots": [
+  {
+   "words": "He's hammering the maker's name",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.4,
+      "d": -0.95,
+      "face": "right"
+     },
+     {
+      "who": "wife",
+      "pose": "shock",
+      "x": 0.5,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "off the best sword he owns.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.35,
+      "d": 0.35,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "This samurai has one night to do it.",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Tomorrow, his lord will slide off the handle",
+   "film": {
+    "view": "room/meeting",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "offer_h",
+      "x": -0.55,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": 0.7,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and read what's carved underneath.",
+   "film": {
+    "view": "room/meeting",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Are you mad? That blade's worth a fortune!\"",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "wife",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But the name on it is Muramasa.",
+   "fx": [
+    "flash"
+   ],
+   "callout": "Muramasa",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "paint_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And in the shogun's Japan, that name is bad luck.",
+   "film": {
+    "view": "castle/keep_hero",
+    "frame": "establish",
+    "mood": "night"
+   }
+  },
+  {
+   "words": "They say a Muramasa killed the first shogun's grandfather.",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "camp/command",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "grand",
+      "pose": "shock",
+      "x": -0.45,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "killer",
+      "pose": "offer_h",
+      "x": 0.5,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then another one wounded his father.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "father",
+      "pose": "scared",
+      "x": 0.45,
+      "d": 0,
+      "face": "left"
+     },
+     {
+      "who": "killer2",
+      "pose": "hold_h",
+      "x": -0.5,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then the shogun himself picked one up,",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "shogun",
+      "pose": "hold_h",
+      "x": -0.3,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "guard",
+      "pose": "stand",
+      "x": 0.55,
+      "d": 0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "legend says, and it sliced his hand.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "shogun",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now people whisper",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "gossip",
+      "pose": "talk",
+      "x": -0.4,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "merch",
+      "pose": "shock",
+      "x": 0.4,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "that the shogun banned them all.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "gossip",
+      "pose": "scared",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Nobody can show you that law.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "mood": "day",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "merch",
+      "pose": "think",
+      "x": -0.4,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "gossip",
+      "pose": "think",
+      "x": 0.4,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But nobody wants to be the one who asks.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "merch",
+      "pose": "scared",
+      "x": -0.5,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "guard",
+      "pose": "angry",
+      "x": 0.45,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So he keeps swinging,",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "night",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.3,
+      "d": -0.7,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "until half the name is gone.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Still, that bare patch looks guilty.",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"He'll know you're hiding something!\"",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "wife",
+      "pose": "talk",
+      "x": 0.45,
+      "d": 0,
+      "face": "left"
+     },
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": -0.45,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So he picks up a chisel, and starts carving.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "night",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "hero2",
+      "pose": "hold_h",
+      "x": -0.3,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, Muramasa is written with two characters:",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "paint_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Mura, and Masa.",
+   "callout": "Mura + Masa",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "paint_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Hammer off Mura, and only Masa is left.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "night",
+    "move": "still",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now add one new character underneath,",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "pose": "hold_h",
+      "x": -0.45,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "wife",
+      "pose": "think",
+      "x": 0.45,
+      "d": -0.2,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and it's a completely different name.",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "laugh",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Morning comes.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "establish",
+    "mood": "day"
+   }
+  },
+  {
+   "words": "The lord slides off the handle.",
+   "film": {
+    "view": "room/meeting",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "offer_h",
+      "x": -0.55,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.6,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He tilts the steel to the light,",
+   "film": {
+    "view": "room/meeting",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "hold_h",
+      "x": -0.3,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and reads it slowly.",
+   "film": {
+    "view": "room/meeting",
+    "frame": "close",
+    "mood": "day",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "The cursed sword now says Masamune:",
+   "callout": "Masamune",
+   "film": {
+    "view": "room/meeting",
+    "frame": "insert",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "paint_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "the most famous swordsmith in all of Japan.",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "room/meeting",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "paint_h",
+      "x": -0.5,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "hero",
+      "pose": "laugh",
+      "x": 0.42,
+      "d": -0.4,
+      "face": "left"
+     },
+     {
+      "who": "guard",
+      "pose": "cheer",
+      "x": 1.1,
+      "d": 1.0,
+      "face": "left"
+     }
+    ]
+   }
+  }
+ ]
+}

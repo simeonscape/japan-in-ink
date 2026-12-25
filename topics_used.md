@@ -14,3 +14,4 @@ DATE | title | main person | era | scenes used
 2026-12-22-1700 | The Empress Who Wouldn't Paint Her Teeth | Empress Haruko (Shoken) | Meiji (1873) | 3D town film: room, castle gate, merchant avenue, street, harbour | 7
 2026-12-23-1700 | His Boring Brown Coat Was Illegal | representative Edo merchant (silk ban, hidden linings) | Edo (1842) | 3D town film: merchant avenue, magistrate's office, street, castle gate, room | 7
 2026-12-24-1700 | He Ran Straight at a Wall of Samurai | representative shogunate courier (tsugi-bikyaku relay) | Edo (1820s) | 3D town film: lord's procession, castle gate day/night, street, river bank rain, rice fields | 8
+2026-12-25-1700 | He's Hammering the Name Off His Best Sword | representative samurai with a Muramasa blade (altered signatures) | Edo (c. 1790) | 3D town film: room night/day, castle, camp, merchant avenue, castle gate | 8
