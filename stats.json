@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-25T11:01:42+00:00",
+  "updated": "2026-12-25T17:55:22+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
-    "subscribers": 28,
-    "views": 36611,
-    "views_youtube_counter": 34776,
-    "likes": 984,
-    "videos": 13
+    "subscribers": 29,
+    "views": 38109,
+    "views_youtube_counter": 36760,
+    "likes": 1034,
+    "videos": 14
   },
   "videos": [
+    {
+      "id": "W4ESv1WiQLs",
+      "title": "He's Hammering the Name Off His Best Sword",
+      "published": "2026-12-25T17:00:33Z",
+      "episode": "2026-12-25-1700",
+      "url": "https://youtube.com/shorts/W4ESv1WiQLs",
+      "privacy": "public",
+      "views": 579,
+      "likes": 28,
+      "comments": 1
+    },
     {
       "id": "Wol9MCmOy2E",
       "title": "He Ran Straight at a Wall of Samurai",
@@ -18,8 +29,8 @@
       "episode": "2026-12-24-1700",
       "url": "https://youtube.com/shorts/Wol9MCmOy2E",
       "privacy": "public",
-      "views": 1906,
-      "likes": 74,
+      "views": 2012,
+      "likes": 76,
       "comments": 2
     },
     {
@@ -29,8 +40,8 @@
       "episode": "2026-12-23-1700",
       "url": "https://youtube.com/shorts/8Qh55N9OuGs",
       "privacy": "public",
-      "views": 5689,
-      "likes": 144,
+      "views": 6007,
+      "likes": 157,
       "comments": 1
     },
     {
@@ -40,8 +51,8 @@
       "episode": "2026-12-22-1700",
       "url": "https://youtube.com/shorts/XYCLC5tdbYo",
       "privacy": "public",
-      "views": 15298,
-      "likes": 411,
+      "views": 15783,
+      "likes": 418,
       "comments": 6
     },
     {
@@ -51,7 +62,7 @@
       "episode": "2026-12-21-1700",
       "url": "https://youtube.com/shorts/yH9wiZBTB5A",
       "privacy": "public",
-      "views": 6530,
+      "views": 6539,
       "likes": 135,
       "comments": 1
     },
@@ -62,7 +73,7 @@
       "episode": "2026-12-05-1700",
       "url": "https://youtube.com/shorts/0fQ4eX0lZnM",
       "privacy": "public",
-      "views": 9,
+      "views": 10,
       "likes": 1,
       "comments": 1
     },
