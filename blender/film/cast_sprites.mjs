@@ -32,7 +32,7 @@ const swing = k => { const q = k % 12, u = q < 7 ? q / 7 : q < 9 ? 1 : q === 9 ?
 // "items" that are a drawing of their own, not a thing in the hand (the person is wiped off the canvas): give them to a cast member of their
 // own, pose hold_h, face "right", and size it with "h" (the canvas is 0.92 h wide and 1.35 h tall): "kannon_stand" (the statue on a low altar, h 1.1),
 // "mary" (the same mother and child, no disguise, on a church pedestal, h 1.9), "church" (a white church front with three towers, h 9, far back in
-// a wide shot), "nave" (a church interior to put behind people in medium and close shots, h 6, d 1). In the hand: "kannon" (white porcelain Kannon with a child).
+// a wide shot), "nave" (a church interior to put behind people in medium and close shots, h 4.6, d 1.6 / 2.6; its floor matches the sand of harbour/shore). In the hand: "kannon" (white porcelain Kannon with a child).
 const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave'];
 const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [hx, hy] = window.HAND, INK = 'rgb(26,20,20)';
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -69,7 +69,7 @@ const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.get
     shape('M -215 0 L -215 -700 L 0 -860 L 215 -700 L 215 0 Z', wall); shape('M -90 -770 L -90 -1040 L 90 -1040 L 90 -770 Z', wall); shape('M -108 -1040 L 0 -1290 L 108 -1040 Z', roof); lancet(0, -830, 70, 170, 'rgb(62,84,120)'); cross(0, -1284, 130, 'rgb(214,170,70)');
     shape('M 0 -690 a 74 74 0 1 0 0.1 0 Z', 'rgb(70,104,150)'); line('M 0 -690 V -542 M -74 -616 H 74 M -52 -668 L 52 -564 M 52 -668 L -52 -564', 'rgb(236,210,150)', 6);
     shape('M -228 -470 h 456 v 26 h -456 Z', trim, 4); lancet(0, 0, 210, 400, trim); lancet(0, 0, 164, 350, 'rgb(112,70,44)'); line('M 0 0 V -345', INK, 5); for (const s of [-1, 1]) shape(`M ${s * 18} -140 a 9 9 0 1 0 0.1 0 Z`, 'rgb(226,180,70)', 3); shape('M -480 0 h 960 v 34 h -960 Z', 'rgb(196,188,170)'); }
-  if (kind === 'nave') { shape('M -500 40 V -1460 H 500 V 40 Z', 'rgb(236,226,204)', 0); shape('M -500 40 V -170 H 500 V 40 Z', 'rgb(158,112,74)', 0); line('M -500 -170 H 500', INK, 6); for (const [a, b] of [[-90, -330], [-30, -110], [30, 110], [90, 330]]) line(`M ${a} -170 L ${b} 40`, 'rgba(70,40,20,.5)', 4);
+  if (kind === 'nave') { shape('M -500 40 V -1460 H 500 V 40 Z', 'rgb(208,214,214)', 0); shape('M -500 40 V -170 H 500 V 40 Z', 'rgb(231,221,194)', 0); line('M -500 -170 H 500', INK, 6); for (const [a, b] of [[-90, -330], [-30, -110], [30, 110], [90, 330]]) line(`M ${a} -170 L ${b} 40`, 'rgba(120,96,66,.45)', 3);
     line('M -500 -900 Q -500 -1330 0 -1440 Q 500 -1330 500 -900', 'rgb(150,104,70)', 34); line('M -300 -170 V -760 Q -300 -1090 0 -1200 Q 300 -1090 300 -760 V -170', 'rgb(170,124,84)', 26);
     const glass = ['rgb(196,60,52)', 'rgb(58,110,178)', 'rgb(232,180,70)', 'rgb(70,140,104)'];
     for (const [x, y, w, h] of [[0, -560, 190, 520], [-196, -560, 110, 370], [196, -560, 110, 370], [-405, -500, 120, 440], [405, -500, 120, 440]]) { lancet(x, y, w, h, 'rgb(120,170,214)', 8); g.save(); const p = new Path2D(`M ${x - w / 2} ${y} L ${x - w / 2} ${y - h + w * .8} Q ${x - w / 2} ${y - h + w * .25} ${x} ${y - h} Q ${x + w / 2} ${y - h + w * .25} ${x + w / 2} ${y - h + w * .8} L ${x + w / 2} ${y} Z`); g.clip(p);

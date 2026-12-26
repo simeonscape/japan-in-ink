@@ -95,6 +95,7 @@
    "robe": "#2b2b36",
    "obi": "#4a4a58",
    "faces": {
+    "stand": "happy",
     "walk": "neutral",
     "bow": "neutral",
     "think": "shock",
@@ -421,7 +422,7 @@
     "flash"
    ],
    "film": {
-    "view": "harbour/nets",
+    "view": "harbour/shore",
     "frame": "wide",
     "mood": "day",
     "cast": [
@@ -453,7 +454,7 @@
   {
    "words": "Now Yuri stands in front of it with her neighbors.",
    "film": {
-    "view": "harbour/nets",
+    "view": "town/castle_gate",
     "frame": "medium",
     "mood": "day",
     "cast": [
@@ -468,22 +469,22 @@
      {
       "who": "yuri",
       "pose": "think",
-      "x": -0.5,
-      "d": -0.4,
+      "x": -0.6,
+      "d": -0.1,
       "face": "right"
      },
      {
       "who": "man",
-      "pose": "scared",
-      "x": 0.1,
-      "d": 0.1,
+      "pose": "think",
+      "x": 0.02,
+      "d": 0.3,
       "face": "left"
      },
      {
       "who": "neigh",
-      "pose": "scared",
-      "x": 0.65,
-      "d": -0.3,
+      "pose": "think",
+      "x": 0.62,
+      "d": 0,
       "face": "left"
      }
     ]
@@ -492,7 +493,7 @@
   {
    "words": "The doors are shut.",
    "film": {
-    "view": "harbour/nets",
+    "view": "town/castle_gate",
     "frame": "close",
     "mood": "day",
     "cast": [
@@ -517,7 +518,7 @@
   {
    "words": "\"What if it's a trap?\"",
    "film": {
-    "view": "harbour/nets",
+    "view": "town/castle_gate",
     "frame": "close",
     "mood": "day",
     "cast": [
@@ -542,7 +543,7 @@
   {
    "words": "Still, she waits.",
    "film": {
-    "view": "harbour/nets",
+    "view": "town/castle_gate",
     "frame": "medium",
     "mood": "day",
     "angle": "low",
@@ -578,7 +579,7 @@
       "x": 0,
       "d": 1.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "priest",
@@ -607,13 +608,13 @@
       "x": 0,
       "d": 2.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "priest",
       "pose": "bow",
-      "x": 0,
-      "d": 0.3,
+      "x": -0.45,
+      "d": 0.4,
       "face": "right"
      }
     ]
@@ -632,7 +633,7 @@
       "x": 0,
       "d": 1.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "yuri",
@@ -648,8 +649,8 @@
      {
       "who": "priest",
       "pose": "bow",
-      "x": 0.45,
-      "d": -0.3,
+      "x": 0.3,
+      "d": -0.2,
       "face": "right"
      }
     ]
@@ -668,7 +669,7 @@
       "x": 0,
       "d": 2.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "yuri",
@@ -696,7 +697,7 @@
       "x": 0,
       "d": 2.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "priest",
@@ -718,22 +719,22 @@
      {
       "who": "yuri",
       "pose": "stand",
-      "x": -0.55,
+      "x": -0.65,
       "d": -0.5,
       "face": "right"
      },
      {
       "who": "man",
-      "pose": "bow",
-      "x": 0.05,
-      "d": -0.1,
+      "pose": "think",
+      "x": 0,
+      "d": 0,
       "face": "right"
      },
      {
       "who": "neigh",
       "pose": "bow",
-      "x": 0.6,
-      "d": -0.4,
+      "x": 0.8,
+      "d": -0.3,
       "face": "left"
      }
     ]
@@ -863,7 +864,7 @@
       "x": 0,
       "d": 1.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "yuri",
@@ -874,7 +875,7 @@
      },
      {
       "who": "priest",
-      "pose": "shock",
+      "pose": "think",
       "x": 0.45,
       "d": -0.4,
       "face": "left"
@@ -896,7 +897,7 @@
       "x": 0,
       "d": 2.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "yuri",
@@ -921,7 +922,7 @@
       "x": 0,
       "d": 1.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "priest",
@@ -961,7 +962,7 @@
       "x": 0,
       "d": 2.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "yuri",
@@ -989,27 +990,27 @@
       "x": 0,
       "d": 1.6,
       "face": "right",
-      "h": 6
+      "h": 4.6
      },
      {
       "who": "mary",
       "pose": "hold_h",
-      "x": 0.05,
+      "x": 0.08,
       "d": 0.3,
       "face": "right",
-      "h": 1.75
+      "h": 2.0
      },
      {
       "who": "yuri",
       "pose": "laugh",
-      "x": -0.62,
+      "x": -0.68,
       "d": -0.4,
       "face": "right"
      },
      {
       "who": "priest",
-      "pose": "bow",
-      "x": 0.72,
+      "pose": "stand",
+      "x": 0.8,
       "d": -0.2,
       "face": "left"
      }
