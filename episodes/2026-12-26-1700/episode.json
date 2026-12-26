@@ -1,0 +1,1021 @@
+{
+ "art": "film",
+ "hero": "yuri",
+ "place": "Nagasaki",
+ "year": 1865,
+ "seal": "心",
+ "music_mood": "edo",
+ "title": "She Prays to a Goddess She Doesn't Believe In",
+ "title_options": [
+  "She Prays to a Goddess She Doesn't Believe In",
+  "She Whispered Her Village's Secret to a Stranger",
+  "The Statue With a Secret in Its Arms"
+ ],
+ "voiceover": "She's praying to a goddess she doesn't believe in. If the wrong person finds out why, her whole village could go to prison. And today, she's going to tell a total stranger. \"Don't! You'll get us all arrested!\" But Yuri is fifty-two, and her people have been hiding for two hundred and fifty years. Nine years ago, the magistrate's men searched her village, and took the little statues away. So everyone hid deeper. Just secret prayers, learned by heart, passed on in whispers. Then a foreigner builds a strange house in Nagasaki, with towers nobody's seen before. Now Yuri stands in front of it with her neighbors. The doors are shut. \"What if it's a trap?\" Still, she waits. Until the stranger opens the doors, walks inside, and kneels. So she steps up close, and whispers: \"Our hearts are the same as yours.\" He stares at her. You see, Yuri's village is secretly Christian, and in Japan, that's a crime. So they pray to Kannon, the Buddhist goddess of mercy, because this one's holding a child. Inspectors see Kannon. Yuri sees Mary, holding Jesus. Now she has just one question: \"Where is the statue of Mary?\" He leads her across the church. And there she is: the same mother, the same child, and no disguise.",
+ "film_mood": "day",
+ "film_cast": {
+  "yuri": {
+   "type": "woman",
+   "robe": "#2f8a78",
+   "obi": "#e0b84a",
+   "faces": {
+    "hold_h": "sly",
+    "think": "worried",
+    "scared": "worried",
+    "stand": "proud",
+    "bow": "neutral",
+    "talk": "neutral",
+    "shock": "shock",
+    "laugh": "happy",
+    "walk": "neutral"
+   },
+   "items": {
+    "hold_h": "kannon"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "neigh": {
+   "type": "woman",
+   "robe": "#b8455a",
+   "obi": "#e8d9a8",
+   "faces": {
+    "think": "worried",
+    "scared": "worried",
+    "angry": "angry",
+    "talk": "worried",
+    "point": "shock",
+    "bow": "neutral"
+   },
+   "talks": [
+    "angry",
+    "talk"
+   ]
+  },
+  "man": {
+   "type": "farmer",
+   "robe": "#a8702c",
+   "obi": "#2a2a2a",
+   "faces": {
+    "scared": "worried",
+    "think": "worried",
+    "shock": "shock",
+    "bow": "neutral"
+   }
+  },
+  "guard": {
+   "type": "soldier",
+   "robe": "#4a4a50",
+   "obi": "#8c2a2a",
+   "faces": {
+    "angry": "angry",
+    "point": "angry",
+    "hold_h": "proud",
+    "stand": "bored",
+    "think": "neutral"
+   },
+   "items": {
+    "hold_h": "kannon"
+   },
+   "talks": [
+    "angry"
+   ]
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#5b3a7e",
+   "obi": "#c9a23a",
+   "faces": {
+    "angry": "angry"
+   }
+  },
+  "priest": {
+   "type": "foreigner",
+   "robe": "#2b2b36",
+   "obi": "#4a4a58",
+   "faces": {
+    "stand": "happy",
+    "walk": "neutral",
+    "bow": "neutral",
+    "think": "shock",
+    "shock": "shock"
+   }
+  },
+  "altar": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "kannon_stand"
+   }
+  },
+  "mary": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "mary"
+   }
+  },
+  "church": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "church"
+   }
+  },
+  "nave": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "nave"
+   }
+  }
+ },
+ "facts": [
+  "Christianity was banned in Japan by the Tokugawa from 1614, and was still outlawed in 1865, about 250 years later [en.wikipedia.org/wiki/Oura_Church, en.wikipedia.org/wiki/Kakure_Kirishitan].",
+  "Hidden Christians around Nagasaki prayed in secret to 'Maria Kannon': often Chinese white porcelain figures of the Buddhist Kannon holding a child, worshipped as Mary and Jesus and not as Kannon [JAANUS, projects.mcah.columbia.edu/jaanus/record/mariakannon].",
+  "In the 1856 crackdown in Urakami, statuettes including a white porcelain Maria Kannon were confiscated from homes [mlit.go.jp/tagengo-db/R1-00788.html].",
+  "The French priest Bernard Petitjean's Oura Church in Nagasaki opened in early 1865; its first building had three towers.",
+  "On 17 March 1865 about 15 people from Urakami came to the church and wanted the doors opened; as Petitjean knelt, a woman said their hearts were the same as his and asked where the statue of Mary was [mlit.go.jp/tagengo-db/en/R1-00830.html, en.wikipedia.org/wiki/Oura_Church].",
+  "She is identified as Yuri (later Sugimoto), 52; the group was glad to find the statue of the Virgin and prayed there [japanesewiki.com, Urakami Yoban Kuzure].",
+  "Danger was real: officials raided Urakami in July 1867 and arrested 68 people; the notices banning Christianity were removed on 24 February 1873 [japanesewiki.com, Urakami Yoban Kuzure].",
+  "Yuri's prayer at home and the worried neighbors' lines are dramatized; her two whispered lines are recorded."
+ ],
+ "description": "Nagasaki, 1865. A villager named Yuri whispers her village's 250-year-old secret to a French priest, Bernard Petitjean, at Oura Church. Her two whispered lines are recorded; the scenes at home and her neighbors' words are dramatized.\n\n#japan #japanesehistory #nagasaki #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#nagasaki",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "The danger was real: two years later officials raided her village. The ban only ended in 1873. Would you have told the stranger?",
+ "shots": [
+  {
+   "words": "She's praying to a goddess",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "hold_h",
+      "x": -0.35,
+      "d": -0.9,
+      "face": "right"
+     },
+     {
+      "who": "neigh",
+      "pose": "think",
+      "x": 0.5,
+      "d": -0.2,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "she doesn't believe in.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "hold_h",
+      "x": -0.4,
+      "d": 0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "If the wrong person finds out why,",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "guard",
+      "pose": "angry",
+      "x": -0.4,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "neigh",
+      "pose": "scared",
+      "x": 0.45,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "her whole village could go to prison.",
+   "film": {
+    "view": "town/hamlet",
+    "frame": "establish",
+    "mood": "day"
+   }
+  },
+  {
+   "words": "And today, she's going to tell a total stranger.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Don't! You'll get us all arrested!\"",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "neigh",
+      "pose": "angry",
+      "x": 0.4,
+      "d": -0.5,
+      "face": "left"
+     },
+     {
+      "who": "yuri",
+      "pose": "scared",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But Yuri is fifty-two,",
+   "callout": "Yuri",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "stand",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and her people have been hiding for two hundred and fifty years.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "bow",
+      "x": -0.45,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "altar",
+      "pose": "hold_h",
+      "x": 0.4,
+      "d": -0.3,
+      "face": "right",
+      "h": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "words": "Nine years ago, the magistrate's men searched her village,",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "town/hamlet",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "guard",
+      "pose": "point",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "man",
+      "pose": "scared",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and took the little statues away.",
+   "film": {
+    "view": "town/hamlet",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "guard",
+      "pose": "hold_h",
+      "x": -0.35,
+      "d": 0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So everyone hid deeper.",
+   "film": {
+    "view": "town/hamlet",
+    "frame": "medium",
+    "mood": "night",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "think",
+      "x": -0.4,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "neigh",
+      "pose": "talk",
+      "x": 0.4,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Just secret prayers, learned by heart, passed on in whispers.",
+   "film": {
+    "view": "room/tokonoma",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "talk",
+      "x": -0.05,
+      "d": 0.1,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then a foreigner builds a strange house in Nagasaki,",
+   "film": {
+    "view": "harbour/sea_out",
+    "frame": "establish",
+    "mood": "day"
+   }
+  },
+  {
+   "words": "with towers nobody's seen before.",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "harbour/shore",
+    "frame": "wide",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "church",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.6,
+      "face": "right",
+      "h": 8
+     },
+     {
+      "who": "man",
+      "pose": "shock",
+      "x": -0.35,
+      "d": -1.2,
+      "face": "right"
+     },
+     {
+      "who": "neigh",
+      "pose": "point",
+      "x": 0.35,
+      "d": -1.2,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now Yuri stands in front of it with her neighbors.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "church",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "yuri",
+      "pose": "think",
+      "x": -0.6,
+      "d": -0.1,
+      "face": "right"
+     },
+     {
+      "who": "man",
+      "pose": "think",
+      "x": 0.02,
+      "d": 0.3,
+      "face": "left"
+     },
+     {
+      "who": "neigh",
+      "pose": "think",
+      "x": 0.62,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "The doors are shut.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "church",
+      "pose": "hold_h",
+      "x": 0.1,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "yuri",
+      "pose": "scared",
+      "x": -0.2,
+      "d": 0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"What if it's a trap?\"",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "church",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 3.4,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "neigh",
+      "pose": "talk",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Still, she waits.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "day",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "church",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "yuri",
+      "pose": "stand",
+      "x": 0,
+      "d": -0.7,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Until the stranger opens the doors, walks inside,",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "priest",
+      "pose": "walk",
+      "x": -0.7,
+      "d": -0.2,
+      "face": "right",
+      "to": [
+       0.5,
+       -0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "and kneels.",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "priest",
+      "pose": "bow",
+      "x": -0.45,
+      "d": 0.4,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So she steps up close, and whispers:",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "yuri",
+      "pose": "walk",
+      "x": -0.9,
+      "d": -0.4,
+      "face": "right",
+      "to": [
+       -0.4,
+       -0.4
+      ]
+     },
+     {
+      "who": "priest",
+      "pose": "bow",
+      "x": 0.3,
+      "d": -0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Our hearts are the same as yours.\"",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "yuri",
+      "pose": "talk",
+      "x": -0.05,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He stares at her.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "priest",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, Yuri's village is secretly Christian,",
+   "film": {
+    "view": "town/hamlet",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "stand",
+      "x": -0.65,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "man",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     },
+     {
+      "who": "neigh",
+      "pose": "bow",
+      "x": 0.8,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and in Japan, that's a crime.",
+   "film": {
+    "view": "town/bugyosho",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "guard",
+      "pose": "stand",
+      "x": -0.4,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "lord",
+      "pose": "angry",
+      "x": 0.4,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So they pray to Kannon, the Buddhist goddess of mercy,",
+   "callout": "Kannon",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "altar",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0,
+      "face": "right",
+      "h": 1.35
+     }
+    ]
+   }
+  },
+  {
+   "words": "because this one's holding a child.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "hold_h",
+      "x": -0.6,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Inspectors see Kannon.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "guard",
+      "pose": "think",
+      "x": -0.45,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "altar",
+      "pose": "hold_h",
+      "x": 0.4,
+      "d": -0.3,
+      "face": "right",
+      "h": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "words": "Yuri sees Mary, holding Jesus.",
+   "callout": "Mary",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "yuri",
+      "pose": "laugh",
+      "x": -0.45,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "altar",
+      "pose": "hold_h",
+      "x": 0.4,
+      "d": -0.3,
+      "face": "right",
+      "h": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now she has just one question:",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "yuri",
+      "pose": "stand",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "priest",
+      "pose": "think",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Where is the statue of Mary?\"",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "day",
+    "move": "pull",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "yuri",
+      "pose": "talk",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He leads her across the church.",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "priest",
+      "pose": "walk",
+      "x": -0.1,
+      "d": -0.3,
+      "face": "right",
+      "to": [
+       0.8,
+       -0.3
+      ]
+     },
+     {
+      "who": "yuri",
+      "pose": "walk",
+      "x": -0.95,
+      "d": -0.3,
+      "face": "right",
+      "to": [
+       -0.1,
+       -0.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "And there she is:",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "yuri",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "the same mother, the same child, and no disguise.",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "mood": "day",
+    "cast": [
+     {
+      "who": "nave",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "mary",
+      "pose": "hold_h",
+      "x": 0.08,
+      "d": 0.3,
+      "face": "right",
+      "h": 2.0
+     },
+     {
+      "who": "yuri",
+      "pose": "laugh",
+      "x": -0.68,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "priest",
+      "pose": "stand",
+      "x": 0.8,
+      "d": -0.2,
+      "face": "left"
+     }
+    ]
+   }
+  }
+ ]
+}

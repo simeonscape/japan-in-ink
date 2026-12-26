@@ -39,7 +39,9 @@ the slot time. You never type coordinates.
   a pole over the shoulder), letterbox (the box alone, with offer_h) and goyo (a paper lantern marked 御用, "official business");
   run with them in dash_h, not run_h (its hand leaves the picture). Swords: blade (a drawn katana), katana (in its scabbard, with offer_h),
   hammer (with hold_h: the arm swings a hammer onto a bare sword on a block) and sword_mura / sword_masa / sword_masamune / sword_back
-  (a bare blade with the smith's name on its tang; face these right, or the characters are mirrored). `band`: hex colour of a cloth headband.
+  (a bare blade with the smith's name on its tang; face these right, or the characters are mirrored). `kannon` (a white porcelain statue in the hand).
+  Whole drawings as a cast member of their own (pose hold_h, face "right", sized with `h` in the shot's cast entry): kannon_stand (statue on an altar, h 1.1), mary (h 2),
+  church (a white three-towered front: h 8 at d 1.6 in a wide, h 7 at d 2.6 in medium/close), nave (a church interior behind the cast, h 4.6, d 1.6 medium / 2.6 close, in harbour/shore). `band`: hex colour of a cloth headband.
 * `film_mood`: day | rain | night | snow (a shot's own `mood` overrides it).
 * `umbrella_mark`: one kanji painted on paper umbrellas, if any umbrellas appear.
 

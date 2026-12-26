@@ -29,6 +29,53 @@ const swing = k => { const q = k % 12, u = q < 7 ? q / 7 : q < 9 ? 1 : q === 9 ?
 // cast "items": "courier" (a letter box on a pole over the shoulder: run_h, walk_h, hold_h, talk_h, give_h) | "letterbox" (the lacquered box alone) | "goyo" (a paper lantern marked 御用)
 // cast "items": {pose: "brush" | "brush_in" (its tip at the mouth, with paint_h) | "bowl"
 // | "silk" / "silk_blue" / "silk_gold" (with give_h: the plain coat thrown open on a bright patterned lining)} paints a small thing in the hand of a *_h pose (instead of a 3D umbrella)
+// "items" that are a drawing of their own, not a thing in the hand (the person is wiped off the canvas): give them to a cast member of their
+// own, pose hold_h, face "right", and size it with "h" (the canvas is 0.92 h wide and 1.35 h tall): "kannon_stand" (the statue on a low altar, h 1.1),
+// "mary" (the same mother and child, no disguise, on a church pedestal, h 1.9), "church" (a white church front with three towers, h 9, far back in
+// a wide shot), "nave" (a church interior to put behind people in medium and close shots, h 4.6, d 1.6 / 2.6; its floor matches the sand of harbour/shore). In the hand: "kannon" (white porcelain Kannon with a child).
+const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave'];
+const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [hx, hy] = window.HAND, INK = 'rgb(26,20,20)';
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  const shape = (d, fill, lw = 6) => { const p = new Path2D(d); g.fillStyle = fill; g.fill(p); if (lw) { g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p); } };
+  const line = (d, col = INK, lw = 4) => { g.strokeStyle = col; g.lineWidth = lw; g.stroke(new Path2D(d)); };
+  // a veiled mother holding a child, 200 wide and 520 tall, feet at 0,0
+  const lady = (veil, robe, inner, skin, childRobe, mary) => {
+    if (mary) { g.strokeStyle = 'rgb(226,176,56)'; g.lineWidth = 9; g.beginPath(); g.arc(0, -448, 76, 0, 6.283); g.stroke(); g.fillStyle = 'rgba(255,226,130,.55)'; g.fill(); }
+    shape('M -92 0 Q -112 -170 -84 -300 Q -74 -378 -46 -400 L 46 -400 Q 74 -378 84 -300 Q 112 -170 92 0 Z', robe);
+    shape('M -38 0 Q -46 -180 -28 -330 L 28 -330 Q 46 -180 38 0 Z', inner, 4);
+    line('M -14 -8 Q -20 -140 -8 -250 M 16 -8 Q 20 -120 10 -230', 'rgba(60,60,80,.35)', 4);
+    shape('M 0 -526 Q -62 -522 -64 -446 Q -66 -380 -104 -270 Q -122 -190 -108 -110 Q -78 -150 -66 -230 Q -50 -330 -40 -392 L 40 -392 Q 50 -330 66 -230 Q 78 -150 108 -110 Q 122 -190 104 -270 Q 66 -380 64 -446 Q 62 -522 0 -526 Z', veil);
+    shape('M 0 -506 Q -42 -500 -42 -450 Q -40 -404 0 -396 Q 40 -404 42 -450 Q 42 -500 0 -506 Z', skin, 5);
+    shape('M 0 -508 Q -44 -502 -42 -452 Q -30 -484 0 -490 Q 30 -484 42 -452 Q 44 -502 0 -508 Z', mary ? 'rgb(112,72,44)' : 'rgb(222,226,226)', 4);
+    line('M -26 -446 Q -17 -438 -8 -446 M 8 -446 Q 17 -438 26 -446', INK, 5); line('M -8 -416 Q 0 -410 8 -416', 'rgb(176,60,56)', 5);
+    if (!mary) shape('M 0 -548 Q -16 -530 0 -512 Q 16 -530 0 -548 Z', 'rgb(222,184,86)', 4);
+    shape('M 2 -190 Q -18 -250 6 -292 L 62 -292 Q 84 -250 70 -186 Q 36 -170 2 -190 Z', childRobe, 5);            // the child
+    shape('M 34 -350 a 29 31 0 1 0 0.1 0 Z', skin, 5); shape('M 6 -326 Q 8 -354 34 -354 Q 60 -354 62 -326 Q 34 -342 6 -326 Z', mary ? 'rgb(150,96,54)' : 'rgb(222,226,226)', 4);
+    line('M 20 -318 Q 25 -313 30 -318 M 40 -318 Q 45 -313 50 -318', INK, 4);
+    shape('M -74 -262 Q -30 -176 34 -178 Q 84 -178 90 -236 Q 74 -204 34 -208 Q -14 -210 -48 -286 Z', veil, 5); shape('M 30 -208 q 26 -8 36 8 q -10 16 -36 12 Z', skin, 4); };
+  const kannon = () => { shape('M -112 0 Q -124 34 -96 46 L 96 46 Q 124 34 112 0 Z', 'rgb(236,238,234)'); line('M -70 4 Q -52 34 -34 4 Q -17 36 0 4 Q 17 36 34 4 Q 52 34 70 4', 'rgba(60,70,90,.6)', 4);
+    lady('rgb(250,251,248)', 'rgb(232,236,236)', 'rgb(246,248,246)', 'rgb(253,250,244)', 'rgb(240,242,240)', false); };
+  if (kind === 'kannon') { g.translate(hx + 45, hy + 30); g.scale(0.8, 0.8); kannon(); shape('M -40 18 q 40 -16 84 0 q 6 18 -8 22 q -40 10 -76 0 Z', 'rgb(240,212,184)', 5); }
+  else { g.clearRect(0, 0, 1000, 1500); g.translate(500, 1460); }
+  if (kind === 'kannon_stand') { shape('M -300 -500 L 300 -500 L 300 -440 L 262 -440 L 262 0 L 214 0 L 214 -380 L -214 -380 L -214 0 L -262 0 L -262 -440 L -300 -440 Z', 'rgb(122,58,40)', 8);
+    g.save(); g.translate(0, -556); g.scale(1.45, 1.45); kannon(); g.restore();
+    for (const s of [-1, 1]) { shape(`M ${s * 228 - 18} -500 L ${s * 228 - 14} -640 L ${s * 228 + 14} -640 L ${s * 228 + 18} -500 Z`, 'rgb(246,240,222)'); shape(`M ${s * 228} -742 Q ${s * 228 - 30} -680 ${s * 228} -648 Q ${s * 228 + 30} -680 ${s * 228} -742 Z`, 'rgb(255,186,60)', 5); } }
+  if (kind === 'mary') { shape('M -190 0 L -190 -60 L -150 -80 L -150 -360 L -190 -384 L -190 -430 L 190 -430 L 190 -384 L 150 -360 L 150 -80 L 190 -60 L 190 0 Z', 'rgb(232,224,206)', 8); line('M -26 -250 L 26 -250 M 0 -310 L 0 -150', 'rgb(206,160,60)', 14);
+    g.translate(0, -432); g.scale(1.62, 1.62); lady('rgb(66,122,190)', 'rgb(58,110,178)', 'rgb(248,244,236)', 'rgb(250,222,196)', 'rgb(250,246,236)', true); }
+  const cross = (x, y, s, col) => { g.save(); g.translate(x, y); shape(`M ${-s * .12} 0 L ${-s * .12} ${-s * .55} L ${-s * .36} ${-s * .55} L ${-s * .36} ${-s * .78} L ${-s * .12} ${-s * .78} L ${-s * .12} ${-s} L ${s * .12} ${-s} L ${s * .12} ${-s * .78} L ${s * .36} ${-s * .78} L ${s * .36} ${-s * .55} L ${s * .12} ${-s * .55} L ${s * .12} 0 Z`, col, 4); g.restore(); };
+  const lancet = (x, y, w, h, fill, lw = 6) => shape(`M ${x - w / 2} ${y} L ${x - w / 2} ${y - h + w * .8} Q ${x - w / 2} ${y - h + w * .25} ${x} ${y - h} Q ${x + w / 2} ${y - h + w * .25} ${x + w / 2} ${y - h + w * .8} L ${x + w / 2} ${y} Z`, fill, lw);
+  if (kind === 'church') { const wall = 'rgb(238,232,216)', roof = 'rgb(84,96,116)', trim = 'rgb(206,196,174)';
+    for (const [x, w, h, t] of [[-310, 200, 720, 230], [310, 200, 720, 230]]) { shape(`M ${x - w / 2} 0 L ${x - w / 2} ${-h} L ${x + w / 2} ${-h} L ${x + w / 2} 0 Z`, wall); shape(`M ${x - w / 2 - 14} ${-h} L ${x} ${-h - t} L ${x + w / 2 + 14} ${-h} Z`, roof); lancet(x, -430, 74, 200, 'rgb(62,84,120)'); lancet(x, -90, 74, 220, 'rgb(62,84,120)'); shape(`M ${x - w / 2 - 8} -350 h ${w + 16} v 24 h ${-w - 16} Z`, trim, 4); }
+    shape('M -215 0 L -215 -700 L 0 -860 L 215 -700 L 215 0 Z', wall); shape('M -90 -770 L -90 -1040 L 90 -1040 L 90 -770 Z', wall); shape('M -108 -1040 L 0 -1290 L 108 -1040 Z', roof); lancet(0, -830, 70, 170, 'rgb(62,84,120)'); cross(0, -1284, 130, 'rgb(214,170,70)');
+    shape('M 0 -690 a 74 74 0 1 0 0.1 0 Z', 'rgb(70,104,150)'); line('M 0 -690 V -542 M -74 -616 H 74 M -52 -668 L 52 -564 M 52 -668 L -52 -564', 'rgb(236,210,150)', 6);
+    shape('M -228 -470 h 456 v 26 h -456 Z', trim, 4); lancet(0, 0, 210, 400, trim); lancet(0, 0, 164, 350, 'rgb(112,70,44)'); line('M 0 0 V -345', INK, 5); for (const s of [-1, 1]) shape(`M ${s * 18} -140 a 9 9 0 1 0 0.1 0 Z`, 'rgb(226,180,70)', 3); shape('M -480 0 h 960 v 34 h -960 Z', 'rgb(196,188,170)'); }
+  if (kind === 'nave') { shape('M -500 40 V -1460 H 500 V 40 Z', 'rgb(208,214,214)', 0); shape('M -500 40 V -170 H 500 V 40 Z', 'rgb(231,221,194)', 0); line('M -500 -170 H 500', INK, 6); for (const [a, b] of [[-90, -330], [-30, -110], [30, 110], [90, 330]]) line(`M ${a} -170 L ${b} 40`, 'rgba(120,96,66,.45)', 3);
+    line('M -500 -900 Q -500 -1330 0 -1440 Q 500 -1330 500 -900', 'rgb(150,104,70)', 34); line('M -300 -170 V -760 Q -300 -1090 0 -1200 Q 300 -1090 300 -760 V -170', 'rgb(170,124,84)', 26);
+    const glass = ['rgb(196,60,52)', 'rgb(58,110,178)', 'rgb(232,180,70)', 'rgb(70,140,104)'];
+    for (const [x, y, w, h] of [[0, -560, 190, 520], [-196, -560, 110, 370], [196, -560, 110, 370], [-405, -500, 120, 440], [405, -500, 120, 440]]) { lancet(x, y, w, h, 'rgb(120,170,214)', 8); g.save(); const p = new Path2D(`M ${x - w / 2} ${y} L ${x - w / 2} ${y - h + w * .8} Q ${x - w / 2} ${y - h + w * .25} ${x} ${y - h} Q ${x + w / 2} ${y - h + w * .25} ${x + w / 2} ${y - h + w * .8} L ${x + w / 2} ${y} Z`); g.clip(p);
+      for (let r = 0; r * 56 < h; r++) for (let q = 0; q < 4; q++) { g.fillStyle = glass[(r * 3 + q * (r % 2 ? 1 : 2)) % 4]; g.globalAlpha = 0.75; g.fillRect(x - w / 2 + q * w / 4, y - r * 56 - 56, w / 4, 56); g.globalAlpha = 1; g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(x - w / 2 + q * w / 4, y - r * 56 - 56, w / 4, 56); } g.restore(); lancet(x, y, w, h, 'rgba(0,0,0,0)', 9); }
+    shape('M -170 -170 V -330 H 170 V -170 Z', 'rgb(248,244,232)'); shape('M -190 -330 H 190 V -362 H -190 Z', 'rgb(214,170,80)'); cross(0, -362, 150, 'rgb(214,170,70)'); for (const s of [-130, -85, 85, 130]) { shape(`M ${s - 8} -362 V -440 H ${s + 8} V -362 Z`, 'rgb(250,244,226)', 4); shape(`M ${s} -486 q -14 28 0 42 q 14 -14 0 -42 Z`, 'rgb(255,186,60)', 3); } }
+  g.restore(); return ['kannon', 'kannon_stand'].includes(kind) ? null : c.toDataURL('image/png'); };
 const drawItem = ([kind, GOYO, MEI, { hit, a }]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [x, y] = window.HAND; g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineJoin = 'round';
   const body = (path, fill) => { path(); g.fillStyle = fill; g.fill(); g.strokeStyle = 'rgb(26,20,20)'; g.lineWidth = 5; g.stroke(); };
   if (kind.startsWith('brush')) { g.rotate(kind === 'brush_in' ? Math.PI + 0.25 : x > 780 ? -1.45 : -0.5); body(() => { g.beginPath(); g.roundRect(-60, -7, 150, 14, 6); }, 'rgb(190,140,80)'); body(() => { g.beginPath(); g.moveTo(88, -13); g.quadraticCurveTo(125, -17, 150, 0); g.quadraticCurveTo(125, 17, 88, 13); g.closePath(); }, 'rgb(20,16,20)'); }
@@ -81,7 +128,7 @@ for (const [name, c] of Object.entries(spec.cast)) { if (ONLY && !ONLY.includes(
   for (const pose of c.poses) { const [kind, arm] = spec.poses[pose], item = arm && (c.items || {})[pose]; await page.evaluate(t => { window.TEETH = t; }, c.teeth || null); const v = { ...c, name, ...(arm ? { load: 'hand', loadOpt: { arm } } : {}) };
     if (pose !== kind) { v.faces = { ...(c.faces || {}), [kind]: (c.faces || {})[pose] || (c.faces || {})[kind] }; v.talks = (c.talks || []).includes(pose) ? [kind] : (c.talks || []); }
     const hs = [];
-    for (let k = 0; k < 24; k++) { if (item && item.startsWith('sword_')) v.loadOpt = { arm: [66, -46] }; if (item === 'hammer') v.loadOpt = { arm: swing(k).arm }; let d = await page.evaluate(a => window.drawTown(...a), [v, T, kind, k, 24]); hs.push(await page.evaluate(() => window.HAND && [Math.round(window.HAND[0] * 10) / 10, Math.round(window.HAND[1] * 10) / 10])); if (item) d = await page.evaluate(drawItem, [item, GOYO, MEI, { hit: k % 12 > 9, a: swing(k).a }]);
+    for (let k = 0; k < 24; k++) { if (item && item.startsWith('sword_')) v.loadOpt = { arm: [66, -46] }; if (item === 'hammer') v.loadOpt = { arm: swing(k).arm }; let d = await page.evaluate(a => window.drawTown(...a), [v, T, kind, k, 24]); hs.push(await page.evaluate(() => window.HAND && [Math.round(window.HAND[0] * 10) / 10, Math.round(window.HAND[1] * 10) / 10])); if (CARDS.includes(item)) d = await page.evaluate(drawCard, [item]) || await page.evaluate(() => half(document.getElementById('c'))); else if (item) d = await page.evaluate(drawItem, [item, GOYO, MEI, { hit: k % 12 > 9, a: swing(k).a }]);
       fs.writeFileSync(`${dir}/${pose}_${String(k + 1).padStart(4, '0')}.png`, Buffer.from(d.split(',')[1], 'base64')); }
     hands[name][pose] = arm ? hs : null; }
   console.log(name, c.poses.join(' ')); fs.writeFileSync(hp, JSON.stringify(hands)); }

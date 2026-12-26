@@ -73,7 +73,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Careful: deaths told in one short line, never shown; no seppuku. Call the curse "legend" or "rumour".
 - Scenes: court, castle, market, battlefield. Cast: samurai, lord, merchant (sword dealer). Holds: sword. Props: table.
 
-## [ ] 10. The villages that hid a religion for 250 years
+## [x] 2026-12-26-1700 10. The villages that hid a religion for 250 years
 - Hook idea: "They hid Mary inside a Buddhist goddess, and prayed to her for 250 years."
 - Facts: the Tokugawa banned Christianity in 1614, and enforced it harder after the Shimabara Rebellion (1637-38). Hidden Christians (Kakure Kirishitan) around Nagasaki kept the faith in secret with no priests: prayers passed down by memory, and statues of Mary disguised as Kannon, the Buddhist goddess of mercy ("Maria Kannon"). (Fumi-e, stepping on a holy image to prove you weren't Christian, were used around Nagasaki; verify before using.) On 17 March 1865, soon after Oura Church opened in Nagasaki, a group from Urakami visited Father Bernard Petitjean, and one old woman whispered that their hearts were the same as his, and asked where the statue of Mary was. Tens of thousands came forward; the ban was lifted in 1873. [en.wikipedia.org/wiki/Oura_Church, en.wikipedia.org/wiki/Kakure_Kirishitan]
 - Careful: the persecutions are told in one calm line, never shown. No quotes beyond the one old woman's words, paraphrased.
