@@ -16,3 +16,4 @@ DATE | title | main person | era | scenes used
 2026-12-24-1700 | He Ran Straight at a Wall of Samurai | representative shogunate courier (tsugi-bikyaku relay) | Edo (1820s) | 3D town film: lord's procession, castle gate day/night, street, river bank rain, rice fields | 8
 2026-12-25-1700 | He's Hammering the Name Off His Best Sword | representative samurai with a Muramasa blade (altered signatures) | Edo (c. 1790) | 3D town film: room night/day, castle, camp, merchant avenue, castle gate | 8
 2026-12-26-1700 | She Prays to a Goddess She Doesn't Believe In | Yuri of Urakami (hidden Christians, Father Petitjean) | Late Edo (1865) | 3D town film: room night/day, hamlet, merchant avenue, harbour with painted church, magistrate's office | 8
+2026-12-27-1700 | He Hid an Entire Castle | Toyotomi Hideyoshi (Ishigakiyama one-night castle, siege of Odawara) | Azuchi-Momoyama (1590) | 3D town film: camp, castle gate day/rain, harbour with painted hill and castle, aerials | 9

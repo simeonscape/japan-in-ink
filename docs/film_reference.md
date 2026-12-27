@@ -41,7 +41,8 @@ the slot time. You never type coordinates.
   hammer (with hold_h: the arm swings a hammer onto a bare sword on a block) and sword_mura / sword_masa / sword_masamune / sword_back
   (a bare blade with the smith's name on its tang; face these right, or the characters are mirrored). `kannon` (a white porcelain statue in the hand).
   Whole drawings as a cast member of their own (pose hold_h, face "right", sized with `h` in the shot's cast entry): kannon_stand (statue on an altar, h 1.1), mary (h 2),
-  church (a white three-towered front: h 8 at d 1.6 in a wide, h 7 at d 2.6 in medium/close), nave (a church interior behind the cast, h 4.6, d 1.6 medium / 2.6 close, in harbour/shore). `band`: hex colour of a cloth headband.
+  church (a white three-towered front: h 8 at d 1.6 in a wide, h 7 at d 2.6 in medium/close), nave (a church interior behind the cast, h 4.6, d 1.6 medium / 2.6 close, in harbour/shore).
+  Castle on a hill (1590 one-night castle): fort_trees (the wooded hill) and fort_castle (same hill, trees felled, castle on top): d 2.6, h 3.8 in medium, h 3.1 with x 0.85 in close; fort_works / fort_keep (the keep in scaffolding / finished among cedars): h 7, d 2.6 in camp/plain. In the hand: axe (hold_h), stone (carry_h). `band`: hex colour of a cloth headband.
 * `film_mood`: day | rain | night | snow (a shot's own `mood` overrides it).
 * `umbrella_mark`: one kanji painted on paper umbrellas, if any umbrellas appear.
 
