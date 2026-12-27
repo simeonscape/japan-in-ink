@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-27T16:35:46+00:00",
+  "updated": "2026-12-27T21:35:04+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
-    "subscribers": 35,
-    "views": 47315,
-    "views_youtube_counter": 44127,
-    "likes": 1272,
-    "videos": 15
+    "subscribers": 38,
+    "views": 48724,
+    "views_youtube_counter": 46664,
+    "likes": 1325,
+    "videos": 16
   },
   "videos": [
+    {
+      "id": "bh76ELaxAEU",
+      "title": "He Hid an Entire Castle",
+      "published": "2026-12-27T17:00:36Z",
+      "episode": "2026-12-27-1700",
+      "url": "https://youtube.com/shorts/bh76ELaxAEU",
+      "privacy": "public",
+      "views": 1101,
+      "likes": 38,
+      "comments": 1
+    },
     {
       "id": "4ofnlll_iPk",
       "title": "She Prays to a Goddess She Doesn't Believe In",
@@ -18,8 +29,8 @@
       "episode": "2026-12-26-1700",
       "url": "https://youtube.com/shorts/4ofnlll_iPk",
       "privacy": "public",
-      "views": 4539,
-      "likes": 186,
+      "views": 4888,
+      "likes": 195,
       "comments": 6
     },
     {
@@ -29,7 +40,7 @@
       "episode": "2026-12-25-1700",
       "url": "https://youtube.com/shorts/W4ESv1WiQLs",
       "privacy": "public",
-      "views": 2921,
+      "views": 2944,
       "likes": 61,
       "comments": 1
     },
@@ -40,8 +51,8 @@
       "episode": "2026-12-24-1700",
       "url": "https://youtube.com/shorts/Wol9MCmOy2E",
       "privacy": "public",
-      "views": 2180,
-      "likes": 79,
+      "views": 2184,
+      "likes": 80,
       "comments": 2
     },
     {
@@ -51,7 +62,7 @@
       "episode": "2026-12-23-1700",
       "url": "https://youtube.com/shorts/8Qh55N9OuGs",
       "privacy": "public",
-      "views": 6658,
+      "views": 6407,
       "likes": 158,
       "comments": 1
     },
@@ -62,8 +73,8 @@
       "episode": "2026-12-22-1700",
       "url": "https://youtube.com/shorts/XYCLC5tdbYo",
       "privacy": "public",
-      "views": 17424,
-      "likes": 432,
+      "views": 17590,
+      "likes": 435,
       "comments": 6
     },
     {
@@ -73,8 +84,8 @@
       "episode": "2026-12-21-1700",
       "url": "https://youtube.com/shorts/yH9wiZBTB5A",
       "privacy": "public",
-      "views": 6394,
-      "likes": 136,
+      "views": 6406,
+      "likes": 137,
       "comments": 1
     },
     {
@@ -84,8 +95,8 @@
       "episode": "2026-12-05-1700",
       "url": "https://youtube.com/shorts/0fQ4eX0lZnM",
       "privacy": "public",
-      "views": 10,
-      "likes": 1,
+      "views": 12,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -95,7 +106,7 @@
       "episode": "2026-12-05-0000",
       "url": "https://youtube.com/shorts/EYM9gA_4nnU",
       "privacy": "public",
-      "views": 16,
+      "views": 17,
       "likes": 1,
       "comments": 1
     },
@@ -172,7 +183,7 @@
       "episode": "2026-12-01-1700",
       "url": "https://youtube.com/shorts/k0EgluAAqjk",
       "privacy": "public",
-      "views": 926,
+      "views": 928,
       "likes": 39,
       "comments": 3
     }
