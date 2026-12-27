@@ -1,0 +1,999 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "hero": "hero",
+ "place": "Odawara",
+ "year": 1590,
+ "seal": "城",
+ "music_mood": "edo",
+ "title": "He Hid an Entire Castle",
+ "title_options": [
+  "He Hid an Entire Castle",
+  "Nobody Was Allowed to See His Castle",
+  "He Threw Tea Parties in the Middle of a War"
+ ],
+ "voiceover": "He's building a giant castle, and nobody's allowed to see it. His enemy is two miles away, inside one of the toughest fortresses in Japan. This is Hideyoshi. He's brought about two hundred thousand men, and every single day, they all have to eat. \"So why aren't we attacking?!\" But two of Japan's greatest warlords already tried that here. Both went home. So the men inside wait for Hideyoshi to leave too. Then he gets even stranger. He sends for his tea master and his favorite lady, and throws tea parties, in the middle of a war. \"Is he here to fight, or to party?\" Still, up on that hill, hidden in the trees, tens of thousands of workers are stacking stone. Day after day, for eighty days. Now the castle is finished. And one night, legend says, he gives an odd order: cut down the trees. All of them, before sunrise. You see, an army in tents goes home sooner or later. An army with a stone castle is here to stay. And if he can build one overnight, what else can he do? Then the sun comes up, and the guards look at the hill. \"That wasn't there yesterday!\" Nine days later, the fortress that beat everyone opens its gates to Hideyoshi.",
+ "film_mood": "day",
+ "film_cast": {
+  "hero": {
+   "type": "lord",
+   "robe": "#c8332c",
+   "obi": "#e0b44a",
+   "faces": {
+    "point": "proud",
+    "think": "sly",
+    "stand": "proud",
+    "shock": "happy",
+    "hold_h": "happy",
+    "angry": "angry",
+    "laugh": "happy",
+    "cheer": "happy"
+   },
+   "items": {
+    "hold_h": "bowl"
+   }
+  },
+  "ujinao": {
+   "type": "samurai",
+   "robe": "#2b6f8f",
+   "obi": "#e8e0ce",
+   "faces": {
+    "stand": "proud",
+    "laugh": "happy",
+    "scared": "worried",
+    "shock": "shock",
+    "bow": "sad"
+   }
+  },
+  "guard": {
+   "type": "soldier",
+   "robe": "#4a4a50",
+   "obi": "#2b6f8f",
+   "faces": {
+    "angry": "angry",
+    "laugh": "happy",
+    "think": "bored",
+    "shock": "shock",
+    "point": "shock",
+    "scared": "worried"
+   },
+   "talks": [
+    "point"
+   ]
+  },
+  "sol": {
+   "type": "soldier",
+   "robe": "#a8482c",
+   "obi": "#2a2a2a",
+   "faces": {
+    "hold_h": "bored",
+    "talk": "worried",
+    "walk": "sad",
+    "cheer": "happy"
+   },
+   "items": {
+    "hold_h": "bowl"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "sol2": {
+   "type": "soldier",
+   "robe": "#b5802e",
+   "obi": "#2a2a2a",
+   "faces": {
+    "think": "worried",
+    "angry": "angry",
+    "walk": "sad",
+    "cheer": "happy"
+   },
+   "talks": [
+    "angry"
+   ]
+  },
+  "war1": {
+   "type": "samurai",
+   "robe": "#e6e2d6",
+   "obi": "#3a3a4a",
+   "faces": {
+    "angry": "angry",
+    "walk": "sad"
+   }
+  },
+  "war2": {
+   "type": "samurai",
+   "robe": "#8c1f28",
+   "obi": "#e0b44a",
+   "faces": {
+    "point": "angry",
+    "walk": "sad"
+   }
+  },
+  "rikyu": {
+   "type": "monk",
+   "robe": "#3a3a36",
+   "obi": "#77705c",
+   "faces": {
+    "walk": "neutral",
+    "bow": "neutral"
+   }
+  },
+  "yodo": {
+   "type": "woman",
+   "robe": "#d06a8c",
+   "obi": "#e0b44a",
+   "faces": {
+    "walk": "happy",
+    "laugh": "happy"
+   },
+   "pattern": "sakura"
+  },
+  "worker": {
+   "type": "farmer",
+   "robe": "#5d7a4a",
+   "obi": "#3a3a2a",
+   "faces": {
+    "carry_h": "worried",
+    "walk": "worried",
+    "run": "worried"
+   },
+   "items": {
+    "carry_h": "stone"
+   }
+  },
+  "axeman": {
+   "type": "farmer",
+   "robe": "#a8702c",
+   "obi": "#2a2a2a",
+   "faces": {
+    "hold_h": "proud"
+   },
+   "items": {
+    "hold_h": "axe"
+   }
+  },
+  "works": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "fort_works"
+   }
+  },
+  "trees": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "fort_trees"
+   }
+  },
+  "castle": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "fort_castle"
+   }
+  }
+ },
+ "facts": [
+  "In 1590 Toyotomi Hideyoshi besieged the Hojo clan in Odawara Castle with an army of about 200,000 [en.wikipedia.org/wiki/Siege_of_Odawara_(1590); samurai-archives.com/wiki/Siege_of_Odawara].",
+  "During the siege he built a castle in secret in a wooded area on a hill 3 km (about two miles) from Odawara Castle, in about 80 days, finished on 26 June (Tensho 18); about 40,000 workers were mobilized [en.wikipedia.org/wiki/Ishigakiyama_Ichiya_Castle; tabi-mag.jp/kn0431; bunshun.jp/articles/-/39399]. It was a stone-walled castle with a keep.",
+  "Odawara was called impregnable: it had repelled the warlords Uesugi Kenshin and Takeda Shingen [nippon.com/en/guide-to-japan/gu900199].",
+  "Hideyoshi held tea gatherings and noh during the siege; the tea master Sen no Rikyu and his consort Yodo-dono were there [tabi-mag.jp/kn0431].",
+  "LEGEND: when it was finished he had the trees cut in one night so that the castle seemed to appear overnight. The script says 'legend says' [bunshun.jp; tabi-mag.jp calls the one-night version a story].",
+  "The castle's appearance broke the Hojo's will to resist; Hojo Ujinao surrendered on 5 July, nine days after it was completed, and Odawara Castle was opened [tabi-mag.jp/kn0431; en.wikipedia.org/wiki/Ishigakiyama_Ichiya_Castle]."
+ ],
+ "description": "Odawara, 1590. Toyotomi Hideyoshi builds a stone castle in secret, on a wooded hill overlooking his enemy, the Hojo clan. The castle, the 80 days and the surrender are history; cutting the trees in one night is the legend that gave it its name, the One-Night Castle. The soldiers' lines are dramatized.\n\n#japan #japanesehistory #samurai #castle #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#castle",
+  "#shorts"
+ ],
+ "first_comment": "You can still visit what's left of it: Ishigakiyama, the \"One-Night Castle\". Would you have surrendered, or called his bluff?",
+ "shots": [
+  {
+   "words": "He's building a giant castle,",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": -0.5,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "worker",
+      "pose": "carry_h",
+      "x": 0.6,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and nobody's allowed to see it.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0.3,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": -0.2,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "His enemy is two miles away,",
+   "film": {
+    "view": "town/aerial_castle",
+    "frame": "aerial"
+   }
+  },
+  {
+   "words": "inside one of the toughest fortresses in Japan.",
+   "film": {
+    "view": "castle/bridge",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "ujinao",
+      "pose": "stand",
+      "x": -0.4,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "guard",
+      "pose": "angry",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "This is Hideyoshi.",
+   "callout": "Hideyoshi",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0.3,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": -0.1,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He's brought about two hundred thousand men,",
+   "film": {
+    "view": "camp/aerial",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "and every single day, they all have to eat.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "sol",
+      "pose": "hold_h",
+      "x": -0.45,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "sol2",
+      "pose": "think",
+      "x": 0.45,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"So why aren't we attacking?!\"",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "sol2",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But two of Japan's greatest warlords already tried that here.",
+   "film": {
+    "view": "castle/bridge",
+    "frame": "medium",
+    "mood": "rain",
+    "cast": [
+     {
+      "who": "war1",
+      "pose": "angry",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "war2",
+      "pose": "point",
+      "x": 0.4,
+      "d": -0.3,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Both went home.",
+   "film": {
+    "view": "castle/bridge",
+    "frame": "medium",
+    "mood": "rain",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "war1",
+      "pose": "walk",
+      "x": 0.1,
+      "d": -0.5,
+      "face": "left",
+      "to": [
+       -0.7,
+       -0.5
+      ]
+     },
+     {
+      "who": "war2",
+      "pose": "walk",
+      "x": 0.7,
+      "d": -0.2,
+      "face": "left",
+      "to": [
+       0,
+       -0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "So the men inside wait for Hideyoshi to leave too.",
+   "film": {
+    "view": "castle/bridge",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "ujinao",
+      "pose": "laugh",
+      "x": -0.4,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "guard",
+      "pose": "laugh",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then he gets even stranger.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He sends for his tea master and his favorite lady,",
+   "film": {
+    "view": "camp/command",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "rikyu",
+      "pose": "walk",
+      "x": -0.9,
+      "d": -0.5,
+      "face": "right",
+      "to": [
+       -0.1,
+       -0.5
+      ]
+     },
+     {
+      "who": "yodo",
+      "pose": "walk",
+      "x": -0.2,
+      "d": -0.2,
+      "face": "right",
+      "to": [
+       0.6,
+       -0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "and throws tea parties, in the middle of a war.",
+   "film": {
+    "view": "camp/command",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.6,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "rikyu",
+      "pose": "bow",
+      "x": 0.05,
+      "d": -0.2,
+      "face": "left"
+     },
+     {
+      "who": "yodo",
+      "pose": "laugh",
+      "x": 0.65,
+      "d": -0.5,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Is he here to fight, or to party?\"",
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "sol",
+      "pose": "talk",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Still, up on that hill, hidden in the trees,",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "trees",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "guard",
+      "pose": "think",
+      "x": -0.6,
+      "d": -0.5,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "tens of thousands of workers are stacking stone.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "worker",
+      "pose": "carry_h",
+      "x": -0.7,
+      "d": -0.4,
+      "face": "right",
+      "to": [
+       0.1,
+       -0.4
+      ]
+     },
+     {
+      "who": "axeman",
+      "pose": "hold_h",
+      "x": 0.6,
+      "d": -0.2,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Day after day, for eighty days.",
+   "callout": "80 days",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "mood": "rain",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "angry",
+      "x": 0.45,
+      "d": -0.5,
+      "face": "left"
+     },
+     {
+      "who": "worker",
+      "pose": "walk",
+      "x": -0.7,
+      "d": -0.2,
+      "face": "right",
+      "to": [
+       -0.2,
+       -0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now the castle is finished.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0.3,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "laugh",
+      "x": -0.2,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And one night, legend says, he gives an odd order:",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0.3,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": -0.1,
+      "d": 0.1,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "cut down the trees.",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "axeman",
+      "pose": "hold_h",
+      "x": 0.5,
+      "d": -0.5,
+      "face": "left"
+     },
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": -0.5,
+      "d": -0.5,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "All of them, before sunrise.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "mood": "night",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "works",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "axeman",
+      "pose": "hold_h",
+      "x": -0.5,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "worker",
+      "pose": "run",
+      "x": 0.0,
+      "d": -0.1,
+      "face": "right",
+      "to": [
+       0.7,
+       -0.1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, an army in tents goes home sooner or later.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "sol",
+      "pose": "walk",
+      "x": -0.8,
+      "d": -0.4,
+      "face": "right",
+      "to": [
+       -0.1,
+       -0.4
+      ]
+     },
+     {
+      "who": "sol2",
+      "pose": "walk",
+      "x": -0.2,
+      "d": -0.1,
+      "face": "right",
+      "to": [
+       0.6,
+       -0.1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "An army with a stone castle is here to stay.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "castle",
+      "pose": "hold_h",
+      "x": 0.35,
+      "d": 4.2,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": -0.7,
+      "d": 0.3,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And if he can build one overnight,",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "trees",
+      "pose": "hold_h",
+      "x": 0.2,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "guard",
+      "pose": "think",
+      "x": -0.3,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "what else can he do?",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "trees",
+      "pose": "hold_h",
+      "x": 0.2,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "ujinao",
+      "pose": "scared",
+      "x": -0.2,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then the sun comes up,",
+   "film": {
+    "view": "harbour/sea_out",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "and the guards look at the hill.",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "castle",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "guard",
+      "pose": "shock",
+      "x": -0.55,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "ujinao",
+      "pose": "shock",
+      "x": 0.6,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"That wasn't there yesterday!\"",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "castle",
+      "pose": "hold_h",
+      "x": 0.35,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "guard",
+      "pose": "point",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Nine days later, the fortress that beat everyone",
+   "film": {
+    "view": "castle/bridge",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "ujinao",
+      "pose": "bow",
+      "x": -0.4,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "guard",
+      "pose": "scared",
+      "x": 0.45,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "opens its gates to Hideyoshi.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "move": "pull",
+    "cast": [
+     {
+      "who": "castle",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "cheer",
+      "x": -0.15,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "ujinao",
+      "pose": "bow",
+      "x": 0.6,
+      "d": -0.5,
+      "face": "left"
+     },
+     {
+      "who": "sol",
+      "pose": "cheer",
+      "x": -0.85,
+      "d": -0.1,
+      "face": "right"
+     },
+     {
+      "who": "sol2",
+      "pose": "cheer",
+      "x": 0.3,
+      "d": 0.5,
+      "face": "left"
+     }
+    ]
+   }
+  }
+ ],
+ "film_preview": true
+}

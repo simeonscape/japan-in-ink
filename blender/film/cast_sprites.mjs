@@ -33,7 +33,9 @@ const swing = k => { const q = k % 12, u = q < 7 ? q / 7 : q < 9 ? 1 : q === 9 ?
 // own, pose hold_h, face "right", and size it with "h" (the canvas is 0.92 h wide and 1.35 h tall): "kannon_stand" (the statue on a low altar, h 1.1),
 // "mary" (the same mother and child, no disguise, on a church pedestal, h 1.9), "church" (a white church front with three towers, h 9, far back in
 // a wide shot), "nave" (a church interior to put behind people in medium and close shots, h 4.6, d 1.6 / 2.6; its floor matches the sand of harbour/shore). In the hand: "kannon" (white porcelain Kannon with a child).
-const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave'];
+// The castle behind the trees (Ishigakiyama, 1590): "fort_trees" (a wooded hill), "fort_castle" (the same hill, trees felled, a white castle on top): h 7 at d 2.6
+// in medium/close, h 12 at d 1.6 in wide; "fort_works" (the half-built keep in scaffolding between cedars, seen from the building site). In the hand: "axe", "stone" (a wall block, carry_h).
+const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave', 'fort_trees', 'fort_castle', 'fort_works'];
 const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [hx, hy] = window.HAND, INK = 'rgb(26,20,20)';
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   const shape = (d, fill, lw = 6) => { const p = new Path2D(d); g.fillStyle = fill; g.fill(p); if (lw) { g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p); } };
@@ -75,6 +77,28 @@ const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.get
     for (const [x, y, w, h] of [[0, -560, 190, 520], [-196, -560, 110, 370], [196, -560, 110, 370], [-405, -500, 120, 440], [405, -500, 120, 440]]) { lancet(x, y, w, h, 'rgb(120,170,214)', 8); g.save(); const p = new Path2D(`M ${x - w / 2} ${y} L ${x - w / 2} ${y - h + w * .8} Q ${x - w / 2} ${y - h + w * .25} ${x} ${y - h} Q ${x + w / 2} ${y - h + w * .25} ${x + w / 2} ${y - h + w * .8} L ${x + w / 2} ${y} Z`); g.clip(p);
       for (let r = 0; r * 56 < h; r++) for (let q = 0; q < 4; q++) { g.fillStyle = glass[(r * 3 + q * (r % 2 ? 1 : 2)) % 4]; g.globalAlpha = 0.75; g.fillRect(x - w / 2 + q * w / 4, y - r * 56 - 56, w / 4, 56); g.globalAlpha = 1; g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(x - w / 2 + q * w / 4, y - r * 56 - 56, w / 4, 56); } g.restore(); lancet(x, y, w, h, 'rgba(0,0,0,0)', 9); }
     shape('M -170 -170 V -330 H 170 V -170 Z', 'rgb(248,244,232)'); shape('M -190 -330 H 190 V -362 H -190 Z', 'rgb(214,170,80)'); cross(0, -362, 150, 'rgb(214,170,70)'); for (const s of [-130, -85, 85, 130]) { shape(`M ${s - 8} -362 V -440 H ${s + 8} V -362 Z`, 'rgb(250,244,226)', 4); shape(`M ${s} -486 q -14 28 0 42 q 14 -14 0 -42 Z`, 'rgb(255,186,60)', 3); } }
+  if (kind.startsWith('fort_')) { const green = ['rgb(58,98,74)', 'rgb(70,114,84)', 'rgb(48,84,68)'], bark = 'rgb(104,74,52)', plaster = 'rgb(250,247,238)', tile = 'rgb(70,86,116)', stone = 'rgb(176,174,166)';
+    const cedar = (x, y, h, n) => { shape(`M ${x - h * .03} ${y} L ${x - h * .02} ${y - h * .4} L ${x + h * .02} ${y - h * .4} L ${x + h * .03} ${y} Z`, bark, 3);
+      for (let q = 0; q < 4; q++) { const w = h * (.25 - q * .045), b = y - h * (.14 + q * .2), t = b - h * (q === 3 ? .27 : .3); shape(`M ${x - w} ${b} Q ${x - w * .35} ${b - h * .09} ${x} ${t} Q ${x + w * .35} ${b - h * .09} ${x + w} ${b} Q ${x + w * .5} ${b + h * .035} ${x} ${b + h * .01} Q ${x - w * .5} ${b + h * .035} ${x - w} ${b} Z`, green[(n + q) % 3], 4); } };
+    const roof = (y, w, h) => shape(`M ${-w - 34} ${y + 10} Q ${-w * .9} ${y - 6} ${-w * .72} ${y - h} L ${w * .72} ${y - h} Q ${w * .9} ${y - 6} ${w + 34} ${y + 10} Q 0 ${y - 4} ${-w - 34} ${y + 10} Z`, tile, 6);
+    const keep = (tiers) => { shape('M -250 0 Q -214 -90 -196 -190 L 196 -190 Q 214 -90 250 0 Z', stone, 7);  // the stone base, then storeys of white plaster
+      for (let r = 0; r < 4; r++) for (let q = -4; q < 4; q++) { const y = -8 - r * 46, x = q * 54 + (r % 2) * 26; line(`M ${x - 18} ${y - 4} L ${x} ${y - 40} L ${x + 34} ${y - 36}`, 'rgba(60,58,56,.5)', 3); }
+      let y = -190; for (let q = 0; q < tiers; q++) { const w = 176 - q * 36; shape(`M ${-w} ${y} L ${-w} ${y - 92} L ${w} ${y - 92} L ${w} ${y} Z`, plaster, 6);
+        for (let k = -2; k <= 2; k++) if (Math.abs(k * 58) < w - 24) shape(`M ${k * 58 - 11} ${y - 26} v -36 h 22 v 36 Z`, 'rgb(44,40,44)', 2); roof(y - 90, w, 50); y -= 140; }
+      if (tiers === 4) { shape(`M -84 ${y + 8} L 0 ${y - 62} L 84 ${y + 8} Z`, tile, 6); for (const q of [-1, 1]) shape(`M ${q * 44} ${y - 20} q ${q * 26} -10 ${q * 20} -46 q ${q * -26} 6 ${q * -20} 46 Z`, 'rgb(226,176,56)', 4); } };
+    if (kind === 'fort_works') { for (const [x, h] of [[-440, 1240], [430, 1300], [-330, 1040], [335, 1000]]) cedar(x, -30, h, x > 0 ? 1 : 0);
+      g.save(); g.scale(1.3, 1.3); keep(3); g.restore();
+      for (const x of [-330, -220, 220, 330]) line(`M ${x} 0 V -860`, 'rgb(176,136,76)', 13); for (const y of [-250, -430, -610, -790]) line(`M -350 ${y} H 350`, 'rgb(176,136,76)', 11);
+      for (const [a, b] of [[-430, -250], [-610, -430], [-790, -610]]) line(`M -330 ${b} L -220 ${a} M 330 ${b} L 220 ${a}`, 'rgb(150,112,60)', 8);
+      cedar(-455, 0, 720, 2); cedar(462, 0, 660, 1); }
+    else { const hill = 'M -500 0 V -170 Q -390 -250 -320 -400 Q -290 -470 -230 -476 L 230 -476 Q 290 -470 320 -400 Q 390 -250 500 -170 V 0 Z';
+      g.save(); g.beginPath(); g.rect(-500, -1460, 1000, 1460); g.clip();
+      if (kind === 'fort_castle') { g.save(); g.translate(0, -470); keep(4); g.restore(); shape(hill, 'rgb(150,176,130)', 7);
+        shape('M -290 -420 L -270 -486 L 270 -486 L 290 -420 Z', stone, 6); shape('M -270 -486 v -50 h 540 v 50 Z', plaster, 5); shape('M -286 -532 L -262 -558 L 262 -558 L 286 -532 Z', tile, 5);
+        for (let q = -4; q <= 4; q++) if (q) shape(`M ${q * 56 - 6} -502 v -18 h 12 v 18 Z`, 'rgb(44,40,44)', 1); shape('M -40 -420 V -520 H 40 V -420 Z', 'rgb(92,62,44)', 5);
+        let n = 0; for (const [y, w] of [[-350, 250], [-255, 330], [-160, 430], [-60, 460]]) for (let x = -w + (n % 2) * 40; x <= w; x += 118) { n++; const yy = y + (n * 37 % 30); shape(`M ${x - 19} ${yy} v -24 h 38 v 24 Z`, bark, 4); g.fillStyle = 'rgb(226,190,138)'; g.beginPath(); g.ellipse(x, yy - 24, 19, 8, 0, 0, 6.283); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); } }
+      else { shape(hill, 'rgb(110,146,108)', 7); let n = 0; for (const [y, w, h] of [[-452, 235, 640], [-430, 262, 560], [-330, 330, 420], [-220, 420, 360], [-110, 480, 330], [-4, 490, 300]]) for (let x = -w + (n % 2) * 24; x <= w; x += 78) { n++; cedar(x, y + (n * 37 % 24), h * (.88 + (n * 29 % 10) / 42), n); } }
+      g.restore(); } }
   g.restore(); return ['kannon', 'kannon_stand'].includes(kind) ? null : c.toDataURL('image/png'); };
 const drawItem = ([kind, GOYO, MEI, { hit, a }]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [x, y] = window.HAND; g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineJoin = 'round';
   const body = (path, fill) => { path(); g.fillStyle = fill; g.fill(); g.strokeStyle = 'rgb(26,20,20)'; g.lineWidth = 5; g.stroke(); };
@@ -83,6 +107,8 @@ const drawItem = ([kind, GOYO, MEI, { hit, a }]) => { const c = document.getElem
   const letterbox = (w, h) => { body(() => { g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 8); }, 'rgb(150,38,32)'); body(() => { g.beginPath(); g.roundRect(-w / 2 - 6, -h / 2, w + 12, h * 0.3, 8); }, 'rgb(38,24,22)');  // red lacquer, black lid, gold cord
     g.strokeStyle = 'rgb(230,180,70)'; g.lineWidth = 9; g.beginPath(); g.moveTo(0, -h / 2); g.lineTo(0, h / 2); g.moveTo(-w / 2, h * 0.1); g.lineTo(w / 2, h * 0.1); g.stroke(); body(() => { g.beginPath(); g.arc(0, h * 0.1, 13, 0, 6.283); }, 'rgb(230,180,70)'); };
   if (kind === 'courier') { g.rotate(Math.atan2(y - 610, x - 455)); body(() => { g.beginPath(); g.roundRect(-430, -8, 500, 16, 7); }, 'rgb(196,158,92)'); g.translate(-385, 0); g.rotate(-Math.atan2(y - 610, x - 455)); g.translate(0, 62); letterbox(150, 112); }
+  if (kind === 'stone') { g.translate(30, -20); body(() => { g.beginPath(); g.moveTo(-92, 52); g.lineTo(-104, -34); g.lineTo(-40, -78); g.lineTo(62, -70); g.lineTo(100, -12); g.lineTo(86, 56); g.closePath(); }, 'rgb(172,170,162)'); g.strokeStyle = 'rgba(60,58,56,.5)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-60, -20); g.lineTo(-10, -38); g.lineTo(20, 10); g.moveTo(40, 30); g.lineTo(66, 12); g.stroke(); }
+  if (kind === 'axe') { g.rotate(0.3); body(() => { g.beginPath(); g.roundRect(-13, -330, 26, 430, 9); }, 'rgb(190,146,88)'); body(() => { g.beginPath(); g.moveTo(-20, -325); g.lineTo(60, -345); g.quadraticCurveTo(112, -290, 108, -222); g.lineTo(-20, -262); g.closePath(); }, 'rgb(120,128,140)'); }
   if (kind === 'letterbox') { g.translate(50, -40); letterbox(190, 130); }
   const glyph = (d, cx, cy, size, col) => { g.save(); g.translate(cx - size / 2, cy + size * 0.38); g.scale(size / 1000, -size / 1000); g.fillStyle = col; g.fill(new Path2D(d)); g.restore(); };
   const steel = (len, w) => { body(() => { g.beginPath(); g.moveTo(-w / 2, 0); g.lineTo(-w / 2, -len); g.quadraticCurveTo(w * 0.1, -len - w * 0.5, w * 0.62, -len - w * 1.5); g.quadraticCurveTo(w * 0.55, -len * 0.5, w / 2, 0); g.closePath(); }, 'rgb(214,222,228)');
