@@ -33,9 +33,9 @@ const swing = k => { const q = k % 12, u = q < 7 ? q / 7 : q < 9 ? 1 : q === 9 ?
 // own, pose hold_h, face "right", and size it with "h" (the canvas is 0.92 h wide and 1.35 h tall): "kannon_stand" (the statue on a low altar, h 1.1),
 // "mary" (the same mother and child, no disguise, on a church pedestal, h 1.9), "church" (a white church front with three towers, h 9, far back in
 // a wide shot), "nave" (a church interior to put behind people in medium and close shots, h 4.6, d 1.6 / 2.6; its floor matches the sand of harbour/shore). In the hand: "kannon" (white porcelain Kannon with a child).
-// The castle behind the trees (Ishigakiyama, 1590): "fort_trees" (a wooded hill), "fort_castle" (the same hill, trees felled, a white castle on top): h 7 at d 2.6
-// in medium/close, h 12 at d 1.6 in wide; "fort_works" (the half-built keep in scaffolding between cedars, seen from the building site). In the hand: "axe", "stone" (a wall block, carry_h).
-const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave', 'fort_trees', 'fort_castle', 'fort_works'];
+// The castle behind the trees (Ishigakiyama, 1590): "fort_trees" (a wooded hill), "fort_castle" (the same hill, trees felled, a white castle on top): d 2.6 and
+// h 4.1 in medium, h 3.1 and x 0.9 in close, so the whole hill is in frame; "fort_works" / "fort_keep" (the keep in scaffolding / finished, between cedars, seen from its own yard: h 7 at d 2.6). In the hand: "axe", "stone" (a wall block, carry_h).
+const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave', 'fort_trees', 'fort_castle', 'fort_works', 'fort_keep'];
 const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [hx, hy] = window.HAND, INK = 'rgb(26,20,20)';
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   const shape = (d, fill, lw = 6) => { const p = new Path2D(d); g.fillStyle = fill; g.fill(p); if (lw) { g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p); } };
@@ -86,18 +86,18 @@ const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.get
       let y = -190; for (let q = 0; q < tiers; q++) { const w = 176 - q * 36; shape(`M ${-w} ${y} L ${-w} ${y - 92} L ${w} ${y - 92} L ${w} ${y} Z`, plaster, 6);
         for (let k = -2; k <= 2; k++) if (Math.abs(k * 58) < w - 24) shape(`M ${k * 58 - 11} ${y - 26} v -36 h 22 v 36 Z`, 'rgb(44,40,44)', 2); roof(y - 90, w, 50); y -= 140; }
       if (tiers === 4) { shape(`M -84 ${y + 8} L 0 ${y - 62} L 84 ${y + 8} Z`, tile, 6); for (const q of [-1, 1]) shape(`M ${q * 44} ${y - 20} q ${q * 26} -10 ${q * 20} -46 q ${q * -26} 6 ${q * -20} 46 Z`, 'rgb(226,176,56)', 4); } };
-    if (kind === 'fort_works') { for (const [x, h] of [[-440, 1240], [430, 1300], [-330, 1040], [335, 1000]]) cedar(x, -30, h, x > 0 ? 1 : 0);
-      g.save(); g.scale(1.3, 1.3); keep(3); g.restore();
-      for (const x of [-330, -220, 220, 330]) line(`M ${x} 0 V -860`, 'rgb(176,136,76)', 13); for (const y of [-250, -430, -610, -790]) line(`M -350 ${y} H 350`, 'rgb(176,136,76)', 11);
-      for (const [a, b] of [[-430, -250], [-610, -430], [-790, -610]]) line(`M -330 ${b} L -220 ${a} M 330 ${b} L 220 ${a}`, 'rgb(150,112,60)', 8);
+    if (kind === 'fort_works' || kind === 'fort_keep') { for (const [x, h] of [[-440, 1240], [430, 1300], [-330, 1040], [335, 1000]]) cedar(x, -30, h, x > 0 ? 1 : 0);
+      g.save(); g.scale(1.3, 1.3); keep(kind === 'fort_keep' ? 4 : 3); g.restore();
+      if (kind === 'fort_works') { for (const x of [-330, -220, 220, 330]) line(`M ${x} 0 V -860`, 'rgb(176,136,76)', 13); for (const y of [-250, -430, -610, -790]) line(`M -350 ${y} H 350`, 'rgb(176,136,76)', 11);
+      for (const [a, b] of [[-430, -250], [-610, -430], [-790, -610]]) line(`M -330 ${b} L -220 ${a} M 330 ${b} L 220 ${a}`, 'rgb(150,112,60)', 8); }
       cedar(-455, 0, 720, 2); cedar(462, 0, 660, 1); }
-    else { const hill = 'M -500 0 V -170 Q -390 -250 -320 -400 Q -290 -470 -230 -476 L 230 -476 Q 290 -470 320 -400 Q 390 -250 500 -170 V 0 Z';
+    else { const hill = 'M -492 0 Q -400 -90 -340 -330 Q -300 -560 -240 -626 Q -225 -640 -200 -640 L 200 -640 Q 225 -640 240 -626 Q 300 -560 340 -330 Q 400 -90 492 0 Z';
       g.save(); g.beginPath(); g.rect(-500, -1460, 1000, 1460); g.clip();
-      if (kind === 'fort_castle') { g.save(); g.translate(0, -470); keep(4); g.restore(); shape(hill, 'rgb(150,176,130)', 7);
+      if (kind === 'fort_castle') { g.save(); g.translate(0, -636); g.scale(.8, .8); keep(4); g.restore(); shape(hill, 'rgb(150,176,130)', 7); g.save(); g.translate(0, -254); g.scale(.8, .8);
         shape('M -290 -420 L -270 -486 L 270 -486 L 290 -420 Z', stone, 6); shape('M -270 -486 v -50 h 540 v 50 Z', plaster, 5); shape('M -286 -532 L -262 -558 L 262 -558 L 286 -532 Z', tile, 5);
-        for (let q = -4; q <= 4; q++) if (q) shape(`M ${q * 56 - 6} -502 v -18 h 12 v 18 Z`, 'rgb(44,40,44)', 1); shape('M -40 -420 V -520 H 40 V -420 Z', 'rgb(92,62,44)', 5);
-        let n = 0; for (const [y, w] of [[-350, 250], [-255, 330], [-160, 430], [-60, 460]]) for (let x = -w + (n % 2) * 40; x <= w; x += 118) { n++; const yy = y + (n * 37 % 30); shape(`M ${x - 19} ${yy} v -24 h 38 v 24 Z`, bark, 4); g.fillStyle = 'rgb(226,190,138)'; g.beginPath(); g.ellipse(x, yy - 24, 19, 8, 0, 0, 6.283); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); } }
-      else { shape(hill, 'rgb(110,146,108)', 7); let n = 0; for (const [y, w, h] of [[-452, 235, 640], [-430, 262, 560], [-330, 330, 420], [-220, 420, 360], [-110, 480, 330], [-4, 490, 300]]) for (let x = -w + (n % 2) * 24; x <= w; x += 78) { n++; cedar(x, y + (n * 37 % 24), h * (.88 + (n * 29 % 10) / 42), n); } }
+        for (let q = -4; q <= 4; q++) if (q) shape(`M ${q * 56 - 6} -502 v -18 h 12 v 18 Z`, 'rgb(44,40,44)', 1); shape('M -40 -420 V -520 H 40 V -420 Z', 'rgb(92,62,44)', 5); g.restore();
+        let n = 0; for (const [y, w] of [[-510, 200], [-410, 250], [-310, 285], [-205, 300], [-100, 345], [-12, 400]]) for (let x = -w + (n % 2) * 40; x <= w; x += 118) { n++; const yy = y + (n * 37 % 30); shape(`M ${x - 19} ${yy} v -24 h 38 v 24 Z`, bark, 4); g.fillStyle = 'rgb(226,190,138)'; g.beginPath(); g.ellipse(x, yy - 24, 19, 8, 0, 0, 6.283); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); } }
+      else { shape(hill, 'rgb(110,146,108)', 7); let n = 0; for (const [y, w, h] of [[-620, 190, 720], [-590, 215, 560], [-480, 255, 420], [-370, 290, 380], [-250, 315, 350], [-130, 350, 320], [-10, 420, 260]]) for (let x = -w; x <= w + 1; x += 2 * w / Math.round(2 * w / 78)) { n++; cedar(x, y + (n * 37 % 24), h * (.88 + (n * 29 % 10) / 42), n); } }
       g.restore(); } }
   g.restore(); return ['kannon', 'kannon_stand'].includes(kind) ? null : c.toDataURL('image/png'); };
 const drawItem = ([kind, GOYO, MEI, { hit, a }]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [x, y] = window.HAND; g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineJoin = 'round';
