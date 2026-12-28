@@ -79,6 +79,8 @@ the slot time. You never type coordinates.
   name: people talking face each other), `hold` (open | closed paper umbrella, with a *_h pose).
   Poses: stand talk think shock scared bow walk run wave point laugh angry cheer, and with an umbrella in hand
   give_h hold_h walk_h run_h cheer_h talk_h carry_h paint_h dash_h offer_h.
+  The camera crew helps: people who would stand on water, on a table, in a wall or behind a post are moved to the nearest
+  clear, dry, level place (up to 14 m, with the camera), so every eye-level view works with a cast.
 * `props` (optional): `{"kind": "fire", "x": 0.5, "d": 1.5, "w": 4}` (w = width in metres), umbrella_closed, umbrella_open.
 
 ## Rules that make it look good
