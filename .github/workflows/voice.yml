@@ -38,9 +38,9 @@ jobs:
       - name: Install tools
         if: env.SKIP != '1'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -r requirements.txt
-          pip install edge-tts faster-whisper
+          bash scripts/steady.sh apt ffmpeg
+          bash scripts/steady.sh 420 pip install -r requirements.txt
+          bash scripts/steady.sh 420 pip install edge-tts faster-whisper
       - name: Cache the word-timing model (Whisper)
         if: env.SKIP != '1'
         uses: actions/cache@v4
