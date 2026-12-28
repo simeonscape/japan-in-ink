@@ -77,12 +77,13 @@ def build():
     cyl('jk_roof', (0, 22, 2.42), 1.0, 0.45, bronze, seg=6, r2=0.12); cyl('jk_eave', (0, 22, 2.2), 1.02, 0.06, ink('bronzeD', (0.30, 0.33, 0.28), shade=0.3), seg=6)
     sphere('jk_fin', (0, 22, 2.75), 0.14, bronze, sub=1)
     for k in range(5):
-        sm = sphere(f'noline_smoke{k}', (0, 22, 2.0), 0.25, puff_mat('smoke_incense', (0.74, 0.76, 0.82), 0.20), scale=(1, 1, 2.4), sub=3)
+        sm = sphere(f'noline_smoke{k}', (0, 22, 2.0), 0.25, puff_mat('smoke_incense', (0.74, 0.76, 0.82), 0.42), scale=(1, 1, 2.4), sub=3)
         f0 = 1 + k * 14
-        for f, z, sc in ((f0 - 72, 2.0, 0.6), (f0, 5.0, 1.4)):
+        for f, z, sc, al in ((f0 - 72, 2.0, 0.6, 1.0), (f0, 5.0, 1.4, 0.0)):
+            sm.color = (1, 1, 1, al); sm.keyframe_insert('color', frame=f)
             sm.location = (0.3 * math.sin(k), 22, z); sm.scale = (sc * 0.8, sc * 0.8, sc * 2.6); sm.keyframe_insert('location', frame=f); sm.keyframe_insert('scale', frame=f)
         try:
-            for fc in sm.animation_data.action.fcurves: fc.modifiers.new('CYCLES')
+            for fc in curves(sm): fc.modifiers.new('CYCLES')
         except AttributeError: pass
     # gate (sanmon) behind the camera start, lanterns, trees
     for sx in (-1, 1):

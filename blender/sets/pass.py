@@ -66,7 +66,7 @@ def build():
         f0 = 1 + (k * 7) % 24
         for f, z in ((f0, 10.5), (f0 + 24, -0.5)): ob.location = (-4.38, 30.35 + k * 0.095, z); ob.keyframe_insert('location', frame=f)
         try:
-            for fc in ob.animation_data.action.fcurves:
+            for fc in curves(ob):
                 fc.modifiers.new('CYCLES')
                 for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
         except AttributeError: pass
@@ -99,10 +99,11 @@ def build():
     for k in range(4):
         sm = sphere(f'noline_steam{k}', (6.4, 15.2, 1.0), 0.12, puff_mat('steam', (0.94, 0.94, 0.94), 0.5), sub=2)
         f0 = 1 + k * 12
-        for f, z, sc_ in ((f0 - 48, 1.0, 0.5), (f0, 2.2, 2.0)):
+        for f, z, sc_, al in ((f0 - 48, 1.0, 0.5, 1.0), (f0, 2.2, 2.0, 0.0)):
+            sm.color = (1, 1, 1, al); sm.keyframe_insert('color', frame=f)
             sm.location = (6.4 + 0.1 * k, 15.2, z); sm.scale = (sc_, sc_, sc_); sm.keyframe_insert('location', frame=f); sm.keyframe_insert('scale', frame=f)
         try:
-            for fc in sm.animation_data.action.fcurves: fc.modifiers.new('CYCLES')
+            for fc in curves(sm): fc.modifiers.new('CYCLES')
         except AttributeError: pass
     box('sign', (2.6, 12.2, 1.9), (0.05, 0.4, 1.0), ink('signboard', (0.80, 0.72, 0.58), shade=0.2, grain='wood'))
     for k in range(3): box(f'signch{k}', (2.57, 12.2, 2.2 - k * 0.28), (0.01, 0.16, 0.16), INK())

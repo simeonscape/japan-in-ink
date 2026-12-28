@@ -136,7 +136,7 @@ def spawn(kind, pose, x, y, z, face, h=1.62, coll=None, move=None, rnd=random, p
         e.location = (x, y, z); e.keyframe_insert('location', frame=1)
         e.location = (x + dx * T, y + dy * T, z); e.keyframe_insert('location', frame=NF)
         try:
-            for fc in e.animation_data.action.fcurves:
+            for fc in inklib.curves(e):
                 for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
         except AttributeError:
             pass

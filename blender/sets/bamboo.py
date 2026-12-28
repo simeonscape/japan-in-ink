@@ -63,7 +63,7 @@ def build():
     for f, z in ((1, 0.82), (12, 0.6), (13, 0.82), (24, 0.6)):
         drop.location = (-1.68, 33.92, z); drop.keyframe_insert('location', frame=f)
     try:
-        for fc in drop.animation_data.action.fcurves: fc.modifiers.new('CYCLES')
+        for fc in curves(drop): fc.modifiers.new('CYCLES')
     except AttributeError: pass
     stone_lantern('lanternA', -3.4, 35.6, 0.85, 0.4); stone_lantern('lanternB', 4.6, 31.6, 0.7, -0.3)
     for i in range(10): sphere(f'grock{i}', (rs.uniform(-6, 7), rs.uniform(31, 44), 0.0), rs.uniform(0.2, 0.5), stoneB, scale=(1.4, 1, 0.55), sub=1)

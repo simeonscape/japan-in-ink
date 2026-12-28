@@ -60,7 +60,7 @@ def banner(name, x, y, col, h=4.6, crest=None, face=0.0, sway=0):
         for f, a in ((1, face - 0.04), (40, face + 0.05), (80, face - 0.04)):
             g.rotation_euler = (0, 0, a); g.keyframe_insert('rotation_euler', frame=f)
         try:
-            for fc in g.animation_data.action.fcurves: fc.modifiers.new('CYCLES')
+            for fc in curves(g): fc.modifiers.new('CYCLES')
         except AttributeError: pass
     return g
 
@@ -83,19 +83,20 @@ def fire_basket(name, x, y, s=1.0):
         for f, sc_ in ((1, 1.0), (5 + k, 1.35), (11 + k, 0.8), (17 + 2 * k, 1.0)):
             ob.scale = (0.9 + 0.1 * sc_, 0.9 + 0.1 * sc_, 0.55 + 0.45 * sc_); ob.keyframe_insert('scale', frame=f)
         try:
-            for fc in ob.animation_data.action.fcurves: fc.modifiers.new('CYCLES')
+            for fc in curves(ob): fc.modifiers.new('CYCLES')
         except AttributeError: pass
     smoke(name, x, y, 2.5 * s, 9, 0.78)
 
 def smoke(name, x, y, z, n, col, rise=6.0, grow=2.2, r=0.35, drift=1.6):
-    sm_m = puff_mat('smoke' + str(col), (col, col, col * 0.98), 0.24)
+    sm_m = puff_mat('smoke' + str(col), (col, col, col * 0.98), 0.36)
     for k in range(n):
         sm = sphere(f'noline_smoke{name}{k}', (x, y, z), r, sm_m, scale=(1, 1, 1.0), sub=3)
         f0 = 1 + k * 96 // n
-        for f, zz, sc_, dx in ((f0 - 96, z, 0.5, 0.0), (f0, z + rise, grow, drift)):
+        for f, zz, sc_, dx, al in ((f0 - 96, z, 0.5, 0.0, 1.0), (f0, z + rise, grow, drift, 0.0)):
+            sm.color = (1, 1, 1, al); sm.keyframe_insert('color', frame=f)
             sm.location = (x + dx + 0.2 * math.sin(k * 2.1), y, zz); sm.scale = (sc_, sc_, sc_ * 0.8); sm.keyframe_insert('location', frame=f); sm.keyframe_insert('scale', frame=f)
         try:
-            for fc in sm.animation_data.action.fcurves:
+            for fc in curves(sm):
                 fc.modifiers.new('CYCLES')
                 for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
         except AttributeError: pass

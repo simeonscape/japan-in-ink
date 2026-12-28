@@ -60,11 +60,14 @@ def trim(center, R):
     bpy.data.batch_remove(kill); bpy.data.orphans_purge(do_recursive=True)
     print('trim: removed', len(kill), 'left', len(bpy.data.objects), round(time.time() - t0), flush=True)
 trim(G['center'], G.get('radius', 300))
-# walkers keep walking past the town's 72-frame loop
+# walkers keep walking past the end of the town's 12 seconds
+from bpy_extras import anim_utils
 for o in bpy.data.objects:
     ad = o.animation_data
     if ad and ad.action and o.instance_type == 'COLLECTION':
-        for fc in getattr(ad.action, 'fcurves', []): fc.extrapolation = 'LINEAR'
+        if hasattr(ad.action, 'fcurves'): fcs = ad.action.fcurves
+        else: cb = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot); fcs = cb.fcurves if cb else []      # Blender 5
+        for fc in fcs: fc.extrapolation = 'LINEAR'
 
 # ------------------------------------------------------------------ cast sprite cards (as in town/crowd.py, without inklib)
 CAST_DIR = SPEC['cast_dir']; HANDS = json.load(open(os.path.join(CAST_DIR, 'hands.json')))
@@ -165,8 +168,9 @@ def flame_material(name, cols):
     tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(al.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
 def smoke_material(name, rgb):
     """A soft billow: dark in the middle, gone at the edge."""
-    m = plain(name, rgb); N, L = m.node_tree.nodes, m.node_tree.links; out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); em = next(n for n in N if n.type == 'EMISSION'); lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5; r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = 0.92; r.inputs['From Max'].default_value = 0.2; r.inputs['To Max'].default_value = 0.72
-    tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(lw.outputs['Facing'], r.inputs['Value']); L.new(r.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
+    m = plain(name, rgb); N, L = m.node_tree.nodes, m.node_tree.links; out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); em = next(n for n in N if n.type == 'EMISSION'); lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+    inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(lw.outputs['Facing'], inv.inputs[1]); p3 = N.new('ShaderNodeMath'); p3.operation = 'POWER'; p3.inputs[1].default_value = 2.6; L.new(inv.outputs[0], p3.inputs[0]); r = N.new('ShaderNodeMath'); r.operation = 'MULTIPLY'; r.inputs[1].default_value = 0.8; L.new(p3.outputs[0], r.inputs[0])
+    tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(r.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
 MATS = {}
 def mats():
     if not MATS: MATS.update(paper=umbrella_material(), bamboo=plain('t_bamboo_rod', (0.55, 0.45, 0.30)), dark=plain('t_rod_dark', (0.22, 0.18, 0.16)),

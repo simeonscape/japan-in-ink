@@ -174,12 +174,21 @@ def crag(name, loc, r, mat, scale=(1, 1, 1), cname='World', sub=3):
             if c > 0.05: k = min(k, h / c)
         v.co = d * r * (k + 0.07 * noise.noise(d * 2.2 + off) + 0.035 * noise.noise(d * 6 + off))
     bm.to_mesh(me); bm.free(); ob = _obj(name, me, loc, (0, 0, q.uniform(0, 6.28) if abs(scale[0] - scale[1]) < 0.05 else 0), mat, cname, False); ob.scale = scale; return ob
+def curves(ob):
+    """An object's animation curves (Blender 5 keeps them in a channel bag, older ones on the action itself)."""
+    ad = ob.animation_data; act = ad.action if ad else None
+    if not act: return []
+    if hasattr(act, 'fcurves'): return list(act.fcurves)
+    from bpy_extras import anim_utils
+    cb = anim_utils.action_get_channelbag_for_slot(act, ad.action_slot); return list(cb.fcurves) if cb else []
 def puff_mat(name, rgb, alpha=0.42):
     """Smoke, steam and spray: a soft see-through wash that fades towards its edge."""
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb(rgb), 1); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
     lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5; nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2; tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'], nz.inputs['Vector'])
-    r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = 0.92; r.inputs['From Max'].default_value = 0.15; r.inputs['To Min'].default_value = 0; r.inputs['To Max'].default_value = alpha; L.new(lw.outputs['Facing'], r.inputs['Value'])
+    inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(lw.outputs['Facing'], inv.inputs[1])      # 1 in the middle, 0 at the rim
+    p3 = N.new('ShaderNodeMath'); p3.operation = 'POWER'; p3.inputs[1].default_value = 3.0; L.new(inv.outputs[0], p3.inputs[0]); r = N.new('ShaderNodeMath'); r.operation = 'MULTIPLY'; L.new(p3.outputs[0], r.inputs[0])
+    oi = N.new('ShaderNodeObjectInfo'); al = N.new('ShaderNodeMath'); al.operation = 'MULTIPLY'; al.inputs[1].default_value = alpha * 1.5; L.new(oi.outputs['Alpha'], al.inputs[0]); L.new(al.outputs[0], r.inputs[1])      # an object's own alpha thins it as it rises
     k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; q = N.new('ShaderNodeMapRange'); q.inputs['From Min'].default_value = 0.3; q.inputs['From Max'].default_value = 0.65; q.inputs['To Min'].default_value = 0.35; L.new(nz.outputs['Fac'], q.inputs['Value']); L.new(r.outputs[0], k.inputs[0]); L.new(q.outputs[0], k.inputs[1])
     L.new(k.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
 def sphere(name, loc, r, mat, scale=(1, 1, 1), cname='World', sub=2):
@@ -469,7 +478,7 @@ def sprite(name, typ, path, anim='walk', height=1.65, mirror=False, phase=0, sho
         ob.location = (x, y, z[0] if z else 0); ob.keyframe_insert('location', frame=f)
     if ob.animation_data and ob.animation_data.action:
         try:
-            for fc in ob.animation_data.action.fcurves:
+            for fc in curves(ob):
                 for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
         except AttributeError:
             pass

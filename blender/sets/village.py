@@ -89,7 +89,7 @@ def waterwheel(cx, cy, z, R=1.9):
     wheel.rotation_euler = (0, 0, 0.0); wheel.keyframe_insert('rotation_euler', frame=1)
     wheel.rotation_euler = (-math.radians(150), 0, 0); wheel.keyframe_insert('rotation_euler', frame=NF)
     try:
-        for fc in wheel.animation_data.action.fcurves:
+        for fc in curves(wheel):
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
     except AttributeError: pass
     for sx in (-1, 1): box(f'ww_frame{sx}', (cx + sx * 0.8, cy, z - 0.4), (0.15, 0.2, 2.8), dark)
