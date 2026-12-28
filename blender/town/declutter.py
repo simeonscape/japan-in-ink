@@ -293,10 +293,8 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
             co = np.ravel([(f + 1.0, path[f, ax]) for f in fr]); kp.foreach_set('co', co)
             for p in kp: p.interpolation = 'LINEAR'
             fcs[ax].update()
-    for i in sorted(gone, reverse=True):
-        ob = A[i]['ob']
-        for ch in list(ob.children): bpy.data.objects.remove(ch, do_unlink=True)   # its ground shadow
-        bpy.data.objects.remove(ob, do_unlink=True)
+    out = {A[i]['ob'] for i in gone}
+    bpy.data.batch_remove(list(out | {o for o in bpy.data.objects if o.parent in out}))   # with their ground shadows; one by one takes half an hour
     log(f'declutter: {len(PD)} props, people standing in props {inprop}, thinned {thinned}, overlapping standers {overl}, still touching after steering {late}, '
         f'paths bent {bent}; {n0 - len(gone)} people left')
     return dict(before=n0, after=n0 - len(gone), thinned=thinned, overlap=overl, late=late, bent=bent)

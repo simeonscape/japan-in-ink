@@ -368,11 +368,11 @@ def build_terrain():
     quads = np.stack([a, a + 1, a + n + 1, a + n], 1)
     me.from_pydata(co.tolist(), [], quads.tolist()); me.update()
     # colour per vertex: sand by the sea and river, meadow in town, darker green-grey on the hills, mottled
-    grass = np.array(srgb((0.80, 0.83, 0.71))); sand = np.array(srgb((0.88, 0.84, 0.72))); hill = np.array(srgb((0.58, 0.66, 0.60))); rock = np.array(srgb((0.66, 0.67, 0.66)))
+    grass = np.array(srgb((0.80, 0.83, 0.71))); sand = np.array(srgb((0.88, 0.84, 0.72))); hill = np.array(srgb((0.42, 0.55, 0.41))); rock = np.array(srgb((0.56, 0.62, 0.58)))
     z = Z.ravel(); nz = (np.sin(X.ravel() * 0.05) * np.cos(Y.ravel() * 0.043) + np.sin(X.ravel() * 0.013 + 2) * 0.6) * 0.5 + 0.5
     col = grass * (1 - smooth(z, -0.6, -0.1))[:, None] * 0 + grass
     col = sand + (col - sand) * smooth(z, -1.0, -0.2)[:, None]
-    col = col + (hill - col) * smooth(z, 8, 60)[:, None] * 0.9
+    col = col + (hill - col) * smooth(z, 4, 40)[:, None] * 0.95
     col = col + (rock - col) * smooth(z, 90, 160)[:, None]
     col = col * (0.94 + 0.08 * nz)[:, None]
     ca = me.color_attributes.new('col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.concatenate([col, np.ones((len(col), 1))], 1).astype(np.float32).ravel())

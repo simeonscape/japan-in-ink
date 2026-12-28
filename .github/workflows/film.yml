@@ -162,14 +162,10 @@ jobs:
           node blender/town/crowd_sprites.mjs blender/sprites
       - name: Build the town (about 1 h)
         if: steps.cache.outputs.cache-hit != 'true'
-        run: python blender/town/town.py --save --out /tmp/town_raw
-      - name: Open the shops (interiors) and swap them in
-        if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          python blender/town/shops_build.py /tmp/shops.blend
+          python blender/town/town.py --save --out /tmp/town_raw
           RAW=$(ls /tmp/town_raw/*/scene.blend | head -1); echo "town: $RAW"   # town.py saves into a folder named after its bookmark
-          python blender/town/shops_swap.py "$RAW" /tmp/shops.blend $TOWN/scene.blend
-          ls -la $TOWN
+          mkdir -p $TOWN && mv "$RAW" $TOWN/scene.blend && ls -la $TOWN
       - name: Keep the town for the render jobs
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4

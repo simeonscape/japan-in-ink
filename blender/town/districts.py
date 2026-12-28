@@ -436,8 +436,16 @@ def library(lib):
     for name, spec in list(BUILDINGS.items()) + [(k, (v[0], v[1], 0, 0)) for k, v in PIECES.items()]:
         fn, kw = spec[0], spec[1]
         with Capture() as cp: fn(**kw)
-        lib[name] = models.to_collection('lib_' + name, cp.objs)
+        lib[name] = models.to_collection('lib_' + name, light(name, cp.objs) if name.startswith('shop_') else cp.objs)
     return lib
+
+def light(name, objs):
+    """A furnished shop is hundreds of parts: one mesh per material, so the town file stays light."""
+    keep = []
+    for group in ([o for o in objs if o.name.startswith('noline')], [o for o in objs if not o.name.startswith('noline')]): keep += models.by_material(group, name, lambda o: True)
+    for o in keep:   # the empties that turned a prop go: what still hangs on one keeps its place
+        if o.type != 'EMPTY' and o.parent: M = models.placed(o); o.parent = None; o.matrix_basis = M
+    out = [o for o in keep if o.type != 'EMPTY']; bpy.data.batch_remove([o for o in keep if o.type == 'EMPTY']); return out
 
 
 # ------------------------------------------------------------------ open shop rooms

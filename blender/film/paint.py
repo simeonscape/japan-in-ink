@@ -125,6 +125,7 @@ def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor
     haze = P['haze']
     if mood in ('rain', 'snow'):   # far things sink into the sky of the day, so hills are only a paler or darker breath in it
         q = (ss(zn, 90, 420) * (0.86 if mood == 'rain' else 0.80))[..., None]; haze = haze * (1 - q) + (sky_image(h, w, s, mood, way) * 0.93 + 0.03) * q
+    if mood == 'day': q = (0.85 * ss(zn, 220, 1000))[..., None]; haze = haze * (1 - q) + C(0.66, 0.775, 0.81) * q   # far hills turn blue against the pale horizon
     if mist > 0: band = 0.5 + 0.5 * np.sin(yy / h * 6.283 * 3.2 + 1.3 + 0.6 * np.sin(xx / w * 2.1)); hz = np.maximum(hz, mist * ss(band, 0.55, 0.85) * ss(zn, 110, 600) * ~far)
     col = col * (1 - hz[..., None]) + haze * hz[..., None]
     # --- brush lines: outlines bold and dark close by, inner edges fine, all of it pale far away
