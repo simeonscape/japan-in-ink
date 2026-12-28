@@ -52,7 +52,7 @@ print('props built', len(cols), flush=True)
 
 # ---------------------------------------------------------------- render settings (as inklib.finish)
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(opt('--samples', 8)); sc.cycles.use_denoising = False
-sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 16; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
+sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 64; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
 sc.view_settings.view_transform = 'Standard'; sc.render.use_freestyle = False
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
 world.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb(PAPER), 1)

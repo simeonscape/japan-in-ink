@@ -41,12 +41,14 @@ window.drawTown = (spec, T, kind, k, n) => {
   S.person2(g, 500, 1460, s, { type: spec.type, load: spec.load, hand: kind === 'point' ? 'point' : undefined, handN: (spec.hat || def.hat) === 'bun' && (relax || kind === 'talk') ? 'rest' : undefined, farBehind: !!relax && (spec.hat || def.hat) === 'bun', talking: loop && (spec.talks || []).includes(kind), blink: loop && (k === 20 || k === 21), robe: hex(spec.robe || def.robe), obi: hex(spec.obi || def.obi), hat: spec.hat || (spec.type === 'child' ? 'child' : def.hat), long: spec.long ?? def.long, daisho: spec.daisho ?? def.daisho,
     spear: L.spear || (['hasamibako', 'banner', 'hand'].includes(spec.load) ? false : spec.spear ?? def.spear), fan: spec.fan, brush: spec.type === 'scribe' && !spec.load && kind !== 'kneel' && !(spec.items || {})[kind] && def.brush, legwear: spec.legwear, band: spec.band ? hex(spec.band) : null,
     arms: (P0.arms || POSES.stand.arms).map((a, i) => a + (i < 2 ? amp * 0.3 : amp) * Math.sin(ph + i * 0.9)), legs: [...(P0.legs || POSES.stand.legs)], kneel: kind === 'kneel', look: 'right',
-    lean: (P0.lean || 0) + (loop ? (kind === 'laugh' ? 4 : 1) * Math.sin(ph * (kind === 'laugh' ? 2 : 1)) : 0), face: spec.faces?.[kind] || spec.face || (kind === 'talk' ? 'happy' : 'neutral'),
+    lean: (P0.lean || 0) + (loop ? (kind === 'laugh' ? 4 : 1) * Math.sin(ph * (kind === 'laugh' ? 2 : 1)) : 0), face: spec.faces?.[kind] || spec.face || MOOD[kind] || REST[spec.type] || 'neutral',
     mouth: loop && (spec.talks || []).includes(kind) && Math.floor(k / 3) % 2 === 0 ? 'o' : undefined, dry: 0.3,
     cycle: cyc ? { kind, phase: k / n } : null, detail: true, pattern: spec.pattern || BD.pattern || 'plain', crest: spec.crest ?? BD.crest, kesa: spec.kesa ? hex(spec.kesa) : (BD.kesa || null),
-    armHold: L.armHold, farHold: L.farHold, behind: L.behind, holdItem: L.holdItem, headScale: spec.type === 'child' ? 1.22 : 1 });
+    armHold: L.armHold, farHold: L.farHold, behind: L.behind, holdItem: L.holdItem, headScale: spec.type === 'child' ? 1.26 : 1.13 });
   return half(c);
 };
+// the face that goes with a pose when the sheet names none, and the resting face of each type
+const MOOD = { talk: 'talk', laugh: 'happy', angry: 'angry', shock: 'shock', scared: 'scared', think: 'neutral', cheer: 'happy', wave: 'smile', give: 'smile', point: 'stern' }, REST = { samurai: 'stern', soldier: 'stern', lord: 'proud', merchant: 'smile', child: 'smile', monk: 'smile' };
 let FULL = false;
 const half = c => { if (FULL) return c.toDataURL('image/png'); const h = document.createElement('canvas'); h.width = 500; h.height = 750; const q = h.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, 500, 750); return h.toDataURL('image/png'); };
 window.READY = true;

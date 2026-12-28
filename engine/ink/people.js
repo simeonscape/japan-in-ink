@@ -70,7 +70,7 @@
     if (w === 'gaiters') { const a = add(kn, d2, 34); form([[...add(a, n2, 31), 1], add(mix(a, e, .5), n2, 27), [...add(e, n2, 23), 1], [...add(e, n2, -25), 1], add(mix(a, e, .32), n2, -46), [...add(a, n2, -37), 1]], far ? mul(PL.gait, .86) : PL.gait, { sh: mixc(mul(PL.gait, .6), [40, 36, 70], .25), line: 5, edge: 0, shade: [[a, add(e, n2, -4), add(e, n2, -40), add(a, n2, -60)]] }); for (const t of [.16, .5, .84]) { const c = mix(a, e, t); brush([add(c, n2, 32 - t * 6), add(c, n2, -44 + t * 16)], 3.2, { a: .75, t0: .1, t1: .1 }); } } }
   // ------------------------------------------------------------------ hakama: one wide pleated leg from the waist to the ankle
   function hakama(w0, w1, kn, an, far, swing) { const sh = unit(sub(an, kn)), n = perp(sh), hemC = add(an, sh, -34), W = far ? 86 : 98, lag = -swing * 26, hb = add(add(hemC, n, W), [lag, -4]), hf = add(add(hemC, n, -W * .92), [lag * .4, 2]);
-    const back = [lerp(w0[0], hb[0], .52) - 18 + Math.min(0, kn[0] - w0[0]) * .10, lerp(w0[1], hb[1], .5)], front = [Math.max(kn[0] + 66, lerp(w1[0], hf[0], .5) + 14), kn[1] - 8];
+    const back = [lerp(w0[0], hb[0], .52) - 18 + Math.min(0, kn[0] - w0[0]) * .10, lerp(w0[1], hb[1], .5)], front = [Math.max(kn[0] + 50, lerp(w1[0], hf[0], .5) + 8), kn[1] - 8];
     const col = far ? mul(PL.hak, .82) : PL.hak, hsh = far ? mul(PL.hakSh, .8) : PL.hakSh, pts = [[...w0, 1], [w0[0] - 26, w0[1] + 90], back, [...hb, 1], [lerp(hb[0], hf[0], .33), lerp(hb[1], hf[1], .33) + 9], [lerp(hb[0], hf[0], .7), lerp(hb[1], hf[1], .7) + 6], [...hf, 1], front, [w1[0] + 20, w1[1] + 100], [...w1, 1]];
     const pl = (u, v) => [mix(w0, w1, u), mix(back, front, lerp(u, v, .5)), add(mix(hb, hf, v), [0, 6])];
     form(pts, col, { sh: hsh, hi: far ? null : PL.hakHi, line: 6.5,
@@ -78,7 +78,7 @@
       shade: [[...curve(pl(.66, .70), false, 4), [hf[0] + 40, hf[1] + 20], [front[0] + 40, front[1]], [w1[0] + 40, w1[1]]], [mix(w0, w1, .28), mix(back, front, .27), add(mix(hb, hf, .20), [0, 8]), add(mix(hb, hf, .34), [0, 8]), mix(back, front, .36)]],
       after: () => { for (const [u, v, w] of [[.30, .34, 6], [.52, .54, 5], [.70, .70, 6.5], [.86, .87, 4]]) brush(pl(u, v), w, { t0: .5, t1: .12, a: .85 }); brush([add(kn, [40, -34]), add(kn, [4, -6]), add(kn, [-34, 26])], 4, { a: .55 }); } }); }
   // ------------------------------------------------------------------ the skirt of a kimono: waist w0 (back) to w1 (front), hem at height y, blown a little by the step
-  function skirt(w0, w1, kB, kF, xb, xf, y, sway, o = {}) { const mid = lerp(w0[1], y, .5), back = [Math.min(lerp(w0[0], xb, .55) - 12, kB[0] - 46), mid], front = [Math.max(lerp(w1[0], xf, .55) + 10, kF[0] + 52), mid - 6], hb = [xb + sway, y - 4], hf = [xf + sway * .4, y + 2], at = (u, v) => [mix(w0, w1, u), mix(back, front, lerp(u, v, .6)), add(mix(hb, hf, v), [0, 4])];
+  function skirt(w0, w1, kB, kF, xb, xf, y, sway, o = {}) { const mid = lerp(w0[1], y, .5), back = [Math.min(lerp(w0[0], xb, .55) - 12, kB[0] - 46), mid], front = [Math.max(lerp(w1[0], xf, .55) + 4, kF[0] + 34), mid - 6], hb = [xb + sway, y - 4], hf = [xf + sway * .4, y + 2], at = (u, v) => [mix(w0, w1, u), mix(back, front, lerp(u, v, .6)), add(mix(hb, hf, v), [0, 4])];
     if (o.under) form([add(hb, [10, -30]), add(hb, [16, 16]), add(mix(hb, hf, .5), [0, 22]), add(hf, [-8, 18]), add(hf, [-4, -30])], o.under, { sh: shadeOf(o.under), line: 5, edge: 0 });
     robeForm([[...w0, 1], [lerp(w0[0], back[0], .7) - 6, lerp(w0[1], mid, .5)], back, [lerp(back[0], hb[0], .6) - 4, lerp(mid, y, .6)], [...hb, 1], add(mix(hb, hf, .33), [0, 9]), add(mix(hb, hf, .7), [0, 7]), [...hf, 1], [lerp(front[0], hf[0], .5) + 4, lerp(mid, y, .5)], front, [lerp(w1[0], front[0], .7) + 6, lerp(w1[1], mid, .5)], [...w1, 1]], false, {
       shade: [[...curve(at(.68, .74), false, 4), [hf[0] + 40, hf[1] + 20], [front[0] + 50, front[1]], [w1[0] + 40, w1[1]]], [mix(w0, w1, .22), mix(back, front, .24), add(mix(hb, hf, .18), [0, 8]), add(mix(hb, hf, .30), [0, 8]), mix(back, front, .34)]],
@@ -86,13 +86,14 @@
         const e = at(.58, .66); brush(e, 7, { t0: .1, t1: .1 }); brush(e.map(p => add(p, [-15, 0])), 3, { t0: .1, t1: .1, a: .6 }); for (const [u, v, w] of [[.26, .22, 5], [.42, .42, 3.6], [.86, .90, 5]]) brush(at(u, v), w, { t0: .55, t1: .15, a: .7 }); brush([add(kF, [44, -30]), add(kF, [6, -10]), add(kF, [-40, 14])], 4, { a: .5 }); } }); }
   // ------------------------------------------------------------------ hands, drawn along the forearm (u forward, v towards the thumb side)
   function hand(p, a, kind, flip) { g.save(); g.translate(p[0], p[1]); g.rotate(rad(a)); g.scale(PL.fem ? .86 : 1, (flip ? -1 : 1) * (PL.fem ? .8 : 1)); const T = PL.skin, D = skinO();
-    form([[-34, -15], [4, -15], [10, 14], [-34, 15]], T, D);
+    form([[-34, -15], [4, -15], [10, 14], [-34, 15]], T, { ...D, line: 0 });
     if (kind === 'grip') { form([[-4, -19], [20, -24], [40, -17], [44, 4], [34, 21], [8, 21], [-6, 14]], T, { ...D, shade: [[[-10, 8], [20, 10], [50, 0], [50, 30], [-10, 30]]] }); for (const k of [0, 1, 2]) brush([[14 + k * 9, -20 + k * 2], [17 + k * 9, -4], [13 + k * 9, 12]], 3, { a: .8 }); form([[2, -16], [16, -30], [34, -29], [36, -20], [18, -14]], T, D); }
     else if (kind === 'point') { form([[-6, -17], [24, -19], [36, 2], [28, 19], [0, 18]], T, D); form([[22, -18], [50, -16], [72, -13], [74, -6], [50, -4], [24, -3]], T, D); for (const k of [0, 1, 2]) form([[20 - k * 2, -2 + k * 7], [34 - k * 2, -1 + k * 7], [35 - k * 2, 6 + k * 6], [18, 7 + k * 6]], T, { ...D, line: 3.4 }); form([[0, -14], [12, -30], [26, -31], [27, -23], [14, -12]], T, D); }
     else if (kind === 'open') { form([[-6, -16], [20, -20], [38, -12], [38, 10], [22, 19], [0, 16]], T, { ...D, shade: [[[-6, 8], [30, 6], [50, 12], [30, 30], [-6, 26]]] });
       for (const [v, l, b] of [[13, 24, 5], [5, 33, 2], [-3, 35, -2], [-11, 29, -7]]) form([[28, v - 5], [30 + l * .6, v - 6 + b * .4], [32 + l, v - 3 + b], [32 + l, v + 3 + b], [30 + l * .6, v + 4 + b * .4], [28, v + 5]], T, { ...D, line: 3.4 });
       form([[2, -14], [14, -32], [30, -42], [37, -35], [27, -22], [18, -10]], T, D); }
     else { form([[-6, -16], [18, -18], [34, -12], [52, -4], [60, 6], [52, 14], [30, 18], [2, 17]], T, { ...D, shade: [[[-6, 8], [30, 8], [64, 6], [50, 26], [-6, 28]]] }); brush([[24, 4], [40, 8], [54, 10]], 2.6, { a: .7 }); brush([[26, -3], [42, 1], [57, 5]], 2.4, { a: .6 }); form([[4, -14], [20, -24], [36, -21], [40, -14], [22, -8]], T, D); }
+    form([[-34, -13, 1], [6, -13, 1], [9, 13, 1], [-34, 13, 1]], T, { line: 0, edge: 0, shade: [[[-40, 4], [14, 4], [14, 20], [-40, 20]]], sh: PL.skinSh }); brush([[-36, -15], [-14, -14], [4, -17]], 4.6, { t0: .02, t1: .3 }); brush([[-36, 15], [-12, 14], [6, 17]], 4.6, { t0: .02, t1: .3 });
     g.restore(); }
   // ------------------------------------------------------------------ an arm in its sleeve: a deep bag of cloth (kimono), or a short working sleeve (PL.bag small)
   const AL = [168, 158];
@@ -144,6 +145,8 @@
       if (o.face === 'angry' && far) brush([[24, y + 6], [27, y - 6]], 3, { a: .6 }); }
     if (soft) { brush([[35, 12], [41, 24], [35, 30]], 3.6, { t0: .6, t1: .3 }); } else { brush([[30, -7], [34, 6], [43, 22], [41, 29], [32, 31]], 4.4, { t0: .5, t1: .25 }); brush([[21, 24], [18, 30], [23, 33]], 3.2, { a: .8 }); g.fillStyle = rgba(PL.skinSh, .7); g.beginPath(); g.ellipse(32, 35, 9, 3, 0, 0, TAU); g.fill(); }
     if (PL.old) { brush([[14, 34], [7, 44], [6, 56]], 2.6, { a: .6 }); brush([[-16, 6], [-24, 3]], 2.2, { a: .6 }); brush([[-15, 10], [-23, 12]], 2.2, { a: .6 }); brush([[2, -44], [24, -48], [46, -44]], 2.2, { a: .5 }); }
+    if (PL.stubble) { g.filter = `blur(${7 * K}px)`; g.fillStyle = rgba([84, 88, 112], PL.stubble); g.beginPath(); g.moveTo(-34, 34); g.quadraticCurveTo(-8, 62, 10, 44); g.quadraticCurveTo(30, 34, 54, 42); g.lineTo(58, 60); g.quadraticCurveTo(34, 100, 10, 98); g.quadraticCurveTo(-22, 82, -40, 46); g.fill(); g.filter = 'none'; }
+    if (PL.scar) { brush([[-22, 14], [-8, 30], [-4, 48]], 4, { col: mixc(PL.skinSh, [150, 60, 60], .5), a: .9 }); for (const [a, b] of [[-19, 22], [-9, 33]]) brush([[a - 4, b + 2], [a + 7, b - 5]], 2.4, { a: .5 }); }
     // mouth
     let m = f.m; if (o.mouth === 'o') m = m === 'shout' || m === 'laugh' ? m : m === 'oh' ? 'oh' : 'open'; else if (o.talking && (m === 'laugh' || m === 'shout')) m = m === 'laugh' ? 'smile' : 'half';
     const T = window.TEETH, mx = 30, my = soft ? 53 : 54, k = soft ? .78 : 1, lipC = fem ? [196, 44, 48] : C.ink, tooth = T === 'black' ? [24, 18, 24] : [251, 246, 234], X = v => mx + (v - mx) * k;
@@ -155,6 +158,7 @@
     else if (m === 'smirk') { brush([[14, my + 4], [28, my + 4], [42, my - 2], [50, my - 10]], 5, { t0: .25, t1: .2 }); brush([[49, my - 15], [54, my - 9]], 2.6, { a: .7 }); }
     else if (m === 'frown') brush([[X(14), my + 5], [X(30), my - 2], [X(46), my + 5]], 4.6, { t0: .25, t1: .25 }); else brush([[X(12), my + 1], [X(24), my - (m === 'firm' ? 2 : 0)], [X(32), my + 1], [X(47), my + (m === 'firm' ? 3 : 0)]], soft ? 4 : 4.8, { t0: .2, t1: .3 });
     if (!fem && !kid && !['oh', 'shout', 'laugh'].includes(m)) brush([[22, my + (m === 'open' ? 24 : 13)], [30, my + (m === 'open' ? 26 : 15)], [38, my + (m === 'open' ? 24 : 13)]], 2.6, { a: .45 });
+    if (PL.moustache) { const h = ['laugh', 'shout', 'open', 'oh'].includes(m) ? -4 : 0; for (const q of [[[29, 41 + h], [18, 43 + h], [7, 53 + h], [2, 62 + h]], [[34, 41 + h], [43, 43 + h], [51, 51 + h], [54, 58 + h]]]) brush(q, 6.5, { col: PL.hair, t0: .3, t1: .75 }); const d = ['laugh', 'shout', 'open', 'oh'].includes(m) ? 9 : 0; form([[23, 74 + d], [33, 72 + d], [40, 75 + d], [35, 92 + d], [30, 104 + d], [25, 92 + d]], PL.hair, { line: 3, edge: 0, hi: PL.hairHi }); }
     if (f.sweat) form([[-24, -40], [-16, -22], [-22, -13], [-31, -20]], [150, 196, 226], { sh: [96, 140, 186], line: 3, edge: 0 }); if (f.tear) form([[-3, 13], [4, 30], [-3, 38], [-10, 30]], [150, 196, 226], { sh: [96, 140, 186], line: 3, edge: 0 }); }
 
   function ear() { form([[-36, -2], [-46, -8], [-57, 2], [-54, 22], [-43, 34], [-34, 26]], PL.skin, { sh: PL.skinSh, line: 4.4, edge: 0, shade: [[[-52, 0], [-40, 4], [-44, 24], [-54, 22]]] }); brush([[-40, 4], [-49, 6], [-46, 20]], 3, { a: .7 }); }
@@ -219,11 +223,12 @@
     P.fem = type === 'woman'; P.kid = type === 'child' || o.hat === 'child'; P.garb = type === 'samurai' || type === 'lord' ? 'hakama' : (o.long || type === 'woman' && o.long !== false) ? 'long' : 'short';
     if (type === 'samurai' && !o.daisho) P.garb = 'short';
     if (P.garb === 'hakama') { P.hak = type === 'lord' ? mixc(robe, mul(robe, .8), .5) : mixc(robe, lum > 120 ? [92, 88, 100] : [168, 162, 154], .72); P.hakSh = shadeOf(P.hak); P.hakHi = lightOf(P.hak); P.hakCloth = type === 'lord'; }
-    if (type === 'lord') { P.bag = 1.22; P.wide = true; P.beard = false; }
+    if (type === 'lord') { P.bag = 1.22; P.wide = true; P.beard = false; P.moustache = true; }
     if (P.fem) { P.skin = [250, 224, 200]; P.skinSh = [226, 172, 150]; P.skinHi = [255, 242, 226]; P.bag = 1.2; P.bw = .84; P.lining = [198, 58, 52]; if (P.garb === 'short') { P.bag = .5; P.feet = 'bare'; } }
     if (P.kid) { P.skin = [248, 214, 184]; P.skinSh = [222, 162, 136]; P.bag = .5; P.bw = .94; P.feet = 'bare'; P.wear = 'bare'; P.hem = -250; }
-    if (type === 'monk') { P.bag = 1.18; P.skin = [238, 200, 166]; P.skinSh = [206, 148, 118]; }
+    if (type === 'monk') { P.bag = 1.18; P.old = true; P.browCol = [92, 88, 94]; P.skin = [238, 200, 166]; P.skinSh = [206, 148, 118]; }
     if (type === 'scribe') { P.bag = 1.1; P.old = false; }
+    if (type === 'samurai') P.stubble = .16; if (type === 'farmer') P.stubble = .30; if (type === 'soldier') { P.stubble = .26; P.scar = true; }
     if (type === 'farmer') { P.skin = [232, 188, 150]; P.skinSh = [196, 136, 104]; P.skinHi = [246, 212, 176]; P.bag = .5; P.wear = o.legwear || (o.hat === 'topknot' ? 'bare' : 'pants'); P.feet = P.wear === 'bare' ? 'bare' : 'dark'; P.pants = mixc([52, 58, 84], robe, .2); P.hem = P.wear === 'bare' ? -300 : -270; }
     if (type === 'merchant') { P.wide = true; P.bag = .92; P.wear = o.legwear || 'pants'; P.feet = 'tabi'; if (o.load && o.load !== 'hand' && o.load !== 'umbrella' && o.load !== 'staff') { P.bag = .5; P.wear = 'gaiters'; P.hem = -270; P.feet = 'dark'; } else { P.garb = 'long'; P.hem = -96; P.apron = o.load !== 'staff'; if (o.load === 'staff') { P.old = true; P.hair = [190, 188, 192]; P.hairHi = [240, 240, 240]; P.browCol = [150, 148, 152]; } } }
     if (type === 'soldier') { P.wear = 'gaiters'; P.bag = .5; P.hem = -330; P.pants = mixc(mul(robe, .9), [70, 66, 80], .35); P.feet = 'dark'; P.armor = !o.load || o.load === 'hand'; if (P.armor) { P.kote = mixc(robe, [70, 70, 84], .5); } P.obiLow = P.armor; }
