@@ -7,3 +7,4 @@ episodes/qa/
 episodes/*/voice.wav
 __pycache__/
 episodes/*/film
+labs/samurai-3d/p3d_cache/

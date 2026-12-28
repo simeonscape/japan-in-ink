@@ -35,7 +35,7 @@ def ground_mat():
     mr2 = N.new('ShaderNodeMapRange'); mr2.inputs['From Min'].default_value = 0.45; mr2.inputs['From Max'].default_value = 0.75
     mr2.inputs['To Min'].default_value = 1.0; mr2.inputs['To Max'].default_value = 0.86; L.new(nz.outputs['Fac'], mr2.inputs['Value'])
     m1 = N.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; L.new(mr.outputs[0], m1.inputs[0]); L.new(mr2.outputs[0], m1.inputs[1])
-    mix = [n for n in N if n.bl_idname == 'ShaderNodeMix' and n.blend_type == 'MULTIPLY'][0]
+    mix = [n for n in N if n.label == 'wash'][0]
     old = mix.inputs['B'].links[0].from_socket
     m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(old, m2.inputs[0]); L.new(m1.outputs[0], m2.inputs[1]); L.new(m2.outputs[0], mix.inputs['B'])
 ground_mat()
@@ -140,11 +140,18 @@ def machiya(side, y0, width, depth=7.0, floors=2, seed=0):
     if r.random() < 0.5:
         barrel(fx - side * 0.45, y1 - 0.5); barrel(fx - side * 0.45, y1 - 1.1, r=0.24, h=0.5)
 
+sys.path.insert(0, os.path.join(ROOT, 'blender', 'town'))
+import houses
+def townhouse(side, y0, w, two, seed):
+    """A house of the town's own kind (town/houses.py) with its front on the street line x = side * 3.6."""
+    rr_ = random.Random(seed * 7 + 3)
+    with Capture() as cp: houses.machiya(w - 0.05, 7.0, two=two, shop=rr_.random() < 0.8, noren=rr_.choice(['n_indigo', 'n_indigo', 'n_white', 'n_brown', 'n_red']), udatsu=two and rr_.random() < 0.3, lantern_=rr_.random() < 0.4, balcony=two and rr_.random() < 0.4, seed=1200 + seed)
+    group(cp.objs, (side * 7.1, y0 + w / 2, 0), (0, 0, -side * math.pi / 2), f'house{seed}')
 y = 0.0; k = 0
 for side in (-1, 1):
     y = -1.0 if side < 0 else 0.6
     while y < 70:
-        w = random.choice([4.2, 5.0, 5.6, 6.4]); machiya(side, y, w, floors=2 if random.random() < 0.8 else 1, seed=k); y += w + random.choice([0.0, 0.0, 0.25]); k += 1
+        w = random.choice([5.0, 5.6, 6.4, 7.0]); two = random.random() < 0.72; townhouse(side, y, w, two, k); y += w + random.choice([0.12, 0.12, 0.6]); k += 1
 
 def nobori(x, y, col, seed):
     cyl(f'nbp{seed}', (x, y, 2.0), 0.03, 4.0, ink('darkwood', C['darkwood']), seg=6)
@@ -167,18 +174,10 @@ for i, (x, z, sz) in enumerate([][:0] and [(2.0, 4.4, 0.9), (0.9, 4.15, 0.8), (-
     for j in range(4):
         sphere(f'pad{i}_{j}', (x + rr.uniform(-0.35, 0.35) * sz, -8.75 + rr.uniform(-0.2, 0.2), z + j * 0.07), (0.62 - j * 0.1) * sz, pmA if j % 2 == 0 else pmB, scale=(1.6, 1.0, 0.32), sub=2)
 
-# corner houses on the near side of the cross street, facing the camera (built as street houses, then turned 90 degrees)
-def turned_house(seed, width, rotz, loc, floors=2):
-    before = set(bpy.data.objects)
-    machiya(1, 0.0, width, depth=5.0, floors=floors, seed=seed)
-    piv = bpy.data.objects.new(f'piv{seed}', None); link(piv); piv.rotation_euler = (0, 0, rotz); piv.location = loc
-    for o in set(bpy.data.objects) - before:
-        if o is piv or o.parent is not None: continue
-        o.parent = piv
-# facade of a side=+1 house sits at x=3.6, facing -x; turning +90deg makes it face -y at y=3.6
-turned_house(900, 7.6, math.pi / 2, (-3.3, -9.6, 0))      # spans x -10.9..-3.3, facade at y=-6.0
-turned_house(901, 6.4, math.pi / 2, (9.8, -9.6, 0))       # spans x 3.4..9.8
-turned_house(902, 6.0, math.pi / 2, (-11.2, -9.6, 0), floors=1)
+# corner houses on the near side of the cross street: fronts on the line y = -6
+for seed, x, w, two in ((900, -7.1, 7.5, True), (901, 6.6, 6.3, True), (902, -14.2, 5.9, False)):
+    with Capture() as cp: houses.machiya(w, 5.0, two=two, shop=True, noren='n_brown' if seed == 901 else 'n_indigo', balcony=seed == 901, seed=seed)
+    group(cp.objs, (x, -3.5, 0), name=f'house{seed}')
 
 # far end of the street: a gate and trees, then mountains
 for s in (-1, 1):

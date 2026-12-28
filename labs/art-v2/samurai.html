@@ -1,0 +1,4 @@
+<!doctype html><canvas id="c"></canvas><script src="samurai_v2.js"></script><script>
+window.frame = (o, w = 1000) => { const c = document.getElementById('c'); c.width = 1000; c.height = 1500; const g = c.getContext('2d'); g.clearRect(0, 0, 1000, 1500); drawSamurai(g, o); return c.toDataURL('image/png'); };
+window.sheet = list => { const n = list.length, c = document.createElement('canvas'), W = 380; c.width = W * n; c.height = 590; const q = c.getContext('2d'); q.fillStyle = '#efe6d2'; q.fillRect(0, 0, c.width, 590); list.forEach((o, i) => { frame(o); q.drawImage(document.getElementById('c'), 110, 260, 800, 1240, i * W, 0, W, 589); }); return c.toDataURL('image/png'); };
+</script>

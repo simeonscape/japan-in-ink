@@ -5,10 +5,13 @@
 import os, math, random
 import bpy
 from mathutils import Vector
-from inklib import ink, C, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, stone_lantern, picture, leaves
+from inklib import Capture, ink, C, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, stone_lantern, picture, leaves
+import foliage
 from trees import at as tree
-import models
+import models, wares
+from boats import small_boat
 from models import mats, slats, pent, machiya, kura
+from houses import dress
 
 HERE = os.path.dirname(os.path.abspath(__file__)); SIGNS = os.path.join(HERE, 'signs')
 def S(name): return os.path.join(SIGNS, name + '.png')
@@ -56,39 +59,17 @@ def bench(name, x, y, rot=0.0, red=False, L=1.8):
 
 def umbrella(name, x, y, r=1.4, h=2.6, red=True):
     """Big open paper parasol (nodategasa) over a teahouse bench."""
-    col = mat('parasol', (0.78, 0.28, 0.22), shade=0.25) if red else mat('parasol2', (0.88, 0.84, 0.72), shade=0.25)
-    seg(f'{name}_pole', (x, y, 0), (x, y, h), 0.03, mats()['wood'], segs=6)
-    cyl(f'{name}_top', (x, y, h - 0.25), r, 0.5, col, seg=20, r2=0.06)
-    for k in range(10):
-        a = k * math.pi / 5; seg(f'{name}_rib{k}', (x, y, h - 0.05), (x + math.cos(a) * r, y + math.sin(a) * r, h - 0.5), 0.012, mats()['dark'], segs=4)
+    wares.parasol(name, x, y, r, h, red)
 
 def pots(name, x, y, n=3, seed=0):
-    """Potted plants by the door (morning glories, pines in pots)."""
-    r = random.Random(seed); clay = mat('clay', (0.62, 0.42, 0.30)); green = ink('t_potgreen', (0.42, 0.56, 0.44), shade=0.3, wash=0.2)
-    for k in range(n):
-        px = x + (k - (n - 1) / 2) * 0.45
-        cyl(f'{name}_pot{k}', (px, y, 0.15), 0.17, 0.3, clay, seg=10, r2=0.13)
-        sphere(f'{name}_leaf{k}', (px, y, 0.42), r.uniform(0.18, 0.28), green, scale=(1, 1, 0.8), sub=1)
+    """Potted plants by the door: a small pine and morning glories on a bench."""
+    P('potted_plants', x, y, 0, 0.0, 0.8 + 0.08 * n)
 
-def bales(name, x, y, rows=(3, 2, 1)):
-    straw = ink('t_bale', C['straw'], shade=0.35, grain='thatch'); k = 0
-    for j, n in enumerate(rows):
-        for i in range(n):
-            cyl(f'{name}_{k}', (x + (i - (n - 1) / 2) * 0.62, y, 0.3 + j * 0.5), 0.3, 0.8, straw, rot=(math.pi / 2, 0, math.pi / 2), seg=12); k += 1
+def bales(name, x, y, rows=(3, 2, 1)): wares.bales(x, y, rows[0])
 
-def sugidama(name, x, y, z):
-    """Ball of cedar twigs hung outside a sake brewery."""
-    seg(f'{name}_rope', (x, y, z + 0.5), (x, y, z + 0.9), 0.015, mats()['dark'], segs=4)
-    sphere(f'{name}', (x, y, z), 0.5, ink('t_sugidama', (0.42, 0.40, 0.30), shade=0.35, grain='thatch'), sub=2)
+def sugidama(name, x, y, z): wares.cedar_ball(x, y, z)
 
-def laundry(name, x, y, L=3.0, seed=0):
-    r = random.Random(seed); m = mats()
-    for s_ in (-1, 1): seg(f'{name}_post{s_}', (x + s_ * L / 2, y, 0), (x + s_ * L / 2, y, 2.0), 0.03, m['wood'], segs=4)
-    seg(f'{name}_pole', (x - L / 2, y, 1.95), (x + L / 2, y, 1.95), 0.025, mat('bamboo', (0.70, 0.64, 0.44), grain='wood'), segs=4)
-    cols = [(0.32, 0.40, 0.56), (0.90, 0.88, 0.82), (0.66, 0.50, 0.36), (0.50, 0.58, 0.50)]
-    for k in range(r.randint(2, 4)):
-        cx = x - L / 2 + 0.4 + k * 0.75
-        box(f'{name}_cloth{k}', (cx, y, 1.5), (0.6, 0.02, 0.9), ink(f't_cloth{k}', cols[k % 4], shade=0.15, wash=0.2))
+def laundry(name, x, y, L=3.0, seed=0): P('laundry_pole', x, y, 0, 0.0, L / 3.1)
 
 # ------------------------------------------------------------------ shops: a townhouse + its trade's sign, noren and goods
 SHOPS = {  # kind: (board, noren key, two storeys, goods)
@@ -98,54 +79,29 @@ SHOPS = {  # kind: (board, noren key, two storeys, goods)
     'fish': ('sakana', 'mon2', False, 'fish'), 'greengrocer': ('yaoya', 'mon3', False, 'veg'), 'tofu': ('tofu', 'mon1', False, 'tubs'),
     'paper': ('kami', 'mon4', False, 'prints'), 'charcoal': ('sumi', 'mon3', False, 'bags'), 'pawn': ('shichi', 'shichi', True, 'none'),
     'money': ('ryogae', 'mon1', True, 'none'), 'dango': ('dango', 'dango', False, 'bench'), 'sushi': ('sushi', 'mon4', False, 'bench'),
-    'eel': ('unagi', 'mon2', False, 'bench'), 'geta': ('geta', 'mon3', False, 'racks'), 'tobacco': ('tabako', 'mon1', False, 'trays'),
+    'eel': ('unagi', 'mon2', False, 'bench'), 'geta': ('geta', 'mon3', False, 'sandals'), 'tobacco': ('tabako', 'mon1', False, 'trays'),
     'prints': ('nishikie', 'mon4', False, 'prints'), 'hardware': ('kanamono', 'mon2', False, 'racks'), 'pottery': ('tsuchi', 'mon1', False, 'pots'),
     'soba': ('soba', 'soba', False, 'bench'), 'towels': ('tenugui', 'mon3', False, 'cloth'),
 }
 
 def goods(kind, w, fy, seed):
-    r = random.Random(seed); m = mats(); y = fy - 0.7
-    if kind == 'bales': bales('g_bales', -w / 2 + 1.2, y, (3, 2, 1))
-    elif kind == 'barrels':
-        for i, (x, z) in enumerate([(-w / 2 + 0.7, 0), (-w / 2 + 1.35, 0), (-w / 2 + 1.02, 0.62)]):
-            cyl(f'g_komo{i}', (x, y, z + 0.31), 0.31, 0.62, ink('t_komo', (0.84, 0.78, 0.62), shade=0.35, grain='thatch'), seg=14)
-            cyl(f'g_komoband{i}', (x, y, z + 0.31), 0.32, 0.18, ink('t_komoband', (0.72, 0.30, 0.24), shade=0.3), seg=14)
-    elif kind == 'jars':
-        for i in range(4): cyl(f'g_jar{i}', (-w / 2 + 0.6 + i * 0.6, y + 0.2, 0.35), 0.26, 0.7, ink('t_jar', (0.48, 0.40, 0.34), shade=0.4), seg=12, r2=0.18)
-    elif kind == 'cloth':
-        box('g_dais', (0, y + 0.3, 0.2), (w * 0.6, 0.8, 0.4), m['wood2'])
-        cols = [(0.30, 0.38, 0.56), (0.78, 0.34, 0.30), (0.88, 0.84, 0.74), (0.50, 0.60, 0.48), (0.60, 0.46, 0.58)]
-        for i in range(6): box(f'g_bolt{i}', (-w * 0.25 + i * w * 0.1, y + 0.3, 0.5), (w * 0.08, 0.5, 0.2), ink(f't_bolt{i % 5}', cols[i % 5], shade=0.25, wash=0.2))
-    elif kind == 'prints':
-        fr = box('g_frame', (-w / 2 + 1.0, y + 0.2, 1.2), (1.6, 0.05, 1.6), m['wood'])
-        cols = [(0.80, 0.40, 0.30), (0.36, 0.46, 0.62), (0.88, 0.80, 0.56), (0.52, 0.62, 0.50)]
-        for i in range(6): box(f'g_print{i}', (-w / 2 + 0.55 + (i % 3) * 0.45, y + 0.16, 1.55 - (i // 3) * 0.7), (0.38, 0.02, 0.6), ink(f't_print{i % 4}', cols[i % 4], shade=0.1, wash=0.25))
-    elif kind == 'trays':
-        box('g_table', (0, y + 0.2, 0.55), (w * 0.5, 0.8, 0.08), m['wood2'])
-        for i in range(5): cyl(f'g_tray{i}', (-w * 0.2 + i * w * 0.1, y + 0.2, 0.62), 0.2, 0.06, ink('t_tray', (0.30, 0.24, 0.22), shade=0.3), seg=12)
-        for i in range(10): sphere(f'g_sweet{i}', (-w * 0.22 + i * w * 0.05, y + 0.2 + r.uniform(-.05, .05), 0.68), 0.05, ink('t_sweet', (0.92, 0.84, 0.80), shade=0.2), sub=1)
-    elif kind == 'umbrellas':
-        for i in range(3): umbrella(f'g_umb{i}', -w / 2 + 0.9 + i * 1.3, y - 0.2, r=0.6, h=1.0, red=i % 2 == 0)
-    elif kind == 'fish':
-        box('g_table', (0, y + 0.2, 0.6), (w * 0.45, 0.9, 0.08), m['wood2'])
-        for i in range(8): sphere(f'g_fish{i}', (-w * 0.18 + (i % 4) * w * 0.12, y + 0.05 + (i // 4) * 0.3, 0.68), 0.09, ink('t_fish', (0.62, 0.66, 0.70), shade=0.4), scale=(2.6, 0.8, 0.6), sub=1)
-    elif kind == 'veg':
-        cols = [(0.86, 0.55, 0.30), (0.50, 0.62, 0.40), (0.90, 0.88, 0.80), (0.70, 0.36, 0.34)]
-        for i in range(5):
-            x = -w / 2 + 0.6 + i * 0.6
-            cyl(f'g_bask{i}', (x, y, 0.2), 0.25, 0.4, ink('t_basket', (0.70, 0.60, 0.42), shade=0.3, grain='thatch'), seg=12, r2=0.2)
-            for j in range(4): sphere(f'g_veg{i}{j}', (x + r.uniform(-.1, .1), y + r.uniform(-.1, .1), 0.43), 0.09, ink(f't_veg{i % 4}', cols[i % 4], shade=0.3), sub=1)
-    elif kind == 'tubs':
-        for i in range(2): cyl(f'g_tub{i}', (-w / 2 + 0.8 + i * 0.9, y, 0.3), 0.38, 0.6, m['wood2'], seg=14)
-    elif kind == 'bags':
-        for i in range(5): sphere(f'g_bag{i}', (-w / 2 + 0.6 + (i % 3) * 0.6, y, 0.3 + (i // 3) * 0.45), 0.3, ink('t_sack', (0.36, 0.34, 0.32), shade=0.35, grain='thatch'), scale=(1, 0.8, 0.8), sub=1)
-    elif kind == 'racks':
-        box('g_rack', (-w / 2 + 1.1, y + 0.2, 0.7), (1.6, 0.4, 1.4), m['wood'])
-        for i in range(8): box(f'g_item{i}', (-w / 2 + 0.55 + (i % 4) * 0.37, y - 0.02, 0.35 + (i // 4) * 0.6), (0.25, 0.12, 0.22), ink('t_item', (0.56, 0.46, 0.36), shade=0.3))
-    elif kind == 'pots':
-        for i in range(6): cyl(f'g_pot{i}', (-w / 2 + 0.55 + (i % 3) * 0.5, y + (i // 3) * 0.4, 0.2), 0.2, 0.4, ink('t_crock', (0.52, 0.48, 0.42), shade=0.35), seg=12, r2=0.14)
-    elif kind == 'bench':
-        bench('g_bench', -w / 2 + 1.3, y - 0.1, 0.0, red=True)
+    """What stands on the street in front of the shop (wares.py)."""
+    y = fy - 0.75; x0 = -w / 2 + 0.6
+    if kind == 'bales': wares.bales(x0 + 0.5, y)
+    elif kind == 'barrels': wares.barrels(x0, y)
+    elif kind == 'jars': wares.jars(x0, y)
+    elif kind == 'cloth': wares.drapery(0, y + 0.15, w)
+    elif kind == 'prints': wares.prints(-w / 2 + 1.2, y + 0.1)
+    elif kind == 'trays': wares.trays(0, y + 0.1, w)
+    elif kind == 'umbrellas': wares.umbrellas(x0, y - 0.1, w)
+    elif kind == 'fish': P('fish_display', -w * 0.12, y, 0); P('shoulder_buckets', w * 0.27, y - 0.1, 0, 0.3, 0.8)
+    elif kind == 'veg': P('vegetable_stall', -w * 0.18, y, 0); P('basket_stack', w * 0.24, y, 0)
+    elif kind == 'tubs': wares.tofu(x0 + 0.2, y)
+    elif kind == 'bags': wares.charcoal(x0, y)
+    elif kind == 'racks': wares.tools(-w / 2 + 1.2, y + 0.15, geta=False)
+    elif kind == 'sandals': wares.tools(-w / 2 + 1.2, y + 0.15, geta=True)
+    elif kind == 'pots': wares.crocks(x0, y)
+    elif kind == 'bench': bench('g_bench', -w / 2 + 1.3, y - 0.05, 0.0, red=True)
 
 OPEN_D = 3.6   # depth of the open shop room behind the front
 
@@ -153,17 +109,19 @@ def shop(kind, w=7.0, d=11.0, seed=0, two=None, open_=True):
     """A shop: townhouse with its front opened up into a furnished shop room (interior()), sign board, noren and goods."""
     board, nkey, two_, gk = SHOPS[kind]; two = two_ if two is None else two
     r = random.Random(seed); door = r.uniform(-w / 4, w / 4)  # same first draw as machiya(), so the cloth hangs on its door
-    machiya(w, d, two=two, shop=False, roof='tile' if two or seed % 3 else 'shingle', udatsu=two and seed % 2 == 0, lantern_=seed % 3 == 0, balcony=two and seed % 4 == 1, seed=seed, open_d=OPEN_D if open_ else 0.0)
+    aw = machiya(w, d, two=two, shop=False, roof='tile' if two or seed % 3 else 'shingle', udatsu=two and seed % 2 == 0, lantern_=seed % 3 == 0, balcony=two and seed % 4 == 1, seed=seed, open_d=OPEN_D if open_ else 0.0, board=board)
     fy = -d / 2
     if open_:
         interior(kind, w, fy, OPEN_D, seed)
         noren_cloth('s_noren', nkey, max(-w / 2 + 1.1, min(w / 2 - 1.1, door)), fy + 0.05, z_top=2.55, w=1.5)   # short, over the way in: the room stays in view
     else:
         noren_cloth('s_noren', nkey, door, fy - 0.12)
-    sx = w / 2 - 0.45 if door < 0 else -w / 2 + 0.45
+    sx = w / 2 - 0.45 if door < 0 and not (aw and open_) else -w / 2 + 0.45
     sign_board('s_board', board, sx, fy - 0.85, h=2.0 if not two else 2.3)
-    if two and seed % 2: plaque('s_plaque', board if board in ('yado', 'gofuku', 'ryogae', 'kusuri', 'sake', 'kome', 'hon', 'cha') else 'gofuku', 0, fy - 0.08, 3.2, w=min(2.2, w * 0.35))
-    if not (open_ and kind in FOOD): goods(gk, w, fy - (0.25 if open_ else 0.0), seed)
+    if two and seed % 2: plaque('s_plaque', board if board in ('yado', 'gofuku', 'ryogae', 'kusuri', 'sake', 'kome', 'hon', 'cha') else 'gofuku', 0, fy - 0.42, 3.25, w=min(2.2, w * 0.35))
+    if not (open_ and kind in FOOD):
+        with Capture() as cp: goods(gk, w, fy - (0.25 if open_ else 0.0), seed)
+        wares.lib()[1].finish(cp.objs)
     if kind == 'sake': sugidama('s_sugidama', door + 1.2, fy - 0.6, 2.3)
     if seed % 5 == 2: pots('s_pots', -sx * 0.6, fy - 0.35, 3, seed)
 
@@ -172,6 +130,7 @@ def teahouse(seed=0):
     """Roadside teahouse: open front, red-felt benches, a big parasol, a banner and a lantern."""
     m = mats(); w, d, H = 8.0, 6.0, 3.0; fy = -d / 2
     box('th_body', (0, d * 0.15, H / 2), (w, d * 0.7, H), m['plaster2'])
+    dress('th_frame', w, d * 0.7, H, 0, d * 0.15)
     for sx in (-1, 1):
         for k in range(3): seg(f'th_post{sx}{k}', (sx * (w / 2 - 0.1), fy + k * 1.6, 0), (sx * (w / 2 - 0.1), fy + k * 1.6, H), 0.07, m['dark'], segs=6)
     box('th_floor', (0, fy + 0.9, 0.4), (w - 0.4, 1.8, 0.08), m['wood2'])
@@ -188,6 +147,7 @@ def sento():
     """Bathhouse: big gabled front with a carved bargeboard, noren with ゆ, a tall chimney and firewood stacks at the back."""
     m = mats(); w, d, H = 14.0, 18.0, 6.5; fy = -d / 2
     box('se_body', (0, 0, H / 2), (w, d, H), m['plaster'])
+    dress('se_frame', w, d, H, skirt=2.4, sides='fblr', windows='lr')
     box('se_front', (0, fy - 0.03, 1.4), (w - 0.6, 0.05, 2.6), m['wood'])
     slats('se_lattice', -w / 2 + 0.5, -1.5, 0.3, 2.5, fy - 0.07, 0.14, 0.05, m['dark'])
     slats('se_lattice2', 1.5, w / 2 - 0.5, 0.3, 2.5, fy - 0.07, 0.14, 0.05, m['dark'])
@@ -206,6 +166,7 @@ def terakoya():
     box('tk_back', (0, d / 2 - 0.1, H / 2), (w, 0.2, H), m['plaster'])
     for sx in (-1, 1): box(f'tk_side{sx}', (sx * (w / 2 - 0.1), 0, H / 2), (0.2, d, H), m['plaster'])
     box('tk_floor', (0, 0, 0.45), (w, d, 0.1), ink('t_tatami', (0.80, 0.78, 0.60), shade=0.2, grain='thatch'))
+    dress('tk_frame', w, d, H)
     for i in range(int(w / 1.8) + 1): seg(f'tk_post{i}', (-w / 2 + i * w / int(w / 1.8), fy, 0), (-w / 2 + i * w / int(w / 1.8), fy, H), 0.08, m['dark'], segs=6)
     for row in range(3):
         for col in range(4): box(f'tk_desk{row}{col}', (-3.0 + col * 2.0, fy + 2.0 + row * 1.8, 0.72), (1.1, 0.45, 0.06), m['wood'])
@@ -220,6 +181,7 @@ def physician():
     """Town physician's house: small roofed gate in a fence, a board 本道医 and a bed of medicinal herbs."""
     m = mats(); w, d, H = 11.0, 10.0, 3.4; fy = -d / 2 + 2.5
     box('ph_house', (0, fy + d / 2, H / 2), (w, d - 2, H), m['plaster'])
+    dress('ph_frame', w, d - 2, H, 0, fy + d / 2, sides='fblr')
     box('ph_shoji', (0, fy + 1.0 - 0.03, 1.5), (w * 0.7, 0.04, 1.8), m['shoji'])
     box('ph_engawa', (0, fy + 0.5, 0.45), (w * 0.8, 1.0, 0.08), m['wood2'])
     hip_roof('ph_roof', 0, fy + d / 2, w, d - 2, H, 2.8, 0.9, m['tile'], flare=0.3, ribs=False)
@@ -235,6 +197,7 @@ def theatre():
     """Kabuki theatre: tall front with the drum tower (yagura) on the roof, painted billboards, banners and lanterns."""
     m = mats(); w, d, H = 24.0, 30.0, 9.5; fy = -d / 2
     box('tr_body', (0, 0, H / 2), (w, d, H), m['plaster2'])
+    dress('tr_frame', w, d, H, skirt=3.2, step=2.6)
     box('tr_front', (0, fy - 0.05, 3.0), (w, 0.1, 6.0), m['wood'])
     box('tr_entry', (0, fy - 0.1, 1.2), (6.0, 0.05, 2.4), m['black'])
     cols = [(0.78, 0.32, 0.26), (0.34, 0.44, 0.62), (0.88, 0.78, 0.52), (0.42, 0.56, 0.44), (0.72, 0.52, 0.66)]
@@ -265,6 +228,7 @@ def bugyosho():
     gable_roof('bg_roof', 0, fy + 2.5, w, 5.0, 4.0, 1.6, 0.6, m['tile'], axis='x', ribs=True)
     plaque('bg_plaque', 'bugyo', 0, fy - 0.15, 3.85, w=2.6)
     box('bg_hall', (0, fy + 13.0, 2.2), (w * 0.7, 10.0, 3.8), m['plaster'])
+    dress('bg_frame', w * 0.7, 10.0, 4.1, 0, fy + 13.0, sides='fblr')
     hip_roof('bg_hroof', 0, fy + 13.0, w * 0.7, 10.0, 4.1, 3.5, 1.0, m['tile'], flare=0.35, ribs=False)
     box('bg_court', (0, fy + 6.6, 0.03), (12.0, 3.0, 0.06), ink('t_whitesand', (0.92, 0.90, 0.84), shade=0.1))  # white-sand court (shirasu)
     for sx in (-1, 1): box(f'bg_wall{sx}', (sx * (w / 2 - 0.2), fy + 11, 1.3), (0.4, 17.0, 2.6), m['plaster'])
@@ -282,6 +246,7 @@ def kido():
     # guard hut
     hx = 4.6
     box('kd_hut', (hx, 1.0, 1.25), (3.2, 3.0, 2.5), m['plaster2'])
+    dress('kd_frame', 3.2, 3.0, 2.5, hx, 1.0, sides='blr')
     box('kd_hutfront', (hx, -0.52, 1.1), (2.4, 0.04, 1.8), m['shoji'])
     gable_roof('kd_hroof', hx, 1.0, 3.2, 3.0, 2.5, 0.9, 0.35, m['shingle'], axis='x', ribs=False)
     sign_board('kd_board', 'bannya', hx + 1.3, -0.9, h=1.8, w=0.34)
@@ -347,6 +312,9 @@ def temple_small(seed=0):
     box('tp_hplinth', (0, hy, 0.5), (hw + 2, hd + 2, 1.0), m['stone'])
     box('tp_hbody', (0, hy, 1.0 + 2.6), (hw, hd, 5.2), mat('templewood', (0.50, 0.40, 0.32), grain='wood'))
     box('tp_hdoors', (0, hy - hd / 2 - 0.05, 3.0), (hw * 0.7, 0.05, 3.6), m['shoji'])
+    slats('tp_hlattice', -hw * 0.35, hw * 0.35, 1.2, 4.8, hy - hd / 2 - 0.10, 0.28, 0.06, m['dark']); [box(f'tp_hrail{k}', (0, hy - hd / 2 - 0.10, z_), (hw * 0.7, 0.07, 0.08), m['dark']) for k, z_ in enumerate((1.25, 2.4, 3.6, 4.8))]
+    dress('tp_hframe', hw, hd, 5.2, 0, hy, 1.0, sides='blrf', skirt=0, step=3.3, windows='')
+    for sx in (-1, 1): box(f'tp_hbeam{sx}', (0, hy + sx * (hd / 2 + 1.2), 6.0), (hw + 1.2, 0.45, 0.4), m['dark']); box(f'tp_hbeams{sx}', (sx * (hw / 2 + 0.6), hy, 6.0), (0.4, hd + 2.4, 0.4), m['dark'])
     for i in range(7): box(f'tp_hpost{i}', (-hw / 2 + i * hw / 6, hy - hd / 2 - 1.2, 3.6), (0.4, 0.4, 5.2), m['dark'])
     box('tp_hveranda', (0, hy - hd / 2 - 0.9, 1.2), (hw + 1, 2.0, 0.15), m['wood2'])
     box('tp_steps', (0, hy - hd / 2 - 2.6, 0.5), (4.0, 1.6, 1.0), m['wood2'])
@@ -368,6 +336,7 @@ def nagaya(units=6, seed=0):
     """Back-alley row house (ura-nagaya): one storey, a door and paper window per family, a shingle roof."""
     m = mats(); r = random.Random(seed); uw, d, H = 2.75, 4.5, 2.6; w = uw * units; fy = -d / 2
     box('ng_body', (0, 0, H / 2), (w, d, H), m['plaster2'])
+    dress('ng_frame', w, d, H, windows='b')
     for i in range(units):
         x = -w / 2 + uw * (i + 0.5)
         box(f'ng_door{i}', (x - 0.55, fy - 0.03, 0.9), (0.85, 0.04, 1.8), m['shoji'] if i % 3 else m['wood'])
@@ -377,42 +346,10 @@ def nagaya(units=6, seed=0):
         if r.random() < 0.4: pots(f'ng_pots{i}', x + 0.6, fy - 0.35, r.randint(1, 3), seed * 10 + i)
     pent('ng_eave', w, fy, 2.2, 0.6, 0.2, m['shingle'])
     gable_roof('ng_roof', 0, 0, w, d, H, 1.3, 0.35, m['shingle'], axis='x', ribs=False)
-    for k in range(units): box(f'ng_stone{k}', (-w / 2 + uw * (k + 0.5), -d * 0.25, H + 0.75), (0.2, 0.2, 0.14), m['stone'])
 
 def willow(seed=0, s=1.0):
-    """Weeping willow: leaning trunk and long green strands falling from the crown, as seen along Edo canals."""
-    r = random.Random(seed); bark = ink('bark', C['darkwood'], shade=0.25, grain='wood')
-    pts = [Vector((0, 0, 0))]; d = Vector((r.uniform(-.2, .2), r.uniform(-.2, .2), 1)).normalized()
-    for k in range(3):
-        d = (d + Vector((r.uniform(-.25, .25), r.uniform(-.25, .25), 0.4))).normalized(); pts.append(pts[-1] + d * 1.6 * s)
-    for k in range(3): seg(f'wl_trk{k}', pts[k], pts[k + 1], (0.3 - k * 0.07) * s, bark, r2=(0.24 - k * 0.07) * s)
-    top = pts[-1]
-    gA = ink('t_willowA', (0.56, 0.68, 0.48), shade=0.25, wash=0.25); gB = ink('t_willowB', (0.70, 0.78, 0.56), shade=0.25, wash=0.25)
-    vs, fs, vs2, fs2 = [], [], [], []
-    for k in range(70):
-        a = r.uniform(0, 6.28); rr = r.uniform(0.3, 2.6) * s
-        p = top + Vector((math.cos(a) * rr, math.sin(a) * rr, r.uniform(-0.3, 0.8) * s)); L = r.uniform(2.2, 4.4) * s; wd = 0.12 * s
-        n = Vector((-math.sin(a), math.cos(a), 0)) * wd
-        V, F = (vs, fs) if k % 2 else (vs2, fs2); i = len(V)
-        V += [tuple(p - n), tuple(p + n), tuple(p + n * 0.3 + Vector((0, 0, -L))), tuple(p - n * 0.3 + Vector((0, 0, -L)))]; F.append((i, i + 1, i + 2, i + 3))
-    poly('noline_wl_strandsA', vs, fs, gA); poly('noline_wl_strandsB', vs2, fs2, gB)
-    sphere('wl_crown', top + Vector((0, 0, 0.3 * s)), 1.6 * s, gA, scale=(1.3, 1.3, 0.5), sub=2)
-
-def boat(seed=0):
-    """Small river boat (choki-bune): plank hull, a pole, a straw mat roof on some."""
-    m = mats(); L, W = 7.0, 1.5; vs = []
-    for i, x in enumerate((-L / 2, -L / 4, L / 4, L / 2)):
-        hw = W / 2 * (0.25 if abs(x) == L / 2 else 1.0); z0 = 0.35 if abs(x) == L / 2 else 0.0
-        vs += [(x, -hw, z0 + 0.55), (x, hw, z0 + 0.55), (x, hw * 0.6, z0), (x, -hw * 0.6, z0)]
-    fs = []
-    for i in range(3):
-        a, b = 4 * i, 4 * (i + 1); fs += [(a, b, b + 1, a + 1), (a + 1, b + 1, b + 2, a + 2), (a + 2, b + 2, b + 3, a + 3), (a + 3, b + 3, b, a)]
-    fs += [(0, 1, 2, 3), (15, 14, 13, 12)]
-    poly('bt_hull', vs, fs, m['wood2'])
-    box('bt_deck', (0, 0, 0.5), (L * 0.7, W * 0.9, 0.04), m['wood'])
-    seg('bt_pole', (L / 2 - 0.6, 0, 0.5), (L / 2 + 0.3, 0.3, 4.2), 0.03, mat('bamboo', (0.70, 0.64, 0.44), grain='wood'), segs=4)
-    if seed % 2: gable_roof('bt_mat', -0.6, 0, 2.2, W * 0.9, 1.4, 0.4, 0.05, mats()['thatch'], axis='x', ribs=False)
-    else: bales('bt_cargo', -0.5, 0, (2, 1))
+    """Weeping willow, as seen along Edo canals (foliage.py)."""
+    foliage.willow(s, seed)
 
 def pond_garden(w=36.0, d=24.0, seed=0):
     """Stroll garden: an irregular pond with an island, a curved bridge, rocks, stone lanterns, pines and maples."""
@@ -469,7 +406,7 @@ BUILDINGS = {
 }
 PIECES = {
     'kido': (kido, dict()), 'inari': (inari, dict()), 'well_privy': (well_privy, dict()), 'willow_0': (willow, dict(seed=1)),
-    'willow_1': (willow, dict(seed=2, s=1.15)), 'boat_0': (boat, dict(seed=0)), 'boat_1': (boat, dict(seed=1)),
+    'willow_1': (willow, dict(seed=2, s=1.15)), 'boat_0': (small_boat, dict(seed=0)), 'boat_1': (small_boat, dict(seed=1)),
     'pond_garden': (pond_garden, dict()), 'nobori_hono': (nobori_pair, dict(key='hono')), 'nobori_inari': (nobori_pair, dict(key='inari')),
     'lantern_row': (lantern_row, dict()), 'stone_lanterns': (stone_lantern_pair, dict()),
     'torii_red': (lambda: torii('tr', 0, 0, h=5.0, w=4.4), dict()), 'torii_stone': (lambda: torii('ts', 0, 0, h=6.0, w=5.2, red=False), dict()),
@@ -484,8 +421,16 @@ def library(lib):
     for name, spec in list(BUILDINGS.items()) + [(k, (v[0], v[1], 0, 0)) for k, v in PIECES.items()]:
         fn, kw = spec[0], spec[1]
         with Capture() as cp: fn(**kw)
-        lib[name] = models.to_collection('lib_' + name, cp.objs)
-    return lib
+        lib[name] = models.to_collection('lib_' + name, light(name, cp.objs) if name.startswith('shop_') else cp.objs)
+    models.sweep(); return lib
+
+def light(name, objs):
+    """A furnished shop is hundreds of parts: one mesh per material, so the town file stays light."""
+    keep = []
+    for group in ([o for o in objs if o.name.startswith('noline')], [o for o in objs if not o.name.startswith('noline')]): keep += models.by_material(group, name, lambda o: True)
+    for o in keep:   # the empties that turned a prop go: what still hangs on one keeps its place
+        if o.type != 'EMPTY' and o.parent: M = models.placed(o); o.parent = None; o.matrix_basis = M
+    models._OLD.extend(o for o in keep if o.type == 'EMPTY'); return [o for o in keep if o.type != 'EMPTY']
 
 
 # ------------------------------------------------------------------ open shop rooms
@@ -500,7 +445,7 @@ def P(name, x, y, z=0.0, rot=0.0, s=1.0):
     with Capture() as cp: _PL['L'].PROPS[name][0]()
     M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(rot, 4, 'Z') @ Matrix.Scale(s, 4)
     for o in cp.objs:
-        if o.parent is None: o.matrix_world = M @ o.matrix_world
+        if o.parent is None: o.matrix_basis = M @ o.matrix_basis   # not matrix_world: it is still blank right after the part is made
     return cp.objs
 
 def interior(kind, w, fy, D, seed):
@@ -510,12 +455,14 @@ def interior(kind, w, fy, D, seed):
     food = kind in FOOD; doma = 1.3 if not food else D - 1.5   # restaurants: a deep earth floor with benches and the kitchen
     tat = ink('t_tatami', (0.80, 0.76, 0.56), shade=0.2, grain='thatch'); heri = ink('t_heri', (0.16, 0.18, 0.22), shade=0.2)
     earth = ink('t_doma', (0.58, 0.52, 0.44), shade=0.25, grain='stone')
+    lime = ink('t_lime', (0.95, 0.87, 0.70), shade=0.15); pale = ink('t_palewood', (0.80, 0.62, 0.42), shade=0.25, grain='wood')
     box('i_doma', (0, fy + D / 2, 0.02), (w - 0.2, D, 0.04), earth)
-    for sx in (-1, 1): box(f'i_side{sx}', (sx * (hw + 0.04), fy + D / 2, H / 2), (0.08, D, H), m['plaster2'])
-    box('i_ceil', (0, fy + D / 2, H + 0.03), (w - 0.2, D, 0.06), m['wood'])
+    for sx in (-1, 1): box(f'i_side{sx}', (sx * (hw + 0.04), fy + D / 2, H / 2), (0.08, D, H), lime)
+    box('i_ceil', (0, fy + D / 2, H + 0.03), (w - 0.2, D, 0.06), pale)
     for k in range(4): box(f'i_joist{k}', (0, fy + 0.4 + k * (D - 0.6) / 3, H - 0.05), (w - 0.25, 0.1, 0.1), m['dark'])
     # back wall: dark wood panels, a doorway to the house with a short white noren
-    box('i_back', (0, yb - 0.03, H / 2), (w - 0.2, 0.06, H), m['wood'])
+    box('i_back', (0, yb - 0.03, H / 2), (w - 0.2, 0.06, H), lime); box('i_dado', (0, yb - 0.075, 0.62), (w - 0.22, 0.03, 0.62), pale); box('i_rail', (0, yb - 0.085, 0.95), (w - 0.22, 0.05, 0.05), m['dark']); box('i_nageshi', (0, yb - 0.08, 2.0), (w - 0.22, 0.05, 0.09), m['dark'])
+    for k in range(int(w / 1.6) + 1): box(f'i_post{k}', (-hw + 0.03 + k * (2 * hw - 0.06) / int(w / 1.6), yb - 0.085, H / 2), (0.10, 0.06, H), m['dark'])
     dx = r.choice([-1, 1]) * w * 0.28
     box('i_backdoor', (dx, yb - 0.065, 0.95 + (0.45 if not food else 0)), (0.95, 0.02, 1.9), m['black'])
     box('i_backnoren', (dx, yb - 0.08, 2.15), (1.0, 0.01, 0.55), m['n_white'] if r.random() < 0.6 else m['n_indigo'])
@@ -556,15 +503,17 @@ def interior(kind, w, fy, D, seed):
             for j, z in enumerate((fz + 0.5, fz + 1.0, fz + 1.5)):
                 box(f'i_shelf{side}{j}', (c, y, z), (L, 0.4, 0.03), shelf)
                 if group == 'cloth':   # bolts of cloth stacked flat, ends out
-                    n = int(L / 0.34)
+                    n = int(L / 0.30)
                     for i in range(n):
-                        for q in range(2): box(f'i_bolt{side}{j}{i}{q}', (a + 0.2 + i * (L - 0.3) / max(1, n - 1), y, z + 0.07 + q * 0.12), (0.28, 0.34, 0.11), ink(f't_bolt{(i + j + q) % 7}', cols[(i + j + q + seed) % 7], shade=0.2, wash=0.2))
+                        cx_ = a + 0.2 + i * (L - 0.38) / max(1, n - 1)
+                        if (i + j) % 3: [wares.bolt(f'i_bolt{side}{j}{i}{q}', cx_ + (q - 1) * 0.095 + (0.0475 if q > 2 else 0) - (0.19 if q > 2 else 0), y, z + 0.018 + (0.082 if q > 2 else 0), i + j * 2 + q + seed, 0.34, 0.046) for q in range(5)]
+                        else: wares.folded(f'i_fold{side}{j}{i}', cx_, y, z + 0.016, i + j + seed, w=0.24, d=0.30, n=4)
                 elif group == 'books':
                     n = int(L / 0.24)
                     for i in range(n): box(f'i_book{side}{j}{i}', (a + 0.15 + i * (L - 0.25) / max(1, n - 1), y, z + 0.06 + 0.03 * (i % 3)), (0.2, 0.3, 0.1 + 0.06 * (i % 3)), ink(f't_bk{i % 4}', [(0.24, 0.30, 0.44), (0.88, 0.84, 0.74), (0.52, 0.30, 0.24), (0.40, 0.44, 0.36)][(i + j) % 4], shade=0.2))
                 elif group in ('jars', 'money'):
-                    n = int(L / 0.32)
-                    for i in range(n): cyl(f'i_jar{side}{j}{i}', (a + 0.18 + i * (L - 0.3) / max(1, n - 1), y, z + 0.14), 0.11, 0.26, ink(f't_jr{i % 3}', [(0.48, 0.40, 0.34), (0.30, 0.34, 0.40), (0.62, 0.56, 0.46)][(i + j) % 3], shade=0.35), seg=10, r2=0.08)
+                    n = int(L / 0.30)
+                    for i in range(n): wares.pot(f'i_jar{side}{j}{i}', a + 0.18 + i * (L - 0.3) / max(1, n - 1), y, z + 0.016, i + j * 3 + seed)
                 elif group == 'drawers':   # a wall of little drawers (hyakumi-dansu): rows of small fronts with dark pulls
                     n = int(L / 0.2)
                     for i in range(n):
@@ -576,8 +525,7 @@ def interior(kind, w, fy, D, seed):
     if group == 'cloth':
         # bolts unrolled on the tatami for a customer, and a stand with a kimono on show
         for i in range(3): box(f'i_unroll{i}', (-cs * 0.6 + i * 0.5 - 0.5, fy0 + 0.9 + i * 0.1, fz + 0.04), (0.36, 1.1, 0.01), ink(f't_ur{i}', [(0.30, 0.38, 0.56), (0.78, 0.34, 0.30), (0.50, 0.60, 0.48)][i], shade=0.15, wash=0.2))
-        seg('i_ikou', (-cs * (hw - 0.5), yb - 0.9, fz + 1.7), (-cs * (hw - 1.9), yb - 0.9, fz + 1.7), 0.02, m['dark'], segs=5)
-        box('i_kimono', (-cs * (hw - 1.2), yb - 0.9, fz + 1.05), (1.25, 0.04, 1.3), ink('t_kimono_show', [(0.66, 0.24, 0.30), (0.26, 0.34, 0.52)][seed % 2], shade=0.15, wash=0.25))
+        wares.kimono_stand(-cs * (hw - 1.2), yb - 0.75, fz + 0.03, *((None, 1), ('asanoha', 0), (None, 6))[seed % 3])
         P('tansu', -cs * (hw - 0.6), fy0 + 1.0, fz + 0.03, rot=-cs * math.pi / 2)
     elif group == 'drawers':
         P('water_jar', -cs * (hw - 0.6), fy0 + 0.8, fz + 0.03)

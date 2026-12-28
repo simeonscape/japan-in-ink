@@ -54,7 +54,7 @@ def build():
         f = box(f'foam{k}', (0, 11.0 + k * 1.6, -0.5), (200, 0.12, 0.02), ink('foam', (0.96, 0.95, 0.92), shade=0.0))
         f.location.y = 10.5 + k * 1.7; f.keyframe_insert('location', frame=1); f.location.y = 9.6 + k * 1.7; f.keyframe_insert('location', frame=36); f.location.y = 10.5 + k * 1.7; f.keyframe_insert('location', frame=72)
         try:
-            for fc in f.animation_data.action.fcurves: fc.modifiers.new('CYCLES')
+            for fc in curves(f): fc.modifiers.new('CYCLES')
         except AttributeError: pass
     # pier on posts running out to sea
     for k in range(16):

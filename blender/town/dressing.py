@@ -50,21 +50,21 @@ def build_library(names, root):
     Returns {name: (collection, radius, depth)} with the ground footprint of each."""
     import library as PL
     from inklib import Capture
-    from models import to_collection
+    from models import to_collection, placed, sweep
     out = {}
     for n in sorted(set(names)):
         with Capture() as cp: PL.PROPS[n][0]()
-        bpy.context.view_layer.update()
         xs, ys = [], []
         for o in cp.objs:
             if o.type != 'MESH': continue
+            M = placed(o)
             for b in o.bound_box:
-                v = o.matrix_world @ Vector(b); xs.append(v.x); ys.append(v.y)
+                v = M @ Vector(b); xs.append(v.x); ys.append(v.y)
         col = to_collection('dress_' + n, cp.objs); root.children.link(col)
         col['soft'] = n in SOFT
         w, d = (max(xs) - min(xs), max(ys) - min(ys)) if xs else (0.4, 0.4)
         out[n] = (col, 0.5 * math.hypot(w, d) * 0.8, d)
-    return out
+    sweep(); return out
 
 
 def scatter(T, taken):
@@ -125,6 +125,7 @@ def scatter(T, taken):
     # 2. the squares at the bridge: a ring of stalls and benches just inside the edge
     for (x0, x1, y0, y1) in T.PLAZAS:
         for k in range(int((x1 - x0) / 5)):
+            if abs(x0 + 3 + k * 5) < 8: continue   # the way onto the bridge stays open
             for yy, f in ((y0 + 1.6, (0, 1)), (y1 - 1.6, (0, -1))):
                 if rnd.random() < 0.55 and clear(x0 + 3 + k * 5, yy, 1.5, taken): put(rnd.choice(SQUARE), x0 + 3 + k * 5 + rnd.uniform(-1, 1), yy, T.front_ang(f))
     # 3. the cherry park: shrubs, rocks and garden stones under the trees, benches and a few food tables at the paths

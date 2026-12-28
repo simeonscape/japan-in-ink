@@ -98,6 +98,13 @@ def seg_dist(P, A, B):
     A, B = np.array(A, float), np.array(B, float); d = B - A; t = np.clip(((P - A) @ d) / (d @ d), 0, 1)
     return np.linalg.norm(P - (A + t[:, None] * d), axis=1)
 def poly_dist(P, pts):
+    if len(P) == 1:   # one point (asked a million times while placing things): plain arithmetic is ten times faster than numpy
+        x, y = float(P[0][0]), float(P[0][1]); best = 1e18
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            dx, dy = bx - ax, by - ay; t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy); t = 0.0 if t < 0 else 1.0 if t > 1 else t
+            qx, qy = x - ax - t * dx, y - ay - t * dy; q = qx * qx + qy * qy
+            if q < best: best = q
+        return np.array([math.sqrt(best)])
     return np.min([seg_dist(P, pts[i], pts[i + 1]) for i in range(len(pts) - 1)], axis=0)
 def rot2(v, deg):
     a = math.radians(deg); return (v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a))
@@ -188,8 +195,8 @@ def add_lanes():
 
 def road_mat():
     """Trodden earth: two cart ruts, a lighter crown, scattered pebbles, mottled wear (object x = along, y = across in -1..1)."""
-    m = ink('t_road', (0.86, 0.80, 0.68), wash=0.10, shade=0.05); nt = m.node_tree; N = nt.nodes; L = nt.links
-    cm = next(nd for nd in N if nd.type == 'MIX' and nd.blend_type == 'MULTIPLY'); src = cm.inputs['B'].links[0].from_socket
+    m = ink('t_road_main', (0.86, 0.80, 0.68), wash=0.10, shade=0.05); nt = m.node_tree; N = nt.nodes; L = nt.links
+    cm = next(nd for nd in N if nd.label == 'wash'); src = cm.inputs['B'].links[0].from_socket
     tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sep.inputs[0])
     def math_(op, a, b=None, v=None):
         n_ = N.new('ShaderNodeMath'); n_.operation = op
@@ -225,7 +232,7 @@ def road_surfaces():
                 for t in (-1.0, -0.5, 0.0, 0.5, 1.0):
                     p = a + u * s_ + np.array([-u[1], u[0]]) * t * (w / 2 - 0.4)
                     zz = hz(*p)
-                    vs.append((s_, t, zz + 0.035 if zz > -0.5 else -10.0))
+                    vs.append((s_, t, zz + 0.075 if zz > -0.5 else -10.0))
                 if k:
                     for j in range(4): q = (k - 1) * 5 + j; fs.append((q, q + 1, q + 6, q + 5))
             ob = poly(f'noline_road_{name}_{i}', vs, fs, mat); ob.location = (a[0], a[1], 0); ob.rotation_euler = (0, 0, ang); ob.scale = (1, w / 2 - 0.4, 1); n += 1
@@ -233,10 +240,11 @@ def road_surfaces():
 
 def ripples(name, pts, width, density, seed):
     """Short dark ink dashes on a water strip, along the flow, so water reads as water and not as a lawn."""
-    rnd = random.Random(seed); vs, fs = [], []
+    rnd = random.Random(seed); vs, fs = [], []; cams = cam_clear()
     for (p, u) in road_points(pts, 1.0):
         if rnd.random() > density: continue
         nrm = np.array([-u[1], u[0]]); c = p + nrm * rnd.uniform(-width / 2, width / 2) + u * rnd.uniform(-0.5, 0.5)
+        if near_cam(c, cams, 12.0): continue   # so close to the camera a dash reads as a floating plank
         L, w = rnd.uniform(0.8, 3.2), rnd.uniform(0.05, 0.12); a, b = c - u * L / 2, c + u * L / 2; i = len(vs)
         vs += [(*(a - nrm * w), -0.92), (*(b - nrm * w * 0.3), -0.92), (*(b + nrm * w * 0.3), -0.92), (*(a + nrm * w), -0.92)]; fs.append((i, i + 1, i + 2, i + 3))
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
@@ -361,11 +369,11 @@ def build_terrain():
     quads = np.stack([a, a + 1, a + n + 1, a + n], 1)
     me.from_pydata(co.tolist(), [], quads.tolist()); me.update()
     # colour per vertex: sand by the sea and river, meadow in town, darker green-grey on the hills, mottled
-    grass = np.array(srgb((0.80, 0.83, 0.71))); sand = np.array(srgb((0.88, 0.84, 0.72))); hill = np.array(srgb((0.58, 0.66, 0.60))); rock = np.array(srgb((0.66, 0.67, 0.66)))
+    grass = np.array(srgb((0.80, 0.83, 0.71))); sand = np.array(srgb((0.88, 0.84, 0.72))); hill = np.array(srgb((0.42, 0.55, 0.41))); rock = np.array(srgb((0.56, 0.62, 0.58)))
     z = Z.ravel(); nz = (np.sin(X.ravel() * 0.05) * np.cos(Y.ravel() * 0.043) + np.sin(X.ravel() * 0.013 + 2) * 0.6) * 0.5 + 0.5
     col = grass * (1 - smooth(z, -0.6, -0.1))[:, None] * 0 + grass
     col = sand + (col - sand) * smooth(z, -1.0, -0.2)[:, None]
-    col = col + (hill - col) * smooth(z, 8, 60)[:, None] * 0.9
+    col = col + (hill - col) * smooth(z, 4, 40)[:, None] * 0.95
     col = col + (rock - col) * smooth(z, 90, 160)[:, None]
     col = col * (0.94 + 0.08 * nz)[:, None]
     ca = me.color_attributes.new('col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', np.concatenate([col, np.ones((len(col), 1))], 1).astype(np.float32).ravel())
@@ -396,22 +404,42 @@ def build_water_and_land():
                 box(f'embank{i}_{s}_{int(k)}', (p[0], p[1], -1.0), (0.6, 6.05, 2.1), stn, rot=(0, 0, math.atan2(u[1], u[0]) + math.pi / 2))
                 k += 6
     for name, p0, p1 in BRIDGES: models.bridge(name, p0, p1, width=7 if name == 'bridge_main' else 5, rise=2.0 if name == 'bridge_main' else 1.2, z0=0.25)
-    road = ink('t_road', (0.86, 0.82, 0.71), wash=0.14, shade=0.05, grain='plaster')
-    for name, pts, w, kind in ROADS: strip('road_' + name, pts, w, 0.06, road)
-    drain = ink('t_drain', (0.52, 0.48, 0.42), wash=0.1, shade=0.05, grain='wood')
-    for name, pts, w, kind in ROADS:  # covered drains (dobu-ita) along both edges of every shop street
-        if kind in ('town', 'monzen', 'harbour'):
-            for sd in (-1, 1): strip(f'noline_drain_{name}_{sd}', offset_pts(pts, sd * (w / 2 - 0.25)), 0.45, 0.09, drain, step=8.0)
-    road_surfaces()
-    # mountain cards all round, islands in the sea
-    mtn = mtn_mat('t_mtn', (0.60, 0.64, 0.68), 520, 40); mtn2 = mtn_mat('t_mtn2', (0.72, 0.75, 0.78), 800, 60)
-    ridge('mt_north', -4000, 4000, 2700, 60, [(-1800, 500, 520), (-300, 380, 430), (900, 600, 640), (2400, 500, 480)], mtn, 3, z0=-20)
-    ridge('mt_north_far', -5000, 5000, 3900, 90, [(-2600, 700, 820), (300, 900, 760), (2800, 700, 700)], mtn2, 4, z0=-20)
+    road = ink('t_road', (0.86, 0.80, 0.68), wash=0.10, shade=0.05)
+    for name, pts, w, kind in ROADS: strip('road_' + name, pts, w, 0.06 if kind == 'none' else 0.02, road)
+    road_surfaces(); gutters()
+    # mountains all round: a snowy cone and two ranges in the north, wooded ranges east and west, islands in the sea
+    far_range('mt_v2_fuji', -4200, 3600, 4200, lambda x: fuji(x, -560.0, 830.0), range_mat('v2_fuji', (0.46, 0.57, 0.70), MIST, 140, 620, snow=(560, 330)))
+    hump = lambda x, *ps: sum(h * np.exp(-((x - c) / w) ** 2) for c, w, h in ps)
+    far = range_mat('v2_far', (0.52, 0.65, 0.76), MIST, 40, 300); mid = range_mat('v2_mid', (0.38, 0.54, 0.58), MIST, 20, 175)
+    far_range('mt_v2_far', -4200, 4200, 3300, lambda x: 150 + hump(x, (980, 520, 210), (-1500, 500, 120)) + inklib._fbm(len(x), 5, 7, 9) * 48, far)
+    far_range('mt_v2_mid', -3600, 3600, 2500, lambda x: 96 + hump(x, (620, 260, 95), (-640, 300, 60)) + inklib._fbm(len(x), 9, 8, 14) * 26, mid)
     for k, (sx, ang) in enumerate([(-1, 90), (1, -90)]):
-        ob = ridge(f'mt_side{k}', -3500, 2500, 0, 50, [(-1500, 400, 300), (200, 500, 420), (1700, 400, 380)], mtn, 5 + k, z0=-20)
-        ob.rotation_euler = (0, 0, math.radians(ang)); ob.location = (sx * 2600, 0, 0)
+        for nm, dist, base, amp, ps, mt, sd in (('far', 3300, 170, 52, ((-900, 480, 190), (900, 420, 150)), far, 15), ('mid', 2450, 90, 28, ((300, 300, 90), (-1500, 320, 80), (1700, 260, 60)), mid, 19)):
+            ob = far_range(f'mt_v2_side_{nm}{k}', -3300, 3300, 0, lambda x: base + hump(x, *ps) + inklib._fbm(len(x), sd + k, 8, 12) * amp, mt); ob.rotation_euler = (0, 0, math.radians(ang)); ob.location = (sx * dist, 0, 0)
     for k, (x, w, h) in enumerate([(-900, 160, 70), (700, 220, 90), (1600, 140, 55), (-2000, 300, 120)]):
-        ridge(f'isle_{k}', x - w, x + w, -1500 - k * 250, 0, [(x, w * 0.45, h)], mtn_mat(f't_isle{k}', (0.56, 0.62, 0.62), h, -1), 20 + k, n=50, z0=-2)
+        far_range(f'isle_{k}', x - w, x + w, -1500 - k * 250, lambda q: h * np.clip(1 - ((q - x) / w) ** 2, 0, 1) ** .8 * (0.75 + 0.25 * np.exp(-((q - x) / (w * .4)) ** 2)) + inklib._fbm(len(q), 20 + k, 7, 10) * h * .07 * (np.abs(q - x) < w * .96), range_mat(f't_isle{k}', (0.33, 0.49, 0.50), MIST, -2, h * .8, k=5), n=400, z0=-3)
+
+def gutters():
+    """Stone gutters and kerbs along both edges of every shop street: a dark channel with slabs on both sides, open at crossings."""
+    r = random.Random(4); tones = [ink(f't_slab{i}', c, shade=0.3, wash=0.16) for i, c in enumerate([(0.74, 0.73, 0.69), (0.66, 0.66, 0.64), (0.80, 0.77, 0.70), (0.60, 0.62, 0.62)])]; dark = ink('t_gutter', (0.29, 0.32, 0.33), shade=0.2, wash=0.25); nr = ns = 0
+    for name, pts, w, kind in ROADS:
+        if kind not in ('town', 'monzen', 'harbour'): continue
+        P = [(p, u) for p, u in road_points(pts, 1.0)]
+        if not P: continue
+        XY = np.array([p for p, _ in P]); near = np.zeros(len(P), bool)
+        for n2, p2, w2, _ in ROADS:
+            if n2 != name: near |= poly_dist(XY, p2) < w2 / 2 + 1.0
+        for x0, x1, y0, y1 in PLAZAS: near |= (XY[:, 0] > x0 - 1) & (XY[:, 0] < x1 + 1) & (XY[:, 1] > y0 - 1) & (XY[:, 1] < y1 + 1)
+        near |= poly_dist(XY, RIVER) < RIVER_W / 2 + 5; Z = height(XY[:, 0], XY[:, 1]); near |= Z < -0.5
+        with Capture() as cp:
+            b = MB(f't_kerb_{name}')
+            for s_ in (-1, 1):
+                for (p, u), bad, z in zip(P, near, Z):
+                    if bad: continue
+                    nn = np.array([-u[1], u[0]]) * s_; an = math.atan2(u[1], u[0]); h = r.uniform(-.012, .012); at = lambda o, zz: (*(p + nn * (w / 2 + o)), z + zz)
+                    b.box(r.choice(tones), at(0.36, 0.03 + h), (r.uniform(.93, .985), 0.56, 0.24), turn=an); b.box(tones[1], at(-0.46, 0.0 + h), (0.985, 0.15, 0.24), turn=an); b.quads(dark, [Vector(at(o, 0.078)) + Vector((u[0], u[1], 0)) * e for o, e in ((-0.40, -.5), (-0.40, .5), (0.10, .5), (0.10, -.5))], [(0, 1, 2, 3)]); ns += 2
+            b.finish('Land'); nr += 1
+    print('gutters on', nr, 'streets,', ns, 'slabs', flush=True)
 
 def road_points(pts, step):
     out = []
@@ -574,7 +602,8 @@ def landmarks(lib, taken):
     place(lib, 'inari', -118, 455, -math.pi / 2, col, taken, [(-118, 455, 4)])
     # squares at the bridge ends: theatres, stalls, teahouse benches, banners, lanterns
     for (x, y, a) in THEATRES: place(lib, 'theatre', x, y, a, col, taken, footprint(x, y, a + math.pi / 2, 30, 24))
-    road = ink('t_road', (0.86, 0.82, 0.71), wash=0.14, shade=0.05, grain='plaster')
+    road = ink('t_road', (0.86, 0.80, 0.68), wash=0.10, shade=0.05)
+    cams = cam_clear()
     for (x0, x1, y0, y1) in PLAZAS:
         ob = box(f'plaza_{x0}', ((x0 + x1) / 2, (y0 + y1) / 2, 0.035), (x1 - x0, y1 - y0, 0.07), road)
         for c in list(ob.users_collection): c.objects.unlink(ob)
@@ -583,6 +612,7 @@ def landmarks(lib, taken):
             if abs(x) < 8: continue
             for y in (y0 + 5, y1 - 5):
                 v = rnd.choice(['stall', 'stall', 'teabench', 'barrels', 'stall'])
+                if near_cam((x, y), cams, 7.5): continue
                 place(lib, v, x + rnd.uniform(-1, 1), y, 0.0 if y > (y0 + y1) / 2 else math.pi, col)
         for k, x in enumerate((x0 + 3, x1 - 3)):
             place(lib, 'nobori_hono', x, (y0 + y1) / 2, math.pi / 2, col); place(lib, 'willow_0' if k else 'willow_1', x, y1 - 2, 0, col)
@@ -683,7 +713,7 @@ def hanami_park(lib, taken):
     col = bpy.data.collections.new('Cherry park'); sc.collection.children.link(col); rnd = random.Random(3)
     cx, cy, R = PARK
     place(lib, 'pond_garden', cx, cy, 0, col, taken, [(cx, cy, 20)])
-    path = ink('t_road', (0.86, 0.82, 0.71), wash=0.14, shade=0.05, grain='plaster')
+    path = ink('t_road', (0.86, 0.80, 0.68), wash=0.10, shade=0.05)
     ring = [(cx + math.cos(a) * 34, cy + math.sin(a) * 28) for a in np.linspace(0, 6.283, 33)]
     strip('park_path', ring, 3.0, 0.05, path, step=6.0)
     strip('park_path_in', [(cx, cy - R), (cx, cy - 28)], 3.0, 0.05, path, step=6.0)
@@ -835,7 +865,7 @@ def hamlet_folk(T):
 
 PADDIES = []
 def paddies(taken):
-    water = ink('t_paddy', (0.74, 0.81, 0.80), shade=0.0, wash=0.06, grain='water'); rnd = random.Random(5)
+    water = ink('t_paddy', (0.57, 0.72, 0.77), shade=0.0, wash=0.06, grain='water'); rnd = random.Random(5)
     vs, fs, later = [], [], []
     for (X0, X1, Y0, Y1) in [(-1150, -380, 250, 760), (380, 1000, -60, 260), (-700, -250, -560, -230), (500, 950, -560, -150),
                              (-950, -460, -135, 245), (-950, -700, -560, -190), (560, 950, 260, 700), (-450, 450, 790, 1000)]:

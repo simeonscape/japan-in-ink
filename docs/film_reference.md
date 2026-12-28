@@ -43,6 +43,9 @@ the slot time. You never type coordinates.
   Whole drawings as a cast member of their own (pose hold_h, face "right", sized with `h` in the shot's cast entry): kannon_stand (statue on an altar, h 1.1), mary (h 2),
   church (a white three-towered front: h 8 at d 1.6 in a wide, h 7 at d 2.6 in medium/close), nave (a church interior behind the cast, h 4.6, d 1.6 medium / 2.6 close, in harbour/shore).
   Castle on a hill (1590 one-night castle): fort_trees (the wooded hill) and fort_castle (same hill, trees felled, castle on top): d 2.6, h 3.8 in medium, h 3.1 with x 0.85 in close; fort_works / fort_keep (the keep in scaffolding / finished among cedars): h 7, d 2.6 in camp/plain. In the hand: axe (hold_h), stone (carry_h). Siege (Nagashino 1575): wall (worried defenders looking over a castle wall) / wall_cheer (the same men cheering) / wall_drain (nobody, a drain hole at its foot): h 7, d 2.6 in medium, h 4.6 in close/insert, in camp/plain; river (dark water with a rope of clappers, in front of someone wading: h 4.2, d -1, in town/river_walk angle right); bound (rope round the chest: hold_h, talk_h, walk_h, paint_h). `band`: hex colour of a cloth headband.
+  Drawing a new thing for one Short: add it in `blender/film/cast_sprites.mjs` (never in `engine/ink/*.js`: that rebuilds the whole
+  town) and draw it with the helpers there (`shape` for cards, `body` for hand-held things). They give every shape the same light
+  from the upper left, cool shade and brush outline as the characters and the town, so do not paint your own shading.
 * `film_mood`: day | rain | night | snow (a shot's own `mood` overrides it).
 * `umbrella_mark`: one kanji painted on paper umbrellas, if any umbrellas appear.
 
@@ -76,6 +79,8 @@ the slot time. You never type coordinates.
   name: people talking face each other), `hold` (open | closed paper umbrella, with a *_h pose).
   Poses: stand talk think shock scared bow walk run wave point laugh angry cheer, and with an umbrella in hand
   give_h hold_h walk_h run_h cheer_h talk_h carry_h paint_h dash_h offer_h.
+  The camera crew helps: people who would stand on water, on a table, in a wall or behind a post are moved to the nearest
+  clear, dry, level place (up to 14 m, with the camera), so every eye-level view works with a cast.
 * `props` (optional): `{"kind": "fire", "x": 0.5, "d": 1.5, "w": 4}` (w = width in metres), umbrella_closed, umbrella_open.
 
 ## Rules that make it look good

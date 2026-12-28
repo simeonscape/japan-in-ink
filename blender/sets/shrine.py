@@ -44,7 +44,7 @@ rt = random.Random(9)
 for i in range(22):
     sx = -1 if i % 2 else 1; x = sx * rt.uniform(4.6, 13); y = rt.uniform(-8, 48)
     tree(x, y, rt.uniform(0.9, 1.25), 'sugi', seed=400 + i)
-for i, (x, y) in enumerate([(-5.8, 4.5), (6.2, 9.5), (-6.4, 18)]): tree(x, y, 0.9, 'maple', seed=500 + i)
+for i, (x, y) in enumerate([(-10.5, 1.0), (6.2, 9.5), (-6.4, 18)]): tree(x, y, 0.9, 'maple', seed=500 + i)
 
 # steps up to the hall platform
 for k in range(10): box(f'step{k}', (0, 27.2 + k * 0.42, 0.11 + k * 0.2), (5.2, 0.44, 0.22 + k * 0.4 * 0 + 0.0001 + 0.22), slab)

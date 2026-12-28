@@ -16,7 +16,7 @@ name: Film a Short in the 3D town
 # A sample episode.json can also carry "film_preview": true to get the quick sheet instead of the video.
 # Results also go to the 'films' branch (films/<episode>/video or /preview), easy to fetch with git.
 #
-# The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 75 min) when the
+# The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 11 min) when the
 # town code changes or when no film was rendered for 7 days (GitHub drops unused caches).
 on:
   push:
@@ -81,7 +81,7 @@ jobs:
             *) echo "Only sample-* and dated episodes are filmed"; exit 0 ;;
           esac
           echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "Filming $EP"
-          echo "town_key=town-v1-${{ hashFiles('blender/**/*.py', 'blender/**/*.json', 'blender/**/*.mjs', 'blender/town/signs/**', 'art/plates/**', 'engine/sprites.html', 'engine/ink/figure.js', 'engine/ink/loads.js', 'engine/ink/paint.js', '!blender/film/**') }}" >> "$GITHUB_OUTPUT"
+          echo "town_key=town-v1-${{ hashFiles('blender/**/*.py', 'blender/**/*.json', 'blender/**/*.mjs', 'blender/town/signs/**', 'blender/props/paintings/**', 'art/plates/**', 'engine/sprites.html', 'engine/ink/figure.js', 'engine/ink/people.js', 'engine/ink/loads.js', 'engine/ink/paint.js', '!blender/film/**') }}" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.ep.outputs.ep != ''
         with: { python-version: "3.12", cache: pip }
@@ -160,16 +160,12 @@ jobs:
         run: |
           node blender/sprites.mjs blender/cast.json
           node blender/town/crowd_sprites.mjs blender/sprites
-      - name: Build the town (about 1 h)
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: python blender/town/town.py --save --out /tmp/town_raw
-      - name: Open the shops (interiors) and swap them in
+      - name: Build the town (about 9 min)
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          python blender/town/shops_build.py /tmp/shops.blend
+          python blender/town/town.py --save --out /tmp/town_raw
           RAW=$(ls /tmp/town_raw/*/scene.blend | head -1); echo "town: $RAW"   # town.py saves into a folder named after its bookmark
-          python blender/town/shops_swap.py "$RAW" /tmp/shops.blend $TOWN/scene.blend
-          ls -la $TOWN
+          mkdir -p $TOWN && mv "$RAW" $TOWN/scene.blend && ls -la $TOWN
       - name: Keep the town for the render jobs
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4

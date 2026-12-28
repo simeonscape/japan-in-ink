@@ -16,19 +16,20 @@ ARGV = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 def opt(k, d=None): return ARGV[ARGV.index(k) + 1] if k in ARGV else d
 from inklib import *      # resets Blender to an empty scene
 import library as L
-import ink_post
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'film'))
+import look, paint
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
-OUT = opt('--out', 'blender/out/props'); RES = int(opt('--res', 420)); only = [s for s in (opt('--only') or '').split(',') if s]
+OUT = opt('--out', 'blender/out/props'); RES = int(opt('--res', 420)); only = [s for s in (opt('--only') or '').split(',') if s]; PART, PARTS = map(int, opt('--part', '0/1').split('/'))     # --part 0/3 renders every third thumbnail (run three at once)
 os.makedirs(OUT, exist_ok=True)
 
 # ---------------------------------------------------------------- build
 cols = {}
 x_at = {c: 0.0 for c in L.CATS}
 for name, (fn, cat, note) in L.PROPS.items():
-    if only and name not in only: continue
+    if (only and name not in only) or (list(L.PROPS).index(name) % PARTS != PART): continue
     with Capture() as cp: fn()
     col = bpy.data.collections.new('prop: ' + name); sc.collection.children.link(col)
     for o in cp.objs:
@@ -51,13 +52,13 @@ print('props built', len(cols), flush=True)
 
 # ---------------------------------------------------------------- render settings (as inklib.finish)
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(opt('--samples', 8)); sc.cycles.use_denoising = False
-sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 16; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
+sc.cycles.max_bounces = 0; sc.cycles.transparent_max_bounces = 64; sc.cycles.use_adaptive_sampling = False; sc.cycles.filter_width = 1.2
 sc.view_settings.view_transform = 'Standard'; sc.render.use_freestyle = False
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
 world.node_tree.nodes['Background'].inputs['Color'].default_value = (*srgb(PAPER), 1)
-vl = sc.view_layers[0]; vl.use_pass_z = True; vl.use_pass_normal = True; vl.use_pass_object_index = True
-for i, ob in enumerate([o for o in bpy.data.objects if o.type == 'MESH']): ob.pass_index = 1 + i % 19000
-ims = sc.render.image_settings; ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'; ims.color_depth = '32'; ims.exr_codec = 'ZIP'
+vl = sc.view_layers[0]; look.passes(sc)
+for i, ob in enumerate([o for o in bpy.data.objects if o.type == 'MESH']): ob.pass_index = 20000 + i % 10000 if ob.name.startswith('noline') else 1 + i % 19000
+floor = box('prop_floor', (0, 0, -0.051), (400, 400, 0.1), ink('prop_floor', (0.93, 0.885, 0.79), shade=0.0, wash=0.05), cname='Floor'); floor.pass_index = 19050; look.light(sc, 'day'); world.light_settings.distance = 0.25
 cd = bpy.data.cameras.new('prop_cam'); cd.lens = 50; cd.clip_start = 0.002; cd.clip_end = 200
 cam = bpy.data.objects.new('prop_cam', cd); sc.collection.objects.link(cam); sc.camera = cam
 
@@ -79,9 +80,7 @@ def frame(mins, maxs, view):
 def shot(name, view, path_jpg, w, h):
     sc.render.resolution_x, sc.render.resolution_y = w, h
     ex = path_jpg[:-4] + '.exr'; sc.render.filepath = ex; bpy.ops.render.render(write_still=True)
-    ink_post.ink(ex, path_jpg, 0, zscale=1.0, sky=None, mist=0.0)
-    _, z, _, _ = ink_post.load(ex); os.remove(ex)
-    return z
+    paint.paint(ex, path_jpg, 0); os.remove(ex)
 
 if '--no-render' not in ARGV:
     os.makedirs(f'{OUT}/thumbs', exist_ok=True)
@@ -91,12 +90,12 @@ if '--no-render' not in ARGV:
         print('rendered', name, flush=True)
     for n, (col, *_r) in cols.items(): vl.layer_collection.children[col.name].exclude = False
 
-    # catalogue sheet
+    # catalogue sheet (of every thumbnail there is, so parts rendered side by side end up on one sheet)
     try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18); big = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
     except OSError: font = big = ImageFont.load_default()
     T = 260; per = 8; rows = []
     for cat in L.CATS:
-        names = [n for n, v in cols.items() if v[4] == cat]
+        names = [n for n, v in L.PROPS.items() if v[1] == cat and os.path.exists(f'{OUT}/thumbs/{n}.jpg')]
         if not names: continue
         rows.append(('h', cat))
         for i in range(0, len(names), per): rows.append(('r', names[i:i + per]))
@@ -104,7 +103,7 @@ if '--no-render' not in ARGV:
     sheet = Image.new('RGB', (per * T + 20, H), (239, 231, 213)); dr = ImageDraw.Draw(sheet); y = 10
     for kind, v in rows:
         if kind == 'h':
-            dr.text((14, y + 8), v.upper() + f'  ({sum(1 for x in cols.values() if x[4] == v)})', fill=(40, 36, 32), font=big); y += 50; continue
+            dr.text((14, y + 8), v.upper() + f'  ({sum(1 for x in L.PROPS.values() if x[1] == v)})', fill=(40, 36, 32), font=big); y += 50; continue
         for i, n in enumerate(v):
             t = Image.open(f'{OUT}/thumbs/{n}.jpg').resize((T - 10, T - 10)); sheet.paste(t, (10 + i * T, y))
             dr.text((14 + i * T, y + T - 6), n.replace('_', ' '), fill=(40, 36, 32), font=font)
@@ -120,5 +119,6 @@ for r, cat in enumerate(L.CATS):
         for o in tops: o.location.x += x - mins[0]; o.location.y += r * 4.0
         col.instance_offset = (x + w / 2, (mins[1] + maxs[1]) / 2 + r * 4.0, 0.0)  # instances stand on the prop's own centre
         x += w + 0.4
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'{OUT}/props_library.blend'))
+bpy.data.objects.remove(floor)
+if PARTS == 1 and not only: bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'{OUT}/props_library.blend'))
 print('saved', f'{OUT}/props_library.blend', len(cols), 'props', flush=True)

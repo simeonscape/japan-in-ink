@@ -37,6 +37,20 @@ CHROMIUM=/path/to/chromium node blender/sprites.mjs blender/cast.json           
 
 About 3 s a frame in Blender plus about 1.3 s for the ink pass on 4 CPU cores.
 
+## The filmed town (daily Shorts)
+
+`town/town.py` builds the whole town (sets above + houses, shops, props, crowd) into one .blend in about 9 minutes;
+`.github/workflows/film.yml` keeps it cached and films every Short in it with `film/film.py`.
+
+- `film/look.py` adds a white light layer to every flat ink material, `film/paint.py` paints the frame from the render
+  passes: a sun wash and a blue-violet shade wash, brush lines, haze, sky, rain and snow. No other file knows about light.
+- Houses and shops: `town/houses.py` (merchant house), `town/districts.py` (38 shops with rooms), `town/wares.py` (goods).
+- Items: `props/library.py` holds names and sizes, `library_v2.py` and `library_v3.py` the models; paintings on them are
+  JPGs in `props/paintings/` (`make_paintings.py`).
+- Name see-through things (smoke, steam, glass) `noline_*`, or they get a black outline.
+- Keep the build fast: Blender searches the whole town for every new part, `objects.remove`, `users_collection` and
+  `view_layer.update()`. Use `models.placed()`, `models.merge()` and `tidy.drop()` instead.
+
 ## How the look is made
 
 - `inklib.py`: flat ink-wash materials (fake sun, wash blooms, wood/plaster/stone/thatch/water textures, fade to paper

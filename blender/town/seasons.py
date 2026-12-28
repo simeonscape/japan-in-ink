@@ -9,7 +9,7 @@ def srgb(c): return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 1
 
 SKIP = ('noline_crowd', 'crowd_shadow', 'water', 'pond', 'river', 'sea', 'moat', 'ripple', 'sky', 'mtn', 'ridge', 'redmat', 'sail', 'seam')
 
-def snow(amount=1.0, white=(0.95, 0.95, 0.96)):
+def snow(amount=1.0, white=(0.915, 0.93, 0.955)):
     n = 0
     for m in bpy.data.materials:
         if not m.use_nodes or not m.node_tree or any(k in m.name.lower() for k in SKIP): continue
