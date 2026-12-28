@@ -50,16 +50,16 @@ def build_library(names, root):
     Returns {name: (collection, radius, depth)} with the ground footprint of each."""
     import library as PL
     from inklib import Capture
-    from models import to_collection
+    from models import to_collection, placed
     out = {}
     for n in sorted(set(names)):
         with Capture() as cp: PL.PROPS[n][0]()
-        bpy.context.view_layer.update()
         xs, ys = [], []
         for o in cp.objs:
             if o.type != 'MESH': continue
+            M = placed(o)
             for b in o.bound_box:
-                v = o.matrix_world @ Vector(b); xs.append(v.x); ys.append(v.y)
+                v = M @ Vector(b); xs.append(v.x); ys.append(v.y)
         col = to_collection('dress_' + n, cp.objs); root.children.link(col)
         col['soft'] = n in SOFT
         w, d = (max(xs) - min(xs), max(ys) - min(ys)) if xs else (0.4, 0.4)

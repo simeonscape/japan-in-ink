@@ -68,7 +68,7 @@ def gable_roof_small(name, x, y, z, L):
     m = pal(); poly(name, [(x, y - L / 2, z + 0.16), (x, y + L / 2, z + 0.16), (x - 0.22, y - L / 2, z), (x - 0.22, y + L / 2, z), (x + 0.22, y - L / 2, z), (x + 0.22, y + L / 2, z)], [(0, 1, 3, 2), (1, 0, 4, 5), (2, 3, 5, 4), (0, 2, 4), (1, 5, 3)], m['ridge'])
 
 BOARDS = ['cha', 'hon', 'kami', 'kasa', 'kashi', 'kome', 'kusuri', 'sake', 'soba', 'sumi', 'tabako', 'tenugui', 'geta', 'gofuku']
-def machiya(w, d, two=False, shop=True, noren='n_indigo', roof='tile', udatsu=False, lantern_=False, balcony=False, seed=0, open_d=0.0):
+def machiya(w, d, two=False, shop=True, noren='n_indigo', roof='tile', udatsu=False, lantern_=False, balcony=False, seed=0, open_d=0.0, board=None):
     """An Edo merchant house with timber frame, tiled roofs, lattices, blinds, awnings and boards."""
     b = MB(f'v2h{seed}'); r = random.Random(seed * 13 + 5); door = random.Random(seed).uniform(-w / 4, w / 4)
     H = 5.75 if two else 3.55; fy, by = -d / 2, d / 2; hw = w / 2
@@ -146,18 +146,21 @@ def machiya(w, d, two=False, shop=True, noren='n_indigo', roof='tile', udatsu=Fa
                 p0, p1 = a.lerp(c, q / n), a.lerp(c, (q + 1) / n); s0, s1 = 0.4 * (q / n) * (1 - q / n), 0.4 * ((q + 1) / n) * (1 - (q + 1) / n)
                 b.quads('dark', [p0 - Vector((0, 0, s0)), p1 - Vector((0, 0, s1)), p1 - Vector((0, 0, s1 + 0.24)), p0 - Vector((0, 0, s0 + 0.24))], [(0, 1, 2, 3)])
         b.box('dark', (sx * (hw + 0.0), 0, H + rise * 0.40), (0.07, d * 0.55, 0.13)); b.box('dark', (sx * hw, 0, H + rise * 0.45), (0.07, 0.14, rise * 0.9))
+    aw = False
     if shop or open_d:   # street dressing that hangs out over the pavement
         col = {'n_indigo': 'indigo', 'n_white': 'cwhite', 'n_brown': 'brown', 'n_red': 'crimson'}.get(noren, 'indigo') if shop else r.choice(['indigo', 'indigo', 'indigo', 'brown', 'crimson', 'green'])
         side = -1 if door > 0 else 1
-        if r.random() < 0.55: awning(b, *sorted((side * (hw - 0.35), side * (hw - 0.35) - side * min(2.2, w * 0.3))), fy - e + 0.05, 2.62, col if col != 'cwhite' else 'indigo', None)
+        aw = r.random() < 0.55 and (not open_d or door < 0)   # an open shop keeps its goods (left) in view
+        if aw: awning(b, *sorted((side * (hw - 0.35), side * (hw - 0.35) - side * min(2.2, w * 0.3))), fy - e + 0.05, 2.62, col if col != 'cwhite' else 'indigo', None)
         if shop and not open_d:
             for k in range(4): b.box(col, (door - 0.54 + k * 0.36, fy - 0.24, 2.08), (0.34, 0.02, 0.80))
             b.bar('light', (door - 0.85, fy - 0.24, 2.50), (door + 0.85, fy - 0.24, 2.50), 0.03)
-        kd = BOARDS[seed % len(BOARDS)]
+        kd = board or BOARDS[seed % len(BOARDS)]
         hanging_board(f'v2k{seed}', -side * (hw - 0.55), fy - 0.72, 2.52, kd)
         n = r.choice([0, 2, 3])
-        for k in range(n): lantern(door + (k - (n - 1) / 2) * 0.62, fy - e + 0.02, 2.22, red=(seed % 3 == 1), hang=True, s=0.72)
-    b.finish()
+        lx = door if not open_d else door - math.copysign(1.0 + n * 0.31, door)   # beside the door curtain, not over its crest
+        for k in range(n): lantern(lx + (k - (n - 1) / 2) * 0.62, fy - e + 0.02, 2.22, red=(seed % 3 == 1), hang=True, s=0.72)
+    b.finish(); return aw   # is there a curtain over the right-hand (or door-less) side?
 
 def kura(w=5.0, d=6.5):
     """Fireproof storehouse: thick white plaster, black skirt with raised white diagonal joints (namako), heavy shutters."""

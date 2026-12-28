@@ -545,7 +545,7 @@ def pic_quad(name, c, w, h, pic, rz=0.0, tilt=0.0, uv=(0, 0, 1, 1)):
 def cloth_on(name, x0, x1, z0, z1, mat, y=0.0, folds=5, deep=.022, pic=None, uv=(0, 0, 1, 1), seed=0):
     f = lambda u, v: (x0 + (x1 - x0) * u + .012 * math.sin(v * 7 + seed) * (1 - v), y + (deep * math.sin(u * folds * 6.28318 + seed + .6 * math.sin(v * 3)) + .03 * math.sin(v * 2.4 + seed)) * (1 - v) ** .6, z0 + (z1 - z0) * v + .012 * math.sin(u * 9 + seed) * (1 - v))
     if pic: return sheet(name, f, 40, 14, pic, uv)
-    o = poly(name, [f(i / 40, j / 14) for i in range(41) for j in range(15)], [(i * 15 + j, (i + 1) * 15 + j, (i + 1) * 15 + j + 1, i * 15 + j + 1) for i in range(40) for j in range(14)], m(mat), smooth=True); return o
+    o = poly(name, [f(i / 40, j / 14) for i in range(41) for j in range(15)], [(i * 15 + j, (i + 1) * 15 + j, (i + 1) * 15 + j + 1, i * 15 + j + 1) for i in range(40) for j in range(14)], m(mat) if isinstance(mat, str) else mat, smooth=True); return o
 @prop('dressing', "laundry on a bamboo pole: a hemp-leaf yukata with its sleeves threaded on the pole, towels, a red child's coat")
 def laundry_pole():
     for s in (-1, 1): rod(f'lp_p{s}', (s * 1.45, 0, 0), (s * 1.43, 0, 1.98), .032, m('wood'), segs=12); [rod(f'lp_f{s}{q}', (s * 1.43, 0, 1.86), (s * 1.43 + q * .09, 0, 1.98), .016, m('wood'), segs=8) for q in (-1, 1)]

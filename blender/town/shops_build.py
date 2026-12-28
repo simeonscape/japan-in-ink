@@ -11,19 +11,10 @@ for n in names:
     with Capture() as cp: fn(**kw)
     objs=[o for o in cp.objs]
     # join the meshes of a shop by material (a few dozen objects instead of hundreds), so the town file stays light
-    bymat={}; bpy.context.view_layer.update()
-    for o in objs:
-        if o.type=='MESH' and o.data.materials and not o.name.startswith('noline'):
-            bymat.setdefault(o.data.materials[0].name, []).append(o)
-    keep=[o for o in objs if o.type!='MESH' or not o.data.materials or o.name.startswith('noline')]
-    for mn, group in bymat.items():
-        bpy.ops.object.select_all(action='DESELECT')
-        for o in group:
-            if o.parent: mw=o.matrix_world.copy(); o.parent=None; o.matrix_world=mw
-            o.select_set(True)
-        bpy.context.view_layer.objects.active=group[0]
-        if len(group)>1: bpy.ops.object.join()
-        group[0].name=f'{n}_{mn}'; keep.append(group[0])
+    keep=[]
+    for group in ([o for o in objs if o.name.startswith('noline')], [o for o in objs if not o.name.startswith('noline')]): keep+=models.by_material(group, n, lambda o: True)
+    for o in keep:   # the empties that turned a prop go: what still hangs on one keeps its place
+        if o.type!='EMPTY' and o.parent: M=models.placed(o); o.parent=None; o.matrix_basis=M
     keep=[o for o in keep if o.name in bpy.data.objects and o.type!='EMPTY']
     col=models.to_collection('lib_'+n, keep); root.children.link(col)
 i=0

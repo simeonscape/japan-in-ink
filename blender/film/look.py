@@ -12,7 +12,7 @@ import bpy, math
 from mathutils import Vector
 SUN = {'day': Vector((-0.56, -0.46, 0.60)), 'night': Vector((0.50, -0.42, 0.66)), 'rain': Vector((-0.2, -0.3, 1.0)), 'snow': Vector((-0.62, -0.50, 0.42))}
 FLAT = ('crowd_shadow', 't_petal', 't_ripple', 'smoke', 'steam', 'spray', 'flame')       # never take sun or shade
-PALE = ('t_sak', 't_umeA', 't_shoji', 'petal', 'v2_shoji', 'lampglow', 'lamp_')       # light shines through these: shade takes them only half way
+PALE = ('t_lime', 't_palewood', 't_tatami', 't_silk', 't_sak', 't_umeA', 't_shoji', 'petal', 'v2_shoji', 'lampglow', 'lamp_')       # light shines through these: shade takes them only half way
 FAR = ('t_mtn', 'v2_fuji', 'v2_far', 'v2_mid', 'v2_side', 't_isle', 'mtfar', 'mtmid')   # painted backdrops
 
 def sun_dir(mood): return SUN.get(mood, SUN['day']).normalized()

@@ -238,7 +238,42 @@ VARIANTS = {
     'mansion': (mansion, dict(seed=12), 22.0, 14.0),
 }
 
+_KIND = {'FLOAT': ('value', 1, 'f'), 'INT': ('value', 1, 'i'), 'BOOLEAN': ('value', 1, '?'), 'FLOAT_VECTOR': ('vector', 3, 'f'), 'FLOAT2': ('vector', 2, 'f'), 'FLOAT_COLOR': ('color', 4, 'f'), 'BYTE_COLOR': ('color', 4, 'f')}
+_OWN = {'position', 'material_index'}
+def placed(o):
+    """World matrix from the parents, without asking the whole scene to update."""
+    return placed(o.parent) @ o.matrix_parent_inverse @ o.matrix_basis if o.parent else o.matrix_basis.copy()
+def merge(name, objs):
+    """One mesh out of many of the same material (bpy.ops.object.join, but seconds instead of minutes in a full town)."""
+    import numpy as np
+    co, cv, tot, at, nv = [], [], [], {}, 0
+    for o in objs:
+        me = o.data; a = np.empty(len(me.vertices) * 3, 'f'); me.vertices.foreach_get('co', a); M = np.array(placed(o)); co.append(a.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
+        c = np.empty(len(me.loops), 'i'); me.loops.foreach_get('vertex_index', c); t = np.empty(len(me.polygons), 'i'); me.polygons.foreach_get('loop_total', t)
+        cv.append(c + nv); tot.append(t); nv += len(me.vertices)
+    cv, tot = np.concatenate(cv), np.concatenate(tot); new = bpy.data.meshes.new(name); new.vertices.add(nv); new.vertices.foreach_set('co', np.concatenate(co).astype('f').ravel()); new.loops.add(len(cv)); new.loops.foreach_set('vertex_index', cv)
+    new.polygons.add(len(tot)); new.polygons.foreach_set('loop_start', np.concatenate([[0], np.cumsum(tot)[:-1]]).astype('i')); new.polygons.foreach_set('loop_total', tot); new.update(calc_edges=True)
+    kinds = {(a.name, a.data_type, a.domain) for o in objs for a in o.data.attributes if a.name not in _OWN and a.name[0] != '.' and a.data_type in _KIND and a.domain != 'EDGE'}
+    for nm, ty, dom in sorted(kinds):   # paintings' uv, tints, smooth faces
+        key, w, dt = _KIND[ty]; out = []
+        for o in objs:
+            me = o.data; n = {'POINT': len(me.vertices), 'CORNER': len(me.loops), 'FACE': len(me.polygons)}[dom]; v = np.zeros(n * w, dt); a = me.attributes.get(nm)
+            if a is not None and a.data_type == ty and a.domain == dom and n: a.data.foreach_get(key, v)
+            out.append(v)
+        a = new.attributes.get(nm) or (new.uv_layers.new(name=nm) and new.attributes[nm] if (ty, dom) == ('FLOAT2', 'CORNER') else new.attributes.new(nm, ty, dom)); a.data.foreach_set(key, np.concatenate(out))
+    new.materials.append(objs[0].data.materials[0]); ob = bpy.data.objects.new(name, new); ob.pass_index = objs[0].pass_index
+    bpy.data.batch_remove(objs)   # one by one takes minutes in a full town
+    return ob
+def by_material(objs, name, which):
+    """Merge the meshes that which(o) picks, one per material; the rest stay as they are."""
+    groups, keep = {}, []
+    for o in objs:
+        ok = o.type == 'MESH' and len(o.data.materials) == 1 and o.data.materials[0] and not o.modifiers and not o.constraints and not o.animation_data and not o.children and not o.data.shape_keys and which(o) and placed(o).determinant() > 0
+        (groups.setdefault(o.data.materials[0].name, []) if ok else keep).append(o)
+    for mn, g in groups.items(): keep += g if len(g) < 2 else [merge(('noline_' if g[0].name.startswith('noline') else '') + f'{name}_{mn}', g)]
+    return keep
 def to_collection(name, objs):
+    objs = by_material(objs, name, lambda o: o.name.startswith('noline'))   # parts without a line of their own need not be separate
     col = bpy.data.collections.new(name)
     for o in objs:
         for c in list(o.users_collection): c.objects.unlink(o)
