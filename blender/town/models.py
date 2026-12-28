@@ -6,6 +6,7 @@ from mathutils import Vector
 from inklib import ink, C, INK, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, Capture, srgb
 import trees
 from trees import at as tree
+from houses import machiya, kura, dress, eave
 
 M = {}
 def mats():
@@ -46,80 +47,26 @@ def slats(name, x0, x1, z0, z1, y, step, wd, mat, axis='x'):
 
 def pent(name, w, y0, z0, depth, drop, mat, th=0.08):
     """Single-slope eave (hisashi) along the front: from the wall at height z0, out by depth, down by drop."""
+    if mat.name.split('.')[0] in ('t_tile2', 't_tile', 't_shingle'): return eave(name, w, y0, z0, depth, drop, 'tile' in mat.name)
     hw = w / 2
     vs = [(-hw, y0, z0), (hw, y0, z0), (hw, y0 - depth, z0 - drop), (-hw, y0 - depth, z0 - drop)]
     vs += [(x, y, z - th) for x, y, z in vs]
     return poly(name, vs, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], mat)
 
-def machiya(w, d, two=False, shop=True, noren='n_indigo', roof='tile', udatsu=False, lantern_=False, balcony=False, seed=0, open_d=0.0):
-    """Townhouse. open_d > 0: the ground floor front is an open shop room that deep (districts.shop furnishes it)."""
-    m = mats(); r = random.Random(seed)
-    H = 5.4 if two else 3.3
-    fy = -d / 2
-    if open_d:
-        box('m_body', (0, (fy + open_d + d / 2) / 2, 1.35), (w, d / 2 - fy - open_d, 2.7), m['plaster'])
-        box('m_upper', (0, 0, (2.7 + H) / 2), (w, d, H - 2.7), m['plaster'])
-    else:
-        box('m_body', (0, 0, H / 2), (w, d, H), m['plaster'])
-    box('m_base', (0, 0, 0.12), (w + 0.06, d + 0.06, 0.24), m['stone'])
-    for sx in (-1, 1):
-        for sy in (-1, 1): box('m_post', (sx * (w / 2 - 0.07), sy * (d / 2 - 0.07), H / 2), (0.17, 0.17, H), m['dark'])
-    # ground floor front: wood wall, lattice, door with curtain
-    door = r.uniform(-w / 4, w / 4)
-    if not open_d:
-        box('m_front', (0, fy - 0.02, 1.32), (w - 0.25, 0.05, 2.4), m['wood'])
-        box('m_door', (door, fy - 0.05, 1.05), (1.3, 0.04, 2.0), m['black'])
-        slats('m_lattice', -w / 2 + 0.3, door - 0.8, 0.35, 2.35, fy - 0.07, 0.12, 0.045, m['dark'])
-        slats('m_lattice2', door + 0.8, w / 2 - 0.3, 0.35, 2.35, fy - 0.07, 0.12, 0.045, m['dark'])
-    box('m_beam', (0, fy - 0.06, 2.58), (w, 0.14, 0.18), m['dark'])
-    if shop and not open_d:
-        box('m_noren', (door, fy - 0.11, 2.05), (1.4, 0.02, 0.75), m[noren])
-        for k in (-1, 0, 1): box('m_noren_slit', (door + k * 0.35, fy - 0.125, 1.85), (0.03, 0.01, 0.4), m['plaster'])
-    pent('m_hisashi', w + 0.3, fy, 2.95, 1.0, 0.35, m['tile2' if roof == 'tile' else 'shingle'])
-    if two:
-        # upper floor: clay-barred mushiko window, plaster
-        box('m_mushi', (0, fy - 0.03, 4.15), (w * 0.62, 0.05, 0.85), m['black'])
-        slats('m_mushibars', -w * 0.3, w * 0.3, 3.75, 4.55, fy - 0.07, 0.22, 0.09, m['plaster2'])
-        if udatsu:
-            for sx in (-1, 1):
-                box('m_udatsu', (sx * (w / 2 - 0.15), fy - 0.45, 3.7), (0.3, 1.0, 1.6), m['plaster'])
-                pent('m_udatsu_cap', 0.5, fy + 0.05, 4.6, 1.1, 0.12, m['tile2']).location.x = sx * (w / 2 - 0.15)
-        if balcony:
-            box('m_balc', (0, fy - 0.55, 3.15), (w - 0.4, 1.1, 0.1), m['wood'])
-            slats('m_balc_rail', -w / 2 + 0.3, w / 2 - 0.3, 3.2, 3.95, fy - 1.08, 0.18, 0.05, m['dark'])
-            box('m_balc_top', (0, fy - 1.08, 3.97), (w - 0.5, 0.08, 0.06), m['dark'])
-            box('m_shoji_up', (0, fy - 0.02, 4.3), (w * 0.7, 0.04, 1.4), m['shoji'])
-    else:
-        box('m_band', (0, fy - 0.03, 3.0), (w, 0.04, 0.5), m['plaster'])
-    if shop and r.random() < 0.7 and not open_d:
-        box('m_sign', (r.uniform(-w / 4, w / 4), fy - 1.05, 2.45 if not two else 3.35), (1.4 if not two else 1.8, 0.06, 0.45), m['sign'])
-    if lantern_:
-        lantern(door + 0.9, fy - 0.75, 2.1, red=r.random() < 0.5, hang=True, s=0.8)
-    rt = m['tile'] if roof == 'tile' else m['shingle']
-    gable_roof('m_roof', 0, 0, w, d, H, d * 0.2, 0.45, rt, axis='x', ribs=(roof == 'tile'))
-    if roof != 'tile':
-        for k in range(4): box('m_roofstone', (-w / 2 + (k + 0.5) * w / 4, -d * 0.25, H + d * 0.1 + 0.1), (0.2, 0.2, 0.14), m['stone'])
-    box('m_backdoor', (r.uniform(-w / 3, w / 3), d / 2 + 0.02, 0.95), (0.9, 0.04, 1.8), m['dark'])
-
-def kura(w=5.0, d=6.5):
-    m = mats(); H = 6.2; fy = -d / 2
-    box('k_body', (0, 0, H / 2), (w, d, H), ink('t_kura', (0.95, 0.93, 0.88), shade=0.3, grain='plaster'))
-    box('k_base', (0, 0, 0.7), (w + 0.08, d + 0.08, 1.4), ink('t_namako', (0.30, 0.31, 0.33), shade=0.25, grain='stone'))
-    box('k_door', (0, fy - 0.06, 1.3), (1.3, 0.12, 2.2), m['black'])
-    box('k_win', (0, fy - 0.06, 4.4), (0.9, 0.12, 0.9), m['black'])
-    for sx in (-1, 1): box('k_shutter', (sx * 0.75, fy - 0.09, 4.4), (0.5, 0.1, 1.0), ink('t_kura', (0.95, 0.93, 0.88), shade=0.3, grain='plaster'))
-    pent('k_hisashi', 2.0, fy, 2.75, 0.7, 0.2, m['tile2'])
-    gable_roof('k_roof', 0, 0, w, d, H, 1.7, 0.55, m['tile'], axis='y')
-
 def farmhouse(w=10.0, d=7.0, seed=0):
     m = mats(); r = random.Random(seed); H = 2.5; fy = -d / 2
     box('f_body', (0, 0, H / 2), (w, d, H), m['mud'])
+    dress('f_frame', w, d, H, windows='bl')
     for i in range(int(w / 1.8) + 1): box('f_post', (-w / 2 + i * w / int(w / 1.8), fy - 0.04, H / 2), (0.16, 0.12, H), m['dark'])
     box('f_door', (r.uniform(-w / 4, w / 4), fy - 0.05, 0.95), (1.6, 0.04, 1.9), m['black'])
     box('f_engawa', (0, fy - 0.5, 0.42), (w * 0.6, 0.9, 0.08), m['wood2'])
     box('f_shoji', (w * 0.2, fy - 0.03, 1.3), (w * 0.35, 0.04, 1.6), m['shoji'])
     hip_roof('f_roof', 0, 0, w, d, H, 3.4, 0.9, m['thatch'], flare=0.05, ribs=False)
-    box('f_ridge', (0, 0, H + 3.45), (w * 0.45, 0.6, 0.35), m['dark'])
+    r2 = random.Random(seed + 1); per = ink('t_persimmon', (0.88, 0.47, 0.20), shade=0.35); rad = ink('t_daikon', (0.95, 0.93, 0.85), shade=0.25)   # radishes and persimmons drying under the eaves
+    for k in range(7): x = -w * 0.42 + k * 0.42; seg(f'f_dry{k}', (x, fy - 0.55, 2.35), (x, fy - 0.55, 1.75), 0.05, rad, segs=6, r2=0.02)
+    for k in range(4):
+        for q in range(5): sphere(f'f_per{k}{q}', (w * 0.36 + k * 0.28, fy - 0.55, 2.3 - q * 0.2), 0.075, per, sub=1)
+    slats('f_bars', w * 0.03, w * 0.37, 0.55, 2.05, fy - 0.06, 0.38, 0.035, m['dark'])
 
 def samurai_wall(L=22.0, gate=False, seed=0):
     m = mats(); r = random.Random(seed)
@@ -128,16 +75,21 @@ def samurai_wall(L=22.0, gate=False, seed=0):
         cx, lw = (a + b) / 2, b - a
         box('s_base', (cx, 0, 0.3), (lw, 0.8, 0.6), m['stone'])
         box('s_wall', (cx, 0, 1.6), (lw, 0.45, 2.0), m['plaster'])
-        box('s_band', (cx, -0.24, 1.2), (lw, 0.02, 0.08), m['dark'])
+        box('s_band', (cx, -0.24, 1.2), (lw, 0.02, 0.08), m['dark']); box('s_foot', (cx, -0.24, 0.72), (lw, 0.05, 0.28), m['dark'])
+        for k in range(int(lw / 2.2) + 1): box(f's_wpost{a:.0f}{k}', (a + 0.1 + k * (lw - 0.2) / max(1, int(lw / 2.2)), -0.23, 1.6), (0.13, 0.06, 2.0), m['dark'])
         gable_roof('s_cap', cx, 0, lw, 0.5, 2.65, 0.3, 0.3, m['tile2'], axis='x', ribs=False)
     if gate:
         for sx in (-1, 1): box('s_gpost', (sx * 2.2, 0, 1.9), (0.35, 0.4, 3.8), m['dark'])
         box('s_gbeam', (0, 0, 3.65), (4.8, 0.45, 0.3), m['dark'])
         for sx in (-1, 1): box('s_gdoor', (sx * 0.95, 0.05, 1.6), (1.85, 0.12, 3.1), m['wood'])
+        for sx in (-1, 1):
+            for q in range(4): box(f's_grail{sx}{q}', (sx * 0.95, -0.03, 0.45 + q * 0.78), (1.8, 0.05, 0.13), m['dark'])
+            for q in range(3): box(f's_gstile{sx}{q}', (sx * (0.12 + q * 0.83), -0.03, 1.6), (0.10, 0.05, 3.0), m['dark'])
         gable_roof('s_groof', 0, 0, 5.4, 2.2, 3.9, 0.9, 0.5, m['tile'], axis='x', ribs=True)
     # residence behind the wall
     hw, hd = r.uniform(11, 14), r.uniform(8, 10)
-    box('s_house', (r.uniform(-2, 2), 8.5, 1.7), (hw, hd, 3.0), m['plaster'])
+    r.uniform(-2, 2); box('s_house', (0, 8.5, 1.7), (hw, hd, 3.0), m['plaster'])
+    dress('s_frame', hw, hd, 3.2, 0, 8.5, sides='fblr', windows='lr')
     box('s_house_shoji', (0, 8.5 - hd / 2 - 0.03, 1.4), (hw * 0.7, 0.04, 1.6), m['shoji'])
     hip_roof('s_hroof', 0, 8.5, hw, hd, 3.2, 2.8, 0.9, m['tile'], flare=0.3, ribs=False)
     tree(L * 0.3 * (1 if r.random() < 0.5 else -1), 3.0, 0.8, 'pine', seed=7000 + seed)
@@ -155,6 +107,7 @@ def mansion(w=22.0, d=14.0, seed=0):
     m = mats(); r = random.Random(seed); H = 3.4; fy = -d / 2
     box('x_plinth', (0, 0, 0.3), (w + 1.2, d + 1.2, 0.6), m['stone'])
     box('x_body', (0, 0, 0.6 + H / 2), (w, d, H), m['plaster'])
+    dress('x_frame', w, d, H, 0, 0, 0.6)
     for i in range(int(w / 2.4) + 1):
         x = -w / 2 + i * w / int(w / 2.4); box('x_post', (x, fy - 1.0, 0.6 + H / 2), (0.2, 0.2, H), m['dark'])
     box('x_veranda', (0, fy - 0.55, 0.95), (w, 1.3, 0.1), m['wood2'])

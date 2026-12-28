@@ -22,10 +22,13 @@ def srgb(c):
 # ------------------------------------------------------------------ materials
 MATS = {}
 FOG = [9, 95, 0.88]
+EARTH = {'ground', 'earth', 'pathearth', 'roadearth', 't_road', 't_road_main', 't_footpath', 'sand', 'wetsand', 't_sand', 't_gravel', 'gravel', 'gravelg', 'innerground', 't_hatake_soil', 't_causeway'}
+MEADOW = {'campgrass', 'grass', 'slopegrass', 'moss', 'terrain', 't_grass', 't_bailey', 't_moss', 't_verge'}
 def ink(name, rgb, wash=0.10, shade=0.34, grain=None, fog=None, glow=False):
     fog = tuple(fog or FOG)
     """Flat ink-wash material: soft fake sun, low-frequency wash blooms, optional texture (wood/plaster/stone/thatch/water),
     fades to paper with distance. No lights needed, so it renders clean at a few samples."""
+    grain = 'earth' if name in EARTH else 'meadow' if name in MEADOW else grain   # ground is always painted with dabs and scuffs
     key = (name, tuple(rgb), wash, shade, grain, fog)
     if key in MATS: return MATS[key]
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -75,9 +78,26 @@ def ink(name, rgb, wash=0.10, shade=0.34, grain=None, fog=None, glow=False):
         L.new(tc.outputs['Object'], mp.inputs['Vector'])
         n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 2.5; n2.inputs['Detail'].default_value = 3; L.new(mp.outputs[0], n2.inputs['Vector'])
         times(rng(n2.outputs['Fac'], 0.42, 0.62, 1.07, 0.86, 'SMOOTHSTEP'))
-    base = N.new('ShaderNodeRGB'); base.outputs[0].default_value = (*srgb(rgb), 1)
-    cm = N.new('ShaderNodeMix'); cm.data_type = 'RGBA'; cm.blend_type = 'MULTIPLY'; cm.inputs['Factor'].default_value = 1
-    L.new(base.outputs[0], cm.inputs['A']); L.new(fac, cm.inputs['B'])
+    base = N.new('ShaderNodeRGB'); base.outputs[0].default_value = (*srgb(rgb), 1); src = base.outputs[0]
+    if grain in ('earth', 'meadow'):   # brush work on the ground, in world space: broad stains, dry strokes, scuffs and a few pebbles
+        def nz_(sc_, k, det=3, rough=0.55):
+            v = N.new('ShaderNodeVectorMath'); v.operation = 'MULTIPLY'; v.inputs[1].default_value = sc_; L.new(geo.outputs['Position'], v.inputs[0])
+            q = N.new('ShaderNodeTexNoise'); q.inputs['Scale'].default_value = k; q.inputs['Detail'].default_value = det; q.inputs['Roughness'].default_value = rough; L.new(v.outputs[0], q.inputs['Vector']); return q.outputs['Fac']
+        def tone(f, amt, mult):
+            nonlocal src
+            t = N.new('ShaderNodeMix'); t.data_type = 'RGBA'; t.blend_type = 'MULTIPLY'; t.inputs['B'].default_value = (*mult, 1); k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[1].default_value = amt
+            L.new(f, k.inputs[0]); L.new(k.outputs[0], t.inputs['Factor']); L.new(src, t.inputs['A']); src = t.outputs['Result']
+        S_ = 'SMOOTHSTEP'
+        if grain == 'earth':
+            tone(rng(nz_((1, 1, 1), 0.16, 5), 0.42, 0.66, 0, 1, S_), 1.0, (0.86, 0.80, 0.72)); tone(rng(nz_((0.8, 0.8, 1), 0.9, 5, 0.65), 0.52, 0.68, 0, 1, S_), 0.55, (0.84, 0.77, 0.69))
+            tone(rng(nz_((1.0, 3.4, 1), 2.4, 5, 0.65), 0.585, 0.645, 0, 1, S_), 0.34, (0.60, 0.50, 0.42)); tone(rng(nz_((3.1, 0.9, 1), 1.9, 5, 0.65), 0.60, 0.66, 0, 1, S_), 0.28, (0.62, 0.52, 0.44))
+            vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 3.6; L.new(geo.outputs['Position'], vo.inputs['Vector']); cs = N.new('ShaderNodeSeparateColor'); L.new(vo.outputs['Color'], cs.inputs[0])
+            sz = N.new('ShaderNodeMath'); sz.operation = 'MULTIPLY'; sz.inputs[1].default_value = 0.10; L.new(rng(cs.outputs['Red'], 0.66, 1.0, 0, 1), sz.inputs[0]); lt = N.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; L.new(vo.outputs['Distance'], lt.inputs[0]); L.new(sz.outputs[0], lt.inputs[1]); tone(lt.outputs[0], 0.6, (0.44, 0.40, 0.38))
+        else:
+            tone(rng(nz_((1, 1, 1), 0.07, 5), 0.40, 0.64, 0, 1, S_), 1.0, (0.80, 0.88, 0.66)); tone(rng(nz_((1, 1, 1), 0.35, 5, 0.62), 0.48, 0.66, 0, 1, S_), 0.8, (0.76, 0.86, 0.60))
+            tone(rng(nz_((4.5, 1.1, 1), 2.3, 5, 0.65), 0.55, 0.62, 0, 1, S_), 0.42, (0.50, 0.66, 0.42)); tone(rng(nz_((1.2, 5.0, 1), 1.6, 5, 0.65), 0.57, 0.64, 0, 1, S_), 0.36, (0.56, 0.68, 0.44))
+    cm = N.new('ShaderNodeMix'); cm.data_type = 'RGBA'; cm.blend_type = 'MULTIPLY'; cm.inputs['Factor'].default_value = 1; cm.label = 'wash'
+    L.new(src, cm.inputs['A']); L.new(fac, cm.inputs['B'])
     cam = N.new('ShaderNodeCameraData')
     fd = N.new('ShaderNodeMapRange'); fd.inputs['From Min'].default_value = fog[0]; fd.inputs['From Max'].default_value = fog[1]
     fd.inputs['To Min'].default_value = 0; fd.inputs['To Max'].default_value = fog[2]; fd.interpolation_type = 'SMOOTHSTEP'
@@ -140,49 +160,143 @@ class Capture:
     def __enter__(self): self.before = set(bpy.data.objects); return self
     def __exit__(self, *a): self.objs = [o for o in bpy.data.objects if o not in self.before]
 
+class MB:
+    """Mesh builder: collects boxes, quads and round bars per material and writes one mesh per material (light files, quick to
+    append, one brush outline per part). mat = an ink material. at: optional function that moves every point (x, y, z)."""
+    def __init__(self, name, at=None): self.name = name; self.g = {}; self.at = at
+    def quads(self, mat, vs, fs):
+        V, F = self.g.setdefault(mat.name, (mat, [], []))[1:]; k = len(V); V += [tuple(self.at(*v)) if self.at else tuple(v) for v in vs]; F += [tuple(i + k for i in f) for f in fs]
+    def box(self, mat, c, d, tilt=0.0, turn=0.0):
+        """c centre, d size, tilt = turn round the x axis, turn = round the z axis (rad)."""
+        ct, st, cz, sz_ = math.cos(tilt), math.sin(tilt), math.cos(turn), math.sin(turn); vs = []
+        for sx in (-.5, .5):
+            for sy in (-.5, .5):
+                for sz in (-.5, .5):
+                    x, y, z = sx * d[0], sy * d[1], sz * d[2]; y, z = y * ct - z * st, y * st + z * ct; vs.append((c[0] + x * cz - y * sz_, c[1] + x * sz_ + y * cz, c[2] + z))
+        self.quads(mat, vs, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    def bar(self, mat, a, b, r, n=6, r2=None, caps=True):
+        a, b = Vector(a), Vector(b); d = (b - a).normalized(); u = d.orthogonal().normalized(); w = d.cross(u); r2 = r if r2 is None else r2; vs = []
+        for p, rr in ((a, r), (b, r2)):
+            for k in range(n): t = k * 6.2832 / n; vs.append(p + u * math.cos(t) * rr + w * math.sin(t) * rr)
+        self.quads(mat, vs, [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + ([tuple(range(n))[::-1], tuple(range(n, 2 * n))] if caps else []))
+    def path(self, mat, pts, r, n=6, r2=None):
+        """A round bar through points, thinning from r to r2."""
+        r2 = r if r2 is None else r2; k = len(pts) - 1
+        for i in range(k): self.bar(mat, pts[i], pts[i + 1], r + (r2 - r) * i / k, n, r + (r2 - r) * (i + 1) / k, caps=i in (0, k - 1))
+    def slats(self, mat, x0, x1, z0, z1, y, step, wd, dp=None):
+        n = max(1, round((x1 - x0) / step))
+        for i in range(n + 1): self.box(mat, (x0 + (x1 - x0) * i / n, y, (z0 + z1) / 2), (wd, dp or wd, z1 - z0))
+    def finish(self, cname='World', smooth=()):
+        return [poly(f'{self.name}_{mn}', V, F, mat, cname, smooth=mn in smooth) for mn, (mat, V, F) in self.g.items() if F]
+
+def roof_style(mat):
+    n = mat.name; return 'thatch' if 'thatch' in n or 'straw' in n else 'board' if any(k in n for k in ('shingle', 'bark', 'wood')) else 'tile'
+def _slope(b, mat, half, L_of, z_of, side, nc, style, pitch, caps, eave_mat, seg_=8):
+    """One slope of a roof in (u along the eave, v out from the ridge) space. half(t): half width at t (0 ridge .. 1 eave),
+    L_of(t): distance out, z_of(u, t): height, side(u, v, z) -> point. Stepped courses, round tile rows, eave discs."""
+    n = seg_; lip = {'tile': 0.045, 'board': 0.035, 'thatch': 0.10}[style]
+    for i in range(nc):   # every course lies a little proud of the one below it, so its lower edge draws a line
+        t0, t1 = i / nc, (i + 1) / nc; h0, h1 = half(t0), half(t1); vs = []
+        for k in range(n + 1): u = -h0 + 2 * h0 * k / n; vs.append(side(u, L_of(t0), z_of(u, t0)))
+        for k in range(n + 1): u = -h1 + 2 * h1 * k / n; vs.append(side(u, L_of(t1), z_of(u, t1) + lip))
+        for k in range(n + 1): u = -h1 + 2 * h1 * k / n; vs.append(side(u, L_of(t1), z_of(u, t1) - 0.02))
+        b.quads(mat, vs, [(k, k + 1, n + 2 + k, n + 1 + k) for k in range(n)] + [(n + 1 + k, n + 2 + k, 2 * n + 3 + k, 2 * n + 2 + k) for k in range(n)])
+    he = half(1); r0 = half(0); m = max(2, round(2 * he / pitch))
+    if style == 'tile':
+        for i in range(m + 1):
+            u = -he + 2 * he * i / m; t0 = 0.0 if abs(u) <= r0 or he <= r0 else (abs(u) - r0) / (he - r0)
+            if t0 > 0.97: continue
+            q = max(1, round((1 - t0) * 4)); pt = [t0 + (1 - t0) * j / q for j in range(q + 1)]
+            for a, c in zip(pt, pt[1:]): b.bar(mat, side(u, L_of(a), z_of(u, a) + 0.05), side(u, L_of(c), z_of(u, c) + 0.05), 0.2 * pitch, 5, caps=False)
+            if caps: b.bar(caps, side(u, L_of(1) - 0.02, z_of(u, 1) + 0.05), side(u, L_of(1) + 0.06, z_of(u, 1) + 0.05), 0.28 * pitch, 8)
+    th = {'tile': 0.12, 'board': 0.09, 'thatch': 0.42}[style]; vs = []
+    for k in range(n + 1): u = -he + 2 * he * k / n; vs += [side(u, L_of(1), z_of(u, 1) - 0.02), side(u, L_of(1) - (0.10 if style == 'thatch' else 0), z_of(u, 1) - th)]
+    b.quads(mat if style == 'thatch' else eave_mat, vs, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(n)])   # eave board, or the thick cut edge of the thatch
+    vs = []
+    for t in (0, 0.2, 0.4, 0.6, 0.8, 1):
+        for k in range(n + 1): u = (-1 + 2 * k / n) * half(t); vs.append(side(u, max(0, L_of(t) - 0.02), z_of(u, t) - th))
+    b.quads(eave_mat, vs, [(j * (n + 1) + k, (j + 1) * (n + 1) + k, (j + 1) * (n + 1) + k + 1, j * (n + 1) + k + 1) for j in range(5) for k in range(n)])
+def _ridge(b, mat, a, c, s=1.0, ends=True):
+    """Stacked ridge: two tile layers with a white mortar line, a round top row, a flared tile at each end. a, c: end points."""
+    a, c = Vector(a), Vector(c); d = c - a; L = d.length; mid = (a + c) / 2; an = math.atan2(d.y, d.x); hz_ = Vector((d.x, d.y, 0)).length
+    rg = ink('ridge', C['tile2'], shade=0.2); mo = ink('mortar', (0.95, 0.93, 0.88)); up = Vector((0, 0, 1)); w = Vector((-d.y, d.x, 0)).normalized() * s
+    def layer(m, z0, z1, hw):
+        vs = [p + w * k * hw + up * z * s for p in (a, c) for z in (z0, z1) for k in (-1, 1)]; b.quads(m, vs, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    layer(rg, -0.06, 0.14, 0.18); layer(mo, 0.14, 0.20, 0.15); layer(rg, 0.20, 0.32, 0.14); b.bar(rg, a + up * 0.38 * s, c + up * 0.38 * s, 0.10 * s, 8)
+    if ends:
+        dn = d.normalized()
+        for p, q in ((a, -1), (c, 1)):
+            o = p + dn * q * 0.05 * s; vs = [o + w * x + up * z * s + dn * q * y * s for y in (0, 0.10) for x, z in ((-0.30, -0.04), (0.30, -0.04), (0.26, 0.42), (0, 0.72), (-0.26, 0.42))]
+            b.quads(rg, vs, [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5)] + [(k, (k + 1) % 5, 5 + (k + 1) % 5, 5 + k) for k in range(5)])
+def _thatch_ridge(b, a, c, s=1.0):
+    """A straw ridge roll under crossed poles."""
+    a, c = Vector(a), Vector(c); d = (c - a).normalized(); w = Vector((-d.y, d.x, 0)); st = ink('t_ridge_straw_thatch', (0.44, 0.36, 0.27), shade=0.3, grain='thatch'); wd = ink('darkwood', C['darkwood'])
+    b.bar(st, a - d * 0.25, c + d * 0.25, 0.30 * s, 9); L = (c - a).length; n = max(2, round(L / 1.1))
+    for k in range(n + 1):
+        p = a + d * L * k / n
+        for sg in (-1, 1): b.bar(wd, p - w * sg * 0.62 * s - Vector((0, 0, 0.32 * s)), p + w * sg * 0.24 * s + Vector((0, 0, 0.52 * s)), 0.055 * s, 5)
+    b.bar(wd, a - d * 0.2 + Vector((0, 0, 0.36 * s)), c + d * 0.2 + Vector((0, 0, 0.36 * s)), 0.05 * s, 5)
+
 def gable_roof(name, cx, cy, w, d, z0, rise, over, mat, ribs=True, cap=None, axis='x', flare=0.0):
-    """Two-slope roof over a w (along axis) x d footprint, eaves at z0, ridge rise above. Round-tile ribs + end caps."""
-    hw, hd = w / 2 + over, d / 2 + over
-    def P(u, v, z):  # u along ridge, v across
-        return (cx + u, cy + v, z) if axis == 'x' else (cx + v, cy + u, z)
-    th = 0.12
-    for sgn in (-1, 1):
-        vs = [P(-hw, 0, z0 + rise), P(hw, 0, z0 + rise), P(hw, sgn * hd, z0 - flare), P(-hw, sgn * hd, z0 - flare)]
-        vs += [(x, y, z - th) for x, y, z in vs]
-        poly(f'{name}_s{sgn}', vs, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], mat)
-        if ribs:
-            n = max(2, int(2 * hw / 0.3))
-            for i in range(n + 1):
-                u = -hw + 2 * hw * i / n
-                seg(f'{name}_r{sgn}_{i}', P(u, 0, z0 + rise + 0.03), P(u, sgn * hd, z0 - flare + 0.03), 0.045, mat, segs=5)
-                sphere(f'{name}_c{sgn}_{i}', P(u, sgn * hd, z0 - flare + 0.02), 0.07, cap or INK(), sub=1)
-    seg(f'{name}_ridge', P(-hw - 0.1, 0, z0 + rise + 0.08), P(hw + 0.1, 0, z0 + rise + 0.08), 0.16, ink('ridge', C['tile2'], shade=0.2), segs=6)
-    for u in (-hw - 0.1, hw + 0.1): sphere(f'{name}_oni{u}', P(u, 0, z0 + rise + 0.12), 0.2, cap or INK(), sub=1)
-    # gable triangles
-    for u in (-w / 2, w / 2):
-        poly(f'{name}_g{u}', [P(u, 0, z0 + rise - 0.1), P(u, -d / 2, z0 - flare * 0.5), P(u, d / 2, z0 - flare * 0.5)], [(0, 1, 2)], ink('plaster', C['plaster'], grain='plaster'))
+    """Two-slope roof over a w (along axis) x d footprint, eaves at z0, ridge rise above: softly sagging slopes with stepped
+    courses, round tile rows with end discs (tile), a stacked ridge, bargeboards and a timbered gable."""
+    hw, hd = w / 2 + over, d / 2 + over; style = roof_style(mat); small = d < 1.8; sag = 0.0 if small else min(0.05 * rise + 0.03, 0.16); L = math.hypot(hd, rise)
+    def P(u, v, z): return (cx + u, cy + v, z) if axis == 'x' else (cx - v, cy + u, z)
+    b = MB(name); dk = ink('darkwood', C['darkwood']); rg = ink('ridge', C['tile2'], shade=0.2)
+    def z_of(u, t): return z0 + rise * (1 - t) - sag * 4 * t * (1 - t) - flare * 0.25 * t + flare * 0.6 * t * abs(u / hw) ** 3
+    nc = max(2, min(9, round(L / (0.36 if style == 'tile' else 0.42 if style == 'board' else 0.8))))
+    for sg in (-1, 1): _slope(b, mat, lambda t: hw, lambda t: hd * t, z_of, lambda u, v, z, sg=sg: P(u, sg * v, z), nc, style, 0.30 if not small else 0.26, (cap or rg) if ribs or small else None, dk)
+    if style == 'thatch': _thatch_ridge(b, P(-hw, 0, z0 + rise + 0.05), P(hw, 0, z0 + rise + 0.05), 0.9)
+    elif style == 'board':
+        b.box(dk, P(0, 0, z0 + rise + 0.07), (2 * hw + 0.1, 0.34, 0.10) if axis == 'x' else (0.34, 2 * hw + 0.1, 0.10)); r = random.Random(int(w * 100 + d * 10)); st = ink('t_stone', (0.66, 0.66, 0.63), shade=0.35, grain='stone')
+        if not small:   # poles and stones that hold the shingles down
+            for sg in (-1, 1):
+                for t in (0.34, 0.74):
+                    b.bar(dk, P(-hw, sg * hd * t, z_of(0, t) + 0.09), P(hw, sg * hd * t, z_of(0, t) + 0.09), 0.035, 5)
+                    for k in range(max(2, int(hw * 2 / 1.1))): u = -hw + 0.5 + k * 1.1 + r.uniform(-.2, .2); b.box(st, P(u, sg * hd * t, z_of(0, t) + 0.17), (r.uniform(.18, .28), r.uniform(.16, .24), 0.14), turn=r.uniform(0, 1.5))
+    else: _ridge(b, mat, P(-hw - 0.08, 0, z0 + rise + 0.04), P(hw + 0.08, 0, z0 + rise + 0.04), 0.62 if small else 1.0)
+    for sx in (-1, 1):   # gable: plaster triangle, king post and tie beam, hanging bargeboards
+        g = [P(sx * w / 2, 0, z0 + rise - 0.1), P(sx * w / 2, -d / 2, z0 - flare * 0.5), P(sx * w / 2, d / 2, z0 - flare * 0.5)]; b.quads(ink('plaster', C['plaster'], grain='plaster') if style != 'thatch' else mat, g, [(0, 1, 2), (0, 2, 1)][:1 if sx > 0 else 2][-1:])
+        if small: continue
+        x = sx * (w / 2 + 0.03); sz = lambda a_, b_, c_: (a_, b_, c_) if axis == 'x' else (b_, a_, c_)
+        b.box(dk, P(x, 0, z0 + rise * 0.42), sz(0.08, d * 0.54, 0.14)); b.box(dk, P(x, 0, z0 + rise * 0.45), sz(0.08, 0.15, rise * 0.84)); b.box(dk, P(x, 0, z0 + 0.02), sz(0.08, d, 0.15))
+        if style != 'thatch':
+            for sg in (-1, 1):
+                q = 6; vs = []
+                for k in range(q + 1): t = k / q; zz = z_of(hw, t) - 0.10; vs += [P(sx * (hw - 0.03), sg * hd * t, zz), P(sx * (hw - 0.03), sg * hd * t, zz - 0.26)]
+                b.quads(dk, vs, [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(q)])
+            b.box(dk, P(sx * (hw - 0.01), 0, z0 + rise - 0.42), sz(0.06, 0.30, 0.42))
+    b.finish()
 
 def hip_roof(name, cx, cy, w, d, z0, rise, over, mat, flare=0.25, ribs=True):
-    """Four-slope (hipped) roof with lifted corners, for castles and temples."""
-    hw, hd = w / 2 + over, d / 2 + over; rr = min(hw, hd) * 0.55
-    top = [(cx - max(hw - hd, 0.2), cy, z0 + rise), (cx + max(hw - hd, 0.2), cy, z0 + rise)]
-    c = [(cx - hw, cy - hd, z0 + flare), (cx + hw, cy - hd, z0 + flare), (cx + hw, cy + hd, z0 + flare), (cx - hw, cy + hd, z0 + flare)]
-    mid = [(cx, cy - hd, z0 - 0.05), (cx + hw, cy, z0 - 0.05), (cx, cy + hd, z0 - 0.05), (cx - hw, cy, z0 - 0.05)]
-    vs = top + c + mid
-    f = [(2, 6, 0), (6, 1, 0), (6, 3, 1), (3, 7, 1), (7, 4, 1), (4, 8, 1), (8, 0, 1), (8, 5, 0), (5, 9, 0), (9, 2, 0)]
-    poly(name, vs, f, mat)
-    vs2 = [(x, y, z - 0.18) for x, y, z in vs]; poly(name + '_under', vs2, [tuple(reversed(t)) for t in f], ink('darkwood', C['darkwood']))
-    # ridge and hip ridges
-    seg(name + '_ridge', (top[0][0] - 0.2, cy, z0 + rise + 0.1), (top[1][0] + 0.2, cy, z0 + rise + 0.1), 0.18, ink('ridge', C['tile2'], shade=0.2), segs=6)
-    for i, t in ((2, 0), (3, 1), (4, 1), (5, 0)):
-        seg(f'{name}_hip{i}', (vs[t][0], vs[t][1], vs[t][2] + 0.08), (vs[i][0], vs[i][1], vs[i][2] + 0.1), 0.1, ink('ridge', C['tile2'], shade=0.2), segs=5)
-        sphere(f'{name}_hc{i}', vs[i], 0.16, INK(), sub=1)
-    if ribs:  # tile ribs on the long faces
-        for sgn in (-1, 1):
-            n = int(2 * hw / 0.35)
-            for i in range(1, n):
-                x = cx - hw + 2 * hw * i / n; xt = max(top[0][0], min(top[1][0], x))
-                seg(f'{name}_rb{sgn}{i}', (xt, cy, z0 + rise), (x, cy + sgn * hd, z0 + 0.02), 0.045, mat, segs=4)
+    """Four-slope (hipped) roof with a deep curve and lifted corners, for castles, temples and farmhouses."""
+    turned = d > w; W, D = (d, w) if turned else (w, d); hw, hd = W / 2 + over, D / 2 + over; r0 = max(hw - hd, 0.2); style = roof_style(mat); L = math.hypot(hd, rise)
+    def P(u, v, z): return (cx + u, cy + v, z) if not turned else (cx - v, cy + u, z)
+    b = MB(name); dk = ink('darkwood', C['darkwood']); rg = ink('ridge', C['tile2'], shade=0.2); sag = 0.0 if style == 'thatch' else 0.085 * rise
+    if style == 'thatch': sag = -0.05 * rise   # thatch bellies out
+    prof = lambda t: z0 + rise * (1 - t) - sag * 4 * t * (1 - t)
+    nc = max(2, min(11, round(L / (0.42 if style == 'tile' else 0.45 if style == 'board' else 1.4)))); big = max(w, d) > 9
+    for sg in (-1, 1):   # long sides, then the two hipped ends
+        half = lambda t: r0 + (hw - r0) * t; z_of = lambda u, t: prof(t) + flare * (t ** 2) * min(1, abs(u) / hw) ** 4
+        _slope(b, mat, half, lambda t: hd * t, z_of, lambda u, v, z, sg=sg: P(u * -sg, sg * v, z), nc, style, 0.32 if not big else 0.36, rg if ribs or big else None, dk)
+        half2 = lambda t: max(0.001, hd * t); z2 = lambda u, t: prof(t) + flare * (t ** 2) * min(1, abs(u) / hd) ** 4
+        _slope(b, mat, half2, lambda t: (hw - r0) * t, z2, lambda u, v, z, sg=sg: P(sg * (r0 + v), u * sg, z), nc, style, 0.32 if not big else 0.36, rg if ribs or big else None, dk)
+    if style == 'thatch': _thatch_ridge(b, P(-r0, 0, z0 + rise + 0.1), P(r0, 0, z0 + rise + 0.1), 1.0)
+    else:
+        s = 1.0 if big else 0.75; _ridge(b, mat, P(-r0 - 0.12, 0, z0 + rise + 0.05), P(r0 + 0.12, 0, z0 + rise + 0.05), s)
+        for su in (-1, 1):
+            for sv in (-1, 1):   # hip ridges follow the curve down to the lifted corner
+                q = 7; pts = [Vector(P(su * (r0 + (hw - r0) * t), sv * hd * t, prof(t) + flare * t ** 2 + 0.10)) for t in [k / q for k in range(q + 1)]]
+                b.path(rg, pts, 0.15 * s, 7); b.path(rg, [p + Vector((0, 0, 0.16 * s)) for p in pts[:-1]], 0.09 * s, 6); e = pts[-1]; b.box(rg, (e.x, e.y, e.z + 0.10 * s), (0.30 * s, 0.30 * s, 0.42 * s), turn=math.pi / 4)
+        if big:   # rafter ends in a row under the eaves
+            n = max(4, round(2 * hw / 0.55))
+            for sg in (-1, 1):
+                for k in range(1, n):
+                    u = -hw + 2 * hw * k / n; e = flare * min(1, abs(u) / hw) ** 4; b.bar(dk, P(u, sg * (hd - 1.1), prof(1) + 0.10 + e * 0.3), P(u, sg * (hd - 0.10), prof(1) - 0.20 + e), 0.055, 4)
+                m = max(3, round(2 * hd / 0.55))
+                for k in range(1, m):
+                    v = -hd + 2 * hd * k / m; e = flare * min(1, abs(v) / hd) ** 4; b.bar(dk, P(sg * (hw - 1.1), v, prof(1) + 0.10 + e * 0.3), P(sg * (hw - 0.10), v, prof(1) - 0.20 + e), 0.055, 4)
+    b.finish()
 
 def leaves(name, centers, mat, n=14, L=0.55, W=0.07, seed=0, spread=0.5):
     """Many slim leaf blades (bamboo, willow) as one mesh: reads as quick brush flicks."""
@@ -196,37 +310,9 @@ def leaves(name, centers, mat, n=14, L=0.55, W=0.07, seed=0, spread=0.5):
     return poly(name, vs, fs, mat)
 # ------------------------------------------------------------------ ink trees
 def tree(x, y, s=1.0, kind='pine', seed=0, lean=0.0, z=0.0):
-    """Sumi-e trees: a crooked trunk, a few branches, foliage as layered pads of overlapping flattened blobs in two tones."""
-    r = random.Random(seed)
-    bark = ink('bark', C['darkwood'], shade=0.25, grain='wood')
-    if kind == 'sugi':  # tall cedar: straight trunk, stacked cone tiers
-        seg(f'trk{seed}', (x, y, z), (x, y, z + 14 * s), 0.35 * s, bark, r2=0.12 * s)
-        mA, mB = ink('sugiA', (0.30, 0.40, 0.36), shade=0.35, wash=0.2), ink('sugiB', (0.40, 0.50, 0.44), shade=0.35, wash=0.2)
-        for k in range(7):
-            zz = (4.5 + k * 1.45) * s; rad = (2.6 - k * 0.32) * s
-            cyl(f'sg{seed}_{k}', (x + r.uniform(-.2, .2) * s, y, z + zz), rad, 1.6 * s, mA if k % 2 else mB, r2=rad * 0.25, seg=9)
-        return
-    mA = ink('fA_' + kind, {'pine': C['pine'], 'maple': (0.74, 0.40, 0.30), 'sakura': C['sakura'], 'leaf': (0.42, 0.56, 0.46)}[kind], shade=0.32, wash=0.22)
-    mB = ink('fB_' + kind, {'pine': C['pine2'], 'maple': (0.84, 0.55, 0.38), 'sakura': (0.98, 0.90, 0.90), 'leaf': C['leaf']}[kind], shade=0.32, wash=0.22)
-    pts = [Vector((x, y, z))]; d = Vector((lean, 0, 1)).normalized()
-    for k in range(4):
-        d = (d + Vector((r.uniform(-.35, .35), r.uniform(-.2, .2), 0.25))).normalized(); pts.append(pts[-1] + d * 1.3 * s)
-    for k in range(4): seg(f'trk{seed}_{k}', pts[k], pts[k + 1], (0.26 - k * 0.045) * s, bark, r2=(0.22 - k * 0.045) * s)
-    tips = [pts[-1]]
-    for b in range(5 if kind != 'sakura' else 6):
-        st = pts[r.randint(2, 4)]; ang = r.uniform(0, 6.28); L = r.uniform(1.2, 2.4) * s
-        tip = st + Vector((math.cos(ang) * L, math.sin(ang) * L * 0.5, r.uniform(-0.1, 0.6) * s)); seg(f'br{seed}_{b}', st, tip, 0.08 * s, bark, r2=0.03 * s); tips.append(tip)
-    for i, t in enumerate(tips):
-        pad = (1.0 if kind == 'pine' else 1.2) * s * r.uniform(0.75, 1.15)
-        if kind == 'sakura':  # a cloud of small pink dabs, two tones, no outlines
-            leaves(f'noline_sak{seed}_{i}a', [tuple(t + Vector((r.uniform(-.7, .7), r.uniform(-.5, .5), r.uniform(-.3, .4))) * 1) for _ in range(5)], mA, n=40, L=0.32 * s, W=0.11 * s, seed=seed * 10 + i, spread=0.9 * s)
-            leaves(f'noline_sak{seed}_{i}b', [tuple(t + Vector((r.uniform(-.7, .7), r.uniform(-.5, .5), r.uniform(-.2, .5)))) for _ in range(4)], mB, n=40, L=0.3 * s, W=0.11 * s, seed=seed * 10 + i + 5, spread=0.9 * s)
-            continue
-        nb, rs = (6, (0.45, 0.7)) if kind == 'pine' else (11, (0.28, 0.46))
-        for j in range(nb):
-            off = Vector((r.uniform(-.6, .6), r.uniform(-.4, .4), r.uniform(-.25, .3) + j * 0.02)) * pad
-            sc_ = (1.5, 1.1, 0.4) if kind == 'pine' else (1.15, 1.0, 0.8)
-            sphere(f'pd{seed}_{i}_{j}', t + off, pad * r.uniform(*rs), mA if j % 2 == 0 else mB, scale=sc_, sub=2)
+    """Trees of the sets: see foliage.py (pine, sugi, maple, sakura, leaf)."""
+    import foliage
+    return foliage.at(x, y, s * {'sugi': 0.72}.get(kind, 1.0), kind, seed, lean, z, tag='tr_')
 
 # ------------------------------------------------------------------ mountains (ridge cards with misty gradient)
 def mtn_mat(name, rgb, top, bot):
@@ -248,9 +334,40 @@ def ridge(name, x0, x1, y, base, peaks, mat, seed, n=90, z0=-10):
         vs += [(x, y, z0), (x, y, h)]
         if i: fs.append((2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1))
     return poly(name, vs, fs, mat)
+def _fbm(n, seed, oct=6, base=3):
+    import numpy as np
+    r = np.random.default_rng(seed); x = np.linspace(0, 1, n); out = np.zeros(n)
+    for o in range(oct): k = base * 2 ** o; out += np.interp(x * k, np.arange(k + 2), r.uniform(-1, 1, k + 2)) * 0.52 ** o
+    return out
+def range_mat(name, hi, mist, z0, z1, snow=None, k=1.0):
+    """A painted mountain side (object space, x along the range): folds in two tones, rising out of the mist; snow = (line, raggedness)
+    lays white in the gullies with blue in its shaded folds. k: size of the folds (1 = kilometres away)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; N.clear(); tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sep.inputs[0])
+    def nz(sc_, scale, det):
+        v = N.new('ShaderNodeVectorMath'); v.operation = 'MULTIPLY'; v.inputs[1].default_value = sc_; L.new(tc.outputs['Object'], v.inputs[0]); q = N.new('ShaderNodeTexNoise'); q.inputs['Scale'].default_value = scale; q.inputs['Detail'].default_value = det; q.inputs['Roughness'].default_value = 0.62; L.new(v.outputs[0], q.inputs['Vector']); return q.outputs['Fac']
+    def ramp(v, a, b): r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = a; r.inputs['From Max'].default_value = b; L.new(v, r.inputs['Value']); return r.outputs['Result']
+    def madd(a, b, c): q = N.new('ShaderNodeMath'); q.operation = 'MULTIPLY_ADD'; L.new(a, q.inputs[0]); q.inputs[1].default_value = b; (L.new(c, q.inputs[2]) if not isinstance(c, (int, float)) else setattr(q.inputs[2], 'default_value', c)); return q.outputs[0]
+    def mix(f, a, b):
+        q = N.new('ShaderNodeMix'); q.data_type = 'RGBA'; L.new(f, q.inputs['Factor'])
+        for key, x in (('A', a), ('B', b)): (setattr(q.inputs[key], 'default_value', (*srgb(x), 1)) if isinstance(x, tuple) else L.new(x, q.inputs[key]))
+        return q.outputs['Result']
+    n = nz((1, 0, 0.35), 0.012 * k, 7); col = mix(ramp(n, 0.40, 0.62), tuple(min(1, v * 1.10) for v in hi), tuple(v * 0.86 for v in hi))
+    if snow: s_ = ramp(madd(nz((1, 0, 0.10), 0.016 * k, 4), snow[1], madd(sep.outputs['Z'], 1, -0.5 * snow[1])), snow[0] - 14 / k, snow[0] + 14 / k); col = mix(s_, col, mix(ramp(n, 0.46, 0.60), (0.99, 0.98, 0.95), (0.80, 0.86, 0.93)))
+    col = mix(ramp(madd(n, (z1 - z0) * 0.35, sep.outputs['Z']), z0, z1), mist, col); em = N.new('ShaderNodeEmission'); out = N.new('ShaderNodeOutputMaterial'); L.new(col, em.inputs['Color']); L.new(em.outputs[0], out.inputs['Surface']); return m
+def far_range(name, x0, x1, y, prof, mat, n=1400, z0=-30):
+    """A mountain range as a tall card from x0 to x1; prof(xs) gives its skyline."""
+    import numpy as np
+    xs = np.linspace(x0, x1, n); h = prof(xs); vs = [p for x, q in zip(xs, h) for p in ((float(x), 0, z0), (float(x), 0, float(q)))]; o = poly(name, vs, [(2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1) for i in range(1, n)], mat); o.location = (0, y, 0); return o
+MIST = (0.965, 0.915, 0.83)
+def fuji(x, fx, H, w=760, top=62, seed=2):
+    """Skyline of a Fuji-like cone at fx, H high."""
+    import numpy as np
+    d = np.maximum(np.abs(x - fx) - top, 0); return H * np.exp(-d / w) + np.where(np.abs(x - fx) < top + 1, -H * .011 + H * .0085 * np.cos((x - fx) / (top * .18)), 0) + _fbm(len(x), seed, 7, 12) * H * .0072 - 30
 def mountains(y=240, scale=1.0, seed=1):
-    ridge('mt_far', -300, 300, y + 100, 18 * scale, [(-40, 70, 85 * scale), (35, 45, 60 * scale), (120, 80, 50 * scale)], mtn_mat('mtfar', (0.74, 0.76, 0.78), 110 * scale, 0), seed)
-    ridge('mt_mid', -220, 220, y, 8 * scale, [(-70, 40, 38 * scale), (10, 30, 30 * scale), (90, 55, 34 * scale), (-140, 30, 20 * scale)], mtn_mat('mtmid', (0.62, 0.66, 0.68), 45 * scale, -6), seed + 1)
+    """Backdrop of a set rendered on its own: a snowy cone far off and two wooded ranges in the haze."""
+    import numpy as np
+    far_range('mt_far', -420, 420, y + 110, lambda x: fuji(x, -45 + 12 * seed, 122 * scale, 88, 8, seed) + 26 * scale, range_mat('mtfar', (0.46, 0.57, 0.70), MIST, 14 * scale, 74 * scale, snow=(74 * scale, 40 * scale), k=8))
+    far_range('mt_mid', -320, 320, y, lambda x: (12 + 26 * np.exp(-((x - 60) / 34) ** 2) + 20 * np.exp(-((x + 85) / 40) ** 2) + _fbm(len(x), 9 + seed, 8, 14) * 5) * scale, range_mat('mtmid', (0.38, 0.54, 0.58), MIST, 0, 34 * scale, k=10))
 
 # ------------------------------------------------------------------ props
 def lantern(x, y, z, red=True, hang=True, s=1.0):

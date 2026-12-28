@@ -183,7 +183,7 @@ def populate(T):
     def free(x, y, r=2.4): return not T.near_cam((x, y), cams, r)
     def put(kind, pose, x, y, face, z=None, move=None, h=None):
         if not free(x, y) or (z is None and T.hz(x, y) < -0.3): return None  # never in the river or the moat
-        return spawn(kind, pose, x, y, T.hz(x, y) + 0.02 if z is None else z, face, h or height_of(kind, rnd), col, move, rnd)
+        return spawn(kind, pose, x, y, T.hz(x, y) + 0.08 if z is None else z, face, h or height_of(kind, rnd), col, move, rnd)
     def walker(kind, x, y, d, z=None):
         d = np.array(d, float); d /= np.linalg.norm(d); pose = 'run' if has(kind, 'run') and not has(kind, 'walk') else 'walk'
         sp = SPEED * (1.5 if pose == 'run' else 1.0)
@@ -317,15 +317,15 @@ def procession(T, x0, y, d=1, col=None, rnd=None):
         + ['samurai', 'samurai_brown', 'samurai_indigo', 'samurai'] + ['horse'] + ['yakko_spear'] * 4 + ['box_bearer'] * 2
     for k in order:
         if k == 'kago' or k == 'horse':
-            x -= d * 2.4; spawn(k, 'walk', x, y, T.hz(x, y) + 0.02, (d, 0), 1.6, col, (d * SPEED, 0), rnd); x -= d * 3.0
-            if k == 'horse': spawn('farmer', 'walk', x + d * 4.6, y + 0.9, T.hz(x, y) + 0.02, (d, 0), 1.6, col, (d * SPEED, 0), rnd)
+            x -= d * 2.4; spawn(k, 'walk', x, y, T.hz(x, y) + 0.08, (d, 0), 1.6, col, (d * SPEED, 0), rnd); x -= d * 3.0
+            if k == 'horse': spawn('farmer', 'walk', x + d * 4.6, y + 0.9, T.hz(x, y) + 0.08, (d, 0), 1.6, col, (d * SPEED, 0), rnd)
             continue
-        for side in (-1, 1): spawn(k, 'walk', x, y + side * 1.5, T.hz(x, y) + 0.02, (d, 0), rnd.uniform(1.58, 1.68), col, (d * SPEED, 0), rnd)
+        for side in (-1, 1): spawn(k, 'walk', x, y + side * 1.5, T.hz(x, y) + 0.08, (d, 0), rnd.uniform(1.58, 1.68), col, (d * SPEED, 0), rnd)
         x -= d * 2.1
     for j in range(int(abs(x - x0) / 1.6) + 10):  # kneeling onlookers along both sides
         px = min(x, x0) - 8 + j * 1.6 + rnd.uniform(-0.3, 0.3)
         for side in (-1, 1):
-            if rnd.random() < 0.6: spawn(rnd.choice(KNEEL), 'kneel', px, y + side * 3.3, T.hz(px, y) + 0.02, (0, -side), rnd.uniform(1.5, 1.62), col, None, rnd)
+            if rnd.random() < 0.6: spawn(rnd.choice(KNEEL), 'kneel', px, y + side * 3.3, T.hz(px, y) + 0.08, (0, -side), rnd.uniform(1.5, 1.62), col, None, rnd)
 
 def festival(T, x, y0, d=-1, col=None, rnd=None):
     """A shrine festival (matsuri) coming down a north-south lane: banners first, men in white with red headbands round
@@ -335,7 +335,7 @@ def festival(T, x, y0, d=-1, col=None, rnd=None):
     sp = SPEED * 0.75; mv = (0, d * sp)
     def go(kind, px, py, pose='walk', h=None):
         if T.near_cam((px, py), cams, 2.2) or T.hz(px, py) < -0.3: return
-        spawn(kind, pose if has(kind, pose) else 'stand', px, py, T.hz(px, py) + 0.02, (0, d), h or rnd.uniform(1.56, 1.68), col, mv, rnd)
+        spawn(kind, pose if has(kind, pose) else 'stand', px, py, T.hz(px, py) + 0.08, (0, d), h or rnd.uniform(1.56, 1.68), col, mv, rnd)
     go('mikoshi', x, y0, h=1.62)
     for j in range(2):  # banner bearers lead
         go('banner_bearer', x + (j - 0.5) * 2.6, y0 + d * 7.5)
@@ -349,4 +349,4 @@ def festival(T, x, y0, d=-1, col=None, rnd=None):
             yy += rnd.uniform(0.7, 1.4); px = x + side * rnd.uniform(2.2, 2.9)
             if T.near_cam((px, yy), cams, 2.0): continue
             k = pick(rnd, MIX['monzen'][0])
-            spawn(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk') if has(k, p)] or ['stand']), px, yy, T.hz(px, yy) + 0.02, (-side, 0), height_of(k, rnd), col, None, rnd)
+            spawn(k, rnd.choice([p for p in ('stand', 'stand', 'bow', 'talk') if has(k, p)] or ['stand']), px, yy, T.hz(px, yy) + 0.08, (-side, 0), height_of(k, rnd), col, None, rnd)

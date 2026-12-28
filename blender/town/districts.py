@@ -6,9 +6,11 @@ import os, math, random
 import bpy
 from mathutils import Vector
 from inklib import ink, C, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, stone_lantern, picture, leaves
+import foliage
 from trees import at as tree
 import models
 from models import mats, slats, pent, machiya, kura
+from houses import dress
 
 HERE = os.path.dirname(os.path.abspath(__file__)); SIGNS = os.path.join(HERE, 'signs')
 def S(name): return os.path.join(SIGNS, name + '.png')
@@ -172,6 +174,7 @@ def teahouse(seed=0):
     """Roadside teahouse: open front, red-felt benches, a big parasol, a banner and a lantern."""
     m = mats(); w, d, H = 8.0, 6.0, 3.0; fy = -d / 2
     box('th_body', (0, d * 0.15, H / 2), (w, d * 0.7, H), m['plaster2'])
+    dress('th_frame', w, d * 0.7, H, 0, d * 0.15)
     for sx in (-1, 1):
         for k in range(3): seg(f'th_post{sx}{k}', (sx * (w / 2 - 0.1), fy + k * 1.6, 0), (sx * (w / 2 - 0.1), fy + k * 1.6, H), 0.07, m['dark'], segs=6)
     box('th_floor', (0, fy + 0.9, 0.4), (w - 0.4, 1.8, 0.08), m['wood2'])
@@ -188,6 +191,7 @@ def sento():
     """Bathhouse: big gabled front with a carved bargeboard, noren with ゆ, a tall chimney and firewood stacks at the back."""
     m = mats(); w, d, H = 14.0, 18.0, 6.5; fy = -d / 2
     box('se_body', (0, 0, H / 2), (w, d, H), m['plaster'])
+    dress('se_frame', w, d, H, skirt=2.4, sides='fblr', windows='lr')
     box('se_front', (0, fy - 0.03, 1.4), (w - 0.6, 0.05, 2.6), m['wood'])
     slats('se_lattice', -w / 2 + 0.5, -1.5, 0.3, 2.5, fy - 0.07, 0.14, 0.05, m['dark'])
     slats('se_lattice2', 1.5, w / 2 - 0.5, 0.3, 2.5, fy - 0.07, 0.14, 0.05, m['dark'])
@@ -206,6 +210,7 @@ def terakoya():
     box('tk_back', (0, d / 2 - 0.1, H / 2), (w, 0.2, H), m['plaster'])
     for sx in (-1, 1): box(f'tk_side{sx}', (sx * (w / 2 - 0.1), 0, H / 2), (0.2, d, H), m['plaster'])
     box('tk_floor', (0, 0, 0.45), (w, d, 0.1), ink('t_tatami', (0.80, 0.78, 0.60), shade=0.2, grain='thatch'))
+    dress('tk_frame', w, d, H)
     for i in range(int(w / 1.8) + 1): seg(f'tk_post{i}', (-w / 2 + i * w / int(w / 1.8), fy, 0), (-w / 2 + i * w / int(w / 1.8), fy, H), 0.08, m['dark'], segs=6)
     for row in range(3):
         for col in range(4): box(f'tk_desk{row}{col}', (-3.0 + col * 2.0, fy + 2.0 + row * 1.8, 0.72), (1.1, 0.45, 0.06), m['wood'])
@@ -220,6 +225,7 @@ def physician():
     """Town physician's house: small roofed gate in a fence, a board 本道医 and a bed of medicinal herbs."""
     m = mats(); w, d, H = 11.0, 10.0, 3.4; fy = -d / 2 + 2.5
     box('ph_house', (0, fy + d / 2, H / 2), (w, d - 2, H), m['plaster'])
+    dress('ph_frame', w, d - 2, H, 0, fy + d / 2, sides='fblr')
     box('ph_shoji', (0, fy + 1.0 - 0.03, 1.5), (w * 0.7, 0.04, 1.8), m['shoji'])
     box('ph_engawa', (0, fy + 0.5, 0.45), (w * 0.8, 1.0, 0.08), m['wood2'])
     hip_roof('ph_roof', 0, fy + d / 2, w, d - 2, H, 2.8, 0.9, m['tile'], flare=0.3, ribs=False)
@@ -235,6 +241,7 @@ def theatre():
     """Kabuki theatre: tall front with the drum tower (yagura) on the roof, painted billboards, banners and lanterns."""
     m = mats(); w, d, H = 24.0, 30.0, 9.5; fy = -d / 2
     box('tr_body', (0, 0, H / 2), (w, d, H), m['plaster2'])
+    dress('tr_frame', w, d, H, skirt=3.2, step=2.6)
     box('tr_front', (0, fy - 0.05, 3.0), (w, 0.1, 6.0), m['wood'])
     box('tr_entry', (0, fy - 0.1, 1.2), (6.0, 0.05, 2.4), m['black'])
     cols = [(0.78, 0.32, 0.26), (0.34, 0.44, 0.62), (0.88, 0.78, 0.52), (0.42, 0.56, 0.44), (0.72, 0.52, 0.66)]
@@ -265,6 +272,7 @@ def bugyosho():
     gable_roof('bg_roof', 0, fy + 2.5, w, 5.0, 4.0, 1.6, 0.6, m['tile'], axis='x', ribs=True)
     plaque('bg_plaque', 'bugyo', 0, fy - 0.15, 3.85, w=2.6)
     box('bg_hall', (0, fy + 13.0, 2.2), (w * 0.7, 10.0, 3.8), m['plaster'])
+    dress('bg_frame', w * 0.7, 10.0, 4.1, 0, fy + 13.0, sides='fblr')
     hip_roof('bg_hroof', 0, fy + 13.0, w * 0.7, 10.0, 4.1, 3.5, 1.0, m['tile'], flare=0.35, ribs=False)
     box('bg_court', (0, fy + 6.6, 0.03), (12.0, 3.0, 0.06), ink('t_whitesand', (0.92, 0.90, 0.84), shade=0.1))  # white-sand court (shirasu)
     for sx in (-1, 1): box(f'bg_wall{sx}', (sx * (w / 2 - 0.2), fy + 11, 1.3), (0.4, 17.0, 2.6), m['plaster'])
@@ -282,6 +290,7 @@ def kido():
     # guard hut
     hx = 4.6
     box('kd_hut', (hx, 1.0, 1.25), (3.2, 3.0, 2.5), m['plaster2'])
+    dress('kd_frame', 3.2, 3.0, 2.5, hx, 1.0, sides='blr')
     box('kd_hutfront', (hx, -0.52, 1.1), (2.4, 0.04, 1.8), m['shoji'])
     gable_roof('kd_hroof', hx, 1.0, 3.2, 3.0, 2.5, 0.9, 0.35, m['shingle'], axis='x', ribs=False)
     sign_board('kd_board', 'bannya', hx + 1.3, -0.9, h=1.8, w=0.34)
@@ -347,6 +356,9 @@ def temple_small(seed=0):
     box('tp_hplinth', (0, hy, 0.5), (hw + 2, hd + 2, 1.0), m['stone'])
     box('tp_hbody', (0, hy, 1.0 + 2.6), (hw, hd, 5.2), mat('templewood', (0.50, 0.40, 0.32), grain='wood'))
     box('tp_hdoors', (0, hy - hd / 2 - 0.05, 3.0), (hw * 0.7, 0.05, 3.6), m['shoji'])
+    slats('tp_hlattice', -hw * 0.35, hw * 0.35, 1.2, 4.8, hy - hd / 2 - 0.10, 0.28, 0.06, m['dark']); [box(f'tp_hrail{k}', (0, hy - hd / 2 - 0.10, z_), (hw * 0.7, 0.07, 0.08), m['dark']) for k, z_ in enumerate((1.25, 2.4, 3.6, 4.8))]
+    dress('tp_hframe', hw, hd, 5.2, 0, hy, 1.0, sides='blrf', skirt=0, step=3.3, windows='')
+    for sx in (-1, 1): box(f'tp_hbeam{sx}', (0, hy + sx * (hd / 2 + 1.2), 6.0), (hw + 1.2, 0.45, 0.4), m['dark']); box(f'tp_hbeams{sx}', (sx * (hw / 2 + 0.6), hy, 6.0), (0.4, hd + 2.4, 0.4), m['dark'])
     for i in range(7): box(f'tp_hpost{i}', (-hw / 2 + i * hw / 6, hy - hd / 2 - 1.2, 3.6), (0.4, 0.4, 5.2), m['dark'])
     box('tp_hveranda', (0, hy - hd / 2 - 0.9, 1.2), (hw + 1, 2.0, 0.15), m['wood2'])
     box('tp_steps', (0, hy - hd / 2 - 2.6, 0.5), (4.0, 1.6, 1.0), m['wood2'])
@@ -368,6 +380,7 @@ def nagaya(units=6, seed=0):
     """Back-alley row house (ura-nagaya): one storey, a door and paper window per family, a shingle roof."""
     m = mats(); r = random.Random(seed); uw, d, H = 2.75, 4.5, 2.6; w = uw * units; fy = -d / 2
     box('ng_body', (0, 0, H / 2), (w, d, H), m['plaster2'])
+    dress('ng_frame', w, d, H, windows='b')
     for i in range(units):
         x = -w / 2 + uw * (i + 0.5)
         box(f'ng_door{i}', (x - 0.55, fy - 0.03, 0.9), (0.85, 0.04, 1.8), m['shoji'] if i % 3 else m['wood'])
@@ -377,26 +390,10 @@ def nagaya(units=6, seed=0):
         if r.random() < 0.4: pots(f'ng_pots{i}', x + 0.6, fy - 0.35, r.randint(1, 3), seed * 10 + i)
     pent('ng_eave', w, fy, 2.2, 0.6, 0.2, m['shingle'])
     gable_roof('ng_roof', 0, 0, w, d, H, 1.3, 0.35, m['shingle'], axis='x', ribs=False)
-    for k in range(units): box(f'ng_stone{k}', (-w / 2 + uw * (k + 0.5), -d * 0.25, H + 0.75), (0.2, 0.2, 0.14), m['stone'])
 
 def willow(seed=0, s=1.0):
-    """Weeping willow: leaning trunk and long green strands falling from the crown, as seen along Edo canals."""
-    r = random.Random(seed); bark = ink('bark', C['darkwood'], shade=0.25, grain='wood')
-    pts = [Vector((0, 0, 0))]; d = Vector((r.uniform(-.2, .2), r.uniform(-.2, .2), 1)).normalized()
-    for k in range(3):
-        d = (d + Vector((r.uniform(-.25, .25), r.uniform(-.25, .25), 0.4))).normalized(); pts.append(pts[-1] + d * 1.6 * s)
-    for k in range(3): seg(f'wl_trk{k}', pts[k], pts[k + 1], (0.3 - k * 0.07) * s, bark, r2=(0.24 - k * 0.07) * s)
-    top = pts[-1]
-    gA = ink('t_willowA', (0.56, 0.68, 0.48), shade=0.25, wash=0.25); gB = ink('t_willowB', (0.70, 0.78, 0.56), shade=0.25, wash=0.25)
-    vs, fs, vs2, fs2 = [], [], [], []
-    for k in range(70):
-        a = r.uniform(0, 6.28); rr = r.uniform(0.3, 2.6) * s
-        p = top + Vector((math.cos(a) * rr, math.sin(a) * rr, r.uniform(-0.3, 0.8) * s)); L = r.uniform(2.2, 4.4) * s; wd = 0.12 * s
-        n = Vector((-math.sin(a), math.cos(a), 0)) * wd
-        V, F = (vs, fs) if k % 2 else (vs2, fs2); i = len(V)
-        V += [tuple(p - n), tuple(p + n), tuple(p + n * 0.3 + Vector((0, 0, -L))), tuple(p - n * 0.3 + Vector((0, 0, -L)))]; F.append((i, i + 1, i + 2, i + 3))
-    poly('noline_wl_strandsA', vs, fs, gA); poly('noline_wl_strandsB', vs2, fs2, gB)
-    sphere('wl_crown', top + Vector((0, 0, 0.3 * s)), 1.6 * s, gA, scale=(1.3, 1.3, 0.5), sub=2)
+    """Weeping willow, as seen along Edo canals (foliage.py)."""
+    foliage.willow(s, seed)
 
 def boat(seed=0):
     """Small river boat (choki-bune): plank hull, a pole, a straw mat roof on some."""

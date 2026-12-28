@@ -35,7 +35,7 @@ def ground_mat():
     mr2 = N.new('ShaderNodeMapRange'); mr2.inputs['From Min'].default_value = 0.45; mr2.inputs['From Max'].default_value = 0.75
     mr2.inputs['To Min'].default_value = 1.0; mr2.inputs['To Max'].default_value = 0.86; L.new(nz.outputs['Fac'], mr2.inputs['Value'])
     m1 = N.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; L.new(mr.outputs[0], m1.inputs[0]); L.new(mr2.outputs[0], m1.inputs[1])
-    mix = [n for n in N if n.bl_idname == 'ShaderNodeMix' and n.blend_type == 'MULTIPLY'][0]
+    mix = [n for n in N if n.label == 'wash'][0]
     old = mix.inputs['B'].links[0].from_socket
     m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(old, m2.inputs[0]); L.new(m1.outputs[0], m2.inputs[1]); L.new(m2.outputs[0], mix.inputs['B'])
 ground_mat()
