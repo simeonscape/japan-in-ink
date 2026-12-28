@@ -104,6 +104,7 @@ def library(lib):
     for name, (fn, kw) in LIB_ITEMS.items():
         with Capture() as cp: fn(**kw)
         lib[name] = models.to_collection('lib_' + name, cp.objs)
+    models.sweep()
 
 def build(T, lib):
     """Piles, water steps, moored and moving boats with their boatmen, ferries with passengers, ships in the harbour."""

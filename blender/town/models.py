@@ -3,8 +3,9 @@
 import math, random
 import bpy
 from mathutils import Vector
-from inklib import ink, C, INK, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, Capture, srgb
+from inklib import ink, C, INK, box, cyl, sphere, poly, seg, gable_roof, hip_roof, lantern, Capture, srgb, COLL
 import trees
+from tidy import drop
 from trees import at as tree
 from houses import machiya, kura, dress, eave
 
@@ -240,6 +241,10 @@ VARIANTS = {
 
 _KIND = {'FLOAT': ('value', 1, 'f'), 'INT': ('value', 1, 'i'), 'BOOLEAN': ('value', 1, '?'), 'FLOAT_VECTOR': ('vector', 3, 'f'), 'FLOAT2': ('vector', 2, 'f'), 'FLOAT_COLOR': ('color', 4, 'f'), 'BYTE_COLOR': ('color', 4, 'f')}
 _OWN = {'position', 'material_index'}
+_OLD = []
+def sweep():
+    """Throws away the parts that were merged."""
+    drop(_OLD); _OLD.clear()
 def placed(o):
     """World matrix from the parents, without asking the whole scene to update."""
     return placed(o.parent) @ o.matrix_parent_inverse @ o.matrix_basis if o.parent else o.matrix_basis.copy()
@@ -262,22 +267,26 @@ def merge(name, objs):
             out.append(v)
         a = new.attributes.get(nm) or (new.uv_layers.new(name=nm) and new.attributes[nm] if (ty, dom) == ('FLOAT2', 'CORNER') else new.attributes.new(nm, ty, dom)); a.data.foreach_set(key, np.concatenate(out))
     new.materials.append(objs[0].data.materials[0]); ob = bpy.data.objects.new(name, new); ob.pass_index = objs[0].pass_index
-    bpy.data.batch_remove(objs)   # one by one takes minutes in a full town
+    _OLD.extend(objs)
     return ob
 def by_material(objs, name, which):
     """Merge the meshes that which(o) picks, one per material; the rest stay as they are."""
-    groups, keep = {}, []
+    groups, keep, parents = {}, [], {o.parent for o in objs}
     for o in objs:
-        ok = o.type == 'MESH' and len(o.data.materials) == 1 and o.data.materials[0] and not o.modifiers and not o.constraints and not o.animation_data and not o.children and not o.data.shape_keys and which(o) and placed(o).determinant() > 0
+        ok = o.type == 'MESH' and len(o.data.materials) == 1 and o.data.materials[0] and not o.modifiers and not o.constraints and not o.animation_data and o not in parents and not o.data.shape_keys and which(o) and placed(o).determinant() > 0
         (groups.setdefault(o.data.materials[0].name, []) if ok else keep).append(o)
     for mn, g in groups.items(): keep += g if len(g) < 2 else [merge(('noline_' if g[0].name.startswith('noline') else '') + f'{name}_{mn}', g)]
     return keep
 def to_collection(name, objs):
     objs = by_material(objs, name, lambda o: o.name.startswith('noline'))   # parts without a line of their own need not be separate
     col = bpy.data.collections.new(name)
+    homes = [*COLL.values(), bpy.context.scene.collection]   # where inklib puts new parts (o.users_collection would search every collection for every part)
     for o in objs:
-        for c in list(o.users_collection): c.objects.unlink(o)
+        for c in homes:
+            try: c.objects.unlink(o)
+            except RuntimeError: pass   # not in this one
         col.objects.link(o)
+    if len(_OLD) > 1200: sweep()   # every new part costs more the more there are, so the leftovers go soon
     return col
 
 def library():
@@ -293,7 +302,7 @@ def library():
         with Capture() as cp: trees.build(kind, s, seed=8000 + i * 7)
         lib[name] = to_collection('lib_' + name, cp.objs)
     for a, b in trees.ALIAS.items(): lib[a] = lib[b]
-    return lib
+    sweep(); return lib
 
 def instance(lib, name, loc, rot, scale=1.0, coll=None):
     ob = bpy.data.objects.new(f'{name}@{loc[0]:.0f},{loc[1]:.0f}', None)

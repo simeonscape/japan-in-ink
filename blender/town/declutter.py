@@ -294,7 +294,8 @@ def resolve(scene=None, cap=7, density=1.0, avoid=(), keep_clear=(), nf=None, se
             for p in kp: p.interpolation = 'LINEAR'
             fcs[ax].update()
     out = {A[i]['ob'] for i in gone}
-    bpy.data.batch_remove(list(out | {o for o in bpy.data.objects if o.parent in out}))   # with their ground shadows; one by one takes half an hour
+    from tidy import drop
+    drop(out | {o for o in bpy.data.objects if o.parent in out})   # with their ground shadows
     log(f'declutter: {len(PD)} props, people standing in props {inprop}, thinned {thinned}, overlapping standers {overl}, still touching after steering {late}, '
         f'paths bent {bent}; {n0 - len(gone)} people left')
     return dict(before=n0, after=n0 - len(gone), thinned=thinned, overlap=overl, late=late, bent=bent)

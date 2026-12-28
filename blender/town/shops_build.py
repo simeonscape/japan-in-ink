@@ -10,7 +10,7 @@ for n in names:
     fn, kw = districts.BUILDINGS[n][0], districts.BUILDINGS[n][1]
     with Capture() as cp: fn(**kw)
     col=models.to_collection('lib_'+n, districts.light(n, cp.objs)); root.children.link(col)
-i=0
+models.sweep(); i=0
 for o in bpy.data.objects:
     if o.type=='MESH': o.pass_index = (20000 + i % 10000) if o.name.startswith(('noline','petal')) else (1 + i % 19000); i+=1
 bpy.ops.wm.save_as_mainfile(filepath=sys.argv[sys.argv.index('--') + 1 if '--' in sys.argv else 1])
