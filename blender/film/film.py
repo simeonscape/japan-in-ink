@@ -406,8 +406,9 @@ for S in SPEC['shots']:
                 ph = o['seed'] + f * 0.55; rr = random.Random(f * 977 + int(o['seed'] * 1000))
                 o.scale = (1 + 0.18 * math.sin(ph * 1.3), 1, 0.8 + 0.25 * math.sin(ph) + rr.uniform(0, 0.15))
                 o.rotation_euler.x = o['lean'] + 0.12 * math.sin(ph * 0.8); o.rotation_euler.y = 0.1 * math.sin(ph * 1.1)
+        if f == frames[0]: g = CAM.matrix_world.to_3x3() @ Vector((0, 0, -1)); way = int((math.atan2(g.y, g.x) / math.tau % 1) * 8)   # the sky over this direction
         ex = os.path.join(d, f'{f:04d}.exr'); sc.render.filepath = ex; tr = time.time(); bpy.ops.render.render(write_still=True); tr = time.time() - tr; ti = time.time()
-        paint.paint(ex, os.path.join(d, f'{f:04d}.jpg'), F0 + f, mood=mood, zscale=S.get('zscale', 1.0), sky=S.get('sky'), mist=S.get('mist', 0.2), indoor=indoor)
+        paint.paint(ex, os.path.join(d, f'{f:04d}.jpg'), F0 + f, mood=mood, zscale=S.get('zscale', 1.0), sky=S.get('sky'), mist=S.get('mist', 0.2), indoor=indoor, way=way)
         os.remove(ex); TIMES.append((round(tr, 1), round(time.time() - ti, 1)))
     for o in hide: o.hide_render = False
     print(f"shot {S['id']}: {len(frames)} frames in {round(time.time() - ts)} s, hid {len(hide)}; render/ink s: {TIMES[-3:]}", flush=True)

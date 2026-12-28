@@ -2,7 +2,7 @@
 for sun and shade with a slightly wet edge, contact shade in the corners, distance haze, brush lines (bold outlines near,
 fine inner lines, pale far away), a painted sky for each mood, weather and paper.
 
-    paint(exr, jpg, frame, mood='day'|'rain'|'night'|'snow', zscale=1, mist=0.2, sky=None|'dawn', indoor=False)
+    paint(exr, jpg, frame, mood='day'|'rain'|'night'|'snow', zscale=1, mist=0.2, sky=None|'dawn', indoor=False, way=0-7 (which part of the sky))
 """
 import sys, numpy as np, OpenEXR
 from scipy import ndimage as ndi
@@ -52,8 +52,10 @@ SKY = {   # colour stops from the top of the frame down
     'night': [(0, (0.045, 0.075, 0.19)), (0.12, (0.075, 0.125, 0.28)), (0.28, (0.135, 0.205, 0.38)), (0.46, (0.245, 0.315, 0.47))],
 }
 _S = {}
-def sky_image(h, w, s, kind, frame=0):
-    if (h, w, kind) in _S: return _S[(h, w, kind)]
+def sky_image(h, w, s, kind, way=0):
+    """way 0-7: which part of the sky the shot looks at, so two views never carry the same clouds."""
+    if (h, w, kind, way) in _S: return _S[(h, w, kind, way)]
+    noise = lambda a, b, c, d, seed: globals()['noise'](a, b, c, d, seed + 100 * way)
     t = np.linspace(0, 1, h, dtype=f32); st = SKY[kind] + [(1, SKY[kind][-1][1])]
     base = np.stack([np.interp(t, [a for a, _ in st], [c[i] for _, c in st]) for i in range(3)], -1)[:, None, :].repeat(w, 1).astype(f32)
     n = noise(h, w, 16 * s, 120 * s, 41) * 0.9 + noise(h, w, 7 * s, 42 * s, 42) * 0.5 + noise(h, w, 3 * s, 14 * s, 43) * 0.22
@@ -65,14 +67,14 @@ def sky_image(h, w, s, kind, frame=0):
         n2 = noise(h, w, 30 * s, 110 * s, 44) + 0.55 * noise(h, w, 11 * s, 46 * s, 45); env = np.interp(t, [0, 0.10, 0.30, 0.45], [0.7, 0.4, -0.4, -1.6])[:, None]
         d = ss(n2 + env, -0.2, 1.7)[..., None]; k = 0.36 if kind == 'rain' else 0.20; out = base * (1 - d * k); hi = ss(n + env * 0.4, 0.9, 1.8)[..., None]; out = out + (1 - out) * hi * 0.13
     else:   # night: a full moon with a halo, thin lit clouds, stars
-        yy, xx = np.mgrid[0:h, 0:w].astype(f32); mx, my, mr = w * 0.70, h * 0.135, 0.062 * w; d = np.hypot(xx - mx, yy - my)
+        yy, xx = np.mgrid[0:h, 0:w].astype(f32); mx, my, mr = w * (0.70, 0.26, 0.58, 0.78, 0.34, 0.66, 0.22, 0.50)[way], h * 0.135, 0.062 * w; d = np.hypot(xx - mx, yy - my)
         env = np.interp(t, [0, 0.10, 0.22, 0.40], [-1.4, -0.3, 0.1, -0.4])[:, None]; c = ss(n + env, 0.5, 1.6)
-        r = np.random.default_rng(9); stars = np.zeros((h, w), f32); q = r.random((190, 3)); stars[(q[:, 0] * h * 0.40).astype(int), (q[:, 1] * w).astype(int)] = 0.4 + q[:, 2] * 0.6
+        r = np.random.default_rng(9 + way); stars = np.zeros((h, w), f32); q = r.random((190, 3)); stars[(q[:, 0] * h * 0.40).astype(int), (q[:, 1] * w).astype(int)] = 0.4 + q[:, 2] * 0.6
         stars = np.clip(ndi.gaussian_filter(stars, 0.85 * s) * (0.85 * s) ** 2 * 9, 0, 1) * (1 - c) * (d > mr * 1.5)
         halo = np.exp(-np.maximum(d - mr, 0) / (0.13 * w)) * 0.42; out = base + (C(0.80, 0.80, 0.72) - base) * halo[..., None]
         out = out + (C(0.44, 0.50, 0.64) - out) * (c * (0.20 + 0.5 * halo))[..., None]; out = out + (C(0.96, 0.95, 0.86) - out) * stars[..., None] * 0.85
         moon = ndi.gaussian_filter((d < mr).astype(f32), 0.9 * s); face = 1 - 0.07 * ss(noise(h, w, 9 * s, 12 * s, 47), 0.1, 1.2); out = out * (1 - moon[..., None]) + C(0.985, 0.955, 0.84) * face[..., None] * moon[..., None]
-    _S[(h, w, kind)] = out.astype(f32); return _S[(h, w, kind)]
+    _S[(h, w, kind, way)] = out.astype(f32); return _S[(h, w, kind, way)]
 
 def slant(h, w, s, frame, layers, deg):
     """Rain: straight slanting lines in layers (seed, count, (shortest, longest), width, strength, speed), falling frame by frame."""
@@ -85,7 +87,7 @@ def slant(h, w, s, frame, layers, deg):
         out = np.maximum(out, np.asarray(m, f32) / 255)
     return out
 
-def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor=False):
+def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor=False, way=0):
     emit, L, cov, ao, z, n, idx = load(path); h, w = z.shape; s = w / 1080; z = np.minimum(z, 1e5); far = z >= 9e4; zn = np.where(far, 1e5, z / zscale)
     P = MOOD['room' if indoor and mood in ('day', 'snow', 'rain') else mood]; col = srgb(emit); cov = np.clip(cov, 0, 1)
     yy, xx = np.mgrid[0:h, 0:w].astype(f32); hero = idx > HERO; cut = idx >= 20000; card1 = ndi.binary_dilation(cut, iterations=1); up = np.clip(n[..., 2], 0, 1)
@@ -111,14 +113,20 @@ def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor
         g = ss(up, 0.96, 0.995) * (zn < 90) * (~cut); r = ss(noise(h, w, 2.2 * s, 26 * s, 21) + 0.8 * noise(h, w, 7 * s, 80 * s, 22), 0.55, 1.5) * np.clip(1 - zn / 80, 0, 1)
         col = col * (1 - 0.20 * g[..., None]); col = col + (C(0.74, 0.78, 0.81) - col) * (g * r * 0.42)[..., None]
     glow = None
+    if mood == 'snow':   # trodden, drifted snow: blue hollows, never plain white paper
+        g = ss(up, 0.90, 0.99) * ss(col.min(-1), 0.66, 0.84) * (zn < 120) * (~cut); r = ss(noise(h, w, 9 * s, 60 * s, 23) + 0.8 * noise(h, w, 24 * s, 150 * s, 24), -0.8, 2.2)
+        col = col * (1 - (g * (0.05 + 0.11 * r))[..., None] * C(1.0, 0.72, 0.28))
     if mood == 'night':   # lamps, lit paper and fires spill warm light over what is round them
         warm = np.clip((col[..., 0] - col[..., 2]) * 2.2 - 0.42, 0, 1) * ss(col[..., 0], 0.60, 0.90) * (~far)
         glow = 0.75 * soft(warm, 11 * s) + 1.0 * soft(warm, 34 * s) + 1.1 * soft(warm, 95 * s)
     # --- distance: things sink into the haze of the hour, long bands of mist lie across it
     hz = ss(zn, 45, 900) * P['hz'] * ~far * (z < 2000)
     if mood in ('rain', 'snow'): hz = np.maximum(hz, ss(zn, 25, 420) * P['hz'] * ~far)
+    haze = P['haze']
+    if mood in ('rain', 'snow'):   # far things sink into the sky of the day, so hills are only a paler or darker breath in it
+        q = (ss(zn, 90, 420) * (0.86 if mood == 'rain' else 0.80))[..., None]; haze = haze * (1 - q) + (sky_image(h, w, s, mood, way) * 0.93 + 0.03) * q
     if mist > 0: band = 0.5 + 0.5 * np.sin(yy / h * 6.283 * 3.2 + 1.3 + 0.6 * np.sin(xx / w * 2.1)); hz = np.maximum(hz, mist * ss(band, 0.55, 0.85) * ss(zn, 110, 600) * ~far)
-    col = col * (1 - hz[..., None]) + P['haze'] * hz[..., None]
+    col = col * (1 - hz[..., None]) + haze * hz[..., None]
     # --- brush lines: outlines bold and dark close by, inner edges fine, all of it pale far away
     card = ndi.binary_dilation(cut, iterations=max(2, round(3 * s)))   # no computed line round a drawn cut-out: it has its own
     eo, ei = np.zeros((h, w), f32), np.zeros((h, w), f32)
@@ -133,7 +141,7 @@ def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor
     line = ndi.map_coordinates(line, [yy + noise(h, w, 11 * s, 11 * s, 70 + b) * 0.8 * s, xx + noise(h, w, 11 * s, 11 * s, 80 + b) * 0.8 * s], order=1, mode='nearest'); line = ndi.gaussian_filter(line * press, 0.5 * s); line[card] = 0
     wet = ndi.gaussian_filter(eo, 3 * s) * ~card; col = col * (1 - 0.16 * np.clip(wet * 2, 0, 1))[..., None]
     # --- sky, lines, colour
-    op = ndi.gaussian_filter(far.astype(f32), 0.7 * s)[..., None]; kind = mood if mood in ('rain', 'snow', 'night') else 'dawn' if sky == 'dawn' else 'day'; col = col * (1 - op) + sky_image(h, w, s, kind) * op
+    op = ndi.gaussian_filter(far.astype(f32), 0.7 * s)[..., None]; kind = mood if mood in ('rain', 'snow', 'night') else 'dawn' if sky == 'dawn' else 'day'; col = col * (1 - op) + sky_image(h, w, s, kind, way) * op
     a_ = np.clip(line, 0, 1)[..., None] * 0.94; col = np.clip(col * (1 - a_) + P['ink'] * a_, 0, 1); col = col + (col * col * (3 - 2 * col) - col) * P['curve']
     if glow is not None: g = np.clip(glow, 0, 1.1)[..., None] * C(1.0, 0.60, 0.24) * 0.62; col = 1 - (1 - col) * (1 - g * (1 - 0.55 * op))
     crisp = hero | (cut & (z < 14))
