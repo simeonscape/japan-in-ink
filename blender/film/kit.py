@@ -38,6 +38,7 @@ FRAMES = {   # camera distance to the spot, height, look height, lens, metres pe
     'close':  dict(D=2.4, h=1.45, lh=1.45, lens=32, sx=0.45, sd=0.8),
     'medium': dict(D=4.5, h=1.5, lh=1.2, lens=26, sx=1.1, sd=1.2),
     'wide':   dict(D=8.0, h=1.7, lh=1.3, lens=22, sx=2.4, sd=2.5)}
+SPOT = {'town/river_bridge': (-24, -211.5)}   # views whose middle is water: the action happens here instead, on the bank
 MOODS = ('day', 'rain', 'night', 'snow')
 
 
@@ -87,6 +88,7 @@ def build(ep_dir, fake=False):
         F = FRAMES[fr]; (_, p, l, _) = keys[0]
         dx, dy = l[0] - p[0], l[1] - p[1]; L = math.hypot(dx, dy) or 1; dx, dy = dx / L, dy / L; rx, ry = dy, -dx   # forward, right
         A = (p[0] + dx * min(8.0, 0.6 * L), p[1] + dy * min(8.0, 0.6 * L))   # the spot the action happens on
+        A = SPOT.get(v, A)
         ang = {'left': -30, 'right': 30}.get(f.get('angle'), 0); a = math.radians(ang)
         cdx, cdy = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a); crx, cry = cdy, -cdx
         h, lh = F['h'], F['lh']

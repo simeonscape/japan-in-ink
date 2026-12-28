@@ -77,10 +77,10 @@ def build():
     cyl('jk_roof', (0, 22, 2.42), 1.0, 0.45, bronze, seg=6, r2=0.12); cyl('jk_eave', (0, 22, 2.2), 1.02, 0.06, ink('bronzeD', (0.30, 0.33, 0.28), shade=0.3), seg=6)
     sphere('jk_fin', (0, 22, 2.75), 0.14, bronze, sub=1)
     for k in range(5):
-        sm = sphere(f'noline_smoke{k}', (0, 22, 2.0), 0.25, puff_mat('smoke', (0.86, 0.86, 0.88)), scale=(1, 1, 1.6), sub=2)
+        sm = sphere(f'noline_smoke{k}', (0, 22, 2.0), 0.25, puff_mat('smoke_incense', (0.74, 0.76, 0.82), 0.20), scale=(1, 1, 2.4), sub=3)
         f0 = 1 + k * 14
         for f, z, sc in ((f0 - 72, 2.0, 0.6), (f0, 5.0, 1.4)):
-            sm.location = (0.3 * math.sin(k), 22, z); sm.scale = (sc, sc, sc * 1.6); sm.keyframe_insert('location', frame=f); sm.keyframe_insert('scale', frame=f)
+            sm.location = (0.3 * math.sin(k), 22, z); sm.scale = (sc * 0.8, sc * 0.8, sc * 2.6); sm.keyframe_insert('location', frame=f); sm.keyframe_insert('scale', frame=f)
         try:
             for fc in sm.animation_data.action.fcurves: fc.modifiers.new('CYCLES')
         except AttributeError: pass
@@ -91,7 +91,7 @@ def build():
     hip_roof('gate_roof', 0, -10, 6, 3, 5.4, 1.8, 1.4, tile, flare=0.5)
     for i in range(4):
         for sx in (-1, 1): stone_lantern(f'tl{i}{sx}', sx * 2.8, -4 + i * 7, 1.0)
-    for i, (x, y, s, k) in enumerate([(-22, 30, 1.6, 'pine'), (20, 30, 1.5, 'pine'), (7, 8, 1.1, 'maple'), (-6, 4, 1.0, 'maple'), (16, 42, 1.4, 'leaf'), (-20, 44, 1.6, 'sugi')]):
+    for i, (x, y, s, k) in enumerate([(-22, 30, 1.6, 'pine'), (20, 30, 1.5, 'pine'), (18.5, 20, 1.2, 'maple'), (-6, 4, 1.0, 'maple'), (16, 42, 1.4, 'leaf'), (-20, 44, 1.6, 'sugi')]):
         tree(x, y, s, k, seed=900 + i)
     mountains(y=230)
 

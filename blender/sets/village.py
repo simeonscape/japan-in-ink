@@ -8,8 +8,8 @@ FOG[:] = [14, 160, 0.85]
 BODY = r'''
 dike = ink('dike', (0.78, 0.80, 0.68), wash=0.18, shade=0.25)
 earth = ink('earth', (0.80, 0.74, 0.64), wash=0.14, shade=0.2)
-paddy = ink('paddy', (0.74, 0.80, 0.80), shade=0.0, wash=0.06, grain='water')
-seedM = ink('seedling', (0.48, 0.64, 0.44), shade=0.2, wash=0.15)
+paddy = ink('paddy', (0.55, 0.71, 0.77), shade=0.0, wash=0.06, grain='water')
+seedM = ink('seedling', (0.40, 0.62, 0.30), shade=0.2, wash=0.15)
 thatch = ink('thatch', C['thatch'], shade=0.4, grain='thatch', wash=0.12)
 thatch2 = ink('thatch2', (0.50, 0.44, 0.34), shade=0.4, grain='thatch', wash=0.12)
 wood = ink('wood', C['wood'], shade=0.3, grain='wood'); dark = ink('darkwood', C['darkwood'], shade=0.2, grain='wood')
@@ -27,16 +27,18 @@ for k, (y0, y1, z) in enumerate(levels):
     box(f'water{k}', (0, (y0 + y1) / 2, z - 0.02), (120, y1 - y0 - 0.2, 0.02), paddy)
     box(f'dike{k}', (0, y1 + 0.25, z + 0.18), (120, 0.75, 0.42 + 0.7), dike)
     for i in range(0, 120, 24): box(f'dikex{k}{i}', (-60 + i + 12, (y0 + y1) / 2, z + 0.12), (0.55, y1 - y0, 0.3), dike)  # cross dikes
-# seedlings: one mesh per paddy, rows of three-blade tufts (drawn without outlines so they read as brush flicks)
+# seedlings: one mesh per paddy, rows of tufts (drawn without outlines so they read as brush flicks)
 def seedlings(name, x0, x1, y0, y1, z, step=0.45):
-    vs, fs = [], []; r = random.Random(hash(name) % 1000)
+    vs, fs = [], []; r = random.Random(ord(name[-1]))
     y = y0
     while y < y1:
         x = x0
         while x < x1:
-            for b in range(3):
-                a = r.uniform(-0.5, 0.5) + (b - 1) * 0.45; h = r.uniform(0.25, 0.38); bx, by = x + r.uniform(-.04, .04), y + r.uniform(-.04, .04)
-                i = len(vs); vs += [(bx - 0.015, by, z), (bx + 0.015, by, z), (bx + math.sin(a) * h, by + 0.02, z + math.cos(a) * h)]; fs.append((i, i + 1, i + 2))
+            n = r.randint(5, 8); cx, cy = x + r.uniform(-.05, .05), y + r.uniform(-.05, .05)
+            for b in range(n):   # a tuft of slim blades that bend over at the tip
+                a = b * 6.283 / n + r.uniform(-.4, .4); h = r.uniform(.24, .40); out = r.uniform(.03, .15); w_ = r.uniform(.005, .008); ux, uy = math.cos(a), math.sin(a); i = len(vs)
+                for t, q in ((0, 1), (.55, .9)): c_ = (cx + ux * (.012 + out * t * t), cy + uy * (.012 + out * t * t), z + h * (t - .12 * t * t)); vs += [(c_[0] - uy * w_ * q, c_[1] + ux * w_ * q, c_[2]), (c_[0] + uy * w_ * q, c_[1] - ux * w_ * q, c_[2])]
+                vs.append((cx + ux * (.012 + out), cy + uy * (.012 + out), z + h * .88)); fs += [(i, i + 1, i + 3, i + 2), (i + 2, i + 3, i + 4)]
             x += step
         y += step
     poly('noline_' + name, vs, fs, seedM)

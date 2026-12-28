@@ -16,7 +16,7 @@ name: Film a Short in the 3D town
 # A sample episode.json can also carry "film_preview": true to get the quick sheet instead of the video.
 # Results also go to the 'films' branch (films/<episode>/video or /preview), easy to fetch with git.
 #
-# The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 75 min) when the
+# The town (.blend + crowd sprites) is built from the repo's code once and cached; it is rebuilt (about 11 min) when the
 # town code changes or when no film was rendered for 7 days (GitHub drops unused caches).
 on:
   push:
@@ -160,7 +160,7 @@ jobs:
         run: |
           node blender/sprites.mjs blender/cast.json
           node blender/town/crowd_sprites.mjs blender/sprites
-      - name: Build the town (about 1 h)
+      - name: Build the town (about 9 min)
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           python blender/town/town.py --save --out /tmp/town_raw

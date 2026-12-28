@@ -39,6 +39,10 @@ def light(sc, mood='day'):
         for r in [x for x in N if x.type == 'MAP_RANGE' and x.inputs['Value'].is_linked]:   # the sun that used to be painted into the colours is turned down
             f = r.inputs['Value'].links[0].from_node
             if f.type == 'VECT_MATH' and f.operation == 'DOT_PRODUCT' and r.inputs['To Min'].default_value > 0.2: r.inputs['To Min'].default_value = 1 - (1 - r.inputs['To Min'].default_value) * 0.35
+    for m in bpy.data.materials:   # the materials' own fade to paper hides far hills: turned down, paint.py lays the haze of the hour over them
+        for r in (m.node_tree.nodes if m.node_tree and not m.get('v2_far') else ()):
+            if r.type == 'MAP_RANGE' and r.inputs['Value'].is_linked and r.inputs['Value'].links[0].from_node.type == 'CAMERA': r.inputs['To Max'].default_value *= 0.35
+        m['v2_far'] = 1
     old = bpy.data.objects.get('v2_sun')
     if old: bpy.data.objects.remove(old)
     ld = bpy.data.lights.new('v2_sun', 'SUN'); ld.energy = math.pi; ld.angle = 0.006; lo = bpy.data.objects.new('v2_sun', ld); sc.collection.objects.link(lo)
@@ -49,7 +53,7 @@ def light(sc, mood='day'):
     print('light', mood, 'on', n, 'materials', flush=True)
 
 def passes(sc):
-    vl = sc.view_layers[0]
+    vl = sc.view_layers[0]; sc.cycles.min_transparent_bounces = 32   # smoke would turn to sand if rays were allowed to give up in it
     for p in ('z', 'normal', 'object_index', 'emit', 'diffuse_direct', 'diffuse_color', 'environment', 'ambient_occlusion'): setattr(vl, 'use_pass_' + p, True)
     ims = sc.render.image_settings; ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'; ims.color_depth = '32'; ims.exr_codec = 'ZIP'
 

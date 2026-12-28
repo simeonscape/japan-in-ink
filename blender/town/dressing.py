@@ -125,6 +125,7 @@ def scatter(T, taken):
     # 2. the squares at the bridge: a ring of stalls and benches just inside the edge
     for (x0, x1, y0, y1) in T.PLAZAS:
         for k in range(int((x1 - x0) / 5)):
+            if abs(x0 + 3 + k * 5) < 8: continue   # the way onto the bridge stays open
             for yy, f in ((y0 + 1.6, (0, 1)), (y1 - 1.6, (0, -1))):
                 if rnd.random() < 0.55 and clear(x0 + 3 + k * 5, yy, 1.5, taken): put(rnd.choice(SQUARE), x0 + 3 + k * 5 + rnd.uniform(-1, 1), yy, T.front_ang(f))
     # 3. the cherry park: shrubs, rocks and garden stones under the trees, benches and a few food tables at the paths

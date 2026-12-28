@@ -7,6 +7,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 from inklib import ink, C, box, cyl, poly, seg, _obj
 import models
+from boats import cargo_boat, ferry, bezaisen, bale_stack
 
 def M():
     m = models.mats()
@@ -24,79 +25,7 @@ def merged_boxes(name, items, mat):
         bmesh.ops.create_cube(bm, size=1.0, matrix=m)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return _obj(name, me, (0, 0, 0), (0, 0, 0), mat, 'World', False)
 
-def hull(name, L, W, H, mat, rise=0.5):
-    """Flat-bottomed plank hull: pointed raised bow at +x, square stern."""
-    vs = []; xs = (-L / 2, -L / 4, 0, L / 4, L / 2 - 1.2, L / 2)
-    for x in xs:
-        bow = x >= L / 2 - 1.2; hw = W / 2 * (0.12 if x == L / 2 else 0.8 if bow else 1.0); z0 = rise if x == L / 2 else rise * 0.3 if bow else 0.0
-        vs += [(x, -hw, z0 + H), (x, hw, z0 + H), (x, hw * 0.75, z0), (x, -hw * 0.75, z0)]
-    fs = []
-    for i in range(len(xs) - 1):
-        a, b = 4 * i, 4 * (i + 1); fs += [(a, b, b + 1, a + 1), (a + 1, b + 1, b + 2, a + 2), (a + 2, b + 2, b + 3, a + 3), (a + 3, b + 3, b, a)]
-    n = 4 * (len(xs) - 1); fs += [(0, 1, 2, 3), (n + 3, n + 2, n + 1, n)]
-    return poly(name, vs, fs, mat)
-
-def cargo_boat(seed=0):
-    """Long river cargo boat (takasebune) piled with straw rice bales, or barrels of sake and soy, under a rush mat."""
-    r = random.Random(seed); m = M(); L, W = 11.0, 2.4
-    hull('cb_hull', L, W, 0.7, m['hull']); box('cb_gun', (0, 0, 0.68), (L * 0.8, W * 1.02, 0.08), m['hull2'])
-    box('cb_deck', (0, 0, 0.62), (L * 0.78, W * 0.95, 0.04), m['wood'])
-    if seed % 3 != 2:  # a pyramid of bales lying across the boat, the way they were stacked in the prints
-        k = 0
-        for j, n in enumerate((6, 5, 4, 2)):
-            for i in range(n):
-                x = (i - (n - 1) / 2) * 0.82 - 0.6; cyl(f'cb_bale{k}', (x, 0, 0.98 + j * 0.56), 0.34, 2.0, m['straw'], rot=(math.pi / 2, 0, 0), seg=12); k += 1
-        for i in range(3): seg(f'cb_rope{i}', (-3.0 + i * 2.4, -1.05, 0.7), (-3.0 + i * 2.4, 1.05, 0.7 + 0.0), 0.03, m['dark'], segs=4)
-    else:
-        for i in range(4):
-            for j in range(2): cyl(f'cb_bar{i}{j}', (-2.6 + i * 1.1, (j - 0.5) * 1.0, 1.05), 0.42, 0.85, m['barrel'], seg=12)
-        for i in range(3): cyl(f'cb_bar2{i}', (-2.0 + i * 1.1, 0, 1.9), 0.42, 0.85, m['barrel'], seg=12)
-        box('cb_label', (-2.6, -0.43, 1.1), (0.3, 0.02, 0.4), m['red'])
-    seg('cb_pole', (-L / 2 + 0.6, 0.9, 0.75), (L / 2 - 1.0, 0.95, 0.9), 0.03, m['wood2'], segs=5)  # pole laid along the gunwale
-
-def ferry(seed=0):
-    """Open passenger ferry (watashi-bune): a long low hull with thwarts; passengers are added as people."""
-    m = M(); L, W = 9.0, 2.0
-    hull('fy_hull', L, W, 0.55, m['hull']); box('fy_gun', (0, 0, 0.53), (L * 0.8, W * 1.02, 0.07), m['hull2'])
-    for i in range(4): box(f'fy_thwart{i}', (-2.6 + i * 1.6, 0, 0.42), (0.18, W * 0.9, 0.05), m['wood2'])
-    box('fy_floor', (0, 0, 0.2), (L * 0.75, W * 0.7, 0.03), m['wood'])
-
-def bezaisen(seed=0):
-    """Coastal cargo ship (bezaisen): deep curved hull, high stern, one tall mast with a huge square sail of cloth strips."""
-    r = random.Random(seed); m = M(); L, W = 24.0, 6.5
-    vs = []; xs = [-L / 2, -L / 2 + 2, -L / 4, 0, L / 4, L / 2 - 3, L / 2]
-    for x in xs:
-        t = (x + L / 2) / L; hw = W / 2 * (0.15 if x == L / 2 else 0.6 if x > L / 2 - 4 else 0.82 if x == -L / 2 else 1.0)
-        top = 2.6 + 1.6 * (1 - t) ** 3 + 2.2 * max(0, t - 0.8) * 5; keel = -1.4 + 0.9 * max(0, t - 0.75) * 4 + 0.5 * (1 - t) ** 4
-        vs += [(x, -hw, top), (x, hw, top), (x, hw * 0.55, keel), (x, -hw * 0.55, keel)]
-    fs = []
-    for i in range(len(xs) - 1):
-        a, b = 4 * i, 4 * (i + 1); fs += [(a, b, b + 1, a + 1), (a + 1, b + 1, b + 2, a + 2), (a + 2, b + 2, b + 3, a + 3), (a + 3, b + 3, b, a)]
-    n = 4 * (len(xs) - 1); fs += [(0, 1, 2, 3), (n + 3, n + 2, n + 1, n)]
-    poly('bz_hull', vs, fs, m['hull'])
-    box('bz_wale', (0, 0, 2.6), (L * 0.85, W * 1.04, 0.25), m['hull2']); box('bz_deck', (-1, 0, 2.5), (L * 0.75, W * 0.9, 0.05), m['wood'])
-    box('bz_house', (-L / 2 + 3.2, 0, 3.6), (4.0, W * 0.75, 2.0), m['wood2']); box('bz_house_roof', (-L / 2 + 3.2, 0, 4.7), (4.6, W * 0.85, 0.2), m['hull2'])
-    seg('bz_rudder', (-L / 2 - 0.3, 0, 3.4), (-L / 2 - 1.4, 0, -1.2), 0.25, m['hull2'], segs=6)
-    mast = (1.0, 0, 2.5); H = 19.0; seg('bz_mast', mast, (1.0, 0, 2.5 + H), 0.28, m['dark'], segs=8, r2=0.18)
-    if seed % 3 == 2:  # at anchor: sail lowered and furled on its yard
-        cyl('bz_furled', (1.0, 0, 4.2), 0.45, 13.0, m['sail'], rot=(math.pi / 2, 0, 0), seg=10)
-    else:
-        sw, sh = 13.0, 14.5; top = 2.5 + H - 1.0; bow = 0.9  # the sail bellies forward a little
-        cyl('bz_yard', (1.3, 0, top + 0.15), 0.16, sw + 1.2, m['dark'], rot=(math.pi / 2, 0, 0), seg=6)
-        nx, nz = 10, 6; vs, fs = [], []
-        for j in range(nz + 1):
-            for i in range(nx + 1):
-                u, v = i / nx, j / nz; vs.append((1.3 + bow * math.sin(math.pi * u) * math.sin(math.pi * (0.2 + 0.8 * v)), (u - 0.5) * sw, top - v * sh))
-        for j in range(nz):
-            for i in range(nx): a = j * (nx + 1) + i; fs.append((a, a + 1, a + nx + 2, a + nx + 1))
-        poly('bz_sail', vs, fs, m['sail'], smooth=True)
-        for i in range(1, nx):  # seams between the cloth strips, drawn as thin dark strips just in front of the sail
-            u = i / nx; pts = [(1.32 + bow * math.sin(math.pi * u) * math.sin(math.pi * (0.2 + 0.8 * j / nz)), (u - 0.5) * sw, top - j / nz * sh) for j in range(nz + 1)]
-            for j in range(nz): seg(f'noline_bz_seam{i}_{j}', pts[j], pts[j + 1], 0.05, m['seam'], segs=3)
-        for s_ in (-1, 1): seg(f'bz_sheet{s_}', (1.3, s_ * sw / 2, top - sh), (-L / 2 + 3, s_ * 1.5, 3.0), 0.03, m['dark'], segs=4)
-    seg('bz_stay', (1.0, 0, 2.5 + H), (L / 2 + 0.5, 0, 4.6), 0.04, m['dark'], segs=4)
-
-LIB_ITEMS = {'cargo_boat_0': (cargo_boat, {'seed': 0}), 'cargo_boat_1': (cargo_boat, {'seed': 1}), 'cargo_boat_2': (cargo_boat, {'seed': 2}),
+LIB_ITEMS = {'bale_stack_0': (bale_stack, {'seed': 0}), 'bale_stack_1': (bale_stack, {'seed': 1}), 'cargo_boat_0': (cargo_boat, {'seed': 0}), 'cargo_boat_1': (cargo_boat, {'seed': 1}), 'cargo_boat_2': (cargo_boat, {'seed': 2}),
              'ferry_0': (ferry, {'seed': 0}), 'bezaisen_0': (bezaisen, {'seed': 0}), 'bezaisen_1': (bezaisen, {'seed': 1}), 'bezaisen_2': (bezaisen, {'seed': 2})}
 
 def library(lib):
@@ -206,7 +135,7 @@ def port(T, lib):
     merged_boxes('quay_wall', [(((x0 + x1) / 2, ys + 1.0, -1.6), (x1 - x0, 2.0, 3.2), 0.0)] +
                  [((x, ys + 0.05, -1.0), (0.05, 0.06, 2.0), 0.0) for x in np.arange(x0 + 1.4, x1, 1.4)], stone)  # dressed block joints
     merged_boxes('noline_quay_top', [(((x0 + x1) / 2, (yl + ys) / 2, top - 0.6), (x1 - x0, yl - ys, 1.2), 0.0)], paving)
-    posts, planks, piles, bales, steps = [], [], [], [], []
+    posts, planks, piles, steps, nbales = [], [], [], [], 0
     for x in np.arange(x0 + 4, x1 - 2, 9.0):  # mooring posts along the edge
         posts.append(((x, ys + 0.5, top + 0.35), (0.3, 0.3, 0.7), 0.0))
     for x in (x0 + 30, x0 + 150, x0 + 270):  # stairs down to the water
@@ -233,11 +162,7 @@ def port(T, lib):
         if any(abs(x - px) < 6 for px in PIERS) or T.near_cam((x, (yl + ys) / 2), cams, 6): continue
         y = rnd.uniform(ys + 4, yl - 4); r_ = rnd.random()
         if r_ < 0.6:
-            nx, ny, nz = rnd.randint(3, 5), 2, rnd.randint(2, 3)
-            for iz in range(nz):
-                for ix in range(nx - iz):
-                    for iy in range(ny):
-                        bales.append(((x + (ix + iz * 0.5 - nx / 2) * 0.95, y + iy * 0.62, top + 0.3 + iz * 0.55), (0.9, 0.58, 0.58), 0.0))
+            T.place(lib, f'bale_stack_{rnd.randint(0, 1)}', x, y, rnd.uniform(-0.25, 0.25), col, z=top); nbales += 1
         else:
             T.place(lib, 'barrels', x, y, rnd.uniform(0, 6.28), col, z=top)
         for j in range(rnd.randint(1, 3)):  # someone tallying the cargo, a porter resting
@@ -249,7 +174,7 @@ def port(T, lib):
         if crowd.has(k, 'walk') and rnd.random() < 0.7: crowd.spawn(k, 'walk', x, y, top, (d, 0), crowd.height_of(k, rnd), crw, (d * crowd.SPEED, 0), rnd)
         else: crowd.spawn(k, 'stand', x, y, top, (d, 0), crowd.height_of(k, rnd), crw, rnd=rnd)
     for name, items, mat in (('quay_posts', posts, m['pile']), ('pier_deck', planks, m['wood'] if 'wood' in m else m['pile']), ('pier_piles', piles, m['pile']),
-                             ('quay_bales', bales, m['straw']), ('quay_steps', steps, m['step'])):
+                             ('quay_steps', steps, m['step'])):
         if items: merged_boxes(name, items, mat)
     # the fishing beach west of the port: boats drawn up on the sand, nets hung to dry on poles, fishermen mending them
     net = ink('noline_t_net', (0.30, 0.29, 0.27), shade=0.1, wash=0.2); racks = []
@@ -263,4 +188,4 @@ def port(T, lib):
             racks.append(((x, y, T.hz(x, y) + 2.15), (5.0, 0.06, 0.06), 0.0)); merged_boxes(f'noline_net{int(x)}', [((x, y, T.hz(x, y) + 1.45), (4.8, 0.02, 1.35), 0.0)], net)
             if rnd.random() < 0.6: crowd.spawn(rnd.choice(['woman', 'woman_brown', 'old_man']), 'stand', x + rnd.uniform(-1.5, 1.5), y - 1.2, T.hz(x, y - 1.2), (0, 1), 1.55, crw, rnd=rnd)
     if racks: merged_boxes('net_racks', racks, m['pile'])
-    print('port: piers', len(PIERS), 'bale stacks', len(bales), flush=True)
+    print('port: piers', len(PIERS), 'bale stacks', nbales, flush=True)

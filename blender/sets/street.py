@@ -174,18 +174,10 @@ for i, (x, z, sz) in enumerate([][:0] and [(2.0, 4.4, 0.9), (0.9, 4.15, 0.8), (-
     for j in range(4):
         sphere(f'pad{i}_{j}', (x + rr.uniform(-0.35, 0.35) * sz, -8.75 + rr.uniform(-0.2, 0.2), z + j * 0.07), (0.62 - j * 0.1) * sz, pmA if j % 2 == 0 else pmB, scale=(1.6, 1.0, 0.32), sub=2)
 
-# corner houses on the near side of the cross street, facing the camera (built as street houses, then turned 90 degrees)
-def turned_house(seed, width, rotz, loc, floors=2):
-    before = set(bpy.data.objects)
-    machiya(1, 0.0, width, depth=5.0, floors=floors, seed=seed)
-    piv = bpy.data.objects.new(f'piv{seed}', None); link(piv); piv.rotation_euler = (0, 0, rotz); piv.location = loc
-    for o in set(bpy.data.objects) - before:
-        if o is piv or o.parent is not None: continue
-        o.parent = piv
-# facade of a side=+1 house sits at x=3.6, facing -x; turning +90deg makes it face -y at y=3.6
-turned_house(900, 7.6, math.pi / 2, (-3.3, -9.6, 0))      # spans x -10.9..-3.3, facade at y=-6.0
-turned_house(901, 6.4, math.pi / 2, (9.8, -9.6, 0))       # spans x 3.4..9.8
-turned_house(902, 6.0, math.pi / 2, (-11.2, -9.6, 0), floors=1)
+# corner houses on the near side of the cross street: fronts on the line y = -6
+for seed, x, w, two in ((900, -7.1, 7.5, True), (901, 6.6, 6.3, True), (902, -14.2, 5.9, False)):
+    with Capture() as cp: houses.machiya(w, 5.0, two=two, shop=True, noren='n_brown' if seed == 901 else 'n_indigo', balcony=seed == 901, seed=seed)
+    group(cp.objs, (x, -3.5, 0), name=f'house{seed}')
 
 # far end of the street: a gate and trees, then mountains
 for s in (-1, 1):

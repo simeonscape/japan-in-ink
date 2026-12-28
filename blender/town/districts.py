@@ -9,6 +9,7 @@ from inklib import Capture, ink, C, box, cyl, sphere, poly, seg, gable_roof, hip
 import foliage
 from trees import at as tree
 import models, wares
+from boats import small_boat
 from models import mats, slats, pent, machiya, kura
 from houses import dress
 
@@ -350,22 +351,6 @@ def willow(seed=0, s=1.0):
     """Weeping willow, as seen along Edo canals (foliage.py)."""
     foliage.willow(s, seed)
 
-def boat(seed=0):
-    """Small river boat (choki-bune): plank hull, a pole, a straw mat roof on some."""
-    m = mats(); L, W = 7.0, 1.5; vs = []
-    for i, x in enumerate((-L / 2, -L / 4, L / 4, L / 2)):
-        hw = W / 2 * (0.25 if abs(x) == L / 2 else 1.0); z0 = 0.35 if abs(x) == L / 2 else 0.0
-        vs += [(x, -hw, z0 + 0.55), (x, hw, z0 + 0.55), (x, hw * 0.6, z0), (x, -hw * 0.6, z0)]
-    fs = []
-    for i in range(3):
-        a, b = 4 * i, 4 * (i + 1); fs += [(a, b, b + 1, a + 1), (a + 1, b + 1, b + 2, a + 2), (a + 2, b + 2, b + 3, a + 3), (a + 3, b + 3, b, a)]
-    fs += [(0, 1, 2, 3), (15, 14, 13, 12)]
-    poly('bt_hull', vs, fs, m['wood2'])
-    box('bt_deck', (0, 0, 0.5), (L * 0.7, W * 0.9, 0.04), m['wood'])
-    seg('bt_pole', (L / 2 - 0.6, 0, 0.5), (L / 2 + 0.3, 0.3, 4.2), 0.03, mat('bamboo', (0.70, 0.64, 0.44), grain='wood'), segs=4)
-    if seed % 2: gable_roof('bt_mat', -0.6, 0, 2.2, W * 0.9, 1.4, 0.4, 0.05, mats()['thatch'], axis='x', ribs=False)
-    else: bales('bt_cargo', -0.5, 0, (2, 1))
-
 def pond_garden(w=36.0, d=24.0, seed=0):
     """Stroll garden: an irregular pond with an island, a curved bridge, rocks, stone lanterns, pines and maples."""
     r = random.Random(seed); m = mats()
@@ -421,7 +406,7 @@ BUILDINGS = {
 }
 PIECES = {
     'kido': (kido, dict()), 'inari': (inari, dict()), 'well_privy': (well_privy, dict()), 'willow_0': (willow, dict(seed=1)),
-    'willow_1': (willow, dict(seed=2, s=1.15)), 'boat_0': (boat, dict(seed=0)), 'boat_1': (boat, dict(seed=1)),
+    'willow_1': (willow, dict(seed=2, s=1.15)), 'boat_0': (small_boat, dict(seed=0)), 'boat_1': (small_boat, dict(seed=1)),
     'pond_garden': (pond_garden, dict()), 'nobori_hono': (nobori_pair, dict(key='hono')), 'nobori_inari': (nobori_pair, dict(key='inari')),
     'lantern_row': (lantern_row, dict()), 'stone_lanterns': (stone_lantern_pair, dict()),
     'torii_red': (lambda: torii('tr', 0, 0, h=5.0, w=4.4), dict()), 'torii_stone': (lambda: torii('ts', 0, 0, h=6.0, w=5.2, red=False), dict()),

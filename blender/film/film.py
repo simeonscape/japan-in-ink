@@ -297,7 +297,8 @@ def ground(x, y):
         hit = _TBVH.ray_cast(o, d)
         if hit[0] is not None: tz = (M @ hit[0]).z
     dg = bpy.context.evaluated_depsgraph_get()
-    ok, loc, *_ = sc.ray_cast(dg, Vector((x, y, tz + 1.2)), Vector((0, 0, -1)), distance=2.0)
+    top = 3.0 if tz < -0.5 else tz + 1.2      # over a river or moat: there may be a bridge above
+    ok, loc, *_ = sc.ray_cast(dg, Vector((x, y, top)), Vector((0, 0, -1)), distance=top - tz + 0.8)
     return loc.z if ok else tz
 def resolve(S):
     """Shots made by kit.py give 2D spots: put the cast on the ground there, and cameras relative to the ground at the anchor."""
@@ -318,7 +319,7 @@ def unblock(cam, look):
     if D < 0.5: return cam
     d = v.normalized(); r = Vector((-d.y, d.x, 0)).normalized() if abs(d.z) < 0.99 else Vector((1, 0, 0))
     best = D
-    for off in (Vector((0, 0, 0)), r * 0.6, -r * 0.6, Vector((0, 0, 0.5)), Vector((0, 0, -0.4))):
+    for off in (Vector((0, 0, 0)), r * 0.15, -r * 0.15, r * 0.35, -r * 0.35, r * 0.6, -r * 0.6, Vector((0, 0, 0.5)), Vector((0, 0, -0.4))):
         t = c + off; dv = t - o; L = dv.length; dv.normalize(); start = o
         for _ in range(8):
             ok, loc, _n, _i, ob, _m = sc.ray_cast(dg, start, dv, distance=max(0.01, L - (start - o).length))

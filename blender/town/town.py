@@ -240,10 +240,11 @@ def road_surfaces():
 
 def ripples(name, pts, width, density, seed):
     """Short dark ink dashes on a water strip, along the flow, so water reads as water and not as a lawn."""
-    rnd = random.Random(seed); vs, fs = [], []
+    rnd = random.Random(seed); vs, fs = [], []; cams = cam_clear()
     for (p, u) in road_points(pts, 1.0):
         if rnd.random() > density: continue
         nrm = np.array([-u[1], u[0]]); c = p + nrm * rnd.uniform(-width / 2, width / 2) + u * rnd.uniform(-0.5, 0.5)
+        if near_cam(c, cams, 12.0): continue   # so close to the camera a dash reads as a floating plank
         L, w = rnd.uniform(0.8, 3.2), rnd.uniform(0.05, 0.12); a, b = c - u * L / 2, c + u * L / 2; i = len(vs)
         vs += [(*(a - nrm * w), -0.92), (*(b - nrm * w * 0.3), -0.92), (*(b + nrm * w * 0.3), -0.92), (*(a + nrm * w), -0.92)]; fs.append((i, i + 1, i + 2, i + 3))
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
@@ -602,6 +603,7 @@ def landmarks(lib, taken):
     # squares at the bridge ends: theatres, stalls, teahouse benches, banners, lanterns
     for (x, y, a) in THEATRES: place(lib, 'theatre', x, y, a, col, taken, footprint(x, y, a + math.pi / 2, 30, 24))
     road = ink('t_road', (0.86, 0.80, 0.68), wash=0.10, shade=0.05)
+    cams = cam_clear()
     for (x0, x1, y0, y1) in PLAZAS:
         ob = box(f'plaza_{x0}', ((x0 + x1) / 2, (y0 + y1) / 2, 0.035), (x1 - x0, y1 - y0, 0.07), road)
         for c in list(ob.users_collection): c.objects.unlink(ob)
@@ -610,6 +612,7 @@ def landmarks(lib, taken):
             if abs(x) < 8: continue
             for y in (y0 + 5, y1 - 5):
                 v = rnd.choice(['stall', 'stall', 'teabench', 'barrels', 'stall'])
+                if near_cam((x, y), cams, 7.5): continue
                 place(lib, v, x + rnd.uniform(-1, 1), y, 0.0 if y > (y0 + y1) / 2 else math.pi, col)
         for k, x in enumerate((x0 + 3, x1 - 3)):
             place(lib, 'nobori_hono', x, (y0 + y1) / 2, math.pi / 2, col); place(lib, 'willow_0' if k else 'willow_1', x, y1 - 2, 0, col)
@@ -862,7 +865,7 @@ def hamlet_folk(T):
 
 PADDIES = []
 def paddies(taken):
-    water = ink('t_paddy', (0.74, 0.81, 0.80), shade=0.0, wash=0.06, grain='water'); rnd = random.Random(5)
+    water = ink('t_paddy', (0.57, 0.72, 0.77), shade=0.0, wash=0.06, grain='water'); rnd = random.Random(5)
     vs, fs, later = [], [], []
     for (X0, X1, Y0, Y1) in [(-1150, -380, 250, 760), (380, 1000, -60, 260), (-700, -250, -560, -230), (500, 950, -560, -150),
                              (-950, -460, -135, 245), (-950, -700, -560, -190), (560, 950, 260, 700), (-450, 450, 790, 1000)]:

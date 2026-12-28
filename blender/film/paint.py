@@ -22,7 +22,7 @@ def load(p):
             if f'{n}.R' in ch: return np.stack([ch[f'{n}.{c}'] for c in 'RGB'], -1).astype(f32)
         raise KeyError(ns)
     nrm = np.stack([ch[f'Normal.{a}'] for a in 'XYZ'], -1).astype(f32); idx = ch['Object Index.X'] if 'Object Index.X' in ch else ch['IndexOB.X']
-    return rgb('Emission', 'Emit'), rgb('Diffuse Direct', 'DiffDir').mean(-1), rgb('Diffuse Color', 'DiffCol').mean(-1), rgb('Ambient Occlusion', 'AO').mean(-1), ch['Depth.Z'].astype(f32), nrm, idx.astype(f32)
+    return rgb('Emission', 'Emit'), rgb('Diffuse Direct', 'DiffDir').mean(-1), rgb('Diffuse Color', 'DiffCol').mean(-1), rgb('Ambient Occlusion', 'AO').mean(-1), ch['Depth.Z'].astype(f32), nrm, idx.astype(f32), rgb('Environment', 'Env').mean(-1)
 def srgb(x): x = np.clip(x, 0, 1); return np.where(x <= 0.0031308, x * 12.92, 1.055 * np.power(np.maximum(x, 1e-6), 1 / 2.4) - 0.055).astype(f32)
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 _N = {}
@@ -88,7 +88,7 @@ def slant(h, w, s, frame, layers, deg):
     return out
 
 def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor=False, way=0):
-    emit, L, cov, ao, z, n, idx = load(path); h, w = z.shape; s = w / 1080; z = np.minimum(z, 1e5); far = z >= 9e4; zn = np.where(far, 1e5, z / zscale)
+    emit, L, cov, ao, z, n, idx, env = load(path); h, w = z.shape; s = w / 1080; z = np.minimum(z, 1e5); far = z >= 9e4; zn = np.where(far, 1e5, z / zscale)
     P = MOOD['room' if indoor and mood in ('day', 'snow', 'rain') else mood]; col = srgb(emit); cov = np.clip(cov, 0, 1)
     yy, xx = np.mgrid[0:h, 0:w].astype(f32); hero = idx > HERO; cut = idx >= 20000; card1 = ndi.binary_dilation(cut, iterations=1); up = np.clip(n[..., 2], 0, 1)
     # --- light: two flat washes (sun, shade) with a slightly wet, wandering edge, plus soft contact shade in the corners
@@ -142,7 +142,11 @@ def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor
     line = ndi.map_coordinates(line, [yy + noise(h, w, 11 * s, 11 * s, 70 + b) * 0.8 * s, xx + noise(h, w, 11 * s, 11 * s, 80 + b) * 0.8 * s], order=1, mode='nearest'); line = ndi.gaussian_filter(line * press, 0.5 * s); line[card] = 0
     wet = ndi.gaussian_filter(eo, 3 * s) * ~card; col = col * (1 - 0.16 * np.clip(wet * 2, 0, 1))[..., None]
     # --- sky, lines, colour
-    op = ndi.gaussian_filter(far.astype(f32), 0.7 * s)[..., None]; kind = mood if mood in ('rain', 'snow', 'night') else 'dawn' if sky == 'dawn' else 'day'; col = col * (1 - op) + sky_image(h, w, s, kind, way) * op
+    op = ndi.gaussian_filter(far.astype(f32), 0.7 * s)[..., None]; kind = mood if mood in ('rain', 'snow', 'night') else 'dawn' if sky == 'dawn' else 'day'; sky_ = sky_image(h, w, s, kind, way)
+    if far.any():   # smoke and spray in front of the sky: how much sky still comes through?
+        T = np.clip(env / max(1e-6, float(np.percentile(env[far], 98))), 0, 1); puff = ndi.uniform_filter((far & (T < 0.985)).astype(f32), 5) > 0.75
+        if puff.any(): t_ = T[..., None]; sky_ = np.where(puff[..., None], sky_ * t_ + srgb(emit / np.maximum(1 - t_, 1e-3)) * (1 - t_), sky_)
+    col = col * (1 - op) + sky_ * op
     a_ = np.clip(line, 0, 1)[..., None] * 0.94; col = np.clip(col * (1 - a_) + P['ink'] * a_, 0, 1); col = col + (col * col * (3 - 2 * col) - col) * P['curve']
     if glow is not None: g = np.clip(glow, 0, 1.1)[..., None] * C(1.0, 0.60, 0.24) * 0.62; col = 1 - (1 - col) * (1 - g * (1 - 0.55 * op))
     crisp = hero | (cut & (z < 14))
