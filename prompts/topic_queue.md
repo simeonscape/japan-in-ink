@@ -78,3 +78,74 @@ The hook ideas are starting points: rewrite them in your own words, following th
 - Facts: the Tokugawa banned Christianity in 1614, and enforced it harder after the Shimabara Rebellion (1637-38). Hidden Christians (Kakure Kirishitan) around Nagasaki kept the faith in secret with no priests: prayers passed down by memory, and statues of Mary disguised as Kannon, the Buddhist goddess of mercy ("Maria Kannon"). (Fumi-e, stepping on a holy image to prove you weren't Christian, were used around Nagasaki; verify before using.) On 17 March 1865, soon after Oura Church opened in Nagasaki, a group from Urakami visited Father Bernard Petitjean, and one old woman whispered that their hearts were the same as his, and asked where the statue of Mary was. Tens of thousands came forward; the ban was lifted in 1873. [en.wikipedia.org/wiki/Oura_Church, en.wikipedia.org/wiki/Kakure_Kirishitan]
 - Careful: the persecutions are told in one calm line, never shown. No quotes beyond the one old woman's words, paraphrased.
 - Scenes: village, field, temple, night, sea. Cast: farmer, woman, foreigner (priest), monk. Props: scroll, buddha.
+
+---
+
+# Batch 2 (added 2026-12-28 at Sonny's request)
+
+Facts checked on 2026-12-28 (sources in brackets). Same rules as above: hook ideas are starting points, and use only facts listed here or ones you verify yourself. "New picture" means the town has no drawing for that object yet: paint a small card in `blender/film/cast_sprites.mjs` (as for `kannon_stand` and `church`).
+
+## [ ] 11. The sandal that ended a marriage
+- Hook idea: "She throws her sandal over a gate, and her husband stops."
+- The story: an Edo-period wife runs from her husband to Tokeiji, a nunnery in Kamakura, with him close behind.
+- Facts: Tokeiji (founded 1285 by the nun Kakusan) was one of two "divorce temples". Husbands could divorce by writing a short letter; a wife who couldn't get one could serve at the temple, usually three years (later about two), and was then legally divorced. The temple first tried to get the husband to write the letter. About 2,000 women sought shelter there in the Tokugawa period. It lost this power in 1873. [en.wikipedia.org/wiki/Tōkei-ji, unseen-japan.com/?p=41945]
+- Legend: that throwing a sandal or hairpin inside the gate already counted as being in. Say "the story goes". [kamakuraguide.com/en/kitakamakura/tokeiji-kamakura]
+- Careful: don't invent what a real woman or husband said; the hero is "a wife". No violence shown.
+- Film: temple views (temple/gate_frame), pass/road, night. Cast: woman, farmer (husband), monk (as the nun). New picture: a straw sandal in the air.
+
+## [ ] 12. The jar that everyone had to bow to
+- Hook idea: "He drops to his knees in the road, for a jar."
+- Facts: from 1632 to 1866 the shogun's new tea travelled from Uji to Edo in a procession (ochatsubo dochu) with over 100 jars and, at its height, more than 1,000 people. It ranked so high that even lords of the three senior Tokugawa houses had to leave their palanquins. Villagers stayed indoors or knelt until it passed; kite flying, children's play, cooking smoke and funerals were banned along the way. The children's song "Zuizui zukkorobashi" is said to show scenes of it. [japanesewiki.com/culture/Uji saicha shi.html]
+- Careful: don't claim anyone was executed for getting in the way. The song link is "said to".
+- Film: town/print_procession, town/hamlet, room/wide_room. Cast: farmer, child, lord, soldier. New picture: the tea jar in its carrying box (`letterbox` can stand in).
+
+## [ ] 13. The man who burned 720,000 pearls
+- Hook idea: "He's shoveling his own pearls into a furnace, and dealers cheer."
+- Facts: Mikimoto Kokichi made cultured pearls (first half-round ones in 1893, round ones about 12 years later). In the early 1930s cheap pearls flooded the market and prices fell. In October 1932, in front of leading pearl dealers, he shovelled 720,000 pearls into a furnace; they turned to ash in about three minutes, and prices rose about 30%. It was a stunt to show he sold only good pearls. [time.com/archive/6767169/foreign-news-three-minute-pearls, en.wikipedia.org/wiki/Kokichi_Mikimoto]
+- Careful: TIME calls them his "best" pearls, other accounts say low-quality ones: say neither "best" nor "worthless" without checking again. Don't name a city (not confirmed). No brand talk.
+- Film: town/merchant_south, town/plaza_south, harbour/shore. Cast: merchant (older), merchants, woman. Props: fire. New picture: a shovel of pearls.
+
+## [ ] 14. The whale that came from the mountains
+- Hook idea: "He sells whale meat that was caught on a mountain."
+- Facts: meat eating was frowned on in Edo Japan, so shops sold wild boar as "mountain whale" (yamakujira). An 1832 book, Edo Hanjoki, describes many shops selling it. The government openly ended the old ban in 1872. [en.wikipedia.org/wiki/History_of_meat_consumption_in_Japan]
+- Careful: it was a taboo and on-and-off rules, not one law with a punishment: don't invent an arrest. "Medicine" excuses and other code names (sakura, momiji) need checking before use.
+- Film: town/merchant_south, street/shopfront, night, snow. Cast: merchant, samurai, monk, woman. New picture: a shop sign or boar.
+
+## [ ] 15. The elephant that got a noble title
+- Hook idea: "He's giving an elephant a noble title, with a straight face."
+- Facts: two elephants arrived at Nagasaki in June 1728; the female died that September. In 1729 the male walked toward Edo, met Emperor Nakamikado in Kyoto, where he was given a noble title, fell ill at Hakone, recovered, and was shown to Shogun Yoshimune in Edo. [ndl.go.jp/en/nature/c5]
+- The why: the usual explanation is that only someone with rank could come before the emperor. Verify it, or say "the story goes".
+- Careful: end on the meeting with the emperor; the elephant's later life is sad and stays out. Don't give the exact rank without a second source.
+- Film: pass/road, town/castle_bailey, town/print_procession. Cast: lord (official), soldier, farmer, child. New picture: a large elephant card.
+
+## [ ] 16. The dinner that could have killed the prime minister
+- Hook idea: "She serves the prime minister a fish that can kill him."
+- Facts: Toyotomi Hideyoshi banned eating fugu in the 16th century after many deaths, and the ban lasted, poorly enforced, into the modern era. Ito Hirobumi, Japan's first prime minister, stopped at the Shunpanro inn in Shimonoseki; the sea was too rough for good fish, so the owner's wife served him fugu, which locals knew how to prepare. He loved it, the ban was lifted in 1888, and Shunpanro got the first licence. [nippon.com/articles/-/15787?page=2]
+- Careful: the lifting was for Yamaguchi first, not all Japan. No invented quotes from Ito.
+- Film: room views, harbour/shore in rain, harbour/boats_low. Cast: woman, lord (Ito), fisherman (farmer type). New picture: a pufferfish.
+
+## [ ] 17. The flags that outran every messenger
+- Hook idea: "He waves a flag on a mountain, and the government bans it."
+- Facts: rice prices from Osaka's Dojima exchange were passed by flag from hill to hill, read with telescopes, over relay points 4 to 22 km apart: Kyoto in about 4 minutes, Kobe in 7, Hiroshima in under 40, while couriers took days. The shogunate banned it in 1775, probably pushed by the rice couriers; it carried on in secret. The ban ended in 1865, after a signaller spotted foreign warships off Kobe and reported them. [nippon.com/en/japan-topics/g02365]
+- Careful: the payoff is the price arriving first, not the warships. The hero is "a flag man".
+- Film: pass views, pass/vista, town/merchant_south, village views. Cast: farmer (flag man), merchant, soldier. New picture: a signal flag and a telescope.
+
+## [ ] 18. The drink that put a patient to sleep
+- Hook idea: "He gives a patient a drink that could kill her."
+- Facts: on 13 October 1804 the surgeon Hanaoka Seishu removed a breast tumour from a patient under general anaesthetic, about 40 years before ether in America. The drink (tsusensan, also called mafutsusan) used poisonous plants including datura and aconite; he had spent about 10 years testing it, first on animals. She fell asleep and recovered without complications. [mcgill.ca/oss/node/12209]
+- Careful: no surgery shown, only the drink, the sleep and the waking. His wife's blindness from the tests is a different story: leave it out unless it is told gently and verified. Say "tumour".
+- Film: room views, town/hamlet, bamboo/fence. Cast: monk or merchant type (doctor), woman. Item: bowl.
+
+## [ ] 19. The old man who counted his steps across Japan
+- Hook idea: "He's 55, and he's counting every step across Japan."
+- Facts: Ino Tadataka retired from his family business, studied astronomy, and began surveying at 55. The first survey was done almost entirely by counting walking steps and watching the stars. He wanted the length of one degree of latitude, to work out the size of the Earth; his figure, about 110.75 km, was very close. He spent 17 years surveying and died in 1818; his team finished the map in 1821. [nippon.com/en/japan-topics/b07210, en.wikipedia.org/wiki/Inō_Tadataka]
+- The why to hide until late: he is measuring the whole Earth.
+- Careful: the government paid for and wanted a coast map too; don't say he did it alone.
+- Film: pass, coast, town/hamlet, snow, night. Cast: scribe or merchant type (old), farmer, child. New picture: a finished map.
+
+## [ ] 20. The painter who painted with a broom
+- Hook idea: "He paints with a broom while a whole crowd stares."
+- Facts: on 5 October 1817, on temple grounds in Nagoya, Hokusai painted a Daruma on paper about 18 m by 10.8 m, using a huge straw brush, a bucket of ink and brooms, with helpers, as crowds and food stalls packed the grounds. By evening it was hoisted onto a 13 m scaffold. [nippon.com/en/japan-topics/g02634]
+- The story shape: nobody can tell what the giant strokes are until the face appears.
+- Careful: don't claim why he did it or that anyone mocked him without a source. Don't say the original survives.
+- Film: temple views, town/matsuri, aerial. Cast: scribe or monk type (painter), merchant, child, crowd. New picture: the giant Daruma and a broom.
