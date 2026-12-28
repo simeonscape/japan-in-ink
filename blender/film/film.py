@@ -212,9 +212,10 @@ def orient(o, up_tilt, toward):
     z = (Vector((0, 0, 1)) * math.cos(up_tilt) + f * math.sin(up_tilt)).normalized(); y = -(f - z * f.dot(z)).normalized(); x = y.cross(z)
     o.rotation_euler = Matrix((x, y, z)).transposed().to_euler()
 SHAPES = {}   # a flame's shapes, one after the other
-def fire(name, coll, x, y, z, w=4.0):
-    """A burning shop front: tongues of flame (white-gold hearts, orange edges, red torn tips; they curl and flicker frame by frame), embers, charred posts and beams, and a dark smoke plume above."""
-    M = mats(); objs = []; r = random.Random(5)
+def fire(name, coll, x, y, z, w=4.0, away=(0, 1)):
+    """A burning shop front: tongues of flame (white-gold hearts, orange edges, red torn tips; they curl and flicker frame by frame), embers, charred posts and beams, and a dark smoke plume above.
+    `away` points from the camera to the fire: the fire spreads across the picture and its posts stand at the back."""
+    M = mats(); objs = []; r = random.Random(5); ax, ay = away; at = lambda u, d: (x + u * ay + d * ax, y - u * ax + d * ay)   # u across, d deep
     if 'smoke' not in MATS: MATS['smoke'] = smoke_material('smoke_fire', (0.16, 0.15, 0.17)); MATS['ember'] = plain('t_ember_lamp', (1.0, 0.45, 0.15), True)
     def tongue(nm, fx, fy, h, wd):
         """One flame as a solid, so it reads as a flame from every side: a fluted teardrop whose tip curls; eight shapes that follow each other."""
@@ -229,12 +230,12 @@ def fire(name, coll, x, y, z, w=4.0):
             me = bpy.data.meshes.new(f'{nm}_{q}'); me.from_pydata(vs, [], fs); me.materials.append(M['flame']); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); shapes.append(me)
         o = bpy.data.objects.new('noline_' + nm, shapes[0]); coll.objects.link(o); o.location = (fx, fy, z - .05); o.pass_index = 20003; o['lean'] = r.uniform(-.06, .06); o['seed'] = r.random() * 6.28; SHAPES[o.name] = shapes; return o
     for k in range(46):   # tall in the middle, low at the ends
-        u = r.uniform(-1, 1); h = r.uniform(.8, 1.7) + 3.4 * (1 - abs(u) ** 1.6) * r.uniform(.35, 1); h *= min(1, .45 + w / 7); objs.append(tongue(f'{name}_f{k}', x + u * w / 2, y + r.uniform(-1.0, 1.2), h, h * r.uniform(.20, .34)))
+        u = r.uniform(-1, 1); h = r.uniform(.8, 1.7) + 3.4 * (1 - abs(u) ** 1.6) * r.uniform(.35, 1); h *= min(1, .45 + w / 7); objs.append(tongue(f'{name}_f{k}', *at(u * w / 2, r.uniform(-0.8, 1.2)), h, h * r.uniform(.20, .34)))
     for k in range(6):
-        rod(f'{name}_post{k}', (x - w / 2 + k * w / 5, y + 0.8, z), (x - w / 2 + k * w / 5 + r.uniform(-.3, .3), y + 0.8, z + r.uniform(2.2, 3.8)), 0.1, M['char'], coll)
-    rod(f'{name}_beam', (x - w / 2, y + 0.8, z + 3.0), (x + w / 2, y + 0.9, z + 2.4), 0.11, M['char'], coll)
+        rod(f'{name}_post{k}', (*at(k * w / 5 - w / 2, 0.8), z), (*at(k * w / 5 - w / 2 + r.uniform(-.3, .3), 0.8), z + r.uniform(2.2, 3.8)), 0.1, M['char'], coll)
+    rod(f'{name}_beam', (*at(-w / 2, 0.8), z + 3.0), (*at(w / 2, 0.9), z + 2.4), 0.11, M['char'], coll)
     for k in range(10):   # smoke: dark lumps rising above the flames
-        sx, sy = x + r.uniform(-w / 2, w / 2), y + r.uniform(0, 2)
+        sx, sy = at(r.uniform(-w / 2, w / 2), r.uniform(0, 2))
         me = bpy.data.meshes.new(f'{name}_sm{k}'); import bmesh; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0); bm.to_mesh(me); bm.free(); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
         me.materials.append(MATS['smoke']); o = bpy.data.objects.new(f'{name}_sm{k}', me); coll.objects.link(o); o.pass_index = 20004
         o.location = (sx, sy, z + 5.5 + k * 0.9); s = r.uniform(1.4, 2.6); o.scale = (s, s * 0.8, s * 0.7); o['rise'] = r.uniform(0.02, 0.05); objs.append(o)
@@ -260,6 +261,7 @@ for o in bpy.data.objects:
     if (o.instance_type == 'COLLECTION' and o.instance_collection and o.instance_collection.name.startswith('crowd_')) or (TREE.match(o.name) and o.type in ('EMPTY', 'MESH')):
         if not o.hide_render: movable.append(o)
 movable = list({o.name: o for o in movable}.values())
+PETALS = [o for o in bpy.data.objects if o.name.startswith('petal')]
 def positions(f):
     sc.frame_set(f); return np.array([o.matrix_world.translation[:2] for o in movable]) if movable else np.zeros((0, 2))
 
@@ -355,7 +357,8 @@ for S in SPEC['shots']:
         people.append(dict(c=c, e=e, a=a, b=b, h=h, hold=hold, hands=HANDS.get(c['who'], {}).get(c['pose'])))
     for p in S.get('props', []):
         x, y, z = (*p['at'][:2], p['at'][2] if len(p['at']) > 2 else 0.0)
-        if p['kind'] == 'fire': p['_objs'] = fire('fire', collS, x, y, z, p.get('w', 4.0)); continue
+        if p['kind'] == 'fire':
+            v = np.array([x, y]) - np.array(cam_at(S['cam'], 0.5)[0][:2]); p['_objs'] = fire('fire', collS, x, y, z, p.get('w', 4.0), tuple(v / max(1e-6, np.linalg.norm(v)))); continue
         o = umbrella(f"prop{random.randrange(10**6)}", collS, p['kind'] == 'umbrella_open'); o.location = (x, y, z); s = p.get('s', 1.0); o.scale = (s, s, s)
         fv = Vector((*p['face'], 0)) if 'face' in p else (Vector(cam_at(S['cam'], 0.5)[0]) - Vector((x, y, z)))
         orient(o, math.radians(p.get('tilt', 0)), fv)
@@ -404,6 +407,7 @@ for S in SPEC['shots']:
             if abs(dr) < 0.35: fv = (fv - R * dr + R * q['side'] * 0.6); fv.z = 0; fv.normalize()
             q['e']['face'] = (fv.x, fv.y, 0.0); q['fv'] = fv
         bpy.context.view_layer.update()
+        for o in PETALS: o.hide_render = (o.matrix_world.translation - pos).length < 3.0   # a petal right at the lens is a big pink square
         for q in people:   # held umbrellas go to the drawn hand, mirrored with the drawing
             if not q['hold'] or not q['hands']: continue
             k = (F0 + f - 1 + q['c'].get('phase', 0)) % 24; hx, hy = q['hands'][k] or q['hands'][0]

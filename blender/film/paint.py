@@ -110,7 +110,8 @@ def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor
     occ = (1 - a) * (~card1) * np.clip(1 - zn / 160, 0.2, 1); col = col * (1 - np.clip(occ * 0.62, 0, 0.6)[..., None] * C(0.80, 0.84, 0.70))
     # --- weather on the ground
     if mood == 'rain':   # wet earth: darker, with pale streaks of sky lying in it
-        g = ss(up, 0.96, 0.995) * (zn < 90) * (~cut); r = ss(noise(h, w, 2.2 * s, 26 * s, 21) + 0.8 * noise(h, w, 7 * s, 80 * s, 22), 0.55, 1.5) * np.clip(1 - zn / 80, 0, 1)
+        g = ss(up, 0.96, 0.995) * (zn < 90) * (~cut); g = g * (1 - 0.85 * ss(col[..., 1] - np.maximum(col[..., 0], col[..., 2]), 0.01, 0.05))   # grass drinks the rain
+        r = ss(noise(h, w, 2.2 * s, 26 * s, 21) + 0.8 * noise(h, w, 7 * s, 80 * s, 22), 0.55, 1.5) * np.clip(1 - zn / 80, 0, 1)
         col = col * (1 - 0.20 * g[..., None]); col = col + (C(0.74, 0.78, 0.81) - col) * (g * r * 0.42)[..., None]
     glow = None
     if mood == 'snow':   # trodden, drifted snow: blue hollows, never plain white paper
