@@ -413,8 +413,8 @@ def unblock(cam, look):
 for S in SPEC['shots']:
     if S['group'] != group or (only and S['id'] not in only): continue
     ts = time.time(); random.seed(S['id'])
-    resolve(S)
-    for o in list(collS.objects): bpy.data.objects.remove(o)
+    for o in list(collS.objects): bpy.data.objects.remove(o)      # the shot before this one leaves first: its umbrella must not be taken for the floor
+    bpy.context.view_layer.update(); resolve(S)
     nf = max(1, round((S['end'] - S['start']) * FPS)); F0 = S.get('frame0', 10)   # town frame of the shot's first frame
     cd.lens = S.get('lens', 24)
     # cast members: an empty instancing the pose card, turned to the camera, facing the way asked
@@ -453,6 +453,8 @@ for S in SPEC['shots']:
                 for P in (P0, P1): bad |= segdist(P, cp, (a2 + b2) / 2) < 0.55
         for cp in cams:
             for P in (P0, P1): bad |= np.linalg.norm(P - cp, axis=1) < S.get('cam_clear', 1.6)
+        for k, cp in enumerate(cams):   # somebody walking past the lens during the shot is a huge cut-off sleeve at the edge of the picture
+            bad |= np.linalg.norm(P0 + (P1 - P0) * k / 4 - cp, axis=1) < 1.6 * S.get('cam_clear', 1.6)
         for x, y, r in S.get('keep_clear', []):
             for P in (P0, P1): bad |= np.linalg.norm(P - np.array([x, y]), axis=1) < r
         hide = [movable[i] for i in np.nonzero(bad)[0] if not movable[i].hide_render]
