@@ -262,9 +262,10 @@ def armour_stand():
 _BN = [0]
 def blob(name, balls, mat, res=.012):
     """Carved stone or clay: soft balls (centre, radius, (sx, sy, sz), turn) melted into one skin."""
-    _BN[0] += 1; mb = bpy.data.metaballs.new(f'mb{chr(97 + _BN[0] % 26)}{_BN[0]}q'); mb.resolution = mb.render_resolution = res; mb.threshold = .5; ob = bpy.data.objects.new(mb.name, mb); bpy.context.scene.collection.objects.link(ob)
+    _BN[0] += 1; mb = bpy.data.metaballs.new(f'mb{chr(97 + _BN[0] % 26)}{_BN[0]}q'); mb.resolution = mb.render_resolution = res; mb.threshold = .5; ob = bpy.data.objects.new(mb.name, mb)
+    clay = bpy.data.scenes.get('clay') or bpy.data.scenes.new('clay'); clay.collection.objects.link(ob)   # a scene of its own: in the full town every update of the main one takes seconds
     for q in balls: c, r, s, t = (*q, (1, 1, 1), (0, 0, 0))[:4] if len(q) == 2 else (*q, (0, 0, 0))[:4]; e = mb.elements.new(type='ELLIPSOID'); e.co = c; e.radius = r * 1.55; e.size_x, e.size_y, e.size_z = s; from_e = Matrix.Rotation(t[2], 3, 'Z') @ Matrix.Rotation(t[1], 3, 'Y') @ Matrix.Rotation(t[0], 3, 'X'); e.rotation = from_e.to_quaternion()
-    bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); vs = [tuple(v.co) for v in me.vertices]; fs = [tuple(p.vertices) for p in me.polygons]; bpy.data.objects.remove(ob); bpy.data.meshes.remove(me); return poly(name, vs, fs, mat, smooth=True)
+    vl = clay.view_layers[0]; vl.update(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(vl.depsgraph)); vs = [tuple(v.co) for v in me.vertices]; fs = [tuple(p.vertices) for p in me.polygons]; bpy.data.objects.remove(ob); bpy.data.meshes.remove(me); bpy.data.metaballs.remove(mb); return poly(name, vs, fs, mat, smooth=True)
 def cut_line(name, pts, r=.0025): return tube(name, pts, r, ink('p2_carved', (.27, .26, .26), shade=.1), seg=5)
 def lotus(name, z, R, mat, n=14):
     lathe(name, [(0, z), (R * .72, z), (R * .80, z + R * .10), (R * .92, z + R * .34), (R * .80, z + R * .40), (0, z + R * .40)], mat, seg=30)
