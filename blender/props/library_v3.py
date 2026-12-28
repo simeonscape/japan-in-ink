@@ -7,7 +7,7 @@ from inklib import ink, poly, sphere, puff_mat, Capture
 from inklib import seg as rod
 import library as L
 from library import m, prop, lathe, ring, prism, tube, bx, cy, pivot
-from library_v2 import blob, arc, cut_line, green, tuft
+from library_v2 import blob, arc, cut_line, green, tuft, lotus, mossy, stone
 from foliage import dabs, leaf_mat
 PIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'paintings')
 _P = {}
@@ -414,3 +414,295 @@ def wagasa_at(name, loc, open_=True, mat='red'):
         for k in range(22): a = 6.28318 * (k + .5) / 22; rod(f'{name}_rb{k}', P(a, .032, .20), P(a, .026, .150), .0028, m('bamboo'), segs=5)
         [ring(f'{name}_tie{k}', .0385, .0028, m('white'), loc=(x, y, z + .517 + k * .005), seg=26, seg2=5) for k in range(3)]; lathe(name + '_top', [(.024, .862), (.031, .866), (.030, .885), (.016, .905), (.008, .925), (0, .928)], m('lacquer'), loc=loc, seg=20); rod(name + '_shaft', P(0, 0, 0), P(0, 0, .22), .0105, m('bamboo'), segs=12); [ring(f'{name}_wrap{k}', .0112, .0024, m('rope'), loc=(x, y, z + .03 + k * .0046), seg=16, seg2=5) for k in range(10)]
 L.wagasa_at = wagasa_at
+
+# ------------------------------------------------------------------ lanterns, banners, arms, cloth, jars
+def _side(name, prof, pic, turns=1.0, a0=0.0, seg=60, loc=(0, 0, 0), u=1.0):
+    """A lathed wall wearing a painting right round; a0: where the painting starts, z runs with the picture's height."""
+    z0, z1 = prof[0][1], prof[-1][1]; vs, uv = [], []
+    for i in range(seg + 1):
+        a = 6.28318 * i / seg + a0
+        for r, z in prof: vs.append((loc[0] + math.cos(a) * r, loc[1] + math.sin(a) * r, loc[2] + z)); uv.append((u * i / seg, (z - z0) / (z1 - z0)))
+    n = len(prof); return painted(name, vs, [(i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1) for i in range(seg) for j in range(n - 1)], uv, pic, True)
+@prop('household', 'chochin: folding paper lantern, ribs, black caps, festival writing and a red comma crest')
+def chochin():
+    R, H, z0 = .15, .42, .11; pr = []
+    for k in range(20): t = k / 19; r = R * (1 - abs(2 * t - 1) ** 2.7 * .55); pr += [(r + .0035, z0 + H * t)] + ([(r - .0015, z0 + H * (t + .5 / 19))] if k < 19 else [])
+    _side('ch', pr, 'chochin', a0=-1.5708 - 1.5708 - .55); [lathe(f'ch_cap{q}', [(.030, 0), (.078, 0), (.080, .004), (.080, .030), (.074, .034), (.030, .034)], m('lacquer'), loc=(0, 0, z), seg=36) for q, z in enumerate((z0 - .032, z0 + H - .002))]; [ring(f'ch_g{q}', .0795, .0024, m('gold'), loc=(0, 0, z), seg=40, seg2=6) for q, z in enumerate((z0 - .008, z0 + H + .012))]
+    tube('ch_bail', [(-.076, 0, z0 + H + .02), (-.076, 0, z0 + H + .075), (-.04, 0, z0 + H + .105), (0, 0, z0 + H + .112), (.04, 0, z0 + H + .105), (.076, 0, z0 + H + .075), (.076, 0, z0 + H + .02)], .0035, m('iron'), seg=8); ring('ch_hook', .016, .0034, m('iron'), loc=(0, 0, z0 + H + .128), rot=(math.pi / 2, 0, 0), seg=20, seg2=6)
+    rod('ch_tc', (0, 0, z0 - .03), (0, 0, z0 - .055), .0028, m('red'), segs=6); lathe('ch_tk', [(0, .055), (.009, .052), (.010, .040), (.006, .036), (.013, .0), (0, .0)], m('red'), loc=(0, 0, 0), seg=18)
+@prop('weapons', 'nobori: tall war banner on its bent pole, three comma crests')
+def war_banner():
+    rod('nb_pole', (0, 0, 0), (0, 0, 3.66), .021, m('bamboo'), segs=14); [ring(f'nb_nd{k}', .0215, .003, m('bamboo'), loc=(0, 0, .35 + k * .48), seg=18, seg2=5) for k in range(7)]; rod('nb_arm', (-.02, 0, 3.58), (.60, 0, 3.60), .012, m('lacquer'), segs=10)
+    wv = lambda u, v: .055 * math.sin(v * 5.2 + u * 2.2) * u ** .8 * (1.15 - v) + .012 * math.sin(v * 17 + u * 5) * u; f = lambda u, v: (.035 + .54 * u - .02 * math.sin(v * 6) * (1 - v) * u, wv(u, v), 1.02 + 2.54 * v)
+    sheet('nb_cloth', f, 14, 60, 'banner')
+    for k in range(9): z = 1.10 + k * .302; ring(f'nb_l{k}', .027, .0042, m('indigo_dark'), loc=(.004, 0, z), seg=16, seg2=5, sx=1.25)
+    [ring(f'nb_t{k}', .017, .0035, m('indigo_dark'), loc=(.10 + k * .15, 0, 3.585), rot=(0, math.pi / 2, 0), seg=14, seg2=5) for k in range(4)]; lathe('nb_fin', [(0, 3.66), (.024, 3.66), (.026, 3.675), (.014, 3.69), (.030, 3.72), (.022, 3.755), (0, 3.79)], m('gold'), seg=20)
+@prop('weapons', 'jindaiko: big war drum on a wooden stand, comma crest on the skin, two beaters')
+def war_drum():
+    R, L_, z = .38, .56, .80; prof = [(R * (1 + .125 * math.cos(t * math.pi / 2) ** .9), t * L_ / 2) for t in [-1 + i / 8 for i in range(17)]]; lathe('wd', prof, m('lacquer_red'), loc=(0, 0, z), rot=(math.pi / 2, 0, 0), seg=44)
+    for s in (-1, 1):
+        n = 48; o = painted(f'wd_skin{s}', [(math.cos(6.28318 * i / n) * (R + .006) * (1 if s < 0 else -1), s * (L_ / 2 + .004), z + math.sin(6.28318 * i / n) * (R + .006)) for i in range(n)], [tuple(range(n))], [(.5 + .5 * math.cos(6.28318 * i / n), .5 + .5 * math.sin(6.28318 * i / n)) for i in range(n)], 'drumskin'); lathe(f'wd_rim{s}', [(R + .006, -.004), (R + .010, 0), (R + .016, .034), (R + .010, .036)], m('paper_old'), loc=(0, s * (L_ / 2 + .001), z), rot=(s * math.pi / 2, 0, 0), seg=44)
+        for row in range(2):
+            for k in range(36): a = 6.28318 * (k + .5 * row) / 36; o = sphere(f'wd_tk{s}{row}{k}', (math.cos(a) * (R + .017 + row * .006), s * (L_ / 2 - .012 - row * .020), z + math.sin(a) * (R + .017 + row * .006)), .0085, m('iron'), sub=2)
+        ring(f'wd_h{s}', .055, .009, m('iron'), loc=(s * (R * 1.125 + .012), 0, z - .02), rot=(0, math.pi / 2, 0), seg=26, seg2=8); lathe(f'wd_hb{s}', [(0, 0), (.030, 0), (.026, .010), (.012, .016), (0, .018)], m('gold'), loc=(s * R * 1.12, 0, z + .035), rot=(0, s * math.pi / 2, 0), seg=18)
+        [rod(f'wd_l{s}{q}', (s * .46, q * .27, 0), (s * .27, q * .16, .60), .034, m('wood_dark'), segs=12) for q in (-1, 1)]; bx(f'wd_c{s}', (s * .30, 0, .495), (.07, .50, .07), m('wood_dark')); bx(f'wd_b{s}', (s * .42, 0, .16), (.05, .50, .05), m('wood_dark'))
+    for q in (-1, 1): bx(f'wd_x{q}', (0, q * .19, .30), (.72, .045, .06), m('wood_dark'))
+    for k in range(2): lathe(f'wd_ba{k}', [(0, 0), (.013, .002), (.016, .10), (.018, .34), (.015, .375), (0, .38)], m('cypress'), loc=(-.10 + k * .10, -.62, .019), rot=(0, math.pi / 2, .35 + k * .12), seg=14)
+@prop('money', 'daifukucho: the thick account ledger every shop hung by the counter, string-bound')
+def ledger():
+    W, D, H = .175, .27, .066; vs = [];
+    for k in range(26): z = .004 + k * .0024; e = .0016 * math.sin(k * 1.9) + .0012 * math.sin(k * 5.1); bx(f'lg_p{k}', (e, e * .7, z), (W - .006, D - .008, .0021), m('paper_old' if k % 4 else 'paper'), bevel=0)
+    for q, z in ((0, .0015), (1, H + .001)): sheet(f'lg_c{q}', lambda u, v, z=z, q=q: ((u - .5) * W, (v - .5) * D, z + (.006 * max(0, u - .75) / .25 if q else 0)), 8, 1, 'ledger', (.5, .02, .5, .02)).data.materials[0] = m('indigo_dark'); bx(f'lg_k{q}', (-W * .1, 0, z - .0004 + q * 0), (W * .78, D, .0028), m('indigo_dark'))
+    z = H + .0036; x0, x1 = -.030, .038; painted('lg_lab', [(x0, -.085, z), (x1, -.085, z), (x1, .088, z), (x0, .088, z)], [(0, 1, 2, 3)], [(0, 0), (1, 0), (1, 1), (0, 1)], 'ledger')
+    for k in range(4): y = -.095 + k * .063; tube(f'lg_s{k}', [(-W / 2 - .003, y, .0), (-W / 2 - .003, y, H + .003), (-W / 2 + .022, y, H + .0036)], .0019, m('white'), seg=6)
+    tube('lg_sl', [(-W / 2 + .022, -.095, H + .0036), (-W / 2 + .022, .094, H + .0036)], .0019, m('white'), seg=6); tube('lg_lp', [(-W / 2 + .022, .094, H + .004), (-W / 2 + .010, .15, H + .012), (-W / 2 - .010, .185, H + .002), (-W / 2 - .030, .150, H - .010), (-W / 2 - .003, .094, H + .002)], .0028, m('rope'), seg=7)
+@prop('containers', 'mizugame: big glazed water jar, celadon glaze run down over brown, wooden lid and bamboo ladle')
+def water_jar():
+    p = [(0, 0), (.165, 0), (.172, .010), (.215, .08), (.250, .17), (.262, .26), (.255, .35), (.228, .43), (.192, .485), (.178, .505), (.190, .525), (.196, .540), (.188, .552), (.165, .545), (.160, .50), (0, .49)]; lathe('wj', p, m('glaze_brown'), seg=48)
+    n = 120; P = [(.262, .26), (.2605, .30), (.255, .35), (.228, .43), (.192, .485), (.1795, .505)]; low = [.05 * abs(math.sin(i * .131)) ** 3 * 2.2 + .035 * abs(math.sin(i * .262 + 1)) ** 5 + .012 * math.sin(i * .5) for i in range(n)]; vs = []
+    rad = lambda z: next(a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) for a, b in zip(p[1:], p[2:]) if a[1] <= z <= b[1])
+    for i in range(n):
+        for j in range(12): t = j / 11; zl = .33 - low[i]; z = zl + (.500 - zl) * t; r = rad(z) + .0035 * min(1, .35 + t * 4); a = 6.28318 * i / n; vs.append((math.cos(a) * r, math.sin(a) * r, z))
+    poly('wj_g', vs, [(i * 12 + j, ((i + 1) % n) * 12 + j, ((i + 1) % n) * 12 + j + 1, i * 12 + j + 1) for i in range(n) for j in range(11)], m('celadon'), smooth=True)
+    for s in (-1, 1): tube(f'wj_e{s}', [(s * .225, -.03, .435), (s * .262, -.018, .452), (s * .270, 0, .455), (s * .262, .018, .452), (s * .225, .03, .435)], .010, m('glaze_brown'), seg=8)
+    for k in range(5): w = 2 * math.sqrt(max(0, .205 ** 2 - (.082 * (k - 2)) ** 2)); bx(f'wj_l{k}', (0, .080 * (k - 2), .562), (w, .078, .018), m('cypress'))
+    bx('wj_kn', (0, 0, .582), (.035, .30, .022), m('cypress')); lathe('wj_lc', [(0, 0), (.036, 0), (.038, .004), (.038, .062), (.034, .062), (.033, .008), (0, .008)], m('bamboo'), loc=(.07, -.08, .572), seg=26); rod('wj_lh', (.095, -.105, .612), (.36, -.30, .628), .0065, m('bamboo'), segs=10)
+@prop('containers', 'hyotan: dried-gourd water flask with a red cord and stopper, as travellers hung at the hip')
+def gourd():
+    P = [(0, .002), (.020, .0), (.052, .008), (.072, .030), (.078, .058), (.070, .088), (.050, .110), (.034, .122), (.031, .130), (.036, .142), (.043, .158), (.043, .176), (.034, .194), (.020, .206), (.013, .216), (.012, .228), (0, .228)]; Q = []
+    for a, b in zip(P, P[1:]): Q += [a, ((a[0] + b[0]) / 2 + .0008, (a[1] + b[1]) / 2)]
+    lathe('gd', Q + [P[-1]], ink('p3_gourd', (.86, .64, .34), shade=.42, wash=.16, hi=.6, tight=.93), seg=36); lathe('gd_c', [(0, .226), (.009, .226), (.0105, .244), (.012, .250), (0, .254)], m('wood_dark'), seg=16); [ring(f'gd_r{k}', .0335, .0034, m('red'), loc=(0, 0, .122 + k * .0062), seg=30, seg2=7) for k in range(3)]
+    tube('gd_t', [(.030, -.018, .128), (.052, -.034, .120), (.062, -.046, .080), (.070, -.052, .030), (.085, -.062, .006), (.110, -.075, .004)], .0030, m('red'), seg=8); sphere('gd_k', (.060, -.043, .092), .0075, m('gold'), sub=2); [rod(f'gd_f{k}', (.108, -.074, .005), (.140, -.098 + k * .0052, .002), .0018, m('red'), segs=4) for k in range(8)]; tube('gd_t2', [(-.02, -.026, .128), (-.012, -.036, .160), (.0, -.028, .215), (.0, -.012, .240)], .0022, m('red'), seg=6)
+@prop('weapons', 'tate: tall wooden field shield with a brace leg, a painted crest, arrows stuck in it')
+def field_shield():
+    r = random.Random(3)
+    with Capture() as cp:
+        for k in range(4): bx(f'td{k}', (-.2625 + k * .175, r.uniform(-.002, .002), .75 + r.uniform(-.008, .008)), (.171, .040, 1.50), m('wood_light'))
+        for z in (.30, 1.20): bx(f'td_b{z}', (0, .038, z), (.70, .036, .075), m('wood')); [sphere(f'td_n{z}{k}{q}', (-.2625 + k * .175 + q * .045, -.0215, z), .0095, m('iron'), scale=(1, .5, 1), sub=2) for k in range(4) for q in (-1, 1)]
+        n = 72; ln = ink('p3_mark', (.13, .12, .14), shade=0, wash=.3); y = -.0232; poly('noline_td_c', [(math.cos(6.28318 * i / n) * q, y, .88 + math.sin(6.28318 * i / n) * q) for q in (.185, .225) for i in range(n)], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], ln); [poly(f'noline_td_s{k}', [(sx * w, y, .88 + zc + sz * .026) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], ln) for k, (zc, w) in enumerate(((-.085, .145), (0, .168), (.085, .145)))]
+        for k, (x, z) in enumerate(((-.20, 1.16), (.13, 1.30), (.24, .62))): d = Vector((r.uniform(-.12, .12), -1, .22)).normalized(); _arrow(f'td_a{k}', Vector((x, -.015, z)), d, .62)
+    o = pivot('td', cp.objs, (0, 0, 0), (-.16, 0, 0)); rod('td_leg', (0, .235, 1.10), (0, .78, 0), .024, m('wood'), segs=10)
+def _arrow(name, tip, d, L_, vane=('feather', 'wood_dark', 'feather')):
+    """An arrow whose point is at tip; the shaft runs back along d. Three hawk-feather vanes with barbs, red thread at both ends."""
+    d = d.normalized(); a = d.orthogonal().normalized(); b = d.cross(a); e = tip + d * L_; rod(name + '_s', tuple(tip), tuple(e), .0042, m('bamboo'), segs=8); rod(name + '_nk', tuple(e - d * .004), tuple(e + d * .010), .0050, m('lacquer'), segs=8)
+    for k in range(3):
+        t = 2.0944 * k + .5; n = a * math.cos(t) + b * math.sin(t); s0, s1, h, M = L_ - .150, L_ - .022, .017, 16; vs = []
+        for i in range(M + 1): u = i / M; hh = h * min(1, u * 5) ** .7 * (1 - .12 * (i % 4 == 3)) * (1 - .25 * max(0, u - .85) / .15); vs += [tuple(tip + d * (s0 + (s1 - s0) * u) + n * .0040), tuple(tip + d * (s0 + (s1 - s0) * u + .012 * (u < 1)) + n * (.004 + hh))]
+        poly(f'{name}_v{k}', vs, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(M)], m(vane[k])); [rod(f'noline_{name}_b{k}{q}', tuple(tip + d * (s0 + (s1 - s0) * q) + n * .005), tuple(tip + d * (s0 + (s1 - s0) * q + .012) + n * .019), .0007 if q not in (.35, .65) else .0022, m('wood_dark'), segs=4) for q in (.2, .35, .5, .65, .8)]
+    q = d.to_track_quat('Z', 'Y').to_euler(); [setattr(cy(f'{name}_t{k}', tuple(tip + d * (L_ + x)), .0052, .008, m('red'), seg=12), 'rotation_euler', q) for k, x in enumerate((-.158, -.016))]
+@prop('weapons', 'single arrow (ya): bamboo shaft, three hawk-feather fletchings, iron arrowhead')
+def arrow():
+    _arrow('ar', Vector((.42, 0, .022)), Vector((-1, 0, 0)), .86); o = lathe('ar_h', [(0, -.012), (.0055, -.010), (.0060, 0), (.0040, .012), (.0125, .026), (.0085, .050), (0, .082)], m('steel'), loc=(.42, 0, .022), rot=(0, math.pi / 2, 0), seg=8, sx=.42); [ring(f'ar_b{k}', .0046, .0010, m('ink'), loc=(.16 - k * .02, 0, .022), rot=(0, math.pi / 2, 0), seg=14, seg2=4) for k in range(3)]
+@prop('weapons', 'yazutsu: lacquered quiver with a bundle of feathered arrows and its indigo cord')
+def quiver():
+    lathe('qv', [(0, 0), (.040, 0), (.052, .008), (.054, .05), (.056, .56), (.066, .60), (.068, .625), (.060, .625), (.050, .57), (0, .55)], m('lacquer'), seg=34, sy=.72); [ring(f'qv_b{z}', r, .0036, m('gold'), loc=(0, 0, z), seg=36, seg2=6, sy=.72) for z, r in ((.030, .0545), (.130, .0552), (.470, .0562), (.602, .067))]
+    n = 40; poly('noline_qv_m', [(.026 * math.cos(6.28318 * i / n) * q, -.0412 + .002 * (math.cos(6.28318 * i / n) * q) ** 2 * 2, .30 + .026 * math.sin(6.28318 * i / n) * q) for q in (.80, 1) for i in range(n)], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], m('gold')); [sphere(f'noline_qv_d{k}', (.0105 * math.cos(a), -.0412, .30 + .0105 * math.sin(a)), .0075, m('gold'), scale=(1, .2, 1), sub=2) for k, a in enumerate((1.57, 3.67, 5.76))]
+    r = random.Random(8)
+    for k in range(9): x, y = ((k % 3) - 1) * .026 + r.gauss(0, .003), ((k // 3) - 1) * .019 + r.gauss(0, .002); d = Vector((x * .55 + r.gauss(0, .008), y * .55 + r.gauss(0, .008), .50)); _arrow(f'qv_a{k}', Vector((x, y, .42)), d, .56 + r.uniform(-.015, .015), ('feather', 'feather', 'wood_dark') if k % 3 else ('wood_dark',) * 3)
+    for s in (0, 1): tube(f'qv_c{s}', [(.050, .012 * s, .53), (.092, .030, .47 - .02 * s), (.115, .035, .34), (.098, .025, .21 + .02 * s), (.052, .010 * s, .14)], .0050, m('indigo'), seg=8)
+    tube('qv_tl', [(.054, -.02, .53), (.066, -.046, .46), (.060, -.052, .38)], .0042, m('indigo'), seg=8); [rod(f'qv_tf{k}', (.060, -.052, .385), (.046 + k * .0050, -.058, .325), .0020, m('indigo'), segs=4) for k in range(7)]
+@prop('weapons', 'yumi: tall asymmetric bamboo longbow, rattan-bound, strung, with its leather grip')
+def bow():
+    H, g = 2.21, .76; pts = []
+    for i in range(61): z = H * i / 60; t = (z - g) / (H - g) if z > g else (g - z) / g; pts.append((-.150 * (1 - t ** 2.2) + .035 * max(0, t - .86) / .14 * (1 if t > .86 else 0) + .02 * math.sin(math.pi * t) * -1, 0, z))
+    V = [Vector(p) for p in pts]; vs, fs = [], []
+    for i, p in enumerate(V):
+        d = (V[min(60, i + 1)] - V[max(0, i - 1)]).normalized(); n = Vector((d.z, 0, -d.x)); t = abs(i / 60 - .35) / .65; w, h = .0135 * (1 - .35 * t), .0105 * (1 - .30 * t)
+        vs += [tuple(p + n * h * sx + Vector((0, w * sy, 0))) for sx, sy in ((-1, -.7), (-.6, -1), (.6, -1), (1, -.7), (1, .7), (.6, 1), (-.6, 1), (-1, .7))]
+    poly('bw', vs, [(8 * i + j, 8 * i + (j + 1) % 8, 8 * i + 8 + (j + 1) % 8, 8 * i + 8 + j) for i in range(60) for j in range(8)] + [tuple(range(8))[::-1], tuple(range(480, 488))], m('lacquer'), smooth=True)
+    def band(i0, k, mt, r=.0142):
+        for q in range(k): u = i0 + q * .16; a = V[int(u)].lerp(V[int(u) + 1], u - int(u)); d = (V[int(u) + 1] - V[int(u)]).normalized(); o = ring(f'bw_r{i0}{q}', r, .0021, m(mt), seg=16, seg2=5, sx=.86); o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); o.location = a
+    for i0 in (3, 7, 11, 15, 26, 30, 34, 38, 42, 46, 50, 54, 57): band(i0, 6 if i0 % 2 else 4, 'rope' if i0 % 3 else 'red')
+    band(18.2, 24, 'brown_cloth', .0165); s0, s1 = V[1] + Vector((.012, 0, 0)), V[59] + Vector((.012, 0, 0)); tube('bw_st', [tuple(s0), tuple(s0.lerp(s1, .5) + Vector((.006, 0, 0))), tuple(s1)], .0019, m('white'), seg=6); tube('bw_nk', [tuple(s0.lerp(s1, .31)), tuple(s0.lerp(s1, .37))], .0032, m('straw'), seg=6)
+@prop('household', 'zabuton: three floor cushions with stitched corners and tassels')
+def cushions():
+    r = random.Random(4)
+    for k, c in enumerate(('indigo', 'purple', 'brown_cloth')):
+        S, T, z0, rz = .285, .044, .046 + k * .078, (.06, -.05, .11)[k]; N = 28; cr, sr = math.cos(rz), math.sin(rz)
+        def f(u, v, s): x, y = 2 * u - 1, 2 * v - 1; pin = 1 - .055 * (1 - x * x) * abs(y) ** 3 - 0; pin2 = 1 - .055 * (1 - y * y) * abs(x) ** 3; h = T * ((1 - abs(x) ** 4.5) * (1 - abs(y) ** 4.5)) ** .30 * (1 - .55 * math.exp(-(x * x + y * y) / .018)); X, Y = x * S * pin2, y * S * pin; return (X * cr - Y * sr, X * sr + Y * cr, z0 + s * h)
+        for s in (-1, 1): poly(f'zb{k}{s}', [f(i / N, j / N, s) for i in range(N + 1) for j in range(N + 1)], [(i * (N + 1) + j, (i + 1) * (N + 1) + j, (i + 1) * (N + 1) + j + 1, i * (N + 1) + j + 1)[::s] for i in range(N) for j in range(N)], m(c), smooth=True)
+        E = [f(t, 0, 1) for t in [i / 16 for i in range(17)]] + [f(1, t, 1) for t in [i / 16 for i in range(1, 17)]] + [f(1 - t, 1, 1) for t in [i / 16 for i in range(1, 17)]] + [f(0, 1 - t, 1) for t in [i / 16 for i in range(1, 17)]]; tube(f'zb_p{k}', E, .0042, m(c), seg=6)
+        for u, v in ((0, 0), (1, 0), (1, 1), (0, 1)):
+            p = Vector(f(u, v, 1)); d = Vector((p.x, p.y, 0)).normalized(); [rod(f'zb_t{k}{u}{v}{q}', tuple(p - d * .006), tuple(p + d * .036 + Vector((r.gauss(0, .007), r.gauss(0, .007), -.012 + r.gauss(0, .004)))), .0022, m('white'), segs=4) for q in range(8)]
+        c0 = Vector(f(.5, .5, 1)); [rod(f'zb_c{k}{q}', tuple(c0), tuple(c0 + Vector((.018 * math.cos(q * 1.57 + .5), .018 * math.sin(q * 1.57 + .5), .006))), .0024, m('white'), segs=4) for q in range(4)]
+@prop('household', 'futon rolled up in hemp-leaf cloth and tied, with a buckwheat pillow')
+def futon():
+    n, turns, w = 150, 3.2, .50; vs, uv = [], []
+    for i in range(n + 1):
+        t = i / n; a = 6.28318 * turns * t; q = .045 + .125 * t
+        for x in (-w, w): vs.append((x, math.sin(a) * q, .172 - math.cos(a) * q)); uv.append((x * 1.1, a * q * .55))
+    o = painted('ft', vs, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)], uv, 'asanoha', True)
+    for s in (-1, 1):                  # quilt edge: the white padding winds between the cloth
+        for nm, off, mt, rr in (('w', -.019, 'white', .017),): tube(f'ft_{nm}{s}', [(s * (w - .012), math.sin(6.28318 * turns * t) * (.045 + .125 * t + off), .172 - math.cos(6.28318 * turns * t) * (.045 + .125 * t + off)) for t in [i / 90 for i in range(8, 91)]], rr, m(mt), seg=8)
+    for x in (-.26, .26): [ring(f'ft_t{x}{q}', .1725, .0062, m('rope'), loc=(x + q * .012, 0, .172), rot=(0, math.pi / 2, 0), seg=44, seg2=6) for q in range(2)]; tube(f'ft_b{x}', [(x, -.09, .322), (x + .05, -.13, .325), (x + .055, -.15, .300), (x, -.10, .322), (x - .045, -.14, .322), (x - .05, -.16, .298), (x, -.09, .322)], .005, m('rope'), seg=7)
+    lathe('ft_pl', [(0, -.17), (.030, -.168), (.052, -.150), (.056, 0), (.052, .150), (.030, .168), (0, .17)], m('brown_cloth'), loc=(.06, -.33, .056), rot=(0, math.pi / 2, .12), seg=28); [ring(f'ft_pt{s}', .034, .0045, m('white'), loc=(.06 + s * .158 * math.cos(.12), -.33 + s * .158 * math.sin(.12), .056), rot=(0, math.pi / 2, .12), seg=22, seg2=6) for s in (-1, 1)]
+
+# ------------------------------------------------------------------ things that dress the streets
+def pic_quad(name, c, w, h, pic, rz=0.0, tilt=0.0, uv=(0, 0, 1, 1)):
+    """A flat painting w by h, centred on c, facing -y, turned by rz about z and leaning by tilt."""
+    from mathutils import Euler
+    R = Euler((tilt, 0, rz)).to_matrix(); c = Vector(c); return painted(name, [tuple(c + R @ Vector((sx * w / 2, 0, sz * h / 2))) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], [(uv[0], uv[1]), (uv[2], uv[1]), (uv[2], uv[3]), (uv[0], uv[3])], pic)
+def cloth_on(name, x0, x1, z0, z1, mat, y=0.0, folds=5, deep=.022, pic=None, uv=(0, 0, 1, 1), seed=0):
+    f = lambda u, v: (x0 + (x1 - x0) * u + .012 * math.sin(v * 7 + seed) * (1 - v), y + (deep * math.sin(u * folds * 6.28318 + seed + .6 * math.sin(v * 3)) + .03 * math.sin(v * 2.4 + seed)) * (1 - v) ** .6, z0 + (z1 - z0) * v + .012 * math.sin(u * 9 + seed) * (1 - v))
+    if pic: return sheet(name, f, 40, 14, pic, uv)
+    o = poly(name, [f(i / 40, j / 14) for i in range(41) for j in range(15)], [(i * 15 + j, (i + 1) * 15 + j, (i + 1) * 15 + j + 1, i * 15 + j + 1) for i in range(40) for j in range(14)], m(mat), smooth=True); return o
+@prop('dressing', "laundry on a bamboo pole: a hemp-leaf yukata with its sleeves threaded on the pole, towels, a red child's coat")
+def laundry_pole():
+    for s in (-1, 1): rod(f'lp_p{s}', (s * 1.45, 0, 0), (s * 1.43, 0, 1.98), .032, m('wood'), segs=12); [rod(f'lp_f{s}{q}', (s * 1.43, 0, 1.86), (s * 1.43 + q * .09, 0, 1.98), .016, m('wood'), segs=8) for q in (-1, 1)]
+    rod('lp_pole', (-1.62, 0, 1.90), (1.62, 0, 1.90), .020, m('bamboo'), segs=14); [ring(f'lp_n{k}', .0205, .003, m('bamboo'), loc=(-1.4 + k * .4, 0, 1.90), rot=(0, math.pi / 2, 0), seg=18, seg2=5) for k in range(8)]
+    for s in (-1, 1): cloth_on(f'lp_sl{s}', -.62 + s * .66 - .24, -.62 + s * .66 + .24, 1.38, 1.925, None, s * .002, 2, .02, 'asanoha', (0, 0, .7, .75), s)
+    cloth_on('lp_k', -1.04, -.20, .52, 1.93, None, -.012, 4, .035, 'asanoha', (0, 0, 1.25, 2.0), 1); poly('lp_kc', [(-.72, -.030, 1.93), (-.62, -.034, 1.66), (-.52, -.030, 1.93), (-.545, -.032, 1.93), (-.62, -.036, 1.72), (-.695, -.032, 1.93)], [(0, 1, 4, 5), (1, 2, 3, 4)], m('indigo_dark'))
+    for k, (x, w, c) in enumerate(((.30, .20, 'white'), (.56, .20, 'indigo'))): cloth_on(f'lp_t{k}', x, x + w, 1.30, 1.925, c, 0, 1.5, .014, seed=k * 2)
+    cloth_on('lp_r', .92, 1.28, 1.28, 1.925, 'red', -.004, 2, .02, seed=4); [cloth_on(f'lp_rs{s}', 1.10 + s * .27 - .10, 1.10 + s * .27 + .10, 1.62, 1.925, 'red', 0, 1, .012, seed=5 + s) for s in (-1, 1)]; cloth_on('lp_rb', .92, 1.28, 1.28, 1.36, 'white', -.010, 2, .02, seed=4)
+@prop('shrine', 'saisen-bako: slatted offering box before a shrine, coins on it, bell and striped bell rope above')
+def offering_box():
+    W, D, H = 1.05, .56, .62
+    for s in (-1, 1): bx(f'ob_f{s}', (0, s * (D / 2 - .015), .33), (W, .030, H - .10), m('wood')); bx(f'ob_s{s}', (s * (W / 2 - .015), 0, .33), (.030, D, H - .10), m('wood')); [bx(f'ob_c{s}{q}', (s * (W / 2 - .02), q * (D / 2 - .02), .32), (.06, .06, .64), m('wood_dark')) for q in (-1, 1)]; bx(f'ob_t{s}', (0, s * (D / 2 - .01), .625), (W + .03, .05, .05), m('wood_dark')); bx(f'ob_b{s}', (0, s * (D / 2 - .01), .05), (W + .03, .05, .07), m('wood_dark')); bx(f'ob_u{s}', (s * (W / 2 - .01), 0, .625), (.05, D, .05), m('wood_dark'))
+    [prism(f'ob_sl{k}', [(-.018, 0), (.018, 0), (.004, .034), (-.004, .034)], W - .06, m('wood_light'), loc=(0, -.21 + k * .06, .600), rot=(0, 0, math.pi / 2), plane='xz') for k in range(8)]; pic_quad('ob_w', (0, -D / 2 - .0012, .335), .72, .42, 'saisen')
+    r = random.Random(6); [L.mon(f'ob_m{k}', (r.uniform(-.42, .42), -.21 + r.randrange(8) * .06 + .03, .626), (r.uniform(-.5, .5), r.uniform(-.3, .3), k)) for k in range(7)]
+    Q = [(.012 * math.sin(t * 5), .52 - .05 * t * t, 2.62 - 1.72 * t) for t in [i / 30 for i in range(31)]]; n = 420
+    for k, c in enumerate(('red', 'white', 'purple')): tube(f'ob_r{k}', [(Q[min(29, int(t * 30))][0] + .026 * math.cos(t * 60 + k * 2.094), Q[min(29, int(t * 30))][1] + .026 * math.sin(t * 60 + k * 2.094), 2.62 - 1.72 * t) for t in [i / n for i in range(n + 1)]], .0245, m(c), seg=8)
+    lathe('ob_kn', [(0, .0), (.05, .004), (.056, .03), (.05, .055), (0, .06)], m('wood_light'), loc=(0, .47, .86), seg=22); [rod(f'ob_ts{k}', (.030 * math.cos(k * .7), .47 + .030 * math.sin(k * .7), .87), (.052 * math.cos(k * .7), .47 + .052 * math.sin(k * .7), .70), .012, m(('red', 'white', 'purple')[k % 3]), segs=7, r2=.009) for k in range(9)]
+    b = blob('ob_bell', [((0, .52, 2.70), .12, (1, 1, .92))], m('gold'), .016); ring('ob_be', .122, .010, m('gold'), loc=(0, .52, 2.70), seg=40, seg2=8); tube('ob_bs', [(-.085, .435, 2.645), (0, .400, 2.625), (.085, .435, 2.645)], .009, m('ink'), seg=8); rod('ob_bh', (0, .52, 2.80), (0, .52, 2.90), .012, m('iron'), segs=8); bx('ob_beam', (0, .52, 2.96), (1.5, .14, .15), m('wood_dark')); [prism(f'ob_be{s}', [(0, 0), (.06, 0), (.05, .05), (.06, .10), (0, .15)], .14, m('wood_dark'), loc=(s * .75, .52, 2.885), rot=(0, 0, 0 if s > 0 else math.pi), plane='xz') for s in (-1, 1)]
+@prop('food', 'dried persimmons (hoshigaki) hanging on straw cords from a bamboo rail, and fresh ones in a basket')
+def persimmons():
+    r = random.Random(3); [rod(f'ps_l{s}{q}', (s * .52, q * .16, 0), (s * .50, 0, 1.46), .016, m('bamboo'), segs=10) for s in (-1, 1) for q in (-1, 1)]; rod('ps_bar', (-.60, 0, 1.44), (.60, 0, 1.44), .014, m('bamboo'), segs=12); hm = ink('p3_hoshi', (.80, .38, .15), shade=.45, wash=.25, hi=.35, tight=.92)
+    for c in range(6):
+        x = -.42 + c * .168; sw = r.uniform(-.01, .01); n = 7; _braid(f'ps_c{c}', [(x, 0, 1.45), (x + sw * .5, 0, .95), (x + sw, 0, .52)], .0045, 'straw', 26)
+        for k in range(n): z = 1.36 - k * .118; s = 1 if k % 2 else -1; blob(f'ps_d{c}{k}', [((x + sw * k / n + s * .010, r.uniform(-.006, .006), z - .012), .031, (1, 1, 1.12)), ((x + sw * k / n + s * .008, 0, z - .038), .020, (1, 1, 1.2))], hm, .010); o = lathe(f'ps_k{c}{k}', [(0, 0), (.019, -.004), (.021, -.002), (.004, .007), (0, .012)], m('leaf'), loc=(x + sw * k / n + s * .010, 0, z + .020), seg=8)
+    woven('ps_b', [(.125, .008), (.165, .030), (.190, .095)], 24, loc=(0, -.40, 0), wall=[(0, .010), (.120, .010), (.160, .032), (.184, .090)]); [kaki(f'ps_f{k}', (math.cos(k * 1.047) * .100 * (k < 6), -.40 + math.sin(k * 1.047) * .100 * (k < 6), .034 if k < 6 else .078), k, 1.25) for k in range(8) if k != 7]
+@prop('dressing', 'kanban: a standing signboard under a little shingled roof, "rest house, tea"')
+def sign_stand():
+    bx('ss_b', (0, 0, .90), (.44, .045, 1.36), m('wood_light')); pic_quad('ss_p', (0, -.0236, .90), .40, 1.32, 'sign'); pic_quad('ss_q', (0, .0236, .90), .40, 1.32, 'sign', math.pi)
+    for s in (-1, 1): bx(f'ss_s{s}', (s * .245, 0, .86), (.05, .07, 1.62), m('wood_dark')); bx(f'ss_f{s}', (s * .245, 0, .05), (.09, .56, .09), m('wood_dark')); [prism(f'ss_a{s}{q}', [(0, 0), (.17, 0), (0, .30)], .035, m('wood_dark'), loc=(s * .245, q * .033, .09), rot=(0, 0, q * math.pi / 2), plane='xz') for q in (-1, 1)]
+    for s in (-1, 1): [bx(f'ss_r{s}{k}', (0, s * (.050 + k * .055), 1.735 - k * .030), (.72, .075, .016), m('wood_dark'), rot=(-s * .42, 0, 0)) for k in range(3)]
+    bx('ss_ri', (0, 0, 1.762), (.76, .05, .035), m('wood_dark')); bx('ss_lo', (0, 0, .20), (.49, .05, .05), m('wood_dark'))
+@prop('shrine', 'butsudan: household Buddhist altar, doors open on a gilded inside with a seated Buddha, candles, flowers and incense')
+def house_altar():
+    W, D, z0, H = .64, .44, .34, .92; lac, g = m('lacquer'), m('gold')
+    bx('bd_low', (0, 0, .17), (W, D, .34), lac); [bx(f'bd_dr{k}', ((k - .5) * .30, -D / 2 - .004, .17), (.285, .012, .25), lac) for k in range(2)]; [ring(f'bd_h{k}', .018, .003, g, loc=((k - .5) * .30, -D / 2 - .014, .18), rot=(math.pi / 2, 0, 0), seg=18, seg2=6) for k in range(2)]; bx('bd_back', (0, D / 2 - .01, z0 + H / 2), (W, .02, H), m('lacquer_gold')); [bx(f'bd_w{s}', (s * (W / 2 - .012), 0, z0 + H / 2), (.024, D, H), lac) for s in (-1, 1)]; [bx(f'bd_wg{s}', (s * (W / 2 - .026), 0, z0 + H / 2), (.004, D - .02, H - .02), m('lacquer_gold')) for s in (-1, 1)]; bx('bd_top', (0, 0, z0 + H + .02), (W + .08, D + .06, .04), lac); bx('bd_top2', (0, 0, z0 + H + .055), (W + .02, D, .03), lac); bx('bd_fl', (0, 0, z0 + .01), (W, D, .02), lac)
+    for s in (-1, 1): [bx(f'bd_d{s}{q}', (s * (W / 2 + .075 + q * .135), -D / 2 - .035 - .055 * (q == 0) - .02 * q, z0 + H / 2), (.145, .016, H - .02), lac if q else lac, rot=(0, 0, s * (.62 if q == 0 else -.32))) for q in (0, 1)]; [bx(f'bd_dg{s}{q}', (s * (W / 2 + .072 + q * .135), -D / 2 - .046 - .055 * (q == 0) - .02 * q, z0 + H / 2), (.118, .004, H - .09), m('lacquer_gold'), rot=(0, 0, s * (.62 if q == 0 else -.32))) for q in (0, 1)]
+    for k in range(3): bx(f'bd_st{k}', (0, .04 + k * .055 - .06, z0 + .06 + k * .09), (W - .08, .20 - k * .02, .025), lac); bx(f'bd_sg{k}', (0, .04 + k * .055 - .06 - .10 + k * .01, z0 + .06 + k * .09), (W - .08, .004, .012), g)
+    c = z0 + .29; lotus('bd_lo', c, .078, g, 12); blob('bd_bu', [((0, .070 - .07, c + .055), .062, (1.5, .95, .55)), ((0, 0, c + .115), .046, (1.05, .8, 1.35)), ((-.040, 0, c + .125), .020, (.9, .9, 1.6), (0, .35, 0)), ((.040, 0, c + .125), .020, (.9, .9, 1.6), (0, -.35, 0)), ((0, -.035, c + .080), .022, (1.6, .8, .6)), ((0, -.002, c + .200), .029, (.92, 1, 1.12)), ((0, .002, c + .234), .014, (1, 1, .9))], g, .007); ring('bd_ha', .070, .006, g, loc=(0, .045, c + .205), rot=(math.pi / 2, 0, 0), seg=36, seg2=7); [rod(f'bd_hr{k}', (.075 * math.cos(k * .524), .045, c + .205 + .075 * math.sin(k * .524)), (.100 * math.cos(k * .524), .045, c + .205 + .100 * math.sin(k * .524)), .0032, g, segs=5, r2=.001) for k in range(12)]
+    for s in (-1, 1):
+        x = s * .17; lathe(f'bd_ck{s}', [(0, 0), (.028, 0), (.026, .010), (.008, .018), (.007, .060), (.020, .070), (.021, .076), (0, .074)], g, loc=(x, -.10, z0 + .075), seg=22); cy(f'bd_ca{s}', (x, -.10, z0 + .185), .010, .075, m('white'), seg=14); sphere(f'bd_fm{s}', (x, -.10, z0 + .240), .0085, m('flame'), scale=(1, 1, 2.0), sub=2); lathe(f'bd_va{s}', [(0, 0), (.020, 0), (.024, .03), (.012, .055), (.018, .070), (.015, .070), (0, .05)], g, loc=(s * .245, -.09, z0 + .075), seg=20); r = random.Random(7 + s); [rod(f'bd_fs{s}{k}', (s * .245, -.09, z0 + .13), (s * .245 + r.uniform(-.035, .035), -.09 + r.uniform(-.03, .02), z0 + .22 + r.uniform(0, .06)), .0018, m('leaf'), segs=4) for k in range(6)]; dabs(f'noline_bd_fb{s}', [(Vector((s * .245 + r.gauss(0, .022), -.09 + r.gauss(0, .016), z0 + .245 + r.gauss(0, .025))), Vector((r.gauss(0, 1), -1, .6)).normalized()) for _ in range(70)], leaf_mat('p2_white', (.97, .95, .90), vary=.05) if s < 0 else leaf_mat('p2_yellow', (.97, .82, .32), vary=.08), 'leaf', .020, .012, 5)
+    lathe('bd_ko', [(0, 0), (.030, 0), (.040, .020), (.036, .042), (.040, .048), (.034, .048), (0, .036)], g, loc=(0, -.115, z0 + .075), seg=26); [rod(f'bd_in{k}', ((k - 1) * .008, -.115, z0 + .11), ((k - 1) * .010, -.115, z0 + .185), .0016, m('green_cloth'), segs=5) for k in range(3)]
+@prop('dressing', 'wooden water trough at a well or shrine: bamboo spout running, ladles laid across')
+def water_trough():
+    W, D, z0, h = 1.30, .52, .42, .30
+    for s in (-1, 1): bx(f'wt_l{s}', (0, s * (D / 2 - .02), z0 + h / 2), (W + .08, .04, h), m('cypress')); bx(f'wt_e{s}', (s * (W / 2 - .03), 0, z0 + h / 2 - .01), (.04, D - .06, h - .02), m('cypress')); bx(f'wt_f{s}', (s * .46, 0, z0 - .03), (.09, D + .12, .07), m('wood')); [bx(f'wt_g{s}{q}', (s * .46, q * .22, (z0 - .06) / 2), (.075, .075, z0 - .06), m('wood')) for q in (-1, 1)]
+    bx('wt_b', (0, 0, z0 + .02), (W, D - .06, .04), m('cypress')); n = 36; poly('wt_w', [(-(W - .10) / 2 + (W - .10) * i / n, -(D - .08) / 2 + (D - .08) * j / 14, z0 + h - .055 + .003 * math.sin(math.hypot((i / n - .80) * W, (j / 14 - .5) * D) * 60) * math.exp(-math.hypot((i / n - .80) * W, (j / 14 - .5) * D) * 3)) for i in range(n + 1) for j in range(15)], [(i * 15 + j, (i + 1) * 15 + j, (i + 1) * 15 + j + 1, i * 15 + j + 1) for i in range(n) for j in range(14)], m('water'), smooth=True); [ring(f'noline_wt_r{k}', .05 + k * .045, .0025, m('white'), loc=(.39, 0, z0 + h - .050), seg=36, seg2=4) for k in range(3)]
+    for k in range(3): x = -.45 + k * .24; rod(f'wt_h{k}', (x, .20, z0 + h + .035), (x + .03, -.42, z0 + h + .005), .0065, m('bamboo'), segs=10); lathe(f'wt_c{k}', [(0, 0), (.036, 0), (.038, .004), (.038, .062), (.034, .062), (.033, .008), (0, .008)], m('bamboo'), loc=(x - .001, .225, z0 + h + .002), seg=26)
+    rod('wt_p', (.86, 0, 0), (.86, 0, 1.18), .038, m('wood'), segs=12); rod('wt_s', (.98, 0, 1.12), (.42, 0, 1.00), .032, m('bamboo_green'), segs=16); [ring(f'wt_n{k}', .0335, .004, m('bamboo_green'), loc=(.90 - k * .22, 0, 1.103 - k * .047), rot=(0, math.pi / 2 - .21, 0), seg=22, seg2=6) for k in range(3)]; _braid('wt_t', [(.86 + .05 * math.cos(a), .05 * math.sin(a), 1.09) for a in [i * .4 for i in range(17)]], .010, 'rope', 12); tube('noline_wt_f', [(.41, 0, .998), (.385, 0, .97), (.375, 0, .86), (.372, 0, z0 + h - .05)], .013, m('water'), seg=8, r1=.009)
+@prop('shrine', 'ema rack: votive plaques with a galloping horse and a wish, hung in rows under a shingled roof')
+def ema_rack():
+    for s in (-1, 1): bx(f'er_p{s}', (s * .86, 0, .92), (.08, .08, 1.84), m('wood')); bx(f'er_f{s}', (s * .86, 0, .04), (.12, .46, .08), m('wood')); [bx(f'er_r{s}{k}', (0, s * (.06 + k * .095), 1.955 - k * .048), (2.10, .115, .018), m('wood_dark'), rot=(-s * .46, 0, 0)) for k in range(4)]
+    bx('er_ri', (0, 0, 1.985), (2.16, .06, .045), m('wood_dark')); [bx(f'er_b{k}', (0, 0, z), (1.80, .035, .045), m('wood')) for k, z in enumerate((.62, 1.04, 1.46))]; r = random.Random(13); pt = [(-.066, 0), (.066, 0), (.066, .070), (0, .100), (-.066, .070)]
+    for row, z in enumerate((.62, 1.04, 1.46)):
+        for lay in range(2):
+            for k in range(10):
+                if r.random() < .10 + .12 * lay: continue
+                x = -.72 + k * .160 + lay * .06 + r.uniform(-.012, .012); a = r.uniform(-.14, .14); y = -.030 - .013 * lay - r.uniform(0, .004); zz = z - .115 - lay * .030
+                with Capture() as cp:
+                    prism(f'er_e{row}{lay}{k}', pt, .008, m('cypress'), plane='xz')
+                    if r.random() < .72: painted(f'er_h{row}{lay}{k}', [(px * .96, -.0046, .002 + pz * .96) for px, pz in pt], [(0, 1, 2, 3, 4)], [(.5 + px / .138, pz / .100) for px, pz in pt], 'ema')
+                    else: [poly(f'noline_er_t{row}{lay}{k}{q}', [(.040 - q * .020 + sx * .0035, -.0046, .012 + sz * r.uniform(.035, .055)) for sx, sz in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(0, 1, 2, 3)], m('ink')) for q in range(4)]
+                    tube(f'er_c{row}{lay}{k}', [(-.014, -.004, .088), (0, 0, .128), (.014, -.004, .088)], .0026, m('red'), seg=5)
+                pivot(f'er_q{row}{lay}{k}', cp.objs, (x, y, zz), (r.uniform(-.03, .06), a, r.uniform(-.10, .10)))
+@prop('shrine', 'omikuji: fortune slips folded and knotted on lines between posts, and the hexagonal draw box')
+def omikuji():
+    for s in (-1, 1): bx(f'om_p{s}', (s * .72, 0, .66), (.06, .06, 1.32), m('wood')); bx(f'om_f{s}', (s * .72, 0, .03), (.09, .40, .06), m('wood')); [rod(f'om_b{s}{q}', (s * .72, q * .16, .06), (s * .72, 0, .42), .014, m('wood'), segs=8) for q in (-1, 1)]
+    bx('om_top', (0, 0, 1.30), (1.62, .07, .05), m('wood')); r = random.Random(14); pp = [m('paper'), ink('p3_slip', (.99, .97, .93), shade=.25), ink('p3_slip2', (.97, .86, .84), shade=.25)]
+    for row, z in enumerate((.72, .92, 1.12)):
+        tube(f'om_l{row}', [(-.70 + 1.40 * i / 20, 0, z - .025 * math.sin(math.pi * i / 20)) for i in range(21)], .0035, m('rope'), seg=6)
+        for k in range(30):
+            x = -.66 + k * .0455 + r.uniform(-.006, .006); zl = z - .025 * math.sin(math.pi * (x + .7) / 1.4); mt = pp[0 if r.random() < .5 else 1 if r.random() < .8 else 2]; w = .0085; o = blob(f'noline_om_k{row}{k}', [((x, -.004, zl), .0135, (1.05, .8, .85))], mt, .008)
+            for s in (-1, 1): L_ = r.uniform(.045, .075); a = s * r.uniform(.12, .55); d = Vector((math.sin(a), -.12 * r.random(), -math.cos(a))); q = Vector((d.z, 0, -d.x)).normalized() * w; p = Vector((x, -.008 - .003 * s, zl - .004)); poly(f'noline_om_s{row}{k}{s}', [tuple(p + q), tuple(p - q), tuple(p + d * L_ - q), tuple(p + d * L_ + q)], [(0, 1, 2, 3)], mt)
+    bx('om_ta', (1.12, -.05, .50), (.36, .36, .03), m('wood_light')); [bx(f'om_tl{sx}{sy}', (1.12 + sx * .14, -.05 + sy * .14, .245), (.035, .035, .49), m('wood')) for sx in (-1, 1) for sy in (-1, 1)]; n = 6; hx = lambda R, z: [(1.12 + math.cos(6.28318 * (i + .5) / n) * R, -.05 + math.sin(6.28318 * (i + .5) / n) * R, .515 + z) for i in range(n)]; vs = hx(.070, 0) + hx(.070, .26); poly('om_box', vs, [(i, (i + 1) % 6, 6 + (i + 1) % 6, 6 + i) for i in range(6)] + [tuple(range(6))[::-1], tuple(range(6, 12))], m('lacquer_red')); [poly(f'om_bd{q}', hx(.0725, z) + hx(.0725, z + .016), [(i, (i + 1) % 6, 6 + (i + 1) % 6, 6 + i) for i in range(6)], m('gold')) for q, z in enumerate((.002, .243))]; [rod(f'om_t{k}', (1.12 + (k - 1) * .006, -.05, .70), (1.12 + (k - 1) * .022, -.055, .86), .0034, m('bamboo'), segs=6) for k in range(3)]
+@prop('tools', 'shoulder pole (tenbin-bo) with two woven baskets: radishes on one side, greens and aubergines on the other')
+def vendor_load():
+    P = [(-.92 + 1.84 * i / 20, 0, .66 + .035 * math.sin(math.pi * i / 20)) for i in range(21)]; tube('vl_p', P, .018, m('bamboo'), seg=12); [ring(f'vl_n{k}', .0185, .003, m('bamboo'), loc=P[2 + k * 4], rot=(0, math.pi / 2, 0), seg=18, seg2=5) for k in range(5)]; r = random.Random(12)
+    for s in (-1, 1):
+        x = s * .72; woven(f'vl_b{s}', [(.165, .008), (.205, .035), (.235, .110), (.240, .185)], 28, loc=(x, 0, 0), wall=[(0, .010), (.160, .010), (.198, .036), (.229, .110), (.233, .180)]); [tube(f'vl_r{s}{a}', [(x + math.cos(a * 1.5708 + .785) * .236, math.sin(a * 1.5708 + .785) * .236, .180), (x + math.cos(a * 1.5708 + .785) * .10, math.sin(a * 1.5708 + .785) * .10, .46), (x, 0, .672)], .0052, m('rope'), seg=7) for a in range(4)]; ring(f'vl_k{s}', .022, .006, m('rope'), loc=(x, 0, .672), rot=(0, math.pi / 2, 0), seg=18, seg2=6)
+    for k in range(9): o = daikon(f'vl_d{k}', (-.72 + (k % 3 - 1) * .085, (k // 3 - 1) * .080, .150), 0, .62, True, k); o.rotation_euler = (r.uniform(-.25, .25), -1.15 + r.uniform(-.2, .2), r.uniform(0, 6.28))
+    greens('vl_g', (.72, .06, .14), 14, 3, .10); [nasu(f'vl_e{k}', (.72 + math.cos(k * .8) * .11, -.08 + math.sin(k * .8) * .05, .175 + .02 * (k % 2)), k * 1.3, .2, 1.05) for k in range(7)]
+@prop('dressing', 'firewood stack: split logs end-on in a rack, bark side and pale split faces, under a shingled roof')
+def firewood_stack():
+    r = random.Random(21); bark, face = ink('p3_bark', (.40, .31, .25), shade=.35, grain='granite'), m('cypress')
+    for row in range(8):
+        for k in range(12):
+            x = -.92 + k * .168 + (row % 2) * .08; z = .155 + row * .128; R = r.uniform(.066, .080); a0 = r.uniform(0, 6.28); split = r.random() < .72; ang = [a0 + t for t in ([0, .52, 1.05, 1.57, 2.1] if split else [i * .628 for i in range(10)])]; pts = [(math.cos(a) * R, math.sin(a) * R) for a in ang] + ([(-.35 * R * math.cos(a0 + 1.05), -.35 * R * math.sin(a0 + 1.05))] if split else []); n = len(pts); y0, y1 = -.30 + r.uniform(-.025, .025), .30
+            if x > .98: continue
+            v = [(x + px, y0, z + pz) for px, pz in pts] + [(x + px, y1, z + pz) for px, pz in pts]; poly(f'fw{row}_{k}', v, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], bark if row % 3 or not split else m('wood')); poly(f'fw_f{row}_{k}', v[:n], [tuple(range(n))], face if r.random() < .75 else m('wood_light')); [tube(f'noline_fw_r{row}_{k}{q}', [(x + math.cos(a) * R * q, y0 - .001, z + math.sin(a) * R * q) for a in ([a0 + i * .26 for i in range(9)] if split else [i * .35 for i in range(19)])], .0016, m('wood'), seg=4) for q in (.45, .75)]
+    for s in (-1, 1): [bx(f'fw_p{s}{q}', (s * 1.08, q * .24, .64), (.06, .06, 1.28 - .10 * (q < 0)), m('wood_dark')) for q in (-1, 1)]; bx(f'fw_s{s}', (0, s * .20, .045), (2.24, .07, .07), m('wood_dark'))
+    for k in range(5): bx(f'fw_r{k}', (0, -.46 + k * .20, 1.245 + k * .034), (2.44, .235, .018), m('wood_dark'), rot=(.17 + .02, 0, 0))
+    r2 = random.Random(5); [stone(f'fw_st{k}', (-1.0 + k * .66 + r2.uniform(-.1, .1), .02 + r2.uniform(-.2, .2), 1.335), .07, (1.2, 1, .7)) for k in range(4)]
+@prop('shrine', 'shimenawa: thick twisted straw rope with zigzag paper streamers and tassels round a sacred rock')
+def sacred_rope():
+    stone('sr_rock', (0, .16, .42), .62, (1.35, .85, .95)); stone('sr_r2', (.72, -.02, .06), .22, (1.1, .9, .8), True); tuft('sr_g', 40, .16, (.08, .24), .012, 4, at=(-.70, -.10)); tuft('sr_g2', 26, .12, (.08, .20), .012, 6, at=(.42, -.38)); mossy('sr_m', (0, .16, .40), .62, (1.25, .78, .92), 7, 240)
+    f = lambda t: Vector((-1.10 + 2.20 * t, -.36, 1.62 - .30 * math.sin(math.pi * t))); n = 260
+    for k in range(3): tube(f'sr_s{k}', [tuple(f(i / n) + Vector((0, math.cos(i / n * 75 + k * 2.094), math.sin(i / n * 75 + k * 2.094))) * (.016 + .026 * math.sin(math.pi * i / n))) for i in range(n + 1)], .034, m('straw'), seg=9)
+    for s in (-1, 1): rod(f'sr_p{s}', (s * 1.12, -.36, 0), (s * 1.12, -.36, 1.86), .042, m('wood'), segs=14); _braid(f'sr_w{s}', [(s * 1.12 + .055 * math.cos(a), -.36 + .055 * math.sin(a), 1.585 + a * .004) for a in [i * .4 for i in range(33)]], .012, 'straw', 22)
+    pp = ink('p3_shide', (.99, .98, .95), shade=.30)
+    for k in range(4):
+        t = .20 + k * .20; p = f(t) + Vector((0, -.045, -.045)); w, h = .062, .090
+        for q in range(4): x0 = p.x + (q % 2) * w * .62 - .03; z = p.z - q * h * .80; y = p.y - .006 - q * .007; poly(f'sr_z{k}{q}', [(x0, y, z), (x0 + w, y - .004, z), (x0 + w, y - .010, z - h), (x0, y - .006, z - h)], [(0, 1, 2, 3)], pp)
+    for k in range(3): t = .30 + k * .20; p = f(t) + Vector((0, 0, -.04)); r = random.Random(k); [rod(f'sr_t{k}{q}', tuple(p + Vector((r.gauss(0, .006), r.gauss(0, .006), .01))), tuple(p + Vector((r.gauss(0, .024), r.gauss(0, .020), -.24 + r.uniform(-.02, .02)))), .0045, m('straw'), segs=4) for q in range(18)]; ring(f'sr_k{k}', .020, .007, m('rope'), loc=tuple(p + Vector((0, 0, -.045))), seg=18, seg2=6)
+@prop('tools', 'fire brigade (hikeshi): matoi standard with its paper streamers, fire hooks, and buckets stacked in a pyramid')
+def fire_brigade():
+    rod('fb_p', (0, 0, 0), (0, 0, 2.30), .024, m('lacquer'), segs=14); bx('fb_ft', (0, 0, .04), (.34, .34, .08), m('wood_dark')); w = m('white'); lathe('fb_h1', [(0, 2.36), (.15, 2.37), (.17, 2.40), (.17, 2.47), (.15, 2.50), (0, 2.51)], w, seg=32); poly('fb_sq', [(x * .13, y * .13, z) for z in (2.50, 2.70) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)], w); lathe('fb_h2', [(0, 2.70), (.10, 2.71), (.13, 2.77), (.115, 2.84), (.05, 2.89), (0, 2.90)], w, seg=32); ln = m('ink')
+    for a in range(4): c, s = math.cos(a * 1.5708), math.sin(a * 1.5708); pt = lambda u, z: (s * -.1312 + c * u if 0 else c * u + s * .1312, s * u - c * .1312, z); [poly(f'noline_fb_m{a}{q}', [pt(u0, z0), pt(u1, z0), pt(u1, z1), pt(u0, z1)], [(0, 1, 2, 3)], ln) for q, (u0, u1, z0, z1) in enumerate(((-.095, .095, 2.525, 2.548), (-.095, .095, 2.575, 2.598), (-.095, .095, 2.625, 2.648), (-.012, .012, 2.52, 2.68)))]
+    r = random.Random(2); n = 40
+    for k in range(n):
+        a = 6.28318 * k / n; sw = r.uniform(.02, .10); L_ = r.uniform(.72, .82); vs = []
+        for i in range(9): t = i / 8; q = .162 + .05 * math.sin(t * 2.2) + sw * t; b = a + .05 * math.sin(t * 5 + k); vs += [(math.cos(b - .062) * q, math.sin(b - .062) * q, 2.40 - L_ * t), (math.cos(b + .062) * q, math.sin(b + .062) * q, 2.40 - L_ * t)]
+        poly(f'fb_b{k}', vs, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(8)], w if k % 2 else ink('p3_baren', (.20, .20, .25), shade=.3))
+    for k in range(3): x = .46 + k * .13; rod(f'fb_hk{k}', (x, -.34, 0), (x - .02 * k, .02, 2.0 + .06 * k), .016, m('wood'), segs=10); tube(f'fb_hi{k}', [(x - .02 * k, .02, 1.98 + .06 * k), (x - .02 * k, .03, 2.10 + .06 * k), (x - .02 * k, -.03, 2.14 + .06 * k), (x - .02 * k, -.10, 2.10 + .06 * k), (x - .02 * k, -.13, 2.03 + .06 * k)], .011, m('iron'), seg=8, r1=.003)
+    bx('fb_ra', (.60, .10, 1.10), (.62, .05, .07), m('wood_dark')); [bx(f'fb_rp{s}', (.60 + s * .29, .12, .58), (.06, .06, 1.16), m('wood_dark')) for s in (-1, 1)]; bx('fb_bench', (-.72, .28, .15), (1.16, .36, .05), m('wood_dark')); [bx(f'fb_bl{s}', (-.72 + s * .48, .28, .065), (.06, .34, .13), m('wood_dark')) for s in (-1, 1)]
+    for row, c in enumerate((4, 3, 2, 1)):
+        for k in range(c):
+            x, z = -.72 + (k - c / 2 + .5) * .275, .175 + row * .225
+            for o in L.stave_bucket(f'fb_k{row}{k}', .105, .125, .215, m('wood'), hoops=(.18, .80), seg=18): o.location = o.location + Vector((x, .28, z))
+            pic_quad(f'fb_km{row}{k}', (x, .28 - .1215, z + .11), .10, .10, 'drumskin', uv=(.12, .12, .88, .88))
+@prop('dressing', 'tower of nested bamboo baskets and a round tray leaning on it')
+def basket_stack():
+    for k in range(6): R = .235 - k * .008; woven(f'bks{k}', [(R * .74, 0), (R * .86, .020), (R * .97, .085), (R, .135)], 26, loc=(.004 * math.sin(k * 2), .004 * math.cos(k * 3), .008 + k * .072), bw=.0135, wall=[(0, .004), (R * .70, .004), (R * .83, .022), (R * .94, .085), (R * .965, .130)] if k == 5 else None)
+    with Capture() as cp:
+        n = 30; R = .30
+        for q in (0, 1):
+            vs, fs = [], []
+            for k in range(n):
+                c = -1 + 2 * (k + .5) / n; e = math.sqrt(max(0, 1 - c * c)); M = 40
+                for i in range(M): t0, t1 = (-e + 2 * e * i / M), (-e + 2 * e * (i + 1) / M); l = lambda t: .0024 * math.sin(math.pi * (t * n / 4 + k * .5) + q * math.pi); b = len(vs); h = .84 / n; vs += [((t0 if q == 0 else c + sg * h) * R, (c + sg * h if q == 0 else t0) * R, l(t0)) for sg in (-1, 1)] + [((t1 if q == 0 else c + sg * h) * R, (c + sg * h if q == 0 else t1) * R, l(t1)) for sg in (-1, 1)]; fs.append((b, b + 2, b + 3, b + 1))
+            poly(f'bks_w{q}', vs, fs, m('bamboo' if q else 'wood_light'), smooth=True)
+        ring('bks_r', R, .012, m('wood_light'), seg=60, seg2=8); [ring(f'bks_rt{k}', .0135, .0024, m('rope'), loc=(math.cos(k * .628) * R, math.sin(k * .628) * R, 0), rot=(math.pi / 2, 0, k * .628), seg=12, seg2=4) for k in range(10)]
+    pivot('bks_t', cp.objs, (.375, .06, .285), (0, -1.12, .16))
+@prop('dressing', 'bundles of rice straw stood up to dry, ears drooping, and a coil of straw rope')
+def straw_bundles():
+    r = random.Random(80); dry = leaf_mat('p3_straw', (.84, .70, .40), vary=.10)
+    for k in range(6):
+        x, y = -.86 + k * .34 + r.uniform(-.04, .04), r.uniform(-.10, .10); sp = []
+        lathe(f'sb{k}', [(0, 0), (.135, 0), (.125, .06), (.070, .46), (.066, .52), (.085, .66), (.05, .74), (0, .74)], m('straw'), loc=(x, y, 0), seg=20)
+        for q in range(95):
+            a = r.uniform(0, 6.28); rr = .135 * math.sqrt(r.uniform(.55, 1.1)); p0, p1 = (x + math.cos(a) * rr, y + math.sin(a) * rr, 0), (x + math.cos(a) * .070, y + math.sin(a) * .070, .49); o = r.uniform(.07, .22); top = (x + math.cos(a) * (.07 + o * .5), y + math.sin(a) * (.07 + o * .5), .76 + r.uniform(-.05, .10)); end = (x + math.cos(a) * (.07 + o), y + math.sin(a) * (.07 + o), .74 + r.uniform(-.16, .06))
+            if q % 3 == 0: tube(f'noline_sb_l{k}{q}', [p0, p1], .0032, m('straw'), seg=4)
+            tube(f'noline_sb_t{k}{q}', [p1, top, end], .0028, m('straw'), seg=4, r1=.0012); sp += [(Vector(top).lerp(Vector(end), t), (Vector(end) - Vector(top)).normalized()) for t in (.2, .5, .8, 1.0)]
+        dabs(f'noline_sb_e{k}', sp, dry, 'leaf', .034, .010, k, flat=.9); [ring(f'sb_y{k}{q}', .073, .0075, m('rope'), loc=(x, y, .475 + q * .013), seg=24, seg2=6) for q in range(3)]
+    for k in range(5): _braid(f'sb_c{k}', [(.30 + math.cos(a) * (.20 - .006 * (k % 2)), -.52 + math.sin(a) * (.20 - .006 * (k % 2)), .018 + k * .032) for a in [6.28318 * i / 36 for i in range(37)]], .019, 'rope', 16)
+@prop('dressing', 'yatai food stall: skewers over a charcoal grill, dango on a red tray, bowls, a striped awning and a lantern')
+def food_table():
+    W, D = 1.56, .74
+    for k in range(4): bx(f'ft_t{k}', (0, -.27 + k * .18, .76), (W, .174, .030), m('wood_light'))
+    for sx in (-1, 1): [bx(f'ft_l{sx}{sy}', (sx * .72, sy * .32, 1.02 if sy > 0 else .97), (.05, .05, 2.04 if sy > 0 else 1.94), m('wood')) for sy in (-1, 1)]; bx(f'ft_e{sx}', (sx * .72, 0, .70), (.045, .62, .06), m('wood'))
+    bx('ft_sh', (0, 0, .24), (W - .1, .58, .025), m('wood')); bx('ft_ap', (0, -.355, .68), (W - .1, .02, .10), m('wood')); n = 12
+    f = lambda u, v: (-.94 + 1.88 * u, -.56 + 1.06 * v, 2.06 + .13 * math.sin(math.pi * min(1, v * .62 + .30)) - .035 * abs(math.sin(u * math.pi * n / 2)) * (1 - v) * 0 - .02 * math.sin(u * math.pi))
+    for k in range(n): poly(f'ft_aw{k}', [f((k + i / 4) / n, j / 10) for i in range(5) for j in range(11)], [(i * 11 + j, (i + 1) * 11 + j, (i + 1) * 11 + j + 1, i * 11 + j + 1) for i in range(4) for j in range(10)], m('indigo' if k % 2 else 'white'), smooth=True); x0, x1 = -.94 + 1.88 * k / n, -.94 + 1.88 * (k + 1) / n; y, z = f((k + .5) / n, 0)[1:]; poly(f'ft_vl{k}', [(x0, y, z), (x1, y, z)] + [(x1 - (x1 - x0) * i / 8, y - .006, z - .12 - .035 * math.sin(math.pi * i / 8)) for i in range(9)], [tuple(range(11))], m('indigo' if k % 2 else 'white'))
+    rod('ft_pf', (-.94, -.555, f(.5, 0)[2]), (.94, -.555, f(.5, 0)[2]), .013, m('bamboo'), segs=10)
+    gx = -.42; [bx(f'ft_gw{q}', (gx, .02 + q * .145, .845), (.56, .025, .14), m('clay')) for q in (-1, 1)]; [bx(f'ft_ge{q}', (gx + q * .27, .02, .845), (.025, .30, .14), m('clay')) for q in (-1, 1)]; bx('ft_ga', (gx, .02, .80), (.52, .27, .05), m('ash')); r = random.Random(9); [blob(f'ft_co{k}', [((gx + r.uniform(-.22, .22), .02 + r.uniform(-.10, .10), .838), .026, (1.3, 1, .7), (0, 0, k))], m('ember') if k % 3 else m('iron'), .014) for k in range(16)]
+    for k in range(7): x = gx - .225 + k * .075; rod(f'ft_sk{k}', (x, -.24, .925), (x, .17, .925), .0024, m('bamboo'), segs=5); [blob(f'ft_mt{k}{j}', [((x, -.055 + j * .055, .926), .019, (1.0, 1.25, .8))], ink('p3_grill', (.62, .34, .17), shade=.45, wash=.3, hi=.5, tight=.92), .010) for j in range(4)]
+    lathe('ft_tr', [(0, .0), (.20, .0), (.215, .022), (.205, .022), (.195, .008), (0, .008)], m('lacquer_red'), loc=(.16, .03, .776), seg=40, sy=.72)
+    for k in range(6): x = .035 + k * .050; rod(f'ft_ds{k}', (x, -.13, .797), (x, .10, .797), .0020, m('bamboo'), segs=5); [sphere(f'ft_d{k}{j}', (x, -.02 + j * .035, .798), .0175, ink('p3_' + c, {'dango_g': (.62, .74, .46), 'dango_w': (.97, .95, .91), 'dango_p': (.96, .72, .76)}[c], shade=.4, hi=.6, tight=.94), sub=2) for j, c in enumerate(('dango_g', 'dango_w', 'dango_p'))]
+    for q in range(3): [lathe(f'ft_bo{q}{k}', [(0, .006), (.028, .006), (.029, 0), (.033, 0), (.034, .009), (.054, .024), (.064, .048), (.061, .048), (.050, .026), (0, .018)], m(('glaze_white', 'glaze_blue', 'celadon')[q]), loc=(.50 + (q % 2) * .14, -.12 + q * .14, .776 + k * .016), seg=26) for k in range(4)]
+    lathe('ft_jar', [(0, 0), (.055, 0), (.075, .06), (.070, .13), (.045, .16), (.048, .175), (.040, .175), (0, .15)], m('glaze_brown'), loc=(.30, .24, .776), seg=26); L.stave_bucket('ft_bk', .13, .16, .20, m('cypress'), hoops=(.25, .8)); [setattr(o, 'location', o.location + Vector((-.40, 0, .255))) for o in list(bpy.data.objects) if o.name.startswith('ft_bk') and o.parent is None]
+    with Capture() as cp: chochin()
+    pivot('ft_ln', cp.objs, (.84, -.50, 1.32), (0, 0, .5)).scale = (.85, .85, .85)

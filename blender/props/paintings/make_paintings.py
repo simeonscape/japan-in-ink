@@ -127,4 +127,39 @@ def label():          # sake barrel front: long-life character over a red sun an
         for _ in range(220): x = cx + r.uniform(-1, 1) * w * .85; y = cy + r.uniform(-40, 20); d.line((x, y, x + r.uniform(-14, 14), y - 22), fill=r.choice([(60, 104, 76), (26, 52, 42), (92, 130, 84)]), width=3)
     if FONT: d.text((450, 325), '壽', font=ImageFont.truetype(FONT, 380), fill=(30, 28, 32), anchor='mm', stroke_width=5, stroke_fill=(30, 28, 32)); [d.text((790, 110 + k * 92), c, font=ImageFont.truetype(FONT, 84), fill=(30, 28, 32), anchor='mm') for k, c in enumerate('清酒')]; [d.text((112, 110 + k * 92), c, font=ImageFont.truetype(FONT, 84), fill=(30, 28, 32), anchor='mm') for k, c in enumerate('上々')]
     save(im, 'label.jpg')
-if __name__ == '__main__': [f() for f in (byobu, scroll, handscroll, fan, asanoha, koban, shell, label)]
+def tomoe(im, cx, cy, R, col, ring=True):     # three commas chasing each other, the crest of shrine drums
+    S = 4; n = int(R * 2.3) * S; m = Image.new('L', (n, n), 0); d = ImageDraw.Draw(m); c = n / 2; r = R * S
+    for k in range(3):
+        a0 = k * 2 * math.pi / 3 - .6; pts = [(a0 + t * 2.35, .43 + .47 * min(1, t * 1.5) * (1 if t < 1 else 1), .30 * (1 - t) ** .8) for t in [i / 60 for i in range(61)]]
+        for a, q, w in pts: x, y, w = c + math.cos(a) * r * q * .92, c + math.sin(a) * r * q * .92, r * (w * .86 + .012); d.ellipse((x - w, y - w, x + w, y + w), fill=255)
+    if ring: d.ellipse((c - r, c - r, c + r, c + r), outline=255, width=int(r * .07))
+    m = m.resize((n // S, n // S), Image.LANCZOS); im.paste(Image.new('RGB', m.size, col), (int(cx - m.width / 2), int(cy - m.height / 2)), m)
+def crests():
+    im = ground(800, 800, (232, 214, 178), 4, 31); d = ImageDraw.Draw(im); tomoe(im, 400, 400, 235, (32, 28, 32), False); a = np.array(im).astype(float); yy, xx = np.mgrid[0:800, 0:800]; q = np.hypot(xx - 400, yy - 400) / 400; a *= (1 - .16 * np.clip((q - .72) / .28, 0, 1))[..., None]; save(Image.fromarray(a.clip(0, 255).astype('uint8')), 'drumskin.jpg')
+    W, H = 1800, 760; im = ground(W, H, (244, 226, 176), 3, 33); d = ImageDraw.Draw(im); [tomoe(im, x, 390, 180, (178, 44, 36)) for x in (450, 1350)]; f = ImageFont.truetype(FONT, 190) if FONT else None
+    if f: [d.text((x, 290 + k * 210), ch, font=f, fill=(34, 30, 34), anchor='mm', stroke_width=3, stroke_fill=(34, 30, 34)) for x in (0, 900, 1800) for k, ch in enumerate('祭禮')]
+    a = np.array(im).astype(float); y = np.arange(H)[:, None]; r = (y % 38) / 38; a *= (1 - .20 * np.exp(-((r - .5) / .10) ** 2) + .05 * np.cos(r * 6.283))[..., None]; save(Image.fromarray(a.clip(0, 255).astype('uint8')), 'chochin.jpg')
+    W, H = 300, 1500; im = ground(W, H, (238, 232, 216), 3, 35); d = ImageDraw.Draw(im); d.rectangle((0, 0, W, 210), fill=(172, 46, 38)); d.rectangle((0, 236, W, 250), fill=(172, 46, 38)); [tomoe(im, 150, y, 112, (34, 32, 40)) for y in (430, 730, 1030)]; d.rectangle((0, 1360, W, 1500), fill=(44, 62, 100)); a = np.array(im).astype(float) + (noise(H, W, (1, 14), 6) * 5)[..., None]; save(Image.fromarray(a.clip(0, 255).astype('uint8')), 'banner.jpg')
+    W, H = 300, 760; im = ground(W, H, (240, 232, 212), 3, 37); d = ImageDraw.Draw(im); d.rectangle((14, 14, W - 14, H - 14), outline=(60, 54, 56), width=5)
+    if FONT: [d.text((150, 150 + k * 230), c, font=ImageFont.truetype(FONT, 200), fill=(30, 28, 32), anchor='mm', stroke_width=2, stroke_fill=(30, 28, 32)) for k, c in enumerate('大福帳')]
+    save(im, 'ledger.jpg')
+def boards():
+    def wood(W, H, rgb, seed): a = np.zeros((H, W, 3)) + rgb; y = noise(H, W, (60, 5), seed) * 7 + noise(H, W, (30, 1.2), seed + 1) * 4; a += y[..., None] * (1, .92, .8); return Image.fromarray(a.clip(0, 255).astype('uint8'))
+    im = wood(500, 1640, (206, 168, 118), 3); d = ImageDraw.Draw(im)
+    if FONT: [d.text((250, 330 + k * 400), c, font=ImageFont.truetype(FONT, 370), fill=(28, 24, 26), anchor='mm', stroke_width=5, stroke_fill=(28, 24, 26)) for k, c in enumerate('御休處')]; d.rectangle((190, 1410, 310, 1530), fill=(182, 48, 38)); d.text((250, 1470), '茶', font=ImageFont.truetype(FONT, 100), fill=(240, 226, 200), anchor='mm')
+    save(im, 'sign.jpg')
+    # votive plaque: a black horse at a gallop, drawn with the brush, and a wish down the side
+    W, H = 640, 440; im = wood(W, H, (218, 184, 134), 9); d = ImageDraw.Draw(im); K = (36, 32, 36); body = smooth([(150, 215), (190, 165), (265, 170), (335, 165), (385, 120), (420, 78), (455, 62), (470, 78), (510, 112), (505, 132), (462, 126), (440, 150), (420, 205), (385, 245), (300, 250), (215, 262), (165, 262), (150, 215)], 12); d.polygon(body, fill=K)
+    for pts, a, b in (([(180, 235), (150, 285), (185, 320), (140, 372)], 40, 13), ([(215, 245), (225, 295), (285, 322), (262, 372)], 38, 13), ([(385, 225), (440, 262), (425, 312), (462, 330)], 34, 12), ([(360, 235), (375, 292), (345, 330), (372, 368)], 34, 12)): stroke(d, smooth(pts), a, b, K, .1)
+    for q in range(9): stroke(d, smooth([(405 - q * 8, 88 + q * 11), (372 - q * 9, 78 + q * 9), (338 - q * 8, 98 + q * 9)]), 9, 3, K, .5)
+    for q in range(8): stroke(d, smooth([(160, 200 + q * 3), (110 - q * 3, 180 + q * 9), (72 + q * 5, 230 + q * 13)]), 10, 3, K, .5)
+    d.polygon([(265, 150), (335, 150), (345, 235), (262, 238)], fill=(182, 48, 38)); d.line([(268, 170), (340, 170)], fill=(236, 206, 120), width=6); d.line([(440, 88), (490, 122)], fill=(182, 48, 38), width=7); d.ellipse((456, 80, 466, 90), fill=(240, 230, 210))
+    if FONT: [d.text((582, 90 + k * 78), c, font=ImageFont.truetype(FONT, 72), fill=K, anchor='mm') for k, c in enumerate('奉納')]; d.text((582, 330), '午', font=ImageFont.truetype(FONT, 58), fill=(182, 48, 38), anchor='mm')
+    save(im, 'ema.jpg')
+    W, H = 500, 300; im = wood(W, H, (150, 116, 82), 15); d = ImageDraw.Draw(im)        # front of the offering box
+    if FONT: [d.text((350 - k * 200, 150), c, font=ImageFont.truetype(FONT, 185), fill=(30, 26, 28), anchor='mm', stroke_width=3, stroke_fill=(30, 26, 28)) for k, c in enumerate('奉納')]
+    save(im, 'saisen.jpg')
+    im = ground(300, 300, (240, 232, 212), 3, 41); d = ImageDraw.Draw(im); d.rectangle((10, 10, 290, 290), outline=(182, 48, 38), width=10)
+    if FONT: d.text((150, 150), '酒', font=ImageFont.truetype(FONT, 220), fill=(30, 28, 32), anchor='mm', stroke_width=3, stroke_fill=(30, 28, 32))
+    save(im, 'sake.jpg')
+if __name__ == '__main__': [f() for f in (byobu, scroll, handscroll, fan, asanoha, koban, shell, label, crests, boards)]
