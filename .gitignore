@@ -7,3 +7,4 @@ episodes/qa/
 episodes/*/voice.wav
 __pycache__/
 episodes/*/film
+blender/film/p3d_cache/

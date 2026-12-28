@@ -8,6 +8,8 @@ import sys, numpy as np, OpenEXR
 from scipy import ndimage as ndi
 from PIL import Image, ImageDraw
 f32 = np.float32
+P3D = 19100    # 3D people: 19100 + 100 per person + part (part 0 = the head)
+SUN = {'day': (-0.595, -0.489, 0.638), 'night': (0.535, -0.450, 0.707), 'rain': (-0.188, -0.282, 0.941), 'snow': (-0.689, -0.556, 0.467)}     # as in look.py
 HERO = 31990   # pass index from here up: the shot's own characters
 def C(*v): return np.array(v, f32)
 def load(p):
@@ -95,9 +97,12 @@ def paint(path, out, frame=0, mood='day', zscale=1.0, mist=0.0, sky=None, indoor
     lit = ndi.map_coordinates(raw, [yy + noise(h, w, 5 * s, 5 * s, 7) * s, xx + noise(h, w, 5 * s, 5 * s, 8) * s], order=1, mode='nearest')
     lit = np.where(ndi.binary_dilation(card1, iterations=max(2, round(4 * s))), raw, lit)
     a = ndi.gaussian_filter(np.clip(ao, 0, 1), 1.6 * s); a = np.where(far, 1, a); fade = np.clip(1 - (zn - 40) / 420, 0.35, 1)
-    for core in (hero, cut & ~hero):   # half-covered pixels along a cut-out's edge take its own light: no bright fringe
-        if core.any(): fat = ndi.binary_dilation(core, iterations=2); j = ndi.distance_transform_edt(~core, return_distances=False, return_indices=True); lit = np.where(fat & ~core, lit[j[0], j[1]], lit)
+    for core in (hero, cut & ~hero):   # half-covered pixels along a cut-out's edge take the light of what is behind them: no bright fringe
+        if core.any(): fat = ndi.binary_dilation(core, iterations=2); j = ndi.distance_transform_edt(fat, return_distances=False, return_indices=True); lit = np.where(fat & ~core, lit[j[0], j[1]], lit)
     if hero.any(): lit = np.where(hero, 1 - 0.55 * (1 - raw[hero].mean()), lit)   # the shot's characters are lit evenly: a shadow never cuts up a face
+    hd, cnt = ndi.label((idx >= P3D) & (idx < 20000) & (idx % 100 == 0))     # a 3D person's head: one soft edge of shade that rolls over the face, no shadow blots from nose and brow
+    for k in range(1, cnt + 1):
+        q = hd == k; t = ss((n[q] * SUN[mood]).sum(-1), -0.12, 0.30); hot = t > 0.6; lit[q] = t * (np.clip(raw[q][hot].mean() * 1.25, 0, 1) if hot.sum() > 12 else 1)
     shade = (1 - lit) * cov * fade * (0.94 + 0.06 * noise(h, w, 22 * s, 30 * s, 9)); pool = np.clip(ndi.gaussian_filter(shade, 3 * s) - soft(shade, 9 * s), 0, 1)
     m = P['sun'] * (1 - shade[..., None]) + P['shade'] * shade[..., None]; m = m * (1 - 0.30 * pool[..., None]); col = np.where(far[..., None], col, col * m)
     occ = (1 - a) * (~card1) * np.clip(1 - zn / 160, 0.2, 1); col = col * (1 - np.clip(occ * 0.62, 0, 0.6)[..., None] * C(0.80, 0.84, 0.70))

@@ -11,7 +11,7 @@ washes, without a single lamp touching the ink colours. This module never import
 import bpy, math
 from mathutils import Vector
 SUN = {'day': Vector((-0.56, -0.46, 0.60)), 'night': Vector((0.50, -0.42, 0.66)), 'rain': Vector((-0.2, -0.3, 1.0)), 'snow': Vector((-0.62, -0.50, 0.42))}
-FLAT = ('crowd_shadow', 't_petal', 't_ripple')       # never take sun or shade
+FLAT = ('crowd_shadow', 't_petal', 't_ripple', 'smoke', 'steam', 'spray', 'flame')       # never take sun or shade
 PALE = ('t_sak', 't_umeA', 't_shoji', 'petal', 'v2_shoji', 'lampglow', 'lamp_')       # light shines through these: shade takes them only half way
 FAR = ('t_mtn', 'v2_fuji', 'v2_far', 'v2_mid', 'v2_side', 't_isle', 'mtfar', 'mtmid')   # painted backdrops
 
@@ -38,7 +38,7 @@ def light(sc, mood='day'):
             n += 1
         for r in [x for x in N if x.type == 'MAP_RANGE' and x.inputs['Value'].is_linked]:   # the sun that used to be painted into the colours is turned down
             f = r.inputs['Value'].links[0].from_node
-            if f.type == 'VECT_MATH' and f.operation == 'DOT_PRODUCT': r.inputs['To Min'].default_value = 1 - (1 - r.inputs['To Min'].default_value) * 0.35
+            if f.type == 'VECT_MATH' and f.operation == 'DOT_PRODUCT' and r.inputs['To Min'].default_value > 0.2: r.inputs['To Min'].default_value = 1 - (1 - r.inputs['To Min'].default_value) * 0.35
     old = bpy.data.objects.get('v2_sun')
     if old: bpy.data.objects.remove(old)
     ld = bpy.data.lights.new('v2_sun', 'SUN'); ld.energy = math.pi; ld.angle = 0.006; lo = bpy.data.objects.new('v2_sun', ld); sc.collection.objects.link(lo)

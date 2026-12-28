@@ -84,7 +84,7 @@ def fire_basket(name, x, y, s=1.0):
     smoke(name, x, y, 2.2 * s, 5, 0.78)
 
 def smoke(name, x, y, z, n, col, rise=6.0, grow=2.6, r=0.35, drift=1.2):
-    sm_m = ink('smoke' + str(col), (col, col, col * 0.98), shade=0.0, wash=0.35)
+    sm_m = puff_mat('smoke' + str(col), (col, col, col * 0.98))
     for k in range(n):
         sm = sphere(f'noline_smoke{name}{k}', (x, y, z), r, sm_m, scale=(1, 1, 1.0), sub=2)
         f0 = 1 + k * 96 // n

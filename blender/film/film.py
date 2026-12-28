@@ -1,6 +1,6 @@
 """Film a Short inside the living town: every shot is an animated Blender render of the saved town (crowds walking, the
 camera moving), with the cast standing in it as animated ink sprite cards (shadows, right size, hidden behind what is in
-front of them) and real 3D props (umbrellas with the shop's mark), then the ink pass on every frame.
+front of them) and real 3D props (umbrellas with the shop's mark), lit by look.py and painted by paint.py.
 
     python blender/film/film.py town.blend film.json OUTDIR [--group NAME] [--only 0,5,7] [--res 1080] [--samples 6]
                                 [--step 1] [--preview]
@@ -32,7 +32,7 @@ if group is None:   # parent: one Blender process per group of shots
 
 import bpy, numpy as np
 from mathutils import Vector, Matrix
-import ink_post, seasons
+import look, paint, seasons
 G = SPEC['groups'][group]; RES = int(opt('--res', 1080)); SAMPLES = int(opt('--samples', 6)); STEP = int(opt('--step', 1))
 SENSOR_H = 24 * 16 / 9 * 0.62
 def srgb(c): return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
@@ -111,7 +111,7 @@ def card(who, pose):
     me.uv_layers.new(); uvd = me.uv_layers[0].data
     for i, (u, w) in enumerate([(u0, 1 - b), (u1, 1 - b), (u1, 1 - t), (u0, 1 - t)]): uvd[i].uv = (u, w)
     mat, iu = card_material(name, img); me.materials.append(mat)
-    col = bpy.data.collections.new(f'cast_{who}_{pose}'); ob = bpy.data.objects.new(name, me); ob.pass_index = 20001; col.objects.link(ob)
+    col = bpy.data.collections.new(f'cast_{who}_{pose}'); ob = bpy.data.objects.new(name, me); ob.pass_index = 32000; col.objects.link(ob)
     if SHADOW: so = bpy.data.objects.new(name + '_sh', SHADOW); so.location = (0, 0, 0.012); so.pass_index = 20002; col.objects.link(so)
     CARDS[(who, pose)] = (col, iu); return CARDS[(who, pose)]
 
@@ -144,10 +144,21 @@ def plain(name, rgb, glow=False):
     out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb(rgb), 1); em.inputs['Strength'].default_value = 1.0
     if glow: em.label = 'glow'
     L.new(em.outputs[0], out.inputs['Surface']); return m
+def flame_material(name, cols):
+    """Fire: pale at the root, deep red at the torn, see-through tips; the tears climb with time. Never takes sun or shade."""
+    m = plain(name, cols[0], True); N, L = m.node_tree.nodes, m.node_tree.links; out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); em = next(n for n in N if n.type == 'EMISSION')
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sp.inputs[0]); cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb(cols[0]), 1); cr.color_ramp.elements[1].color = (*srgb(cols[2]), 1); e = cr.color_ramp.elements.new(0.42); e.color = (*srgb(cols[1]), 1)
+    mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (2.6, 1, 1.1); d = mp.inputs['Location'].driver_add('default_value', 2).driver; d.type = 'SCRIPTED'; d.expression = '-frame*0.075'; L.new(tc.outputs['Object'], mp.inputs[0]); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.7; nz.inputs['Detail'].default_value = 3; L.new(mp.outputs[0], nz.inputs['Vector'])
+    ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = 0.7; L.new(nz.outputs['Fac'], ad.inputs[0]); s2 = N.new('ShaderNodeMath'); s2.operation = 'SUBTRACT'; s2.inputs[1].default_value = 0.35; L.new(sp.outputs['Z'], s2.inputs[0]); L.new(s2.outputs[0], ad.inputs[2]); L.new(ad.outputs[0], cr.inputs[0]); L.new(cr.outputs['Color'], em.inputs['Color'])
+    al = N.new('ShaderNodeMapRange'); al.interpolation_type = 'SMOOTHSTEP'; al.inputs['From Min'].default_value = 0.88; al.inputs['From Max'].default_value = 0.62; L.new(ad.outputs[0], al.inputs['Value']); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(al.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
+def smoke_material(name, rgb):
+    """A soft billow: dark in the middle, gone at the edge."""
+    m = plain(name, rgb); N, L = m.node_tree.nodes, m.node_tree.links; out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); em = next(n for n in N if n.type == 'EMISSION'); lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5; r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = 0.92; r.inputs['From Max'].default_value = 0.2; r.inputs['To Max'].default_value = 0.72
+    tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(lw.outputs['Facing'], r.inputs['Value']); L.new(r.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
 MATS = {}
 def mats():
     if not MATS: MATS.update(paper=umbrella_material(), bamboo=plain('t_bamboo_rod', (0.55, 0.45, 0.30)), dark=plain('t_rod_dark', (0.22, 0.18, 0.16)),
-                             flame=plain('t_flame_lamp', (1.0, 0.62, 0.22), True), flame2=plain('t_flame2_lamp', (1.0, 0.86, 0.48), True), char=plain('t_char', (0.12, 0.10, 0.10)))
+                             flame=flame_material('flame_lamp', ((1.0, 0.80, 0.36), (0.99, 0.52, 0.15), (0.80, 0.20, 0.08))), flame2=flame_material('flame2_lamp', ((1.0, 0.97, 0.80), (1.0, 0.86, 0.48), (1.0, 0.62, 0.22))), char=plain('t_char', (0.12, 0.10, 0.10)))
     return MATS
 def mesh_obj(name, verts, faces, mat, coll):
     me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.materials.append(mat); o = bpy.data.objects.new(name, me); coll.objects.link(o)
@@ -195,7 +206,7 @@ def fire(name, coll, x, y, z, w=4.0):
     """A burning shop front: tongues of flame (an orange body with a yellow core, flat ribbons that sway and flicker frame by
     frame), embers, charred posts and beams, and a dark smoke plume above."""
     M = mats(); objs = []; r = random.Random(5)
-    if 'smoke' not in MATS: MATS['smoke'] = plain('t_smoke', (0.16, 0.15, 0.17)); MATS['ember'] = plain('t_ember_lamp', (1.0, 0.45, 0.15), True)
+    if 'smoke' not in MATS: MATS['smoke'] = smoke_material('smoke_fire', (0.16, 0.15, 0.17)); MATS['ember'] = plain('t_ember_lamp', (1.0, 0.45, 0.15), True)
     def tongue(nm, fx, fy, h, wd, mat, lean):
         n = 7; vs = []; fs = []
         for i in range(n + 1):
@@ -223,10 +234,9 @@ mood = G.get('mood', 'day')
 if mood == 'rain': seasons.rain()
 if mood == 'night': seasons.night(1.0)
 if mood == 'snow': seasons.snow(1.0)
-sc.render.engine = 'CYCLES'; sc.cycles.samples = SAMPLES; sc.render.use_freestyle = False; sc.cycles.transparent_max_bounces = 24
+sc.render.engine = 'CYCLES'; sc.cycles.samples = SAMPLES; sc.render.use_freestyle = False; sc.cycles.transparent_max_bounces = 32; sc.view_settings.view_transform = 'Standard'
 sc.render.resolution_x, sc.render.resolution_y = RES, RES * 16 // 9; sc.render.use_persistent_data = True
-vl = sc.view_layers[0]; vl.use_pass_z = True; vl.use_pass_normal = True; vl.use_pass_object_index = True
-ims = sc.render.image_settings; ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'; ims.color_depth = '32'
+look.passes(sc)
 
 # everything that can stand in the way of the cast and the camera
 movable = []
@@ -325,6 +335,7 @@ for S in SPEC['shots']:
         e = bpy.data.objects.new(f"cast_{c['who']}", None); e.instance_type = 'COLLECTION'; e.instance_collection = col; collS.objects.link(e)
         h = c.get('h', 1.62); e.scale = (h, h, h)
         k = e.constraints.new('LOCKED_TRACK'); k.target = CAM; k.track_axis = 'TRACK_NEGATIVE_Y'; k.lock_axis = 'LOCK_Z'
+        for o in col.objects: o.visible_shadow = h <= 2.6 and not o.name.endswith('_sh')      # painted hills and churches throw no shadow on the cast
         a = Vector((*c['at'][:2], c['at'][2] if len(c['at']) > 2 else 0.0)); b = Vector((*c['to'][:2], a.z)) if 'to' in c else a
         hold = None
         if c.get('hold'):
@@ -357,7 +368,8 @@ for S in SPEC['shots']:
         for o in hide: o.hide_render = True
     if 'fog' in G: push_fog(*G['fog'])
     d = os.path.join(OUT, str(S['id'])); os.makedirs(d, exist_ok=True)
-    sky = {'rain': 'rain', 'night': 'night'}.get(mood, S.get('sky', 'bokashi'))
+    look.light(sc, mood); spot = S.get('anchor') or (S['cast'][0]['at'] if S.get('cast') else cam_at(S['cam'], 0.5)[1])     # new materials of this shot get their light; is it filmed under a roof?
+    bpy.context.view_layer.update(); indoor = look.indoors(sc, spot[:2], ground(*spot[:2]))
     frames = sorted(set(range(1, nf + 1, STEP)) | {nf}) if '--preview' not in argv else sorted({1, nf // 2 + 1, nf})
     for f in frames:
         t = (f - 1) / max(1, nf - 1); sc.frame_set(F0 + f - 1)
@@ -395,7 +407,7 @@ for S in SPEC['shots']:
                 o.scale = (1 + 0.18 * math.sin(ph * 1.3), 1, 0.8 + 0.25 * math.sin(ph) + rr.uniform(0, 0.15))
                 o.rotation_euler.x = o['lean'] + 0.12 * math.sin(ph * 0.8); o.rotation_euler.y = 0.1 * math.sin(ph * 1.1)
         ex = os.path.join(d, f'{f:04d}.exr'); sc.render.filepath = ex; tr = time.time(); bpy.ops.render.render(write_still=True); tr = time.time() - tr; ti = time.time()
-        ink_post.ink(ex, os.path.join(d, f'{f:04d}.jpg'), F0 + f, zscale=S.get('zscale', 1.0), sky=sky, mist=S.get('mist', 0.2), rain=1.0 if mood == 'rain' else 0.0)
+        paint.paint(ex, os.path.join(d, f'{f:04d}.jpg'), F0 + f, mood=mood, zscale=S.get('zscale', 1.0), sky=S.get('sky'), mist=S.get('mist', 0.2), indoor=indoor)
         os.remove(ex); TIMES.append((round(tr, 1), round(time.time() - ti, 1)))
     for o in hide: o.hide_render = False
     print(f"shot {S['id']}: {len(frames)} frames in {round(time.time() - ts)} s, hid {len(hide)}; render/ink s: {TIMES[-3:]}", flush=True)

@@ -24,12 +24,12 @@ MATS = {}
 FOG = [9, 95, 0.88]
 EARTH = {'ground', 'earth', 'pathearth', 'roadearth', 't_road', 't_road_main', 't_footpath', 'sand', 'wetsand', 't_sand', 't_gravel', 'gravel', 'gravelg', 'innerground', 't_hatake_soil', 't_causeway'}
 MEADOW = {'campgrass', 'grass', 'slopegrass', 'moss', 'terrain', 't_grass', 't_bailey', 't_moss', 't_verge'}
-def ink(name, rgb, wash=0.10, shade=0.34, grain=None, fog=None, glow=False):
+def ink(name, rgb, wash=0.10, shade=0.34, grain=None, fog=None, glow=False, hi=0.0, tight=0.94):
     fog = tuple(fog or FOG)
     """Flat ink-wash material: soft fake sun, low-frequency wash blooms, optional texture (wood/plaster/stone/thatch/water),
     fades to paper with distance. No lights needed, so it renders clean at a few samples."""
-    grain = 'earth' if name in EARTH else 'meadow' if name in MEADOW else grain   # ground is always painted with dabs and scuffs
-    key = (name, tuple(rgb), wash, shade, grain, fog)
+    grain = 'earth' if name in EARTH else 'meadow' if name in MEADOW else 'rock' if name.startswith(('rock', 'cliff', 'boulder', 't_rock')) and grain == 'stone' else grain   # ground is always painted with dabs and scuffs
+    key = (name, tuple(rgb), wash, shade, grain, fog, hi)     # hi: a painted highlight (0..1) where the sun would glint: lacquer, glaze, metal; tight: how small it is
     if key in MATS: return MATS[key]
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; L = nt.links; N.clear()
@@ -68,6 +68,22 @@ def ink(name, rgb, wash=0.10, shade=0.34, grain=None, fog=None, glow=False):
         vo = N.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 1.6
         mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 2.2); L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs[0], vo.inputs['Vector'])
         times(rng(vo.outputs['Distance'], 0.0, 0.06, 0.55, 1.0, 'SMOOTHSTEP'))
+    elif grain == 'rock':  # bare rock: slanting dry strokes, moss in patches comes from the wash
+        for sc_, a, b, lo in (((1.0, 1.0, 4.2), 0.50, 0.60, 0.80), ((5.0, 5.0, 1.1), 0.56, 0.62, 0.72)):
+            mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = sc_; mp.inputs['Rotation'].default_value = (0.5, 0.35, 0); L.new(geo.outputs['Position'], mp.inputs['Vector'])
+            n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 0.9; n2.inputs['Detail'].default_value = 5; n2.inputs['Roughness'].default_value = 0.62; L.new(mp.outputs[0], n2.inputs['Vector']); times(rng(n2.outputs['Fac'], a, b, 1.03, lo, 'SMOOTHSTEP'))
+    elif grain in ('woodx', 'woody', 'woodz', 'fibrex', 'fibrey', 'fibrez'):  # long strokes along the piece itself: a plank, a pole, a sheaf of straw
+        ax = 'xyz'.index(grain[-1]); wd_ = grain.startswith('wood')
+        for along, across, a, b, lo in ((0.9, 16, 0.46, 0.60, 0.80), (2.2, 46, 0.55, 0.62, 0.70)) if wd_ else ((2.0, 40, 0.44, 0.58, 0.76), (5.0, 95, 0.52, 0.62, 0.70)):
+            mp = N.new('ShaderNodeMapping'); sc_ = [across] * 3; sc_[ax] = along; mp.inputs['Scale'].default_value = sc_; L.new(tc.outputs['Object'], mp.inputs['Vector']); n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 1.0; n2.inputs['Detail'].default_value = 3; n2.inputs['Distortion'].default_value = 0.35 if wd_ else 0.0
+            L.new(mp.outputs[0], n2.inputs['Vector']); times(rng(n2.outputs['Fac'], a, b, 1.04, lo, 'SMOOTHSTEP'))
+        oi = N.new('ShaderNodeObjectInfo'); times(rng(oi.outputs['Random'], 0, 1, 0.93, 1.05)); times(rng(geo.outputs['Random Per Island'], 0, 1, 0.90, 1.06))
+    elif grain == 'granite':  # carved stone: speckles and rain stains
+        vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 60; L.new(tc.outputs['Object'], vo.inputs['Vector']); times(rng(vo.outputs['Distance'], 0.16, 0.30, 0.80, 1.0, 'SMOOTHSTEP'))
+        mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (6, 6, 1.0); L.new(geo.outputs['Position'], mp.inputs['Vector']); n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 1.5; n2.inputs['Detail'].default_value = 4; L.new(mp.outputs[0], n2.inputs['Vector']); times(rng(n2.outputs['Fac'], 0.50, 0.66, 1.02, 0.80, 'SMOOTHSTEP'))
+    elif grain == 'fall':  # falling water: long threads that run down with time
+        mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (7.0, 7.0, 0.32); fr = mp.inputs['Location'].driver_add('default_value', 2).driver; fr.type = 'SCRIPTED'; fr.expression = 'frame*0.055'; L.new(tc.outputs['Object'], mp.inputs['Vector'])
+        n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 1.6; n2.inputs['Detail'].default_value = 4; L.new(mp.outputs[0], n2.inputs['Vector']); times(rng(n2.outputs['Fac'], 0.44, 0.60, 1.10, 0.62, 'SMOOTHSTEP'))
     elif grain == 'thatch':  # straw strands running down the slope
         wv = N.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.inputs['Scale'].default_value = 26
         wv.inputs['Distortion'].default_value = 9; wv.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], wv.inputs['Vector'])
@@ -98,12 +114,16 @@ def ink(name, rgb, wash=0.10, shade=0.34, grain=None, fog=None, glow=False):
             tone(rng(nz_((4.5, 1.1, 1), 2.3, 5, 0.65), 0.55, 0.62, 0, 1, S_), 0.42, (0.50, 0.66, 0.42)); tone(rng(nz_((1.2, 5.0, 1), 1.6, 5, 0.65), 0.57, 0.64, 0, 1, S_), 0.36, (0.56, 0.68, 0.44))
     cm = N.new('ShaderNodeMix'); cm.data_type = 'RGBA'; cm.blend_type = 'MULTIPLY'; cm.inputs['Factor'].default_value = 1; cm.label = 'wash'
     L.new(src, cm.inputs['A']); L.new(fac, cm.inputs['B'])
+    if hi:
+        hv = N.new('ShaderNodeVectorMath'); hv.operation = 'ADD'; hv.inputs[1].default_value = Vector((-0.56, -0.46, 0.60)).normalized(); L.new(geo.outputs['Incoming'], hv.inputs[0]); hn = N.new('ShaderNodeVectorMath'); hn.operation = 'NORMALIZE'; L.new(hv.outputs[0], hn.inputs[0])
+        hd = N.new('ShaderNodeVectorMath'); hd.operation = 'DOT_PRODUCT'; L.new(hn.outputs[0], hd.inputs[0]); L.new(geo.outputs['Normal'], hd.inputs[1]); hm = N.new('ShaderNodeMix'); hm.data_type = 'RGBA'; hm.inputs['B'].default_value = (*srgb(tuple(0.45 * c + 0.55 for c in rgb)), 1)
+        L.new(rng(hd.outputs['Value'], tight, tight + (1 - tight) * 0.55, 0, hi, 'SMOOTHSTEP'), hm.inputs['Factor']); L.new(cm.outputs['Result'], hm.inputs['A'])
     cam = N.new('ShaderNodeCameraData')
     fd = N.new('ShaderNodeMapRange'); fd.inputs['From Min'].default_value = fog[0]; fd.inputs['From Max'].default_value = fog[1]
     fd.inputs['To Min'].default_value = 0; fd.inputs['To Max'].default_value = fog[2]; fd.interpolation_type = 'SMOOTHSTEP'
     L.new(cam.outputs['View Distance'], fd.inputs['Value'])
     fg = N.new('ShaderNodeMix'); fg.data_type = 'RGBA'
-    L.new(fd.outputs['Result'], fg.inputs['Factor']); L.new(cm.outputs['Result'], fg.inputs['A'])
+    L.new(fd.outputs['Result'], fg.inputs['Factor']); L.new((hm if hi else cm).outputs['Result'], fg.inputs['A'])
     fg.inputs['B'].default_value = (*srgb((0.90, 0.885, 0.85)), 1)
     L.new(fg.outputs['Result'], em.inputs['Color']); L.new(em.outputs[0], out.inputs['Surface'])
     MATS[key] = m
@@ -141,7 +161,29 @@ def cyl(name, loc, r, h, mat, rot=(0, 0, 0), seg=12, cname='World', r2=None, cap
     me = bpy.data.meshes.new(name); bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=caps, segments=seg, radius1=r, radius2=r if r2 is None else r2, depth=h)
     bm.to_mesh(me); bm.free(); return _obj(name, me, loc, rot, mat, cname, True)
+ROCKY = ('rock', 'cliff', 'boulder', 't_rock')
+def crag(name, loc, r, mat, scale=(1, 1, 1), cname='World', sub=3):
+    """A boulder: a ball cut by a few flat planes and roughened, so it has faces that catch sun and shade."""
+    from mathutils import noise
+    q = random.Random(hash((round(loc[0], 2), round(loc[1], 2), round(r, 2))) & 0xffff); me = bpy.data.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=max(2, min(sub + 1, 4)), radius=1.0); off = Vector((q.uniform(0, 90), q.uniform(0, 90), q.uniform(0, 90)))
+    cuts = [(Vector((q.gauss(0, 1), q.gauss(0, 1), q.gauss(0.1, 0.8))).normalized(), q.uniform(0.62, 0.90)) for _ in range(13)]
+    for v in bm.verts:
+        d = v.co.normalized(); k = 1.12
+        for n, h in cuts:
+            c = d.dot(n)
+            if c > 0.05: k = min(k, h / c)
+        v.co = d * r * (k + 0.07 * noise.noise(d * 2.2 + off) + 0.035 * noise.noise(d * 6 + off))
+    bm.to_mesh(me); bm.free(); ob = _obj(name, me, loc, (0, 0, q.uniform(0, 6.28) if abs(scale[0] - scale[1]) < 0.05 else 0), mat, cname, False); ob.scale = scale; return ob
+def puff_mat(name, rgb, alpha=0.42):
+    """Smoke, steam and spray: a soft see-through wash that fades towards its edge."""
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb(rgb), 1); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
+    lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5; nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2; tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = 0.92; r.inputs['From Max'].default_value = 0.15; r.inputs['To Min'].default_value = 0; r.inputs['To Max'].default_value = alpha; L.new(lw.outputs['Facing'], r.inputs['Value'])
+    k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; q = N.new('ShaderNodeMapRange'); q.inputs['From Min'].default_value = 0.3; q.inputs['From Max'].default_value = 0.65; q.inputs['To Min'].default_value = 0.35; L.new(nz.outputs['Fac'], q.inputs['Value']); L.new(r.outputs[0], k.inputs[0]); L.new(q.outputs[0], k.inputs[1])
+    L.new(k.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
 def sphere(name, loc, r, mat, scale=(1, 1, 1), cname='World', sub=2):
+    if mat and mat.name.startswith(ROCKY): return crag(name, loc, r, mat, scale, cname, sub)
     me = bpy.data.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
     bm.to_mesh(me); bm.free(); ob = _obj(name, me, loc, (0, 0, 0), mat, cname, True); ob.scale = scale; return ob
 def poly(name, verts, faces, mat, cname='World', smooth=False):

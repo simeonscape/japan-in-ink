@@ -29,11 +29,11 @@ def m(name):
         _M.update(
             wood=ink('p_wood', (0.55, 0.44, 0.33), shade=0.3, grain=W), wood_light=ink('p_wood_l', (0.72, 0.61, 0.47), shade=0.3, grain=W),
             wood_dark=ink('p_wood_d', (0.32, 0.26, 0.22), shade=0.25, grain=W), cypress=ink('p_hinoki', (0.83, 0.73, 0.57), shade=0.3, grain=W),
-            lacquer=ink('p_lacq', (0.13, 0.12, 0.12), shade=0.35, wash=0.05), lacquer_red=ink('p_lacq_r', (0.62, 0.15, 0.12), shade=0.35, wash=0.06),
-            gold=ink('p_gold', (0.86, 0.70, 0.32), shade=0.45, wash=0.05), brass=ink('p_brass', (0.70, 0.58, 0.32), shade=0.45),
-            bronze=ink('p_bronze', (0.38, 0.40, 0.33), shade=0.4, grain='stone'), copper=ink('p_copper', (0.55, 0.38, 0.26), shade=0.4),
-            iron=ink('p_iron', (0.24, 0.24, 0.25), shade=0.35), steel=ink('p_steel', (0.78, 0.81, 0.84), shade=0.55, wash=0.03),
-            silver=ink('p_silver', (0.80, 0.80, 0.78), shade=0.5), stone=ink('p_stone', (0.66, 0.65, 0.62), shade=0.35, grain='stone'),
+            lacquer=ink('p_lacq', (0.13, 0.12, 0.12), shade=0.35, wash=0.05, hi=0.55, tight=0.93), lacquer_red=ink('p_lacq_r', (0.62, 0.15, 0.12), shade=0.35, wash=0.06, hi=0.5, tight=0.93),
+            gold=ink('p_gold', (0.86, 0.70, 0.32), shade=0.45, wash=0.05, hi=0.8, tight=0.88), brass=ink('p_brass', (0.70, 0.58, 0.32), shade=0.45, hi=0.6, tight=0.90),
+            bronze=ink('p_bronze', (0.38, 0.40, 0.33), shade=0.4, grain='granite', hi=0.35, tight=0.90), copper=ink('p_copper', (0.55, 0.38, 0.26), shade=0.4, hi=0.5, tight=0.90),
+            iron=ink('p_iron', (0.24, 0.24, 0.25), shade=0.35, hi=0.35, tight=0.91), steel=ink('p_steel', (0.78, 0.81, 0.84), shade=0.55, wash=0.03, hi=0.9, tight=0.86),
+            silver=ink('p_silver', (0.80, 0.80, 0.78), shade=0.5, hi=0.8, tight=0.88), stone=ink('p_stone', (0.68, 0.67, 0.64), shade=0.35, grain='granite'),
             straw=ink('p_straw', C['straw'], shade=0.35, grain='thatch'), rope=ink('p_rope', (0.62, 0.54, 0.40), shade=0.3),
             bamboo=ink('p_bamboo', (0.70, 0.68, 0.45), shade=0.35), bamboo_green=ink('p_bamboo_g', (0.50, 0.60, 0.40), shade=0.35),
             paper=ink('p_paper', (0.95, 0.93, 0.87), shade=0.15), paper_old=ink('p_paper_o', (0.88, 0.82, 0.68), shade=0.18),
@@ -41,20 +41,20 @@ def m(name):
             indigo=ink('p_indigo', C['indigo'], shade=0.3, wash=0.15), indigo_dark=ink('p_indigo_d', (0.20, 0.24, 0.34), shade=0.3),
             brown_cloth=ink('p_brown', (0.48, 0.34, 0.25), shade=0.3, wash=0.15), green_cloth=ink('p_green', (0.36, 0.46, 0.36), shade=0.3, wash=0.15),
             purple=ink('p_purple', (0.40, 0.28, 0.42), shade=0.3, wash=0.15), silk_gold=ink('p_silkg', (0.82, 0.68, 0.38), shade=0.3),
-            celadon=ink('p_celadon', (0.66, 0.76, 0.68), shade=0.45, wash=0.05), glaze_brown=ink('p_glaze_b', (0.40, 0.27, 0.18), shade=0.45, wash=0.08),
-            glaze_white=ink('p_glaze_w', (0.90, 0.89, 0.84), shade=0.4), glaze_blue=ink('p_glaze_bl', (0.28, 0.38, 0.58), shade=0.45),
+            celadon=ink('p_celadon', (0.66, 0.76, 0.68), shade=0.45, wash=0.05, hi=0.7, tight=0.95), glaze_brown=ink('p_glaze_b', (0.40, 0.27, 0.18), shade=0.45, wash=0.08, hi=0.6, tight=0.95),
+            glaze_white=ink('p_glaze_w', (0.90, 0.89, 0.84), shade=0.4, hi=0.8, tight=0.95), glaze_blue=ink('p_glaze_bl', (0.28, 0.38, 0.58), shade=0.45, hi=0.65, tight=0.95),
             clay=ink('p_clay', (0.62, 0.45, 0.33), shade=0.35, grain='plaster'), plaster=ink('p_plaster', (0.88, 0.85, 0.78), shade=0.3, grain='plaster'),
             rice=ink('p_rice', (0.96, 0.95, 0.91), shade=0.2), nori=ink('p_nori', (0.12, 0.15, 0.12), shade=0.2),
-            fish=ink('p_fish', (0.62, 0.66, 0.70), shade=0.45), fish_red=ink('p_fish_r', (0.85, 0.42, 0.34), shade=0.4),
-            salmon=ink('p_salmon', (0.93, 0.55, 0.40), shade=0.3), tuna=ink('p_tuna', (0.70, 0.20, 0.20), shade=0.3),
-            egg=ink('p_egg', (0.98, 0.84, 0.40), shade=0.3), leaf=ink('p_leaf', (0.40, 0.56, 0.36), shade=0.35),
-            leaf_light=ink('p_leaf_l', (0.62, 0.72, 0.48), shade=0.35), daikon=ink('p_daikon', (0.95, 0.94, 0.90), shade=0.35),
-            persimmon=ink('p_kaki', (0.93, 0.52, 0.18), shade=0.4), soba=ink('p_soba', (0.56, 0.47, 0.38), shade=0.3),
-            broth=ink('p_broth', (0.48, 0.32, 0.18), shade=0.2), dango_w=ink('p_dango_w', (0.96, 0.94, 0.90), shade=0.3),
+            fish=ink('p_fish', (0.62, 0.66, 0.70), shade=0.45, hi=0.6, tight=0.92), fish_red=ink('p_fish_r', (0.85, 0.42, 0.34), shade=0.4, hi=0.5, tight=0.93),
+            salmon=ink('p_salmon', (0.93, 0.55, 0.40), shade=0.3, hi=0.4, tight=0.94), tuna=ink('p_tuna', (0.70, 0.20, 0.20), shade=0.3, hi=0.4, tight=0.94),
+            egg=ink('p_egg', (0.98, 0.84, 0.40), shade=0.3, hi=0.4, tight=0.94), leaf=ink('p_leaf', (0.40, 0.56, 0.36), shade=0.35),
+            leaf_light=ink('p_leaf_l', (0.62, 0.72, 0.48), shade=0.35), daikon=ink('p_daikon', (0.95, 0.94, 0.90), shade=0.35, hi=0.3, tight=0.95),
+            persimmon=ink('p_kaki', (0.93, 0.52, 0.18), shade=0.4, hi=0.55, tight=0.95), soba=ink('p_soba', (0.56, 0.47, 0.38), shade=0.3),
+            broth=ink('p_broth', (0.48, 0.32, 0.18), shade=0.2, hi=0.5, tight=0.95), dango_w=ink('p_dango_w', (0.96, 0.94, 0.90), shade=0.3),
             dango_p=ink('p_dango_p', (0.95, 0.72, 0.76), shade=0.3), dango_g=ink('p_dango_g', (0.62, 0.74, 0.46), shade=0.3),
             ember=ink('p_ember', (0.95, 0.45, 0.18), shade=0.0, wash=0.2), ash=ink('p_ash', (0.70, 0.68, 0.65), shade=0.2),
             flame=ink('p_flame', (1.0, 0.86, 0.45), shade=0.0), tatami=ink('p_tatami', C['tatami'], shade=0.3, grain='thatch'),
-            water=ink('p_water', (0.62, 0.72, 0.78), shade=0.15, wash=0.12), lacquer_gold=ink('p_lacq_g', (0.74, 0.58, 0.28), shade=0.4),
+            water=ink('p_water', (0.62, 0.72, 0.78), shade=0.15, wash=0.12, hi=0.5, tight=0.95), lacquer_gold=ink('p_lacq_g', (0.74, 0.58, 0.28), shade=0.4, hi=0.6, tight=0.90),
             feather=ink('p_feather', (0.92, 0.90, 0.84), shade=0.25), hair=ink('p_hair', (0.12, 0.11, 0.11), shade=0.2),
             vermilion=ink('p_verm', C['vermilion'], shade=0.3), shell=ink('p_shell', (0.92, 0.85, 0.74), shade=0.45),
         )
@@ -70,6 +70,7 @@ def _mesh(name, bm, mat, loc=(0, 0, 0), rot=(0, 0, 0), smooth=True):
 
 def lathe(name, prof, mat, loc=(0, 0, 0), seg=24, rot=(0, 0, 0), closed=False, sx=1.0, sy=1.0):
     """Surface of revolution round z from a profile [(r, z), ...]; r = 0 points close the ends. sx/sy squash it (ovals)."""
+    seg = seg * 3 // 2 if seg >= 10 else seg     # round things must look round close up
     bm = bmesh.new(); rings = []
     for (r, z) in prof:
         if r <= 1e-5: rings.append([bm.verts.new((0, 0, z))]); continue
@@ -1754,3 +1755,5 @@ def handcart_loaded():
         for y in (-0.25, 0.25): ring(f'hl_tie{k}{y}', 0.215, 0.01, m('rope'), loc=(x, y, 0.88), rot=(math.pi / 2, 0, 0), seg=16, seg2=3)
     bx('hl_box', (-0.3, 0, 1.25), (0.5, 0.4, 0.3), m('wood_light'))
     for x in (-0.8, 0.8): tube(f'hl_rope{x}', [(x, -0.45, 0.65), (x * 0.5, -0.2, 1.4), (x * 0.5, 0.2, 1.4), (x, 0.45, 0.65)], 0.012, m('rope'))
+
+import library_v2  # noqa: the December 2026 rebuild: new models and the finishing pass over every prop

@@ -140,11 +140,18 @@ def machiya(side, y0, width, depth=7.0, floors=2, seed=0):
     if r.random() < 0.5:
         barrel(fx - side * 0.45, y1 - 0.5); barrel(fx - side * 0.45, y1 - 1.1, r=0.24, h=0.5)
 
+sys.path.insert(0, os.path.join(ROOT, 'blender', 'town'))
+import houses
+def townhouse(side, y0, w, two, seed):
+    """A house of the town's own kind (town/houses.py) with its front on the street line x = side * 3.6."""
+    rr_ = random.Random(seed * 7 + 3)
+    with Capture() as cp: houses.machiya(w - 0.05, 7.0, two=two, shop=rr_.random() < 0.8, noren=rr_.choice(['n_indigo', 'n_indigo', 'n_white', 'n_brown', 'n_red']), udatsu=two and rr_.random() < 0.3, lantern_=rr_.random() < 0.4, balcony=two and rr_.random() < 0.4, seed=1200 + seed)
+    group(cp.objs, (side * 7.1, y0 + w / 2, 0), (0, 0, -side * math.pi / 2), f'house{seed}')
 y = 0.0; k = 0
 for side in (-1, 1):
     y = -1.0 if side < 0 else 0.6
     while y < 70:
-        w = random.choice([4.2, 5.0, 5.6, 6.4]); machiya(side, y, w, floors=2 if random.random() < 0.8 else 1, seed=k); y += w + random.choice([0.0, 0.0, 0.25]); k += 1
+        w = random.choice([5.0, 5.6, 6.4, 7.0]); two = random.random() < 0.72; townhouse(side, y, w, two, k); y += w + random.choice([0.12, 0.12, 0.6]); k += 1
 
 def nobori(x, y, col, seed):
     cyl(f'nbp{seed}', (x, y, 2.0), 0.03, 4.0, ink('darkwood', C['darkwood']), seg=6)

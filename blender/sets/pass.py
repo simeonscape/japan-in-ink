@@ -49,10 +49,17 @@ def build():
     for i, y in enumerate([-6, 1.5, 12, 18, 40, 47]): tree(rs.choice((-3.2, -3.5)), y + rs.uniform(-1, 1), rs.uniform(0.9, 1.15), 'sugi', seed=330 + i)
     leaves('noline_grass', [(rs.uniform(-3.4, -2.0), rs.uniform(-12, 60), 0.02) for _ in range(140)], ink('tuft', (0.48, 0.60, 0.44), shade=0.2), n=6, L=0.4, W=0.03, seed=7)
     # waterfall at y 30: a tall cliff face, falling water with streaks, pool, stream under a plank bridge
-    box('fall_cliff', (-6.5, 31, 6), (4, 4, 12), rockD)
-    for i in range(6): sphere(f'fallrock{i}', (-4.6 + rs.uniform(-0.4, 0.4), (28.6 if i % 2 else 33.4), rs.uniform(0.5, 9)), rs.uniform(0.6, 1.1), rock, scale=(1, 1, 1.6), sub=2)
-    water = ink('fallwater', (0.86, 0.90, 0.92), shade=0.0, wash=0.1, grain='water')
-    box('noline_fall', (-4.45, 31, 5.4), (0.05, 1.5, 10.8), water)
+    for k, (x, y, z, r_, sc_) in enumerate([(-7.6, 31, 5.2, 3.6, (1, 1.15, 1.9)), (-7.0, 27.4, 4.0, 2.5, (1, 1.0, 1.9)), (-7.0, 34.6, 4.4, 2.6, (1, 1.0, 1.9)), (-6.2, 28.6, 1.4, 1.7, (1, 1, 1.2)), (-6.1, 33.5, 1.3, 1.6, (1, 1, 1.2)), (-8.4, 31, 10.6, 2.6, (1.2, 1.6, .8))]): crag(f'fall_cliff{k}', (x, y, z), r_, rockD if k % 2 else rock, scale=sc_, sub=3)
+    for i in range(9): sphere(f'fallrock{i}', (-4.3 + rs.uniform(-0.5, 0.4), (29.2 - rs.uniform(0, .6) if i % 2 else 32.8 + rs.uniform(0, .6)), rs.uniform(0.1, 1.0)), rs.uniform(0.45, 0.8), rock, scale=(1, 1, 0.9), sub=2)
+    water = ink('fallwater', (0.90, 0.945, 0.965), shade=0.10, wash=0.06, grain='fall')
+    def curtain(name, y0, w0, w1, z1, z0, x0, out, ph):      # one fall: leaves the lip, bows out, frays towards the pool
+        nu, nv = 13, 40; vs = []; fs = []
+        for i in range(nv):
+            t = i / (nv - 1); z = z1 + (z0 - z1) * t; w = w0 + (w1 - w0) * t; w *= 1 + 0.10 * math.sin(t * 17 + ph) + 0.06 * math.sin(t * 41 + ph * 2)
+            for j in range(nu): u = j / (nu - 1) - 0.5; vs.append((x0 + out * (1 - (1 - t) ** 2.2) + 0.10 * math.cos(u * 3.1) + 0.045 * math.sin(u * 23 + ph + t * 3), y0 + u * w + 0.05 * math.sin(t * 9 + ph), z))
+            if i: fs += [((i - 1) * nu + j, (i - 1) * nu + j + 1, i * nu + j + 1, i * nu + j) for j in range(nu - 1)]
+        poly(name, vs, fs, water, smooth=True)
+    curtain('noline_fall', 31, 0.95, 1.55, 11.2, 0.05, -5.9, 1.75, 0.3); curtain('noline_fallb', 30.1, 0.30, 0.46, 8.2, 0.1, -5.35, 0.95, 1.9); curtain('noline_fallc', 32.1, 0.22, 0.40, 6.6, 0.1, -5.25, 0.80, 4.0)
     wm = ink('streak', (0.97, 0.98, 0.98), shade=0.0)
     for k in range(14):
         ob = box(f'noline_streak{k}', (-4.4, 30.35 + k * 0.1, 10), (0.02, 0.035, 1.6), wm)
@@ -64,7 +71,7 @@ def build():
                 for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
         except AttributeError: pass
     cyl('pool', (-3.6, 31, 0.0), 1.8, 0.04, ink('pool', (0.72, 0.80, 0.84), shade=0.0, grain='water'), seg=20)
-    for k in range(5): sphere(f'noline_spray{k}', (-4.0 + 0.2 * k, 30.4 + 0.3 * k, 0.4), 0.45, ink('spray', (0.93, 0.95, 0.95), shade=0.0, wash=0.2), scale=(1, 1, 0.6), sub=2)
+    for k in range(9): sphere(f'noline_spray{k}', (-3.9 + 0.16 * (k % 4), 30.0 + 0.25 * k, 0.32 + 0.12 * (k % 3)), 0.55, puff_mat('spray', (0.95, 0.97, 0.98), 0.75), scale=(1, 1, 0.6), sub=2)
     box('stream', (0.5, 31, -0.04), (8.0, 1.6, 0.06), ink('stream', (0.72, 0.80, 0.84), shade=0.0, grain='water'))
     box('bridge', (-0.3, 31, 0.18), (3.0, 2.6, 0.12), wd)
     for k in range(8): box(f'plank{k}', (-0.3, 29.85 + k * 0.33, 0.25), (3.0, 0.02, 0.02), dk)
@@ -89,7 +96,7 @@ def build():
     cyl('stove', (6.4, 15.2, 0.45), 0.3, 0.5, ink('clay', (0.66, 0.56, 0.46), shade=0.3), seg=10)
     sphere('kettle', (6.4, 15.2, 0.85), 0.2, INK(), scale=(1, 1, 0.8), sub=2)
     for k in range(4):
-        sm = sphere(f'noline_steam{k}', (6.4, 15.2, 1.0), 0.12, ink('steam', (0.90, 0.90, 0.90), shade=0.0, wash=0.3), sub=2)
+        sm = sphere(f'noline_steam{k}', (6.4, 15.2, 1.0), 0.12, puff_mat('steam', (0.94, 0.94, 0.94), 0.5), sub=2)
         f0 = 1 + k * 12
         for f, z, sc_ in ((f0 - 48, 1.0, 0.5), (f0, 2.2, 2.0)):
             sm.location = (6.4 + 0.1 * k, 15.2, z); sm.scale = (sc_, sc_, sc_); sm.keyframe_insert('location', frame=f); sm.keyframe_insert('scale', frame=f)

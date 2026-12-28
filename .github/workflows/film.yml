@@ -81,7 +81,7 @@ jobs:
             *) echo "Only sample-* and dated episodes are filmed"; exit 0 ;;
           esac
           echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "Filming $EP"
-          echo "town_key=town-v1-${{ hashFiles('blender/**/*.py', 'blender/**/*.json', 'blender/**/*.mjs', 'blender/town/signs/**', 'art/plates/**', 'engine/sprites.html', 'engine/ink/figure.js', 'engine/ink/loads.js', 'engine/ink/paint.js', '!blender/film/**') }}" >> "$GITHUB_OUTPUT"
+          echo "town_key=town-v1-${{ hashFiles('blender/**/*.py', 'blender/**/*.json', 'blender/**/*.mjs', 'blender/town/signs/**', 'art/plates/**', 'engine/sprites.html', 'engine/ink/figure.js', 'engine/ink/people.js', 'engine/ink/loads.js', 'engine/ink/paint.js', '!blender/film/**') }}" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.ep.outputs.ep != ''
         with: { python-version: "3.12", cache: pip }
