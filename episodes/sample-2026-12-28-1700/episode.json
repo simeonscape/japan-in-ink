@@ -1,0 +1,1054 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "hero": "hero",
+ "place": "Nagashino",
+ "year": 1575,
+ "seal": "叫",
+ "music_mood": "edo",
+ "title": "He Agreed to Betray 500 Friends",
+ "title_options": [
+  "He Agreed to Betray 500 Friends",
+  "He Said Yes to the Enemy",
+  "The Enemy Walked Him to the Wall"
+ ],
+ "voiceover": "He's agreeing to betray five hundred of his own friends. They're trapped in a castle, with fifteen thousand enemies outside. Their food store just burned. In a few days, they starve. Two nights ago, they sent this man for help. \"Him? He's just a foot soldier!\" This is Suneemon. He crawls out through a drain, slips past the enemy's nets in the river, and runs forty miles to find an army. And there it is: thirty thousand men, ready to march. He could stay here, and live. But his friends are waiting. So he runs all the way back. Then, right outside the castle, he's caught. Now the enemy lord makes him an offer. Go to the wall. Tell them nobody's coming. Do it, and you'll live, with a reward. And Suneemon says yes. So they march him up to the wall. Every face he knows is looking down. \"Is anyone coming?!\" You see, he can't sneak past fifteen thousand men twice. But the enemy can walk him right to the wall. He knows this will cost him his life. He takes a breath, and shouts: \"Help is coming! Two or three more days! Hold on!\" And they hold.",
+ "film_mood": "day",
+ "film_cast": {
+  "hero": {
+   "type": "merchant",
+   "band": "#e8e0ce",
+   "robe": "#2f6fb0",
+   "obi": "#e8e0ce",
+   "faces": {
+    "bow": "sad",
+    "think": "sly",
+    "run": "worried",
+    "walk": "worried",
+    "scared": "worried",
+    "shock": "shock",
+    "stand": "proud",
+    "hold_h": "worried",
+    "talk_h": "angry",
+    "walk_h": "sad",
+    "talk": "proud",
+    "wave": "happy",
+    "paint_h": "sly"
+   },
+   "talks": [
+    "talk_h"
+   ],
+   "items": {
+    "hold_h": "bound",
+    "talk_h": "bound",
+    "walk_h": "bound",
+    "paint_h": "bound"
+   }
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#8c1f28",
+   "obi": "#e0b44a",
+   "faces": {
+    "point": "angry",
+    "think": "sly",
+    "laugh": "happy",
+    "angry": "angry",
+    "talk": "sly",
+    "shock": "shock",
+    "stand": "proud"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "tak": {
+   "type": "soldier",
+   "robe": "#a8332c",
+   "obi": "#2a2a2a",
+   "faces": {
+    "angry": "angry",
+    "stand": "bored",
+    "walk": "proud",
+    "point": "angry",
+    "shock": "shock",
+    "laugh": "happy",
+    "run": "angry"
+   }
+  },
+  "tak2": {
+   "type": "soldier",
+   "robe": "#7a2a30",
+   "obi": "#e0b44a",
+   "faces": {
+    "angry": "angry",
+    "point": "angry",
+    "stand": "bored",
+    "walk": "proud",
+    "shock": "shock",
+    "run": "angry"
+   }
+  },
+  "pal": {
+   "type": "soldier",
+   "robe": "#3c788c",
+   "obi": "#e8e0ce",
+   "faces": {
+    "angry": "angry",
+    "scared": "worried",
+    "think": "worried",
+    "shock": "shock",
+    "cheer": "happy",
+    "point": "angry"
+   },
+   "talks": [
+    "angry"
+   ]
+  },
+  "pal2": {
+   "type": "soldier",
+   "robe": "#c48c3c",
+   "obi": "#2a2a2a",
+   "faces": {
+    "scared": "worried",
+    "think": "sad",
+    "talk": "worried",
+    "cheer": "happy",
+    "shock": "shock"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "oda": {
+   "type": "samurai",
+   "robe": "#3a3f5c",
+   "obi": "#e0b44a",
+   "faces": {
+    "cheer": "proud",
+    "point": "proud",
+    "stand": "proud",
+    "talk": "proud"
+   },
+   "talks": [
+    "talk"
+   ]
+  },
+  "wall": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "wall"
+   }
+  },
+  "wall_cheer": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "wall_cheer"
+   }
+  },
+  "wall_drain": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "wall_drain"
+   }
+  },
+  "river": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "river"
+   }
+  }
+ },
+ "facts": [
+  "In May 1575 Takeda Katsuyori besieged Nagashino Castle with about 15,000 men; about 500 defended it, and its food storehouse had burned, leaving it only days of food [ja.wikipedia.org/wiki/鳥居強右衛門; aichinow.pref.aichi.jp/en/columns/detail/135].",
+  "Torii Suneemon, a low-ranked foot soldier (ashigaru), was sent for help on the night of the 14th; he left through the castle's drain and got past the Takeda nets hung with clappers in the river [ja.wikipedia.org; tabi-mag.jp/ai0255; intojapanwaraku.com/culture/107138].",
+  "The way to Okazaki was about 65 km, 40 miles; there he found Oda Nobunaga's army of about 30,000 with Tokugawa Ieyasu's men [ja.wikipedia.org; intojapanwaraku.com/culture/107138].",
+  "He turned straight back and was caught near the castle on the 16th [tabi-mag.jp/ai0255; serai.jp/hobby/1128712].",
+  "The Takeda offered him his life and a good position if he told the castle no help was coming; he outwardly agreed [ja.wikipedia.org; serai.jp/hobby/1128712/2].",
+  "In front of the castle he shouted that help would arrive in two or three days and to hold out until then. He was killed for it [ja.wikipedia.org; en.wikipedia.org/wiki/Torii_Suneemon].",
+  "The castle held until the relief army came and beat the Takeda at the Battle of Nagashino on the 21st [en.wikipedia.org/wiki/Battle_of_Nagashino]."
+ ],
+ "description": "Nagashino Castle, 1575. Foot soldier Torii Suneemon slips out of a besieged castle to find help, is caught on the way back, and agrees to tell his friends that nobody is coming. What he shouted instead made him one of the most famous foot soldiers in Japan. The soldiers' lines are dramatized.\n\n#japan #japanesehistory #samurai #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "The story goes that an enemy samurai was so moved, he put Suneemon's picture on his own battle flag. Would you have shouted it?",
+ "shots": [
+  {
+   "words": "He's agreeing to betray",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "camp/command",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "paint_h",
+      "x": -0.35,
+      "d": -0.8,
+      "face": "right"
+     },
+     {
+      "who": "lord",
+      "pose": "point",
+      "x": 0.45,
+      "d": -0.7,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "five hundred of his own friends.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "pal",
+      "pose": "scared",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "pal2",
+      "pose": "scared",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "They're trapped in a castle,",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "pal",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "with fifteen thousand enemies outside.",
+   "callout": "15,000 enemies",
+   "film": {
+    "view": "camp/aerial",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "Their food store just burned.",
+   "film": {
+    "view": "town/castle_gate",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "pal",
+      "pose": "shock",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "pal2",
+      "pose": "scared",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ],
+    "props": [
+     {
+      "kind": "fire",
+      "x": 0,
+      "d": 1.6,
+      "w": 4
+     }
+    ]
+   }
+  },
+  {
+   "words": "In a few days, they starve.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "pal2",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Two nights ago, they sent this man for help.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "talk",
+      "x": -0.1,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "pal",
+      "pose": "point",
+      "x": 0.65,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Him? He's just a foot soldier!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "pal",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "This is Suneemon.",
+   "callout": "Suneemon",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "wall_drain",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He crawls out through a drain,",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "wall_drain",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": 0.1,
+      "d": 0.3,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "slips past the enemy's nets in the river,",
+   "film": {
+    "view": "town/river_walk",
+    "frame": "medium",
+    "mood": "night",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "river",
+      "pose": "hold_h",
+      "x": 0,
+      "d": -1.0,
+      "face": "right",
+      "h": 5
+     },
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": -0.4,
+      "d": 0,
+      "face": "right",
+      "to": [
+       0.3,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "and runs forty miles to find an army.",
+   "film": {
+    "view": "town/rice_fields",
+    "frame": "aerial"
+   }
+  },
+  {
+   "words": "And there it is: thirty thousand men,",
+   "film": {
+    "view": "town/print_procession",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": -0.4,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "oda",
+      "pose": "point",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "ready to march.",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "town/print_procession",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "oda",
+      "pose": "cheer",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He could stay here, and live.",
+   "film": {
+    "view": "town/print_procession",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But his friends are waiting.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "pal2",
+      "pose": "talk",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "pal",
+      "pose": "think",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So he runs all the way back.",
+   "film": {
+    "view": "town/hamlet",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": -0.7,
+      "d": -0.5,
+      "face": "right",
+      "to": [
+       0.5,
+       -0.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then, right outside the castle, he's caught.",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "tak",
+      "pose": "point",
+      "x": -0.75,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "tak2",
+      "pose": "point",
+      "x": 0.75,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now the enemy lord makes him an offer.",
+   "film": {
+    "view": "camp/command",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Go to the wall. Tell them nobody's coming.",
+   "film": {
+    "view": "camp/command",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "talk",
+      "x": 0.45,
+      "d": -0.7,
+      "face": "left"
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.4,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "tak",
+      "pose": "stand",
+      "x": -0.95,
+      "d": 0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Do it, and you'll live, with a reward.",
+   "film": {
+    "view": "camp/command",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "lord",
+      "pose": "laugh",
+      "x": 0.4,
+      "d": -0.8,
+      "face": "left"
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.45,
+      "d": -0.8,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And Suneemon says yes.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "camp/command",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "paint_h",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So they march him up to the wall.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "walk_h",
+      "x": -0.3,
+      "d": -0.6,
+      "face": "right",
+      "to": [
+       0.25,
+       -0.6
+      ]
+     },
+     {
+      "who": "tak",
+      "pose": "walk",
+      "x": -0.95,
+      "d": -0.3,
+      "face": "right",
+      "to": [
+       -0.45,
+       -0.3
+      ]
+     },
+     {
+      "who": "tak2",
+      "pose": "walk",
+      "x": 0.3,
+      "d": -0.2,
+      "face": "right",
+      "to": [
+       0.85,
+       -0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Every face he knows is looking down.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "walk_h",
+      "x": 0,
+      "d": 0.1,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Is anyone coming?!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.1,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "tak",
+      "pose": "stand",
+      "x": 0.7,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, he can't sneak past",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "tak",
+      "pose": "angry",
+      "x": -0.45,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "tak2",
+      "pose": "angry",
+      "x": 0.45,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "fifteen thousand men twice.",
+   "film": {
+    "view": "camp/banners_low",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "But the enemy can walk him right to the wall.",
+   "callout": "Free pass",
+   "film": {
+    "view": "camp/plain",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "paint_h",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He knows this will cost him his life.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He takes a breath, and shouts:",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": 0,
+      "d": -0.8,
+      "face": "right"
+     },
+     {
+      "who": "lord",
+      "pose": "laugh",
+      "x": 0.75,
+      "d": -0.3,
+      "face": "left"
+     },
+     {
+      "who": "tak",
+      "pose": "stand",
+      "x": -0.75,
+      "d": -0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Help is coming!",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Two or three more days! Hold on!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "wall",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": 0,
+      "d": -0.8,
+      "face": "right"
+     },
+     {
+      "who": "lord",
+      "pose": "shock",
+      "x": 0.75,
+      "d": -0.4,
+      "face": "left"
+     },
+     {
+      "who": "tak",
+      "pose": "shock",
+      "x": -0.75,
+      "d": -0.3,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And they hold.",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "move": "pull",
+    "cast": [
+     {
+      "who": "wall_cheer",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "pal",
+      "pose": "cheer",
+      "x": -0.65,
+      "d": -0.3,
+      "face": "right"
+     },
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": 0,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "pal2",
+      "pose": "cheer",
+      "x": 0.7,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  }
+ ],
+ "film_preview": true
+}
