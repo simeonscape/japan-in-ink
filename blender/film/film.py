@@ -302,15 +302,87 @@ def ground(x, y):
     top = 3.0 if tz < -0.5 else tz + 1.2      # over a river or moat: there may be a bridge above
     ok, loc, *_ = sc.ray_cast(dg, Vector((x, y, top)), Vector((0, 0, -1)), distance=top - tz + 0.8)
     return loc.z if ok else tz
+WATER = re.compile(r'water|^(t_)?(valley)?(river|sea|moat|pond|paddy|pool|stream)(\.\d+)?$')
+def floor(x, y, z, deep=4.0, dry=False):
+    """The first solid thing under (x, y, z), townspeople and trees not counted: its height, or None (also over water when `dry`)."""
+    dg = bpy.context.evaluated_depsgraph_get(); o = Vector((x, y, z)); end = z - deep
+    for _ in range(6):
+        ok, loc, _n, i, ob, _m = sc.ray_cast(dg, o, Vector((0, 0, -1)), distance=max(0.01, o.z - end))
+        if not ok: return None
+        if passes(ob) and ('crowd' in ob.name or not ob.name.startswith('noline')): o = loc - Vector((0, 0, 0.02)); continue      # (flat things without an outline, such as roads, do carry people)
+        if dry and ob.type == 'MESH' and ob.material_slots:
+            m = ob.material_slots[min(ob.data.polygons[i].material_index, len(ob.material_slots) - 1)].material
+            if m and WATER.search(m.name): return None
+        return loc.z
+def shore(S, gz):
+    """The spot of a view can lie on a rice field, the sea or inside a house. Then the whole shot (camera, cast, props)
+    moves to the nearest dry, level place where the camera sees two people standing side by side. Returns the new floor."""
+    cam = Vector(S['cam'][0][1]); A = S['anchor']; v = Vector((A[0] - cam.x, A[1] - cam.y, 0)).normalized(); r = Vector((v.y, -v.x, 0)); h = cam.z
+    def level(dx, dy):
+        zs = [floor(A[0] + dx + r.x * q, A[1] + dy + r.y * q, gz + 1.6, 6.5, True) for q in (-0.55, 0, 0.55)]
+        if None in zs or max(zs) - min(zs) > 0.25: return None
+        z = zs[1]; c = (cam.x + dx, cam.y + dy, z + h)
+        ok = [all(sees(c, (A[0] + dx + r.x * q, A[1] + dy + r.y * q, z + k)) for k in (0.7, 1.4)) for q in (-0.55, 0.55)]
+        return z if all(ok) else None
+    z = floor(*A, gz + 1.6, 3.2, True)
+    if z is not None and any(level(r.x * q + v.x * k, r.y * q + v.y * k) is not None for q in (0, -0.5, 0.5) for k in (0, 0.6)): return gz
+    for R in np.arange(1.0, 14.1, 1.0):
+        for k in sorted(range(20), key=lambda k: min(k, 20 - k)):   # toward the camera's own view first
+            d = v * math.cos(k * math.tau / 20) * R + r * math.sin(k * math.tau / 20) * R; z = level(d.x, d.y)
+            if z is None: continue
+            print(f"  shot {S['id']}: no dry, open ground at the spot, moved {R:.0f} m"); mv = lambda p: [p[0] + d.x, p[1] + d.y, *p[2:]]
+            S['anchor'] = mv(A); S['cam'] = [[t, mv(a), mv(b)] for t, a, b in S['cam']]
+            for c in S.get('cast', []) + S.get('props', []):
+                if len(c['at']) == 2: c['at'] = mv(c['at']); c.update({'to': mv(c['to'])} if 'to' in c else {})
+            S['keep_clear'] = [mv(q) for q in S.get('keep_clear', [])]
+            return z
+    print(f"  WARNING shot {S['id']}: no dry, open ground near the spot"); return gz
+def passes(ob): return bool(ob) and (ob.name in MOVN or 'crowd' in ob.name or ob.name.startswith(('petal', 'noline')) or (ob.parent and ob.parent.name in MOVN))
+def sees(a, b):
+    """Nothing solid stands between a and b."""
+    dg = bpy.context.evaluated_depsgraph_get(); o = Vector(a); b = Vector(b); d = (b - o).normalized()
+    for _ in range(8):
+        L = (b - o).length
+        if L < 0.02: return True
+        ok, loc, _n, _i, ob, _m = sc.ray_cast(dg, o, d, distance=L)
+        if not ok: return True
+        if not passes(ob): return False
+        o = loc + d * 0.03
+    return True
+def stand(S, gz):
+    """Put the cast on their feet: on the floor of the spot (not on a table or a stool, not sunk in a slope) and in plain
+    sight of the camera (not behind a lantern, a post or a wall). Whoever stands badly takes the nearest good place."""
+    cam = S['cam'][0][1]; A = S['anchor']; v = Vector((A[0] - cam[0], A[1] - cam[1], 0)); v = v.normalized() if v.length > 1e-6 else Vector((0, 1, 0)); r = Vector((v.y, -v.x, 0)); done = []
+    def good(x, y, h, who):
+        z = floor(x, y, gz + 1.1, 2.6, True)
+        if z is None or abs(z - gz) > 0.30 or any(math.hypot(x - a, y - b) < who for a, b in done): return None
+        body = [Vector((x, y, z + h * k)) + r * q for k, q in ((0.35, 0), (0.62, -0.2), (0.62, 0.2), (0.88, 0))]
+        return z if all(sees(cam, b) for b in body) else None
+    for c in S.get('cast', []):
+        if len(c['at']) != 2: done.append(tuple(c['at'][:2])); continue
+        x, y = c['at']; h = c.get('h', 1.62)
+        if h > 2.6 or h < 0.8: c['at'] = [x, y, ground(x, y) if floor(x, y, gz + 1.1, 2.6) is None else floor(x, y, gz + 1.1, 2.6)]; continue      # painted hills, walls, things on the ground
+        near = min([math.hypot(x - a, y - b) for a, b in done] or [9]) ; gap = min(0.75, near * 0.95); best = None
+        for R in (0, 0.25, 0.5, 0.75, 1.0, 1.3, 1.6):
+            for k in range(1 if R == 0 else 12):
+                d = r * math.cos(k * math.tau / 12) * R + v * math.sin(k * math.tau / 12) * R; z = good(x + d.x, y + d.y, h, gap)
+                if z is not None: best = (x + d.x, y + d.y, z); break
+            if best: break
+        if best and R: print(f"  {c['who']} moved {R} m to stand clear")
+        if not best: z = floor(x, y, gz + 1.1, 2.6); best = (x, y, gz if z is None or abs(z - gz) > 0.6 else z); print(f"  WARNING shot {S['id']}: no clear place for {c['who']}")
+        if 'to' in c: c['to'] = [c['to'][0] + best[0] - x, c['to'][1] + best[1] - y, *c['to'][2:]]
+        c['at'] = list(best); done.append(best[:2])
 def resolve(S):
     """Shots made by kit.py give 2D spots: put the cast on the ground there, and cameras relative to the ground at the anchor."""
+    if S.get('cam_rel') and not S.get('_resolved'):
+        z = floor(*S['anchor'], S['eye'] + 0.3, 4.3) if 'eye' in S else None; gz = ground(*S['anchor']) if z is None else z      # the view's own camera height tells which floor is meant
+        if S.get('cast'): gz = shore(S, gz)
+        S['cam'] = [[t, [a[0], a[1], a[2] + gz], [b[0], b[1], b[2] + gz]] for t, a, b in S['cam']]; S['_resolved'] = 1
+        S['cam'] = [[t, unblock(a, b), b] for t, a, b in S['cam']]; stand(S, gz)
     for c in S.get('cast', []):
         if len(c['at']) == 2: c['at'] = [*c['at'], ground(*c['at'])]
     for p in S.get('props', []):
         if len(p['at']) == 2: p['at'] = [*p['at'], ground(*p['at'])]
-    if S.get('cam_rel') and not S.get('_resolved'):
-        gz = ground(*S['anchor']); S['cam'] = [[t, [a[0], a[1], a[2] + gz], [b[0], b[1], b[2] + gz]] for t, a, b in S['cam']]; S['_resolved'] = 1
-        S['cam'] = [[t, unblock(a, b), b] for t, a, b in S['cam']]
 MOVN = {o.name for o in movable}
 def unblock(cam, look):
     """A camera placed relative to a spot can end up inside a house or with a post or wall filling half the frame:

@@ -38,7 +38,9 @@ FRAMES = {   # camera distance to the spot, height, look height, lens, metres pe
     'close':  dict(D=2.4, h=1.45, lh=1.45, lens=32, sx=0.45, sd=0.8),
     'medium': dict(D=4.5, h=1.5, lh=1.2, lens=26, sx=1.1, sd=1.2),
     'wide':   dict(D=8.0, h=1.7, lh=1.3, lens=22, sx=2.4, sd=2.5)}
-SPOT = {'town/river_bridge': (-24, -211.5)}   # views whose middle is water: the action happens here instead, on the bank
+SPOT = {'town/river_bridge': (-24, -211.5),   # views whose middle is water or a house: the action happens here instead, on the bank or in the street
+        'street/corner_reveal': (-2.6, -45.0), 'harbour/nets': (-291.7, -615.7), 'bamboo/basin': (618.6, 393.6),
+        'harbour/sea_out': (-301, -622), 'town/riverside': (148.7, -248), 'village/waterwheel': (-699.5, 456, 3.7)}      # (x, y, camera height where the ground is raised)
 MOODS = ('day', 'rain', 'night', 'snow')
 
 
@@ -88,7 +90,7 @@ def build(ep_dir, fake=False):
         F = FRAMES[fr]; (_, p, l, _) = keys[0]
         dx, dy = l[0] - p[0], l[1] - p[1]; L = math.hypot(dx, dy) or 1; dx, dy = dx / L, dy / L; rx, ry = dy, -dx   # forward, right
         A = (p[0] + dx * min(8.0, 0.6 * L), p[1] + dy * min(8.0, 0.6 * L))   # the spot the action happens on
-        A = SPOT.get(v, A)
+        A = SPOT.get(v, A)[:2]; eye = p[2] if v not in SPOT else SPOT[v][2] if len(SPOT[v]) > 2 else None
         ang = {'left': -30, 'right': 30}.get(f.get('angle'), 0); a = math.radians(ang)
         cdx, cdy = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a); crx, cry = cdy, -cdx
         h, lh = F['h'], F['lh']
@@ -98,6 +100,7 @@ def build(ep_dir, fake=False):
         def cam(dist, side=0.0): return [A[0] - cdx * dist + crx * side, A[1] - cdy * dist + cry * side, h]
         c0, c1 = cam(D), cam(D * {'push': 0.9, 'pull': 1.1}.get(mv, 1.0), {'left': -0.25, 'right': 0.25}.get(mv, 0.0) * D)
         look = [A[0], A[1], lh]
+        if eye is not None: sh['eye'] = eye
         sh.update(anchor=list(A), cam_rel=True, cam=[[0, c0, look], [1, c1, look]], lens=F['lens'], cam_clear=min(1.6, D * 0.4))
         def spot(x, d): return [round(A[0] + crx * x * F['sx'] + cdx * d * F['sd'], 3), round(A[1] + cry * x * F['sx'] + cdy * d * F['sd'], 3)]
         cast = []
