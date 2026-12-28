@@ -98,6 +98,13 @@ def seg_dist(P, A, B):
     A, B = np.array(A, float), np.array(B, float); d = B - A; t = np.clip(((P - A) @ d) / (d @ d), 0, 1)
     return np.linalg.norm(P - (A + t[:, None] * d), axis=1)
 def poly_dist(P, pts):
+    if len(P) == 1:   # one point (asked a million times while placing things): plain arithmetic is ten times faster than numpy
+        x, y = float(P[0][0]), float(P[0][1]); best = 1e18
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            dx, dy = bx - ax, by - ay; t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy); t = 0.0 if t < 0 else 1.0 if t > 1 else t
+            qx, qy = x - ax - t * dx, y - ay - t * dy; q = qx * qx + qy * qy
+            if q < best: best = q
+        return np.array([math.sqrt(best)])
     return np.min([seg_dist(P, pts[i], pts[i + 1]) for i in range(len(pts) - 1)], axis=0)
 def rot2(v, deg):
     a = math.radians(deg); return (v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a))
