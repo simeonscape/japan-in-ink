@@ -36,7 +36,7 @@ const swing = k => { const q = k % 12, u = q < 7 ? q / 7 : q < 9 ? 1 : q === 9 ?
 // The castle behind the trees (Ishigakiyama, 1590): "fort_trees" (a wooded hill), "fort_castle" (the same hill, trees felled, a white castle on top): d 2.6 and
 // h 3.8 in medium, h 3.1 and x 0.9 in close, so the whole hill is in frame; "fort_works" / "fort_keep" (the keep in scaffolding / finished, between cedars, seen from its own yard: h 7 at d 2.6). In the hand: "axe", "stone" (a wall block, carry_h).
 // A besieged castle's wall (Nagashino, 1575): "wall" (worried defenders looking over it) / "wall_cheer" (cheering) / "wall_drain" (nobody, a drain hole at the foot): d 2.6, h 7 in medium, h 4.6 in close;
-// "river" (dark water with a rope of wooden clappers over it, in FRONT of a wader: d -1, h 5 in medium). In the hand: "bound" (rope round the chest and arms, a prisoner: hold_h, talk_h, walk_h, paint_h).
+// "river" (dark water with a rope of wooden clappers over it, in FRONT of a wader: d -1, h 4.2 in medium). In the hand: "bound" (rope round the chest and arms, a prisoner: hold_h, talk_h, walk_h, paint_h).
 const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave', 'fort_trees', 'fort_castle', 'fort_works', 'fort_keep', 'wall', 'wall_cheer', 'wall_drain', 'river'];
 const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [hx, hy] = window.HAND, INK = 'rgb(26,20,20)';
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -86,15 +86,16 @@ const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.get
       shape(`M ${x} ${y - 218} a 48 56 0 1 0 0.1 0 Z`, skin, 5); shape(`M ${x - 88} ${y - 168} Q ${x - 40} ${y - 222} ${x} ${y - 238} Q ${x + 40} ${y - 222} ${x + 88} ${y - 168} Q ${x} ${y - 186} ${x - 88} ${y - 168} Z`, 'rgb(48,46,54)', 5);
       for (const q of [-18, 18]) if (up) line(`M ${x + q - 9} ${y - 152} q 9 -12 18 0`, INK, 5); else { shape(`M ${x + q} ${y - 163} a 6 9 0 1 0 0.1 0 Z`, INK, 0); line(`M ${x + q - 11} ${y - 168 - (q > 0 ? 6 : 0)} l 22 ${q > 0 ? 6 : -6}`, INK, 4); }
       if (up) shape(`M ${x - 18} ${y - 136} Q ${x} ${y - 140} ${x + 18} ${y - 136} Q ${x + 12} ${y - 112} ${x} ${y - 112} Q ${x - 12} ${y - 112} ${x - 18} ${y - 136} Z`, 'rgb(176,52,48)', 4); else line(`M ${x - 11} ${y - 122} q 11 -11 22 0`, 'rgb(130,40,40)', 5); };
-    if (kind !== 'wall_drain') [-400, -210, 0, 205, 400].forEach(man);
-    shape('M -500 0 V -420 H 500 V 0 Z', stone, 7); for (let r = 0; r < 6; r++) for (let q = -5; q < 5; q++) { const x = q * 104 + (r % 2) * 52, y = -6 - r * 69, j = (q * 37 + r * 53) % 11; line(`M ${x} ${y} l ${6 + j} -62 l ${88 - j} ${-4 + j}`, 'rgba(60,58,56,.55)', 4); }
-    shape('M -500 -420 V -610 H 500 V -420 Z', plaster, 7); for (let q = -4; q <= 4; q++) shape(q % 2 ? `M ${q * 108 - 13} -470 v -78 h 26 v 78 Z` : `M ${q * 108 - 24} -474 l 24 -50 l 24 50 Z`, 'rgb(44,40,44)', 3);
-    shape('M -500 -596 L -500 -652 H 500 L 500 -596 Z', tile, 6); for (let x = -480; x < 500; x += 40) line(`M ${x} -650 V -598`, 'rgba(20,24,40,.6)', 5);
+    const low = kind === 'wall_drain' ? 0 : 240;  // lower where people look over it, so their faces stay in frame
+    g.save(); g.translate(0, low); if (low) [-400, -210, 0, 205, 400].forEach(man); g.restore();
+    shape(`M -500 0 V ${low - 420} H 500 V 0 Z`, stone, 7); for (let r = 0; r < (low ? 2 : 6); r++) for (let q = -5; q < 5; q++) { const x = q * 104 + (r % 2) * 52, y = -6 - r * 69, j = (q * 37 + r * 53) % 11; line(`M ${x} ${y} l ${6 + j} -62 l ${88 - j} ${-4 + j}`, 'rgba(60,58,56,.55)', 4); }
+    g.save(); g.translate(0, low); shape('M -500 -420 V -610 H 500 V -420 Z', plaster, 7); for (let q = -4; q <= 4; q++) shape(q % 2 ? `M ${q * 108 - 13} -470 v -78 h 26 v 78 Z` : `M ${q * 108 - 24} -474 l 24 -50 l 24 50 Z`, 'rgb(44,40,44)', 3);
+    shape('M -500 -596 L -500 -652 H 500 L 500 -596 Z', tile, 6); for (let x = -480; x < 500; x += 40) line(`M ${x} -650 V -598`, 'rgba(20,24,40,.6)', 5); g.restore();
     if (kind === 'wall_drain') { shape('M -120 0 V -150 Q -110 -235 0 -240 Q 110 -235 120 -150 V 0 Z', 'rgb(120,118,112)', 8); shape('M -86 0 V -140 Q -78 -196 0 -200 Q 78 -196 86 -140 V 0 Z', 'rgb(18,16,22)', 6); shape('M -60 0 Q -30 -26 0 -14 Q 40 -30 64 0 L 130 38 H -110 Z', 'rgb(96,138,160)', 4); } }
   if (kind === 'river') { shape('M -500 40 V -205 Q -430 -235 -360 -205 T -220 -205 T -80 -205 T 60 -205 T 200 -205 T 340 -205 T 500 -205 V 40 Z', 'rgb(58,104,146)', 6);
     for (let r = 0; r < 5; r++) for (let q = -3; q < 4; q++) line(`M ${q * 150 + (r % 2) * 70 - 40} ${-160 + r * 42} q 24 -16 48 0 t 48 0`, 'rgba(210,228,238,.75)', 5);
     line('M -500 -330 Q -250 -262 0 -300 Q 250 -262 500 -340', 'rgb(206,172,110)', 9);
-    for (const [x, y] of [[-420, -309], [-290, -286], [250, -291], [390, -312]]) { line(`M ${x} ${y} v 22`, 'rgb(206,172,110)', 5); shape(`M ${x - 24} ${y + 20} h 48 v 58 h -48 Z`, 'rgb(150,100,58)', 5); for (const q of [-12, 0, 12]) line(`M ${x + q} ${y + 26} v 48`, 'rgb(226,190,130)', 6); } }
+    for (const [x, y] of [[-240, -281], [-120, -286], [120, -285], [240, -289]]) { line(`M ${x} ${y} v 22`, 'rgb(206,172,110)', 5); shape(`M ${x - 24} ${y + 20} h 48 v 58 h -48 Z`, 'rgb(150,100,58)', 5); for (const q of [-12, 0, 12]) line(`M ${x + q} ${y + 26} v 48`, 'rgb(226,190,130)', 6); } }
   if (kind.startsWith('fort_')) { const green = ['rgb(58,98,74)', 'rgb(70,114,84)', 'rgb(48,84,68)'], bark = 'rgb(104,74,52)', plaster = 'rgb(250,247,238)', tile = 'rgb(70,86,116)', stone = 'rgb(176,174,166)';
     const cedar = (x, y, h, n) => { shape(`M ${x - h * .03} ${y} L ${x - h * .02} ${y - h * .4} L ${x + h * .02} ${y - h * .4} L ${x + h * .03} ${y} Z`, bark, 3);
       for (let q = 0; q < 4; q++) { const w = h * (.25 - q * .045), b = y - h * (.14 + q * .2), t = b - h * (q === 3 ? .27 : .3); shape(`M ${x - w} ${b} Q ${x - w * .35} ${b - h * .09} ${x} ${t} Q ${x + w * .35} ${b - h * .09} ${x + w} ${b} Q ${x + w * .5} ${b + h * .035} ${x} ${b + h * .01} Q ${x - w * .5} ${b + h * .035} ${x - w} ${b} Z`, green[(n + q) % 3], 4); } };

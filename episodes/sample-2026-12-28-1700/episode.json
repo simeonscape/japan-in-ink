@@ -196,7 +196,7 @@
     "flash"
    ],
    "film": {
-    "view": "camp/command",
+    "view": "camp/gate",
     "frame": "medium",
     "cast": [
      {
@@ -304,9 +304,9 @@
     "props": [
      {
       "kind": "fire",
-      "x": 0,
-      "d": 1.6,
-      "w": 4
+      "x": 0.05,
+      "d": 3,
+      "w": 2.4
      }
     ]
    }
@@ -457,7 +457,7 @@
       "x": 0,
       "d": -1.0,
       "face": "right",
-      "h": 5
+      "h": 4.2
      },
      {
       "who": "hero",
@@ -649,7 +649,7 @@
   {
    "words": "Go to the wall. Tell them nobody's coming.",
    "film": {
-    "view": "camp/command",
+    "view": "camp/gate",
     "frame": "medium",
     "cast": [
      {
@@ -669,7 +669,7 @@
      {
       "who": "tak",
       "pose": "stand",
-      "x": -0.95,
+      "x": -0.8,
       "d": 0.2,
       "face": "right"
      }
@@ -679,9 +679,8 @@
   {
    "words": "Do it, and you'll live, with a reward.",
    "film": {
-    "view": "camp/command",
+    "view": "camp/gate",
     "frame": "medium",
-    "angle": "low",
     "cast": [
      {
       "who": "lord",
@@ -697,7 +696,8 @@
       "d": -0.8,
       "face": "right"
      }
-    ]
+    ],
+    "angle": "low"
    }
   },
   {
@@ -851,8 +851,17 @@
   {
    "words": "fifteen thousand men twice.",
    "film": {
-    "view": "camp/banners_low",
-    "frame": "establish"
+    "view": "camp/gate",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "tak2",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
    }
   },
   {
