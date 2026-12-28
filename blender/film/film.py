@@ -129,9 +129,9 @@ def umbrella_material():
     tx = N.new('ShaderNodeTexImage'); tx.image = bpy.data.images.load(SPEC['mark']); tx.extension = 'EXTEND'; L.new(uv.outputs[0], tx.inputs[0])
     tx.image.colorspace_settings.name = 'Non-Color'
     mk = N.new('ShaderNodeMix'); mk.data_type = 'RGBA'; L.new(tx.outputs['Color'], mk.inputs['Factor'])
-    mk.inputs['A'].default_value = (*srgb((0.90, 0.80, 0.58)), 1); mk.inputs['B'].default_value = (*srgb((0.10, 0.09, 0.09)), 1)
+    mk.inputs['A'].default_value = (*srgb((0.98, 0.81, 0.47)), 1); mk.inputs['B'].default_value = (*srgb((0.10, 0.09, 0.09)), 1)
     dot = N.new('ShaderNodeVectorMath'); dot.operation = 'DOT_PRODUCT'; dot.inputs[1].default_value = Vector((-0.45, -0.55, 0.70)).normalized(); L.new(geo.outputs['Normal'], dot.inputs[0])
-    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -0.3; mr.inputs['From Max'].default_value = 0.9; mr.inputs['To Min'].default_value = 0.72; mr.inputs['To Max'].default_value = 1.03
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -0.3; mr.inputs['From Max'].default_value = 0.9; mr.inputs['To Min'].default_value = 0.90; mr.inputs['To Max'].default_value = 1.03
     L.new(dot.outputs['Value'], mr.inputs['Value'])
     sh = N.new('ShaderNodeMix'); sh.data_type = 'RGBA'; sh.blend_type = 'MULTIPLY'; sh.inputs['Factor'].default_value = 1; L.new(mk.outputs['Result'], sh.inputs['A']); L.new(mr.outputs['Result'], sh.inputs['B'])
     cam = N.new('ShaderNodeCameraData'); fd = N.new('ShaderNodeMapRange'); fd.inputs['From Min'].default_value = 9; fd.inputs['From Max'].default_value = 95; fd.inputs['To Min'].default_value = 0; fd.inputs['To Max'].default_value = 0.88
@@ -145,12 +145,24 @@ def plain(name, rgb, glow=False):
     if glow: em.label = 'glow'
     L.new(em.outputs[0], out.inputs['Surface']); return m
 def flame_material(name, cols):
-    """Fire: pale at the root, deep red at the torn, see-through tips; the tears climb with time. Never takes sun or shade."""
+    """Fire: white-gold in the heart of each tongue, orange toward its edge, deep red at the torn tips. Never takes sun or shade."""
     m = plain(name, cols[0], True); N, L = m.node_tree.nodes, m.node_tree.links; out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); em = next(n for n in N if n.type == 'EMISSION')
-    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sp.inputs[0]); cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb(cols[0]), 1); cr.color_ramp.elements[1].color = (*srgb(cols[2]), 1); e = cr.color_ramp.elements.new(0.42); e.color = (*srgb(cols[1]), 1)
-    mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (2.6, 1, 1.1); d = mp.inputs['Location'].driver_add('default_value', 2).driver; d.type = 'SCRIPTED'; d.expression = '-frame*0.075'; L.new(tc.outputs['Object'], mp.inputs[0]); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.7; nz.inputs['Detail'].default_value = 3; L.new(mp.outputs[0], nz.inputs['Vector'])
-    ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = 0.7; L.new(nz.outputs['Fac'], ad.inputs[0]); s2 = N.new('ShaderNodeMath'); s2.operation = 'SUBTRACT'; s2.inputs[1].default_value = 0.35; L.new(sp.outputs['Z'], s2.inputs[0]); L.new(s2.outputs[0], ad.inputs[2]); L.new(ad.outputs[0], cr.inputs[0]); L.new(cr.outputs['Color'], em.inputs['Color'])
-    al = N.new('ShaderNodeMapRange'); al.interpolation_type = 'SMOOTHSTEP'; al.inputs['From Min'].default_value = 0.88; al.inputs['From Max'].default_value = 0.62; L.new(ad.outputs[0], al.inputs['Value']); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(al.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
+    def math_(op, a, b, c=None):
+        q = N.new('ShaderNodeMath'); q.operation = op
+        for i, v in enumerate((a, b, c)):
+            if v is None: continue
+            if isinstance(v, (int, float)): q.inputs[i].default_value = v
+            else: L.new(v, q.inputs[i])
+        return q.outputs[0]
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sp.inputs[0]); lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+    mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (2.6, 2.6, 0.9); d = mp.inputs['Location'].driver_add('default_value', 2).driver; d.type = 'SCRIPTED'; d.expression = '-frame*0.075'; L.new(tc.outputs['Object'], mp.inputs[0])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.7; nz.inputs['Detail'].default_value = 3; L.new(mp.outputs[0], nz.inputs['Vector'])
+    heat = math_('MULTIPLY_ADD', math_('POWER', lw.outputs['Facing'], 0.6), 0.55, math_('MULTIPLY_ADD', sp.outputs['Z'], 0.85, math_('MULTIPLY_ADD', nz.outputs['Fac'], 0.7, -0.42)))
+    cr = N.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position, e[1].position = 0.12, 0.98; e[0].color = (*srgb(cols[0]), 1); e[1].color = (*srgb(cols[3]), 1)
+    for at, c in ((0.36, cols[1]), (0.64, cols[2])): q = e.new(at); q.color = (*srgb(c), 1)
+    L.new(heat, cr.inputs[0]); L.new(cr.outputs['Color'], em.inputs['Color'])
+    al = N.new('ShaderNodeMapRange'); al.interpolation_type = 'SMOOTHSTEP'; al.inputs['From Min'].default_value = 1.04; al.inputs['From Max'].default_value = 0.93; L.new(math_('MULTIPLY_ADD', sp.outputs['Z'], 0.75, math_('MULTIPLY', nz.outputs['Fac'], 0.75)), al.inputs['Value'])
+    tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(al.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface']); return m
 def smoke_material(name, rgb):
     """A soft billow: dark in the middle, gone at the edge."""
     m = plain(name, rgb); N, L = m.node_tree.nodes, m.node_tree.links; out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); em = next(n for n in N if n.type == 'EMISSION'); lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5; r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = 0.92; r.inputs['From Max'].default_value = 0.2; r.inputs['To Max'].default_value = 0.72
@@ -158,7 +170,7 @@ def smoke_material(name, rgb):
 MATS = {}
 def mats():
     if not MATS: MATS.update(paper=umbrella_material(), bamboo=plain('t_bamboo_rod', (0.55, 0.45, 0.30)), dark=plain('t_rod_dark', (0.22, 0.18, 0.16)),
-                             flame=flame_material('flame_lamp', ((1.0, 0.80, 0.36), (0.99, 0.52, 0.15), (0.80, 0.20, 0.08))), flame2=flame_material('flame2_lamp', ((1.0, 0.97, 0.80), (1.0, 0.86, 0.48), (1.0, 0.62, 0.22))), char=plain('t_char', (0.12, 0.10, 0.10)))
+                             flame=flame_material('flame_lamp', ((1.0, 0.95, 0.72), (1.0, 0.80, 0.34), (0.98, 0.50, 0.13), (0.78, 0.17, 0.07))), rib=plain('t_rib', (0.66, 0.54, 0.34)), cap=plain('t_cap', (0.13, 0.11, 0.12)), tie=plain('t_tie', (0.72, 0.20, 0.16)), char=plain('t_char', (0.12, 0.10, 0.10)))
     return MATS
 def mesh_obj(name, verts, faces, mat, coll):
     me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.materials.append(mat); o = bpy.data.objects.new(name, me); coll.objects.link(o)
@@ -171,29 +183,26 @@ def rod(name, a, b, r, mat, coll, n=6):
     return mesh_obj(name, vs, fs, mat, coll)
 def umbrella(name, coll, open_=True):
     """Bangasa at the origin, handle end at z=0: open = shaft 0.95 m and a shallow paper cone (r 0.56 m) with ribs; closed = a furled bundle."""
-    M = mats(); parts = []
-    if open_:
-        R, top, rim = 0.56, 0.98, 0.80; n = 48; vs = [(0, 0, top + 0.01)]; fs = []
-        for ring, (rr, z) in enumerate([(R * 0.35, top - 0.04), (R * 0.7, top - 0.10), (R, rim)]):
-            for k in range(n): a = 2 * math.pi * k / n; vs.append((math.cos(a) * rr, math.sin(a) * rr, z))
-        for k in range(n):
-            k2 = (k + 1) % n; fs.append((0, 1 + k, 1 + k2))
-            for ring in range(2): b = 1 + ring * n; fs.append((b + k, b + n + k, b + n + k2, b + k2))
-        cp = mesh_obj(name + '_paper', vs, fs, M['paper'], coll); parts.append(cp)
-        me = cp.data; me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
-        parts.append(rod(name + '_shaft', (0, 0, 0), (0, 0, top), 0.012, M['bamboo'], coll))
-        parts.append(rod(name + '_runner', (0, 0, 0.56), (0, 0, 0.62), 0.03, M['dark'], coll))
-        for k in range(0, 48, 3):   # struts under the canopy
-            a = 2 * math.pi * k / 48; parts.append(rod(f'{name}_st{k}', (0, 0, 0.6), (math.cos(a) * R * 0.55, math.sin(a) * R * 0.55, top - 0.1), 0.004, M['bamboo'], coll, 4))
-        parts.append(rod(name + '_cap', (0, 0, top), (0, 0, top + 0.06), 0.03, M['dark'], coll))
-    else:
-        vs = [(0, 0, 1.0)]; fs = []
-        for ring, (rr, z) in enumerate([(0.045, 0.85), (0.06, 0.55), (0.03, 0.32)]):
-            for k in range(12): a = 2 * math.pi * k / 12; vs.append((math.cos(a) * rr, math.sin(a) * rr, z))
-        for k in range(12):
-            k2 = (k + 1) % 12; fs.append((0, 1 + k, 1 + k2))
-            for ring in range(2): b = 1 + ring * 12; fs.append((b + k, b + 12 + k, b + 12 + k2, b + k2))
-        parts.append(mesh_obj(name + '_paper', vs, fs, M['paper'], coll)); parts.append(rod(name + '_shaft', (0, 0, 0), (0, 0, 1.05), 0.012, M['bamboo'], coll))
+    M = mats(); parts = []; P = lambda a, r, z: (math.cos(a) * r, math.sin(a) * r, z)
+    def sheet(nm, rows, mat):   # rings of points joined into a skin
+        n = len(rows[0]); o = mesh_obj(nm, [q for row in rows for q in row], [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(rows) - 1) for i in range(n)], mat, coll)
+        o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); parts.append(o); return o
+    turned = lambda nm, prof, mat, n=20: sheet(nm, [[P(math.tau * i / n, r, z) for i in range(n)] for r, z in prof], mat)
+    line = lambda nm, a, b, r, mat, n=5: parts.append(rod('noline_' + nm, a, b, r, mat, coll, n))
+    if open_:   # forty split-bamboo ribs with the paper sagging a little between them
+        R, ribs, S = 0.56, 40, 4; q = ribs * S; top = lambda t: 0.985 - 0.185 * t ** 1.35; sag = (0, .72, 1, .72)
+        sheet(name + '_paper', [[P(math.tau * i / q, R * t * (1 - .016 * t * sag[i % S]), top(t) - .012 * t * sag[i % S]) for i in range(q)] for t in (.05, .2, .35, .5, .65, .8, .92, 1)], M['paper'])
+        for k in range(ribs):
+            a = math.tau * k / ribs; line(f'{name}_rb{k}', P(a, R * .06, top(.06) - .006), P(a, R * .55, top(.55) - .004), .0032, M['rib']); line(f'{name}_rc{k}', P(a, R * .55, top(.55) - .004), P(a, R * 1.012, top(1) - .002), .0032, M['rib'])
+            line(f'{name}_st{k}', P(a, .02, .60), P(a, R * .55, top(.55) - .012), .0026, M['rib'], 4)
+        parts.append(rod(name + '_shaft', (0, 0, 0), (0, 0, .985), 0.012, M['bamboo'], coll, 10)); turned(name + '_hub', [(.010, .575), (.027, .58), (.028, .615), (.010, .62)], M['bamboo'])
+        turned(name + '_cap', [(.040, .972), (.050, .970), (.052, .985), (.034, 1.010), (.012, 1.020), (.001, 1.035)], M['cap'])
+    else:       # furled: deep folds between the ribs, a tie round the waist, a black cap
+        S = 6; q = 22 * S; pr = [(.014, .185), (.033, .20), (.047, .30), (.049, .50), (.041, .59), (.046, .68), (.041, .86), (.029, .985), (.013, 1.0)]
+        sheet(name + '_paper', [[P(math.tau * i / q + .10 * math.sin(z * 5), r * (1 - .22 * abs((i % S) / S * 2 - 1) ** 1.5), z) for i in range(q)] for r, z in pr], M['paper'])
+        for k in range(22): a = math.tau * (k + .5) / 22; line(f'{name}_rb{k}', P(a, .035, .24), P(a, .030, .165), .0032, M['rib'])
+        turned(name + '_tie', [(.043, .578), (.0465, .584), (.0465, .600), (.043, .606)], M['tie']); turned(name + '_cap', [(.027, .980), (.035, .985), (.034, 1.006), (.018, 1.030), (.009, 1.050), (.001, 1.053)], M['cap']); parts.append(rod(name + '_shaft', (0, 0, 0), (0, 0, .25), 0.012, M['bamboo'], coll, 10))
+    for k in range(3): turned(f'{name}_grip{k}', [(.0125, .05 + k * .028), (.0150, .056 + k * .028), (.0150, .070 + k * .028), (.0125, .076 + k * .028)], M['cap'], 12)
     root = bpy.data.objects.new(name, None); coll.objects.link(root)
     for p in parts: p.parent = root
     return root
@@ -202,29 +211,31 @@ def orient(o, up_tilt, toward):
     f = Vector((toward.x, toward.y, 0)); f = f.normalized() if f.length > 1e-6 else Vector((0, -1, 0))
     z = (Vector((0, 0, 1)) * math.cos(up_tilt) + f * math.sin(up_tilt)).normalized(); y = -(f - z * f.dot(z)).normalized(); x = y.cross(z)
     o.rotation_euler = Matrix((x, y, z)).transposed().to_euler()
+SHAPES = {}   # a flame's shapes, one after the other
 def fire(name, coll, x, y, z, w=4.0):
-    """A burning shop front: tongues of flame (an orange body with a yellow core, flat ribbons that sway and flicker frame by
-    frame), embers, charred posts and beams, and a dark smoke plume above."""
+    """A burning shop front: tongues of flame (white-gold hearts, orange edges, red torn tips; they curl and flicker frame by frame), embers, charred posts and beams, and a dark smoke plume above."""
     M = mats(); objs = []; r = random.Random(5)
     if 'smoke' not in MATS: MATS['smoke'] = smoke_material('smoke_fire', (0.16, 0.15, 0.17)); MATS['ember'] = plain('t_ember_lamp', (1.0, 0.45, 0.15), True)
-    def tongue(nm, fx, fy, h, wd, mat, lean):
-        n = 7; vs = []; fs = []
-        for i in range(n + 1):
-            t = i / n; hw = wd * (1 - t) ** 0.8 * (0.6 + 0.8 * math.sin(math.pi * min(1, t * 1.6))) / 2
-            vs += [(-hw, 0, t * h), (hw, 0, t * h)]
-        for i in range(n): fs.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
-        o = mesh_obj(nm, vs, fs, mat, coll); o.location = (fx, fy, z); o.pass_index = 20003
-        o['h'] = h; o['lean'] = lean; o['seed'] = r.random() * 6.28; return o
-    for k in range(18):   # tongues facing every way, so they read from any camera
-        fx, fy, h = x + r.uniform(-w / 2, w / 2), y + r.uniform(-1.2, 1.2), r.uniform(1.8, 5.0); rot = r.uniform(0, math.pi)
-        o = tongue(f'{name}_f{k}', fx, fy, h, h * 0.42, M['flame'], r.uniform(-0.15, 0.15)); o.rotation_euler.z = rot; objs.append(o)
-        o2 = tongue(f'{name}_c{k}', fx, fy, h * 0.6, h * 0.22, M['flame2'], o['lean']); o2.rotation_euler.z = rot; o2.location.y -= 0.02; objs.append(o2)
+    def tongue(nm, fx, fy, h, wd):
+        """One flame as a solid, so it reads as a flame from every side: a fluted teardrop whose tip curls; eight shapes that follow each other."""
+        n, S, ph0 = 18, 20, r.random() * math.tau; shapes = []; flute = [r.uniform(.10, .22), r.uniform(.05, .12)]; ph1 = r.random() * math.tau
+        for q in range(8):
+            ph = ph0 + math.tau * q / 8; vs = [(0, 0, 0)]
+            for i in range(1, n):
+                t = i / n; rad = wd / 2 * min(1, (t / .16) ** .5) * (1 - t) ** 1.55 * 1.3 * (1 + .20 * math.sin(11 * t - ph)); bx = h * .13 * t ** 1.3 * math.sin(6.0 * t - ph + ph1); by = h * .10 * t ** 1.3 * math.cos(5.2 * t - ph)
+                vs += [(bx + math.cos(a) * rad * (1 + flute[0] * math.sin(3 * a + 5 * t - ph) + flute[1] * math.sin(5 * a - 4 * t)), by + math.sin(a) * rad * (1 + flute[0] * math.sin(3 * a + 5 * t - ph)), t * h) for a in [math.tau * j / S for j in range(S)]]
+            vs.append((h * .13 * math.sin(6.0 - ph + ph1), h * .10 * math.cos(5.2 - ph), h)); m_ = len(vs) - 1
+            fs = [(0, 1 + (j + 1) % S, 1 + j) for j in range(S)] + [(1 + i * S + j, 1 + i * S + (j + 1) % S, 1 + (i + 1) * S + (j + 1) % S, 1 + (i + 1) * S + j) for i in range(n - 2) for j in range(S)] + [(m_ - S + j, m_ - S + (j + 1) % S, m_) for j in range(S)]
+            me = bpy.data.meshes.new(f'{nm}_{q}'); me.from_pydata(vs, [], fs); me.materials.append(M['flame']); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); shapes.append(me)
+        o = bpy.data.objects.new('noline_' + nm, shapes[0]); coll.objects.link(o); o.location = (fx, fy, z - .05); o.pass_index = 20003; o['lean'] = r.uniform(-.06, .06); o['seed'] = r.random() * 6.28; SHAPES[o.name] = shapes; return o
+    for k in range(46):   # tall in the middle, low at the ends
+        u = r.uniform(-1, 1); h = r.uniform(.8, 1.7) + 3.4 * (1 - abs(u) ** 1.6) * r.uniform(.35, 1); h *= min(1, .45 + w / 7); objs.append(tongue(f'{name}_f{k}', x + u * w / 2, y + r.uniform(-1.0, 1.2), h, h * r.uniform(.20, .34)))
     for k in range(6):
         rod(f'{name}_post{k}', (x - w / 2 + k * w / 5, y + 0.8, z), (x - w / 2 + k * w / 5 + r.uniform(-.3, .3), y + 0.8, z + r.uniform(2.2, 3.8)), 0.1, M['char'], coll)
     rod(f'{name}_beam', (x - w / 2, y + 0.8, z + 3.0), (x + w / 2, y + 0.9, z + 2.4), 0.11, M['char'], coll)
     for k in range(10):   # smoke: dark lumps rising above the flames
         sx, sy = x + r.uniform(-w / 2, w / 2), y + r.uniform(0, 2)
-        me = bpy.data.meshes.new(f'{name}_sm{k}'); import bmesh; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0); bm.to_mesh(me); bm.free()
+        me = bpy.data.meshes.new(f'{name}_sm{k}'); import bmesh; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0); bm.to_mesh(me); bm.free(); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
         me.materials.append(MATS['smoke']); o = bpy.data.objects.new(f'{name}_sm{k}', me); coll.objects.link(o); o.pass_index = 20004
         o.location = (sx, sy, z + 5.5 + k * 0.9); s = r.uniform(1.4, 2.6); o.scale = (s, s * 0.8, s * 0.7); o['rise'] = r.uniform(0.02, 0.05); objs.append(o)
     return objs
@@ -373,7 +384,7 @@ for S in SPEC['shots']:
     frames = sorted(set(range(1, nf + 1, STEP)) | {nf}) if '--preview' not in argv else sorted({1, nf // 2 + 1, nf})
     for f in frames:
         t = (f - 1) / max(1, nf - 1); sc.frame_set(F0 + f - 1)
-        pos, look = cam_at(S['cam'], t); CAM.location = pos; CAM.rotation_euler = (look - pos).to_track_quat('-Z', 'Y').to_euler()
+        pos, aim = cam_at(S['cam'], t); CAM.location = pos; CAM.rotation_euler = (aim - pos).to_track_quat('-Z', 'Y').to_euler()
         if 'lens_to' in S: cd.lens = S.get('lens', 24) + (S['lens_to'] - S.get('lens', 24)) * smooth(t)
         if TOWNCAM: TOWNCAM.matrix_world = CAM.matrix_world.copy()
         for q in people:
@@ -404,7 +415,8 @@ for S in SPEC['shots']:
             for o in p.get('_objs', []):
                 if 'rise' in o: o.location.z += o['rise']; continue
                 ph = o['seed'] + f * 0.55; rr = random.Random(f * 977 + int(o['seed'] * 1000))
-                o.scale = (1 + 0.18 * math.sin(ph * 1.3), 1, 0.8 + 0.25 * math.sin(ph) + rr.uniform(0, 0.15))
+                if o.name in SHAPES: o.data = SHAPES[o.name][(f // 2) % 8]
+                o.scale = (1 + 0.10 * math.sin(ph * 1.3), 1, 0.8 + 0.25 * math.sin(ph) + rr.uniform(0, 0.15))
                 o.rotation_euler.x = o['lean'] + 0.12 * math.sin(ph * 0.8); o.rotation_euler.y = 0.1 * math.sin(ph * 1.1)
         if f == frames[0]: g = CAM.matrix_world.to_3x3() @ Vector((0, 0, -1)); way = int((math.atan2(g.y, g.x) / math.tau % 1) * 8)   # the sky over this direction
         ex = os.path.join(d, f'{f:04d}.exr'); sc.render.filepath = ex; tr = time.time(); bpy.ops.render.render(write_still=True); tr = time.time() - tr; ti = time.time()

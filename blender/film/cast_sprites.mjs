@@ -31,7 +31,11 @@ const swing = k => { const q = k % 12, u = q < 7 ? q / 7 : q < 9 ? 1 : q === 9 ?
 const CARDS = ['kannon', 'kannon_stand', 'mary', 'church', 'nave', 'fort_trees', 'fort_castle', 'fort_works', 'fort_keep', 'wall', 'wall_cheer', 'wall_drain', 'river'];
 const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [hx, hy] = window.HAND, INK = 'rgb(26,20,20)';
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
-  const shape = (d, fill, lw = 6) => { const p = new Path2D(d); g.fillStyle = fill; g.fill(p); if (lw) { g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p); } };
+  const shape = (d, fill, lw = 6) => { const p = new Path2D(d); g.fillStyle = fill; g.fill(p); if (lw) { round(p, lw * 3.4); g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p); } };
+// light from the upper left on every shape: a cool shade along its lower right edge, a thin bright edge on the other side
+  const round = (p, w) => { const hole = new Path2D('M -4000 -4000 H 4000 V 4000 H -4000 Z'); hole.addPath(p); g.save(); g.clip(p);
+    for (const [dx, dy, col] of [[-w * 1.15, -w * .8, 'rgba(46,38,92,.17)'], [-w * .7, -w * .5, 'rgba(46,38,92,.20)'], [w * .4, w * .32, 'rgba(255,250,232,.34)']]) { g.save(); g.translate(dx, dy); g.fillStyle = col; g.fill(hole, 'evenodd'); g.restore(); }
+    g.restore(); };
   const line = (d, col = INK, lw = 4) => { g.strokeStyle = col; g.lineWidth = lw; g.stroke(new Path2D(d)); };
   // a veiled mother holding a child, 200 wide and 520 tall, feet at 0,0
   const lady = (veil, robe, inner, skin, childRobe, mary) => {
@@ -111,7 +115,11 @@ const drawCard = ([kind]) => { const c = document.getElementById('c'), g = c.get
       g.restore(); } }
   g.restore(); return ['kannon', 'kannon_stand'].includes(kind) ? null : c.toDataURL('image/png'); };
 const drawItem = ([kind, GOYO, MEI, { hit, a }]) => { const c = document.getElementById('c'), g = c.getContext('2d'), [x, y] = window.HAND; g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineJoin = 'round';
-  const body = (path, fill) => { path(); g.fillStyle = fill; g.fill(); g.strokeStyle = 'rgb(26,20,20)'; g.lineWidth = 5; g.stroke(); };
+  const body = (path, fill) => { path(); g.fillStyle = fill; g.fill();
+    g.save(); g.clip();   // light from the upper left
+    for (const [dx, dy, col] of [[-15, -11, 'rgba(46,38,92,.17)'], [-9, -7, 'rgba(46,38,92,.20)'], [6, 5, 'rgba(255,250,232,.36)']]) { g.save(); g.translate(dx, dy); path(); g.rect(-4000, -4000, 8000, 8000); g.fillStyle = col; g.fill('evenodd'); g.restore(); }
+    g.restore();
+    path(); g.strokeStyle = 'rgb(26,20,20)'; g.lineWidth = 5; g.stroke(); };
   if (kind.startsWith('brush')) { g.rotate(kind === 'brush_in' ? Math.PI + 0.25 : x > 780 ? -1.45 : -0.5); body(() => { g.beginPath(); g.roundRect(-60, -7, 150, 14, 6); }, 'rgb(190,140,80)'); body(() => { g.beginPath(); g.moveTo(88, -13); g.quadraticCurveTo(125, -17, 150, 0); g.quadraticCurveTo(125, 17, 88, 13); g.closePath(); }, 'rgb(20,16,20)'); }
   if (kind === 'bowl') { body(() => { g.beginPath(); g.moveTo(-28, -34); g.quadraticCurveTo(-24, 30, 30, 32); g.quadraticCurveTo(84, 30, 88, -34); g.closePath(); }, 'rgb(158,44,36)'); body(() => { g.beginPath(); g.ellipse(30, -34, 58, 13, 0, 0, 6.283); }, 'rgb(20,16,20)'); }
   const letterbox = (w, h) => { body(() => { g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 8); }, 'rgb(150,38,32)'); body(() => { g.beginPath(); g.roundRect(-w / 2 - 6, -h / 2, w + 12, h * 0.3, 8); }, 'rgb(38,24,22)');  // red lacquer, black lid, gold cord
@@ -165,8 +173,9 @@ for (const [name, c] of Object.entries(spec.cast)) { if (ONLY && !ONLY.includes(
   for (const pose of c.poses) { const [kind, arm] = spec.poses[pose], item = arm && (c.items || {})[pose]; await page.evaluate(t => { window.TEETH = t; }, c.teeth || null); const v = { ...c, name, full: true, ...(arm ? { load: 'hand', loadOpt: { arm } } : {}) };
     if (pose !== kind) { v.faces = { ...(c.faces || {}), [kind]: (c.faces || {})[pose] || (c.faces || {})[kind] }; v.talks = (c.talks || []).includes(pose) ? [kind] : (c.talks || []); }
     const hs = [];
-    for (let k = 0; k < 24; k++) { if (item && item.startsWith('sword_')) v.loadOpt = { arm: [66, -46] }; if (item === 'hammer') v.loadOpt = { arm: swing(k).arm }; let d = await page.evaluate(a => window.drawTown(...a), [v, T, kind, k, 24]); hs.push(await page.evaluate(() => window.HAND && [Math.round(window.HAND[0] * 10) / 10, Math.round(window.HAND[1] * 10) / 10])); if (CARDS.includes(item)) d = await page.evaluate(drawCard, [item]) || await page.evaluate(() => half(document.getElementById('c'))); else if (item) d = await page.evaluate(drawItem, [item, GOYO, MEI, { hit: k % 12 > 9, a: swing(k).a }]);
-      fs.writeFileSync(`${dir}/${pose}_${String(k + 1).padStart(4, '0')}.png`, Buffer.from(d.split(',')[1], 'base64')); }
+    let still = null;   // a whole drawing (church, castle, river...) does not move: drawn once
+    for (let k = 0; k < 24; k++) { if (still) { hs.push(hs[0]); fs.writeFileSync(`${dir}/${pose}_${String(k + 1).padStart(4, '0')}.png`, still); continue; } if (item && item.startsWith('sword_')) v.loadOpt = { arm: [66, -46] }; if (item === 'hammer') v.loadOpt = { arm: swing(k).arm }; let d = await page.evaluate(a => window.drawTown(...a), [v, T, kind, k, 24]); hs.push(await page.evaluate(() => window.HAND && [Math.round(window.HAND[0] * 10) / 10, Math.round(window.HAND[1] * 10) / 10])); if (CARDS.includes(item)) d = await page.evaluate(drawCard, [item]) || await page.evaluate(() => half(document.getElementById('c'))); else if (item) d = await page.evaluate(drawItem, [item, GOYO, MEI, { hit: k % 12 > 9, a: swing(k).a }]);
+      fs.writeFileSync(`${dir}/${pose}_${String(k + 1).padStart(4, '0')}.png`, Buffer.from(d.split(',')[1], 'base64')); if (CARDS.includes(item) && item !== 'kannon') still = Buffer.from(d.split(',')[1], 'base64'); }
     hands[name][pose] = arm ? hs : null; }
   console.log(name, c.poses.join(' ')); fs.writeFileSync(hp, JSON.stringify(hands)); }
 await browser.close(); server.close();
