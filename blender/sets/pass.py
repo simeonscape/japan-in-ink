@@ -90,7 +90,7 @@ def build():
     for i, (x, y) in enumerate([(3.6, 12.9), (5.9, 13.2)]):
         box(f'bench{i}', (x, y, 0.55), (1.6, 0.6, 0.06), wd); box(f'benchcloth{i}', (x, y, 0.59), (1.5, 0.62, 0.02), red)
         for sx in (-1, 1): box(f'benchleg{i}{sx}', (x + sx * 0.7, y, 0.38), (0.06, 0.5, 0.34), dk)
-    px, py, pr = 1.9, 10.3, 1.15   # parasol clear of the stall's roof
+    px, py, pr = 1.45, 12.9, 1.05   # parasol at the roadside corner, clear of the roof and of the view of the benches
     seg('para_pole', (px, py, 0.1), (px, py, 2.62), 0.03, dk, segs=2)
     cyl('parasol', (px, py, 2.45), pr, 0.34, ink('parasol', (0.82, 0.28, 0.20), shade=0.3), seg=24, r2=0.06, caps=False)
     for k in range(24): seg(f'para_rib{k}', (px, py, 2.61), (px + pr * math.cos(k * 0.2618), py + pr * math.sin(k * 0.2618), 2.27), 0.008, dk, segs=2)
