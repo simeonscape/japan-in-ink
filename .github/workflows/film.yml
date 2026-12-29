@@ -98,8 +98,8 @@ jobs:
         run: |
           EP="${{ steps.ep.outputs.ep }}"
           if [ -f "$EP/voice.mp3" ] && [ -f "$EP/words.json" ]; then echo "Already voiced"; exit 0; fi
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt edge-tts faster-whisper
+          bash scripts/steady.sh apt ffmpeg
+          bash scripts/steady.sh 420 pip install -q -r requirements.txt edge-tts faster-whisper
           python scripts/voice.py "$EP" || python scripts/voice.py "$EP" --provider edge --voice en-US-AndrewMultilingualNeural
       - name: Build the shots and the render job
         if: steps.ep.outputs.ep != ''
@@ -151,10 +151,10 @@ jobs:
       - name: Install Blender (bpy), Node and Chromium
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq $APT_DEPS
-          pip install -q $PY_DEPS
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          bash scripts/steady.sh apt $APT_DEPS
+          bash scripts/steady.sh 420 pip install -q $PY_DEPS
+          bash scripts/steady.sh 180 npm install --no-audit --no-fund
+          bash scripts/steady.sh 300 npx playwright install --with-deps chromium
       - name: Draw the town's people
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
@@ -188,8 +188,8 @@ jobs:
         with: { name: filmspec, path: /tmp/filmspec }
       - name: Draw the cast and the marks
         run: |
-          npm install --no-audit --no-fund && npx playwright install --with-deps chromium
-          pip install -q pillow
+          bash scripts/steady.sh 180 npm install --no-audit --no-fund && bash scripts/steady.sh 300 npx playwright install --with-deps chromium
+          bash scripts/steady.sh 420 pip install -q pillow
           J=/tmp/filmspec/film_job.json
           CAST=$(python3 -c "import json;print(json.load(open('$J'))['cast'])")
           CDIR=$(python3 -c "import json;j=json.load(open('$J'));print(json.load(open(j['spec']))['cast_dir'])")
@@ -230,8 +230,8 @@ jobs:
         with: { python-version: "3.13", cache: pip, cache-dependency-path: blender/film/plan.py }
       - name: Install Blender (bpy)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq $APT_DEPS
-          pip install -q $PY_DEPS
+          bash scripts/steady.sh apt $APT_DEPS
+          bash scripts/steady.sh 420 pip install -q $PY_DEPS
       - name: Render shots ${{ matrix.job.only }} (about ${{ matrix.job.est }} s)
         run: |
           CDIR=$(cat /tmp/castpack/CAST_DIR); mkdir -p "$(dirname "$CDIR")"; rm -rf "$CDIR"; cp -r /tmp/castpack/cast "$CDIR"
@@ -256,7 +256,7 @@ jobs:
         with: { name: filmspec, path: /tmp/filmspec }
       - name: Contact sheet of every shot
         run: |
-          pip install -q pillow; mkdir -p /tmp/preview
+          bash scripts/steady.sh 420 pip install -q pillow; mkdir -p /tmp/preview
           SPEC=$(python3 -c "import json;print(json.load(open('/tmp/filmspec/film_job.json'))['spec'])")
           python3 blender/film/preview_sheet.py /tmp/film "$SPEC" /tmp/preview/preview_sheet.jpg
       - uses: actions/upload-artifact@v4
@@ -297,8 +297,8 @@ jobs:
       - name: Cut the video with the ink engine
         run: |
           EP="${{ needs.plan.outputs.ep }}"
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          bash scripts/steady.sh apt ffmpeg
+          bash scripts/steady.sh 180 npm install --no-audit --no-fund && bash scripts/steady.sh 300 npx playwright install --with-deps chromium
           cp /tmp/filmspec/voice.mp3 /tmp/filmspec/words.json "$EP/"
           python3 - "$EP/episode.json" <<'PY'
           import json, sys; p = sys.argv[1]; e = json.load(open(p)); e.update(art='film', film='film'); json.dump(e, open(p, 'w'))
