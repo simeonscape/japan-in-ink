@@ -1,0 +1,1040 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "hero": "hero",
+ "place": "Kamakura",
+ "year": 1866,
+ "seal": "縁",
+ "music_mood": "edo",
+ "title": "One Sandal Stopped Her Husband",
+ "title_options": [
+  "One Sandal Stopped Her Husband",
+  "She Threw Her Sandal at a Temple",
+  "Why He Froze at Her Sandal"
+ ],
+ "voiceover": "She throws her sandal through a gate, and her husband freezes. Thirty miles ago, she ran away from him. Now he's right behind her. If he catches her before that gate, she goes home, for good. \"You can't just leave your husband!\" In old Japan, a husband ends a marriage with one short letter. A wife can't write one. But she's heard about a temple in Kamakura, run by nuns. So before sunrise, she slips out of Edo, and walks. Then he finds the empty bed. He asks at every tea stall. \"A woman, alone? That way!\" Now she can see the gate. But she can hear him. Twenty steps to go. Ten. His hand reaches for her sleeve. She isn't going to make it. So she pulls off a sandal, and throws it. You see, this is a divorce temple. Once a wife is inside, no husband can drag her out. The temple calls him in, and presses him to write that letter. If he won't, she serves about two years here, and she's free. And the story goes, she doesn't have to make it in. One thing she's wearing is enough. The sandal spins. It drops. It lands, inside the gate. And he can't touch her.",
+ "film_mood": "day",
+ "film_cast": {
+  "hero": {
+   "type": "woman",
+   "robe": "#c8485a",
+   "obi": "#e8c860",
+   "pattern": "sakura",
+   "faces": {
+    "run": "worried",
+    "walk": "worried",
+    "point": "angry",
+    "scared": "worried",
+    "stand": "sad",
+    "think": "sly",
+    "bow": "sad",
+    "shock": "shock",
+    "cheer": "happy",
+    "hold_h": "angry",
+    "laugh": "happy",
+    "talk": "worried"
+   },
+   "talks": [],
+   "items": {
+    "hold_h": "sandal"
+   }
+  },
+  "man": {
+   "type": "merchant",
+   "robe": "#2f5d7a",
+   "obi": "#2a2a2a",
+   "pattern": "stripes",
+   "faces": {
+    "shock": "shock",
+    "run": "angry",
+    "point": "angry",
+    "talk": "angry",
+    "scared": "worried",
+    "bow": "sad",
+    "offer_h": "bored",
+    "hold_h": "bored",
+    "give_h": "angry"
+   },
+   "talks": [
+    "talk"
+   ],
+   "items": {
+    "offer_h": "letter",
+    "hold_h": "letter"
+   }
+  },
+  "neigh": {
+   "type": "woman",
+   "robe": "#5a7a4a",
+   "obi": "#7a3a2a",
+   "faces": {
+    "angry": "angry"
+   },
+   "talks": [
+    "angry"
+   ]
+  },
+  "stall": {
+   "type": "farmer",
+   "robe": "#a8742c",
+   "faces": {
+    "think": "neutral",
+    "point": "happy"
+   },
+   "talks": [
+    "point"
+   ]
+  },
+  "nun": {
+   "type": "monk",
+   "robe": "#6a6478",
+   "obi": "#e8e0ce",
+   "faces": {
+    "hold_h": "proud",
+    "talk_h": "happy",
+    "offer_h": "angry",
+    "cheer_h": "happy",
+    "give_h": "shock"
+   },
+   "talks": [
+    "talk_h"
+   ],
+   "items": {
+    "hold_h": "nun",
+    "talk_h": "nun",
+    "offer_h": "nun",
+    "cheer_h": "nun",
+    "give_h": "nun",
+    "walk_h": "nun"
+   }
+  },
+  "nun2": {
+   "type": "monk",
+   "robe": "#7d6a52",
+   "obi": "#e8e0ce",
+   "faces": {
+    "hold_h": "neutral",
+    "walk_h": "neutral"
+   },
+   "items": {
+    "hold_h": "nun",
+    "talk_h": "nun",
+    "offer_h": "nun",
+    "cheer_h": "nun",
+    "give_h": "nun",
+    "walk_h": "nun"
+   }
+  },
+  "gate": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "gate"
+   }
+  },
+  "fly": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "sandal_fly"
+   }
+  },
+  "down": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "items": {
+    "hold_h": "sandal_down"
+   }
+  }
+ },
+ "facts": [
+  "Tokeiji in Kamakura, founded in 1285 as a nunnery, was one of Edo Japan's 'divorce temples' (engiri-dera), backed by the shogunate [en.wikipedia.org/wiki/Tōkei-ji; kamakuratoday.com/e/spot_tokeiji.html; ja.wikid.org/縁切寺].",
+  "A husband could end a marriage with a short letter called mikudarihan, 'three and a half lines'; a wife could not issue one [kamakuratoday.com/e/spot_tokeiji.html; unseen-japan.com/?p=41945].",
+  "Husbands often chased wives on the way there; once a wife was in, he could not take her back [ja.wikid.org/縁切寺].",
+  "Tradition says that a sandal thrown into the grounds, or a comb or hairpin, already counted as being in [ja.wikid.org/縁切寺; meihaku.jp/berabou/berabou-tweet14-2; kamakuraguide.com/en/kitakamakura/tokeiji-kamakura]. The script says 'the story goes'.",
+  "The temple summoned the husband and pressed him for the divorce letter; most cases ended there. If not, the wife served three calendar years, later about 24 months, and was legally divorced [ja.wikid.org/縁切寺; kamakuratoday.com].",
+  "In 1866 nearly four wives a month ran to Tokeiji; about 2,000 did in the later Edo period [ja.wikid.org/縁切寺; en.wikipedia.org/wiki/Tōkei-ji].",
+  "Edo (Nihonbashi) to Kamakura was about 50 km, roughly 30 miles, on the Tokaido and the Kamakura road.",
+  "The wife is a representative figure, and the spoken lines are dramatized."
+ ],
+ "description": "In old Japan only a husband could write a divorce letter. So wives ran to Tokeiji, a nunnery in Kamakura that could legally end a marriage, sometimes with the husband close behind. Tradition says a sandal thrown through the gate was enough. This wife stands for the roughly 2,000 women who ran there, and her scene is dramatized.\n\n#japan #japanesehistory #kamakura #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#kamakura",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "In 1866 nearly four wives a month ran to this temple. You can still walk through its gate in Kamakura today. Would you have made the throw?",
+ "shots": [
+  {
+   "words": "She throws her sandal through a gate,",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0.15,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": -0.4,
+      "d": -0.8,
+      "face": "right"
+     },
+     {
+      "who": "fly",
+      "pose": "hold_h",
+      "x": 0.0,
+      "d": -0.3,
+      "face": "right",
+      "h": 2.7,
+      "to": [
+       0.35,
+       1.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "and her husband freezes.",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Thirty miles ago, she ran away from him.",
+   "film": {
+    "view": "town/back_alley",
+    "frame": "medium",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": -0.6,
+      "d": -0.6,
+      "face": "right",
+      "to": [
+       0.5,
+       -0.6
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now he's right behind her.",
+   "film": {
+    "view": "pass/road",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": 0.0,
+      "d": -0.6,
+      "face": "right",
+      "to": [
+       0.6,
+       -0.6
+      ]
+     },
+     {
+      "who": "man",
+      "pose": "run",
+      "x": -0.8,
+      "d": -0.2,
+      "face": "right",
+      "to": [
+       -0.1,
+       -0.2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "If he catches her before that gate,",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.25,
+      "d": -0.7,
+      "face": "left"
+     },
+     {
+      "who": "man",
+      "pose": "point",
+      "x": -0.55,
+      "d": -0.4,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "she goes home, for good.",
+   "film": {
+    "view": "pass/road",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"You can't just leave your husband!\"",
+   "film": {
+    "view": "town/hamlet",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "neigh",
+      "pose": "angry",
+      "x": 0.4,
+      "d": -0.6,
+      "face": "left"
+     },
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": -0.4,
+      "d": -0.6,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "In old Japan, a husband ends a marriage",
+   "film": {
+    "view": "room/wide_room",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "offer_h",
+      "x": -0.4,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": 0.45,
+      "d": -0.6,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "with one short letter.",
+   "callout": "3½ lines",
+   "film": {
+    "view": "room/wide_room",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "A wife can't write one.",
+   "film": {
+    "view": "room/wide_room",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But she's heard about a temple in Kamakura,",
+   "callout": "Kamakura",
+   "film": {
+    "view": "temple/pagoda_up",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "run by nuns.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "nun",
+      "pose": "hold_h",
+      "x": -0.35,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "nun2",
+      "pose": "walk_h",
+      "x": 0.45,
+      "d": -0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So before sunrise, she slips out of Edo, and walks.",
+   "film": {
+    "view": "town/back_alley",
+    "frame": "medium",
+    "mood": "night",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": -0.6,
+      "d": -0.5,
+      "face": "right",
+      "to": [
+       0.4,
+       -0.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then he finds the empty bed.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "room/wide_room",
+    "frame": "close",
+    "mood": "night",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He asks at every tea stall.",
+   "film": {
+    "view": "pass/tea_stall",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "talk",
+      "x": -0.4,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "stall",
+      "pose": "think",
+      "x": 0.4,
+      "d": -0.5,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"A woman, alone? That way!\"",
+   "film": {
+    "view": "pass/tea_stall",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "stall",
+      "pose": "point",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now she can see the gate.",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "cheer",
+      "x": -0.1,
+      "d": -0.5,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But she can hear him.",
+   "film": {
+    "view": "pass/road",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Twenty steps to go.",
+   "film": {
+    "view": "pass/road",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": -0.4,
+      "d": -0.7,
+      "face": "right",
+      "to": [
+       0.6,
+       -0.7
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Ten.",
+   "film": {
+    "view": "pass/road",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "run",
+      "x": -0.4,
+      "d": -0.8,
+      "face": "right",
+      "to": [
+       0.2,
+       -0.8
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "His hand reaches for her sleeve.",
+   "film": {
+    "view": "pass/jizo",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "give_h",
+      "x": -0.4,
+      "d": -0.8,
+      "face": "right"
+     },
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.35,
+      "d": -0.7,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "She isn't going to make it.",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "pass/jizo",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So she pulls off a sandal,",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and throws it.",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": -0.45,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "fly",
+      "pose": "hold_h",
+      "x": -0.1,
+      "d": -0.5,
+      "face": "right",
+      "h": 2.7,
+      "to": [
+       0.5,
+       0.6
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, this is a divorce temple.",
+   "callout": "Divorce temple",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "nun",
+      "pose": "hold_h",
+      "x": 0.0,
+      "d": -0.4,
+      "face": "cam"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Once a wife is inside, no husband can drag her out.",
+   "film": {
+    "view": "temple/hall_front",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "laugh",
+      "x": -0.4,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "nun",
+      "pose": "talk_h",
+      "x": 0.4,
+      "d": -0.5,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "The temple calls him in,",
+   "film": {
+    "view": "temple/hall_front",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "bow",
+      "x": 0.45,
+      "d": -0.6,
+      "face": "left"
+     },
+     {
+      "who": "nun",
+      "pose": "offer_h",
+      "x": -0.4,
+      "d": -0.6,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and presses him to write that letter.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "man",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "If he won't, she serves about two years here,",
+   "film": {
+    "view": "temple/bell",
+    "frame": "medium",
+    "mood": "snow",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "bow",
+      "x": 0.35,
+      "d": -0.6,
+      "face": "left"
+     },
+     {
+      "who": "nun2",
+      "pose": "hold_h",
+      "x": -0.4,
+      "d": -0.5,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and she's free.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": -0.4,
+      "d": -0.6,
+      "face": "right",
+      "to": [
+       0.4,
+       -0.6
+      ]
+     },
+     {
+      "who": "nun",
+      "pose": "cheer_h",
+      "x": -0.75,
+      "d": 0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And the story goes, she doesn't have to make it in.",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "One thing she's wearing is enough.",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "insert",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "The sandal spins.",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "fly",
+      "pose": "hold_h",
+      "x": -0.4,
+      "d": -0.9,
+      "face": "right",
+      "h": 2.7,
+      "to": [
+       0.2,
+       1.0
+      ]
+     },
+     {
+      "who": "hero",
+      "pose": "shock",
+      "x": -0.6,
+      "d": -0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "It drops.",
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 4.6
+     },
+     {
+      "who": "man",
+      "pose": "scared",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "It lands, inside the gate.",
+   "fx": [
+    "shake"
+   ],
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "move": "still",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "down",
+      "pose": "hold_h",
+      "x": 0,
+      "d": -1.6,
+      "face": "right",
+      "h": 0.75
+     },
+     {
+      "who": "nun",
+      "pose": "give_h",
+      "x": -0.55,
+      "d": 0.2,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And he can't touch her.",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "temple/gate_frame",
+    "frame": "medium",
+    "move": "pull",
+    "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "down",
+      "pose": "hold_h",
+      "x": 0,
+      "d": -1.6,
+      "face": "right",
+      "h": 0.75
+     },
+     {
+      "who": "hero",
+      "pose": "cheer",
+      "x": -0.35,
+      "d": -0.3,
+      "face": "right"
+     },
+     {
+      "who": "man",
+      "pose": "shock",
+      "x": 0.45,
+      "d": -0.2,
+      "face": "left"
+     },
+     {
+      "who": "nun",
+      "pose": "cheer_h",
+      "x": 0.0,
+      "d": 1.2,
+      "face": "cam"
+     }
+    ]
+   }
+  }
+ ],
+ "film_preview": true
+}
