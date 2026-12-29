@@ -85,7 +85,7 @@ The hook ideas are starting points: rewrite them in your own words, following th
 
 Facts checked on 2026-12-28 (sources in brackets). Same rules as above: hook ideas are starting points, and use only facts listed here or ones you verify yourself. "New picture" means the town has no drawing for that object yet: paint a small card in `blender/film/cast_sprites.mjs` (as for `kannon_stand` and `church`).
 
-## [ ] 11. The sandal that ended a marriage
+## [x] 2026-12-29-1700 11. The sandal that ended a marriage
 - Hook idea: "She throws her sandal over a gate, and her husband stops."
 - The story: an Edo-period wife runs from her husband to Tokeiji, a nunnery in Kamakura, with him close behind.
 - Facts: Tokeiji (founded 1285 by the nun Kakusan) was one of two "divorce temples". Husbands could divorce by writing a short letter; a wife who couldn't get one could serve at the temple, usually three years (later about two), and was then legally divorced. The temple first tried to get the husband to write the letter. About 2,000 women sought shelter there in the Tokugawa period. It lost this power in 1873. [en.wikipedia.org/wiki/Tōkei-ji, unseen-japan.com/?p=41945]
