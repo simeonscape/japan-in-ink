@@ -12,7 +12,7 @@
   "She Threw Her Sandal at a Temple",
   "Why He Froze at Her Sandal"
  ],
- "voiceover": "She throws her sandal through a gate, and her husband freezes. Thirty miles ago, she ran away from him. Now he's right behind her. If he catches her before that gate, she goes home, for good. \"You can't just leave your husband!\" In old Japan, a husband ends a marriage with one short letter. A wife can't write one. But she's heard about a temple in Kamakura, run by nuns. So before sunrise, she slips out of Edo, and walks. Then he finds the empty bed. He asks at every tea stall. \"A woman, alone? That way!\" Now she can see the gate. But she can hear him. Twenty steps to go. Ten. His hand reaches for her sleeve. She isn't going to make it. So she pulls off a sandal, and throws it. You see, this is a divorce temple. Once a wife is inside, no husband can drag her out. The temple calls him in, and presses him to write that letter. If he won't, she serves about two years here, and she's free. And the story goes, she doesn't have to make it in. One thing she's wearing is enough. The sandal spins. It drops. It lands, inside the gate. And he can't touch her.",
+ "voiceover": "She throws her sandal through a gate, and her husband freezes. Thirty miles ago, she ran away from him. Now he's right behind her. If he catches her before that gate, she goes home, for good. \"You can't just leave your husband!\" In old Japan, a husband ends a marriage with one short letter. A wife can't write one. But she's heard about a temple in Kamakura, run by nuns. So before sunrise, she slips out of Edo, and walks. Then he finds the empty bed. He asks at every tea stall. \"A woman, alone? That way!\" Now she can see the gate. But she can hear him. Twenty steps to go. Ten. His hand reaches for her sleeve. She isn't going to make it. So she pulls off a sandal, and throws it. You see, this is a divorce temple. Once a wife is inside, no husband can drag her out. The temple calls him in, and presses him to write that letter. If he won't, she serves about two years here, and she's free. And the story goes, she doesn't have to make it in. One thing she's wearing is enough. The sandal spins. It lands, inside the gate. And he can't touch her.",
  "film_mood": "day",
  "film_cast": {
   "hero": {
@@ -53,10 +53,12 @@
     "bow": "sad",
     "offer_h": "bored",
     "hold_h": "bored",
-    "give_h": "angry"
+    "give_h": "angry",
+    "angry": "angry"
    },
    "talks": [
-    "talk"
+    "talk",
+    "angry"
    ],
    "items": {
     "offer_h": "letter",
@@ -193,20 +195,20 @@
      {
       "who": "hero",
       "pose": "point",
-      "x": -0.4,
+      "x": -0.45,
       "d": -0.8,
       "face": "right"
      },
      {
       "who": "fly",
       "pose": "hold_h",
-      "x": 0.0,
-      "d": -0.3,
+      "x": 0.2,
+      "d": 0.0,
       "face": "right",
       "h": 2.7,
       "to": [
-       0.35,
-       1.2
+       0.15,
+       3.2
       ]
      }
     ]
@@ -359,15 +361,15 @@
      {
       "who": "man",
       "pose": "offer_h",
-      "x": -0.4,
-      "d": -0.7,
+      "x": -0.55,
+      "d": -1.0,
       "face": "right"
      },
      {
       "who": "hero",
       "pose": "shock",
-      "x": 0.45,
-      "d": -0.6,
+      "x": 0.3,
+      "d": -1.0,
       "face": "left"
      }
     ]
@@ -410,7 +412,7 @@
    "words": "But she's heard about a temple in Kamakura,",
    "callout": "Kamakura",
    "film": {
-    "view": "temple/pagoda_up",
+    "view": "temple/gate_frame",
     "frame": "establish"
    }
   },
@@ -670,6 +672,7 @@
    "film": {
     "view": "temple/gate_frame",
     "frame": "medium",
+    "angle": "low",
     "cast": [
      {
       "who": "gate",
@@ -682,20 +685,20 @@
      {
       "who": "hero",
       "pose": "point",
-      "x": -0.45,
+      "x": -0.5,
       "d": -0.7,
       "face": "right"
      },
      {
       "who": "fly",
       "pose": "hold_h",
-      "x": -0.1,
-      "d": -0.5,
+      "x": 0.1,
+      "d": -0.3,
       "face": "right",
       "h": 2.7,
       "to": [
-       0.5,
-       0.6
+       0.05,
+       1.5
       ]
      }
     ]
@@ -729,21 +732,36 @@
   {
    "words": "Once a wife is inside, no husband can drag her out.",
    "film": {
-    "view": "temple/hall_front",
+    "view": "pass/road",
     "frame": "medium",
     "cast": [
      {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.2,
+      "face": "right",
+      "h": 7
+     },
+     {
+      "who": "man",
+      "pose": "angry",
+      "x": 0.0,
+      "d": 2.0,
+      "face": "cam"
+     },
+     {
       "who": "hero",
       "pose": "laugh",
-      "x": -0.4,
-      "d": -0.6,
+      "x": -0.45,
+      "d": -0.4,
       "face": "right"
      },
      {
       "who": "nun",
       "pose": "talk_h",
-      "x": 0.4,
-      "d": -0.5,
+      "x": 0.45,
+      "d": -0.4,
       "face": "left"
      }
     ]
@@ -752,23 +770,30 @@
   {
    "words": "The temple calls him in,",
    "film": {
-    "view": "temple/hall_front",
+    "view": "temple/gate_frame",
     "frame": "medium",
-    "angle": "low",
     "cast": [
+     {
+      "who": "gate",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.6,
+      "face": "right",
+      "h": 7
+     },
      {
       "who": "man",
       "pose": "bow",
-      "x": 0.45,
+      "x": -0.4,
       "d": -0.6,
-      "face": "left"
+      "face": "right"
      },
      {
       "who": "nun",
       "pose": "offer_h",
-      "x": -0.4,
-      "d": -0.6,
-      "face": "right"
+      "x": 0.4,
+      "d": -0.5,
+      "face": "left"
      }
     ]
    }
@@ -906,13 +931,13 @@
      {
       "who": "fly",
       "pose": "hold_h",
-      "x": -0.4,
-      "d": -0.9,
+      "x": 0.1,
+      "d": -0.8,
       "face": "right",
       "h": 2.7,
       "to": [
-       0.2,
-       1.0
+       0.0,
+       3.2
       ]
      },
      {
@@ -926,36 +951,12 @@
    }
   },
   {
-   "words": "It drops.",
-   "film": {
-    "view": "temple/gate_frame",
-    "frame": "close",
-    "cast": [
-     {
-      "who": "gate",
-      "pose": "hold_h",
-      "x": 0,
-      "d": 2.6,
-      "face": "right",
-      "h": 4.6
-     },
-     {
-      "who": "man",
-      "pose": "scared",
-      "x": 0,
-      "d": 0,
-      "face": "right"
-     }
-    ]
-   }
-  },
-  {
    "words": "It lands, inside the gate.",
    "fx": [
     "shake"
    ],
    "film": {
-    "view": "temple/gate_frame",
+    "view": "pass/road",
     "frame": "medium",
     "move": "still",
     "cast": [
@@ -963,7 +964,7 @@
       "who": "gate",
       "pose": "hold_h",
       "x": 0,
-      "d": 2.6,
+      "d": 1.2,
       "face": "right",
       "h": 7
      },
@@ -971,15 +972,29 @@
       "who": "down",
       "pose": "hold_h",
       "x": 0,
-      "d": -1.6,
+      "d": -1.5,
       "face": "right",
       "h": 0.75
      },
      {
+      "who": "hero",
+      "pose": "scared",
+      "x": -0.25,
+      "d": 2.1,
+      "face": "cam"
+     },
+     {
+      "who": "man",
+      "pose": "run",
+      "x": 0.25,
+      "d": 2.4,
+      "face": "left"
+     },
+     {
       "who": "nun",
       "pose": "give_h",
-      "x": -0.55,
-      "d": 0.2,
+      "x": -0.6,
+      "d": -0.2,
       "face": "right"
      }
     ]
@@ -991,7 +1006,7 @@
     "flash"
    ],
    "film": {
-    "view": "temple/gate_frame",
+    "view": "pass/road",
     "frame": "medium",
     "move": "pull",
     "cast": [
@@ -999,7 +1014,7 @@
       "who": "gate",
       "pose": "hold_h",
       "x": 0,
-      "d": 2.6,
+      "d": 1.2,
       "face": "right",
       "h": 7
      },
@@ -1007,30 +1022,30 @@
       "who": "down",
       "pose": "hold_h",
       "x": 0,
-      "d": -1.6,
+      "d": -1.5,
       "face": "right",
       "h": 0.75
      },
      {
-      "who": "hero",
-      "pose": "cheer",
-      "x": -0.35,
-      "d": -0.3,
-      "face": "right"
-     },
-     {
       "who": "man",
       "pose": "shock",
-      "x": 0.45,
-      "d": -0.2,
-      "face": "left"
+      "x": 0.02,
+      "d": 2.0,
+      "face": "cam"
+     },
+     {
+      "who": "hero",
+      "pose": "cheer",
+      "x": -0.42,
+      "d": -0.5,
+      "face": "right"
      },
      {
       "who": "nun",
       "pose": "cheer_h",
-      "x": 0.0,
-      "d": 1.2,
-      "face": "cam"
+      "x": 0.5,
+      "d": -0.4,
+      "face": "left"
      }
     ]
    }
