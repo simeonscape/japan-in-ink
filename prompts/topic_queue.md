@@ -93,7 +93,7 @@ Facts checked on 2026-12-28 (sources in brackets). Same rules as above: hook ide
 - Careful: don't invent what a real woman or husband said; the hero is "a wife". No violence shown.
 - Film: temple views (temple/gate_frame), pass/road, night. Cast: woman, farmer (husband), monk (as the nun). New picture: a straw sandal in the air.
 
-## [ ] 12. The jar that everyone had to bow to
+## [x] 2026-12-30-1700 12. The jar that everyone had to bow to
 - Hook idea: "He drops to his knees in the road, for a jar."
 - Facts: from 1632 to 1866 the shogun's new tea travelled from Uji to Edo in a procession (ochatsubo dochu) with over 100 jars and, at its height, more than 1,000 people. It ranked so high that even lords of the three senior Tokugawa houses had to leave their palanquins. Villagers stayed indoors or knelt until it passed; kite flying, children's play, cooking smoke and funerals were banned along the way. The children's song "Zuizui zukkorobashi" is said to show scenes of it. [japanesewiki.com/culture/Uji saicha shi.html]
 - Careful: don't claim anyone was executed for getting in the way. The song link is "said to".
