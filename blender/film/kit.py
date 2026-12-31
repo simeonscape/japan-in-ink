@@ -56,6 +56,13 @@ def place(view):
     return view.replace('/', '_') if view.startswith('town/') else view.split('/')[0]
 
 
+def many(c):
+    """{"many": [columns, rows, dx, dd]} on a cast entry: a block of people doing the same thing."""
+    if 'many' not in c: return [c]
+    nx, nd, dx, dd = c['many']; return [{**{k: v for k, v in c.items() if k != 'many'}, 'x': c.get('x', 0) + (i - (nx - 1) / 2) * dx + (j % 2) * dx * .5, 'd': c.get('d', 0) + j * dd,
+             **({'to': [c['to'][0] + (i - (nx - 1) / 2) * dx + (j % 2) * dx * .5, c['to'][1] + j * dd]} if 'to' in c else {})} for j in range(nd) for i in range(nx)]
+
+
 def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
@@ -70,7 +77,7 @@ def build(ep_dir, fake=False):
     for s in ep['shots']:
         st.append(W[min(wi, len(W) - 1)]['start']); wi += len([t for t in s['words'].split() if norm(t)])
     st.append(W[-1]['end'] + 0.8)
-    cast_def = ep.get('film_cast', {}); used = {}; shots = []; groups = {}
+    cast_def = ep.get('film_cast', {}); used = {}; clips = {}; shots = []; groups = {}
     mood0 = ep.get('film_mood', 'day')
     for i, s in enumerate(ep['shots']):
         f = s.get('film'); n = f'shot {i + 1}'
@@ -102,11 +109,29 @@ def build(ep_dir, fake=False):
         look = [A[0], A[1], lh]
         if eye is not None: sh['eye'] = eye
         sh.update(anchor=list(A), cam_rel=True, cam=[[0, c0, look], [1, c1, look]], lens=F['lens'], cam_clear=min(1.6, D * 0.4))
+        free = f.get('cam')      # a camera of its own: metres from the spot, [right, forward, up]
+        if free:
+            F = dict(F, sx=1.0, sd=1.0); at_ = lambda q: [A[0] + dx * q[1] + rx * q[0], A[1] + dy * q[1] + ry * q[0], q[2]]
+            a0, l0 = free['at'], free['look']; sh.update(cam=[[0, at_(a0), at_(l0)], [1, at_(free.get('to', a0)), at_(free.get('look_to', l0))]], lens=free.get('lens', 28), free=1, cam_clear=0.8, clear=1.6)
+            if 'lens_to' in free: sh['lens_to'] = free['lens_to']
+            cdx, cdy, crx, cry = dx, dy, rx, ry
+        if f.get('crowd', ep.get('film_crowd', True)) is False: sh['nocrowd'] = 1
+        for k in ('sky', 'mist', 'hide'):
+            if k in f: sh[k] = f[k]
         def spot(x, d): return [round(A[0] + crx * x * F['sx'] + cdx * d * F['sd'], 3), round(A[1] + cry * x * F['sx'] + cdy * d * F['sd'], 3)]
         cast = []
-        for c in f.get('cast', []):
+        for c in [q for c in f.get('cast', []) for q in many(c)]:
             who, pose = c.get('who'), c.get('pose', 'stand')
             if who not in cast_def: err.append(f'{n}: {who} is not in film_cast'); continue
+            if ep.get('figures') == 'stick':      # stickmen (stick.js): every shot has its own clip, drawn on twos
+                key = json.dumps([who, c.get('act', pose), c.get('gait'), c.get('pace'), c.get('talk'), c.get('hold'), c.get('seed', 0)]); sig = (i, key)
+                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), gait=c.get('gait'), pace=c.get('pace'), talk=c.get('talk'), grip=bool(c.get('hold')), seed=c.get('seed', 0), dur=round(st[i + 1] - st[i], 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
+                e = dict(who=who, pose=clips[sig]['id'], clip=1, at=spot(c.get('x', 0), c.get('d', 0)))
+                for k in ('up', 'hold', 'h', 'tilt', 'ease'):
+                    if k in c: e[k] = c[k]
+                if 'to' in c: e['to'] = spot(*c['to'][:2])
+                if 'up_to' in c: e['up_to'] = c['up_to']
+                e['face'] = {'left': [-crx, -cry], 'right': [crx, cry]}.get(c.get('face', 'right')) or c['face']; cast.append(e); continue
             if pose not in POSES: err.append(f'{n}: pose {pose} (one of {", ".join(POSES)})'); continue
             if c.get('hold') and not pose.endswith('_h'): err.append(f'{n}: {who} holds an umbrella: use a *_h pose (give_h, hold_h, walk_h, run_h, cheer_h, talk_h, carry_h)')
             used.setdefault(who, set()).add(pose)
@@ -128,6 +153,7 @@ def build(ep_dir, fake=False):
             if 'w' in pr: q['w'] = pr['w']
             props.append(q)
         sh.update(cast=cast, props=props)
+        if f.get('sets'): sh['sets'] = [dict(q, at=spot(q.get('x', 0), q.get('d', 0)), yaw=round(math.degrees(math.atan2(dy, dx)) - 90 + q.get('rot', 0), 2)) for q in f['sets']]
         if any(p['kind'] == 'fire' for p in props): sh['keep_clear'] = [[*p['at'], p.get('w', 4) * 0.7] for p in props if p['kind'] == 'fire']
         g = f'{place(v)}_{mood}'; groups.setdefault(g, dict(mood=mood, pts=[], aerial=False))['pts'].append(A)
         sh['group'] = g; shots.append(sh)
@@ -138,10 +164,12 @@ def build(ep_dir, fake=False):
         G[g] = dict(mood=d['mood'], center=[round(cx, 2), round(cy, 2)], radius=round((650 if d['aerial'] else 150) + spread))
         if d['aerial']: G[g].update(fog=[60, 500], step=2)
     spec = dict(fps=24, cast_dir='/tmp/castspr', mark='/tmp/mark_film.png', groups=G, shots=shots)
+    if os.path.exists(os.path.join(ep_dir, 'sets.py')): spec['sets_py'] = os.path.relpath(os.path.join(ep_dir, 'sets.py'), ROOT)
     cast = dict(poses=POSES, cast={k: {**v, 'poses': sorted(used.get(k, {'stand'}))} for k, v in cast_def.items()})
     for k, v in cast['cast'].items():
         if v.get('type') not in ('farmer', 'samurai', 'lord', 'monk', 'merchant', 'woman', 'soldier', 'ninja', 'child', 'scribe', 'foreigner'):
             err.append(f'film_cast {k}: type {v.get("type")}')
+    if clips: cast['clips'] = list(clips.values())
     return spec, cast, err
 
 

@@ -1,0 +1,3398 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "figures": "stick",
+ "film_crowd": false,
+ "hero": "hero",
+ "place": "Nagashino",
+ "year": 1575,
+ "seal": "叫",
+ "music_mood": "edo",
+ "title": "He Agreed to Betray 500 Friends",
+ "film_mood": "day",
+ "voiceover": "He's crawling out of a castle through the sewer. Behind him, five hundred friends are trapped. The enemy burned all their food. In a few days, they starve. So Suneemon, a simple foot soldier, has to sneak out and find help. \"You'll never make it!\" Because fifteen thousand enemies wait outside. First, the river. It's strung with ropes and wooden clappers. One bump, and he's dead. So he swims without a sound. Then he runs forty miles, over the mountains. And he finds thirty thousand soldiers ready to march. His friends are saved! But his friends don't know that. They could give up tonight. So he turns around, and runs all the way back. But right outside the castle, they catch him. Now the enemy lord smiles. \"Tell your friends nobody is coming. Do it, and you live.\" He looks at the castle. And he says yes. So they march him up to the wall. His friends look down. \"Is help coming?!\" Suneemon takes a deep breath: \"Thirty thousand men are coming! Three more days! Hold on!\" It costs him his life. But his friends hold on. And the army comes. You see, he couldn't sneak past that army twice. So he let it walk him right to the wall.",
+ "film_cast": {
+  "hero": {
+   "type": "farmer",
+   "hat": "band",
+   "robe": "#2f6fb0",
+   "obi": "#e8e0ce"
+  },
+  "lord": {
+   "type": "lord",
+   "hat": "kabuto",
+   "robe": "#8c1f28",
+   "obi": "#e0b44a"
+  },
+  "tak": {
+   "type": "soldier",
+   "robe": "#a8332c",
+   "obi": "#2a2a2a",
+   "lac": "#6e2026"
+  },
+  "tak2": {
+   "type": "soldier",
+   "robe": "#5a2030",
+   "obi": "#e0b44a",
+   "lac": "#8a2a28",
+   "hatCol": "#7a2024"
+  },
+  "pal": {
+   "type": "soldier",
+   "robe": "#2f7f8c",
+   "obi": "#e8e0ce",
+   "lac": "#2c4a5c",
+   "lace": "#e8e0ce"
+  },
+  "pal2": {
+   "type": "farmer",
+   "hat": "topknot",
+   "robe": "#c48c3c",
+   "obi": "#2a4a5c",
+   "pattern": "stripes"
+  },
+  "pal3": {
+   "type": "soldier",
+   "robe": "#4d8a5c",
+   "obi": "#e8e0ce",
+   "lac": "#2c4a5c",
+   "lace": "#e8e0ce",
+   "hat": "band",
+   "band": "#f2ead6"
+  },
+  "ally": {
+   "type": "soldier",
+   "robe": "#2c4f94",
+   "obi": "#e0b44a",
+   "lac": "#2f4f8c",
+   "lace": "#e8dcb8",
+   "hatCol": "#28406e"
+  },
+  "oda": {
+   "type": "samurai",
+   "hat": "kabuto",
+   "robe": "#2f4a8c",
+   "obi": "#e0b44a",
+   "hak": "#3c4262",
+   "lace": "#3f6fc0"
+  }
+ },
+ "facts": [
+  "In May 1575 Takeda Katsuyori besieged Nagashino Castle with about 15,000 men; about 500 defended it, and its food storehouse had burned, leaving it only days of food [ja.wikipedia.org/wiki/鳥居強右衛門; aichinow.pref.aichi.jp/en/columns/detail/135].",
+  "Torii Suneemon, a low-ranked foot soldier (ashigaru), was sent for help on the night of the 14th; he left through the castle's drain and got past the Takeda nets hung with clappers in the river [ja.wikipedia.org; tabi-mag.jp/ai0255; intojapanwaraku.com/culture/107138].",
+  "The way to Okazaki was about 65 km, 40 miles; there he found Oda Nobunaga's army of about 30,000 with Tokugawa Ieyasu's men [ja.wikipedia.org; intojapanwaraku.com/culture/107138].",
+  "He turned straight back and was caught near the castle on the 16th [tabi-mag.jp/ai0255; serai.jp/hobby/1128712].",
+  "The Takeda offered him his life and a good position if he told the castle no help was coming; he outwardly agreed [ja.wikipedia.org; serai.jp/hobby/1128712/2].",
+  "In front of the castle he shouted that help would arrive in two or three days and to hold out until then. He was killed for it [ja.wikipedia.org; en.wikipedia.org/wiki/Torii_Suneemon].",
+  "The castle held until the relief army came and beat the Takeda at the Battle of Nagashino on the 21st [en.wikipedia.org/wiki/Battle_of_Nagashino]."
+ ],
+ "description": "Nagashino Castle, 1575. Foot soldier Torii Suneemon slips out of a besieged castle to find help, is caught on the way back, and agrees to tell his friends that nobody is coming. What he shouted instead made him one of the most famous foot soldiers in Japan. The soldiers' lines are dramatized.\n\n#japan #japanesehistory #samurai #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "The story goes that an enemy samurai was so moved, he put Suneemon's picture on his own battle flag. Would you have shouted it?",
+ "title_options": [
+  "He Agreed to Betray 500 Friends",
+  "He Said Yes to the Enemy",
+  "The Enemy Walked Him to the Wall"
+ ],
+ "shots": [
+  {
+   "words": "He's crawling out of a castle",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -2.3,
+      -0.5,
+      0.75
+     ],
+     "look": [
+      0.15,
+      2.0,
+      0.62
+     ],
+     "lens": 28,
+     "to": [
+      -1.9,
+      -0.3,
+      0.7
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 3.0,
+      "act": {
+       "face": "strain"
+      },
+      "face": "right",
+      "gait": "crawl",
+      "to": [
+       0.1,
+       1.35
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   },
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "through the sewer.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.35,
+      -0.35,
+      0.55
+     ],
+     "look": [
+      0.05,
+      1.9,
+      0.62
+     ],
+     "lens": 28,
+     "to": [
+      0.3,
+      -0.1,
+      0.55
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0.1,
+      "d": 1.75,
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "look": [
+          -1,
+          0
+         ],
+         "face": "worried"
+        }
+       ],
+       [
+        0.55,
+        {
+         "pose": "crouch",
+         "look": [
+          1,
+          0
+         ],
+         "face": "worried",
+         "tilt": -6
+        }
+       ]
+      ],
+      "face": "right"
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "Behind him, five hundred friends are trapped.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -1.7,
+      0.9
+     ],
+     "look": [
+      0,
+      3,
+      2.1
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -1.0,
+      1.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night",
+    "props": [
+     {
+      "kind": "fire",
+      "x": 1.5,
+      "d": 11,
+      "w": 6
+     }
+    ]
+   }
+  },
+  {
+   "words": "The enemy burned all their food.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -3.7,
+      1.3
+     ],
+     "look": [
+      0,
+      1,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -3.3,
+      1.25
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "x": -0.6,
+      "d": -0.35,
+      "act": [
+       [
+        0,
+        {
+         "back": 1
+        }
+       ],
+       [
+        0.4,
+        {
+         "pose": "headhold",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "right"
+     },
+     {
+      "who": "pal2",
+      "x": 0.6,
+      "d": -0.3,
+      "act": [
+       [
+        0,
+        {
+         "back": 1
+        }
+       ],
+       [
+        0.5,
+        {
+         "pose": "shrug",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "left"
+     }
+    ],
+    "sets": [
+     {
+      "set": "burnt",
+      "x": 0,
+      "d": 1.3,
+      "s": 1.15
+     }
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "In a few days, they starve.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.1,
+      -2.1,
+      1.15
+     ],
+     "look": [
+      0,
+      0.2,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      0.05,
+      -1.75,
+      1.12
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal3",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "pose": "hold",
+         "handR": [
+          170,
+          -500
+         ],
+         "handL": [
+          60,
+          -470
+         ],
+         "face": "worried",
+         "look": [
+          0.6,
+          0.9
+         ]
+        }
+       ],
+       [
+        0.5,
+        {
+         "pose": "hold",
+         "handR": [
+          170,
+          -500
+         ],
+         "handL": [
+          -20,
+          -430
+         ],
+         "face": "cry",
+         "tilt": 12
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "bowl"
+     }
+    ],
+    "sets": [
+     {
+      "set": "burnt",
+      "x": -1.0,
+      "d": 1.6
+     }
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So Suneemon, a simple foot soldier,",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      -0.2,
+      -1.0,
+      0.95
+     ],
+     "look": [
+      0.0,
+      1.5,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -0.7,
+      1.0
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 1.2,
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "face": "worried"
+        }
+       ],
+       [
+        0.45,
+        {
+         "handR": [
+          215,
+          -700
+         ],
+         "bendR": -1,
+         "kindR": "fist",
+         "face": "brave"
+        }
+       ]
+      ],
+      "face": "right"
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   },
+   "callout": "Suneemon"
+  },
+  {
+   "words": "has to sneak out and find help.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      1.4,
+      -3.0,
+      1.0
+     ],
+     "look": [
+      0.3,
+      1.6,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      2.0,
+      -2.8,
+      1.0
+     ],
+     "look_to": [
+      0.9,
+      1.6,
+      1.0
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.6,
+      "d": 1.3,
+      "act": "sneak",
+      "face": "right",
+      "gait": "walk",
+      "pace": 1.2,
+      "to": [
+       1.3,
+       0.8
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "\"You'll never make it!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0.75,
+      -1.1,
+      0.95
+     ],
+     "look": [
+      0.35,
+      2.4,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      0.7,
+      -0.9,
+      0.95
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal3",
+      "x": -0.05,
+      "d": 2.55,
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "face": "scared"
+        }
+       ],
+       [
+        0.35,
+        {
+         "pose": "crouch",
+         "face": "shout",
+         "handR": [
+          215,
+          -520
+         ],
+         "kindR": "open",
+         "bendR": -1
+        }
+       ]
+      ],
+      "face": "right",
+      "talk": 1,
+      "ease": 1,
+      "to": [
+       -0.1,
+       2.0
+      ]
+     },
+     {
+      "who": "hero",
+      "x": 0.95,
+      "d": 1.6,
+      "act": [
+       [
+        0,
+        {
+         "face": "worried",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ],
+       [
+        0.45,
+        {
+         "pose": "shrug",
+         "face": "bored"
+        }
+       ]
+      ],
+      "face": "left"
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "Because fifteen thousand enemies wait outside.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -4.4,
+      2.4
+     ],
+     "look": [
+      0,
+      3,
+      0.9
+     ],
+     "lens": 26,
+     "to": [
+      0,
+      -3.4,
+      2.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "tak",
+      "x": -0.2,
+      "d": -0.6,
+      "act": {
+       "face": "bored"
+      },
+      "face": "right",
+      "many": [
+       4,
+       3,
+       1.0,
+       1.3
+      ],
+      "hold": "spear"
+     },
+     {
+      "who": "tak2",
+      "x": 0.3,
+      "d": 0.05,
+      "act": {
+       "pose": "crossed"
+      },
+      "face": "left",
+      "many": [
+       3,
+       3,
+       1.15,
+       1.4
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "brazier",
+      "x": -1.5,
+      "d": 1.0
+     },
+     {
+      "set": "brazier",
+      "x": 1.6,
+      "d": 2.6
+     },
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 5,
+      "n": 7,
+      "col": "red",
+      "crest": "black"
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ],
+    "mood": "night"
+   },
+   "callout": "15,000 enemies"
+  },
+  {
+   "words": "First, the river.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -1.3,
+      -3.7,
+      1.95
+     ],
+     "look": [
+      0.5,
+      2,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      -0.9,
+      -3.3,
+      1.8
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.65,
+      "d": -1.55,
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "back": 1
+        }
+       ],
+       [
+        0.5,
+        {
+         "pose": "sneak",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "right",
+      "up": 0.75
+     }
+    ],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": -1.7
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "It's strung with ropes",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0.1,
+      -1.0,
+      1.15
+     ],
+     "look": [
+      1.5,
+      2.4,
+      1.25
+     ],
+     "lens": 28,
+     "to": [
+      0.6,
+      -0.9,
+      1.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "tak",
+      "x": 1.0,
+      "d": 8.9,
+      "act": {
+       "face": "bored"
+      },
+      "face": "right",
+      "hold": "spear",
+      "up": 1.12
+     },
+     {
+      "who": "tak2",
+      "x": 2.6,
+      "d": 9.0,
+      "act": "crossed",
+      "face": "left",
+      "up": 1.12
+     }
+    ],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": null
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "and wooden clappers.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "insert",
+    "cam": {
+     "at": [
+      0.75,
+      -0.55,
+      1.05
+     ],
+     "look": [
+      1.62,
+      1.2,
+      1.25
+     ],
+     "lens": 36,
+     "to": [
+      0.95,
+      -0.35,
+      1.1
+     ]
+    },
+    "cast": [],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": -1.7
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "One bump, and he's dead.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.9,
+      -1.9,
+      1.1
+     ],
+     "look": [
+      1.0,
+      0.6,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      1.0,
+      -1.6,
+      1.05
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0.75,
+      "d": 0.4,
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        0.1,
+        {
+         "face": "scared",
+         "look": [
+          0.7,
+          -1
+         ],
+         "tilt": -8
+        }
+       ]
+      ],
+      "face": "right",
+      "up": -0.52
+     }
+    ],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": null,
+      "swim": [
+       [
+        0.75,
+        -0.6
+       ],
+       [
+        0.75,
+        -0.6
+       ]
+      ]
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So he swims without a sound.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.3,
+      -2.0,
+      1.1
+     ],
+     "look": [
+      -0.1,
+      0.9,
+      0.85
+     ],
+     "lens": 28,
+     "to": [
+      0.75,
+      -2.0,
+      1.05
+     ],
+     "look_to": [
+      0.95,
+      0.9,
+      0.85
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.25,
+      "d": 0.6,
+      "act": {
+       "face": "breath",
+       "tilt": -10
+      },
+      "face": "right",
+      "up": -0.55,
+      "to": [
+       0.95,
+       0.6
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": null,
+      "swim": [
+       [
+        -0.25,
+        -0.4
+       ],
+       [
+        0.95,
+        -0.4
+       ]
+      ]
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "Then he runs forty miles,",
+   "film": {
+    "view": "bamboo/path",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.9,
+      -3.3,
+      0.7
+     ],
+     "look": [
+      -0.6,
+      1,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      0.7,
+      -3.1,
+      0.7
+     ],
+     "look_to": [
+      0.8,
+      1,
+      1.05
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -1.25,
+      "d": 0,
+      "act": {
+       "face": "strain"
+      },
+      "face": "right",
+      "gait": "run",
+      "to": [
+       0.85,
+       0
+      ]
+     }
+    ],
+    "sets": [],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "over the mountains.",
+   "film": {
+    "view": "pass/road",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -3.4,
+      0.6
+     ],
+     "look": [
+      0,
+      2,
+      1.15
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -3.8,
+      0.7
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.75,
+      "d": 1.8,
+      "act": {
+       "face": "brave"
+      },
+      "face": "right",
+      "gait": "run",
+      "to": [
+       0.35,
+       -0.7
+      ]
+     }
+    ],
+    "sets": []
+   }
+  },
+  {
+   "words": "And he finds",
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.5,
+      -1.9,
+      1.2
+     ],
+     "look": [
+      -0.1,
+      1,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      0.3,
+      -1.6,
+      1.15
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "pose": "stand",
+         "lean": 16,
+         "face": "strain"
+        }
+       ],
+       [
+        0.45,
+        {
+         "pose": "shock",
+         "face": "shock"
+        }
+       ]
+      ],
+      "face": "right"
+     }
+    ],
+    "sets": []
+   }
+  },
+  {
+   "words": "thirty thousand soldiers",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.1,
+      -3.7,
+      1.3
+     ],
+     "look": [
+      0,
+      3,
+      1.2
+     ],
+     "lens": 26,
+     "to": [
+      -0.1,
+      -4.7,
+      2.7
+     ],
+     "look_to": [
+      0,
+      3,
+      1.0
+     ]
+    },
+    "cast": [
+     {
+      "who": "ally",
+      "x": 0,
+      "d": 2.2,
+      "act": {
+       "pose": "stand",
+       "face": "brave"
+      },
+      "face": "left",
+      "many": [
+       6,
+       5,
+       0.95,
+       1.15
+      ],
+      "hold": "spear"
+     },
+     {
+      "who": "hero",
+      "x": -0.45,
+      "d": -1.5,
+      "act": [
+       [
+        0,
+        {
+         "back": 1
+        }
+       ],
+       [
+        0.4,
+        {
+         "pose": "cheer",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "right"
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 8.5,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "ready to march.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.5,
+      -2.2,
+      0.55
+     ],
+     "look": [
+      0.1,
+      1,
+      1.15
+     ],
+     "lens": 28,
+     "to": [
+      -0.3,
+      -1.9,
+      0.6
+     ]
+    },
+    "cast": [
+     {
+      "who": "oda",
+      "x": -0.12,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "handR": [
+          250,
+          -420
+         ]
+        }
+       ],
+       [
+        0.4,
+        {
+         "pose": "point",
+         "handR": [
+          330,
+          -840
+         ],
+         "face": "shout"
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "warfan"
+     },
+     {
+      "who": "ally",
+      "x": 0,
+      "d": 2.2,
+      "act": {
+       "pose": "stand",
+       "face": "brave"
+      },
+      "face": "left",
+      "many": [
+       5,
+       3,
+       0.95,
+       1.1
+      ],
+      "hold": "spear"
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 8.5,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "His friends are saved!",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.2,
+      -2.3,
+      1.1
+     ],
+     "look": [
+      0,
+      1,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      0.1,
+      -1.9,
+      1.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        "stand"
+       ],
+       [
+        0.25,
+        "cheer"
+       ],
+       [
+        0.62,
+        {
+         "pose": "cheer",
+         "hip": [
+          0,
+          -450
+         ],
+         "footL": [
+          -70,
+          -70
+         ],
+         "footR": [
+          80,
+          -60
+         ]
+        }
+       ]
+      ],
+      "face": "right"
+     },
+     {
+      "who": "oda",
+      "x": 0.95,
+      "d": 0.8,
+      "act": "hips",
+      "face": "left"
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 8.5,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "But his friends don't know that.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.1,
+      -1.7,
+      1.1
+     ],
+     "look": [
+      0,
+      1,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -1.4,
+      1.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "face": "happy"
+        }
+       ],
+       [
+        0.3,
+        {
+         "face": "shock"
+        }
+       ],
+       [
+        0.65,
+        {
+         "pose": "think",
+         "face": "worried"
+        }
+       ]
+      ],
+      "face": "right"
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 8.5,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "They could give up tonight.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      -0.9,
+      2.0,
+      2.7
+     ],
+     "look": [
+      0.3,
+      4.0,
+      2.75
+     ],
+     "lens": 28,
+     "to": [
+      -0.7,
+      2.1,
+      2.75
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "x": 0,
+      "d": 3.75,
+      "act": [
+       [
+        0,
+        {
+         "face": "sad"
+        }
+       ],
+       [
+        0.5,
+        {
+         "face": "sad",
+         "tilt": 14,
+         "lean": 8
+        }
+       ]
+      ],
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.85,
+      "d": 3.8,
+      "act": {
+       "pose": "headhold",
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So he turns around,",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -2.9,
+      1.0
+     ],
+     "look": [
+      0,
+      1,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      -0.2,
+      -2.7,
+      1.0
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0.1,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        0.3,
+        {
+         "face": "brave",
+         "lean": 10
+        }
+       ]
+      ],
+      "face": "left",
+      "seed": 2
+     },
+     {
+      "who": "oda",
+      "x": 0.95,
+      "d": 0.6,
+      "act": [
+       [
+        0,
+        "hips"
+       ],
+       [
+        0.3,
+        "shock"
+       ]
+      ],
+      "face": "left"
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 8.5,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "and runs all the way back.",
+   "film": {
+    "view": "town/hamlet",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0.9,
+      -3.4,
+      0.7
+     ],
+     "look": [
+      0.6,
+      1,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      -0.7,
+      -3.2,
+      0.7
+     ],
+     "look_to": [
+      -0.8,
+      1,
+      1.05
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 1.25,
+      "d": 0,
+      "act": {
+       "face": "strain"
+      },
+      "face": "left",
+      "gait": "run",
+      "to": [
+       -1.15,
+       0
+      ]
+     }
+    ],
+    "sets": []
+   }
+  },
+  {
+   "words": "But right outside the castle,",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.9,
+      -3.8,
+      1.2
+     ],
+     "look": [
+      0.2,
+      3,
+      1.7
+     ],
+     "lens": 28,
+     "to": [
+      -0.6,
+      -3.2,
+      1.2
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -1.15,
+      "d": -0.4,
+      "act": {
+       "face": "happy"
+      },
+      "face": "right",
+      "gait": "run",
+      "to": [
+       0.15,
+       0.6
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "they catch him.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -3.0,
+      0.75
+     ],
+     "look": [
+      0,
+      1,
+      1.1
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -2.4,
+      0.8
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "face": "happy"
+        }
+       ],
+       [
+        0.22,
+        {
+         "pose": "shock"
+        }
+       ]
+      ],
+      "face": "right"
+     },
+     {
+      "who": "tak",
+      "x": -1.6,
+      "d": 0.2,
+      "act": {
+       "pose": "point",
+       "face": "angry"
+      },
+      "face": "right",
+      "to": [
+       -0.72,
+       0.15
+      ],
+      "ease": 1,
+      "hold": "spear",
+      "tilt": 72
+     },
+     {
+      "who": "tak2",
+      "x": 1.6,
+      "d": 0.2,
+      "act": {
+       "pose": "point",
+       "face": "angry"
+      },
+      "face": "left",
+      "to": [
+       0.72,
+       0.15
+      ],
+      "ease": 1,
+      "hold": "spear",
+      "tilt": 72
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   },
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "words": "Now the enemy lord smiles.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cam": {
+     "at": [
+      -0.35,
+      -1.9,
+      0.8
+     ],
+     "look": [
+      0.05,
+      1,
+      1.1
+     ],
+     "lens": 28,
+     "to": [
+      -0.2,
+      -1.55,
+      0.9
+     ]
+    },
+    "cast": [
+     {
+      "who": "lord",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "face": "bored"
+        }
+       ],
+       [
+        0.45,
+        {
+         "pose": "hips",
+         "face": "sly",
+         "tilt": -5
+        }
+       ]
+      ],
+      "face": "left"
+     }
+    ],
+    "sets": []
+   }
+  },
+  {
+   "words": "\"Tell your friends nobody is coming.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.5,
+      -3.2,
+      1.15
+     ],
+     "look": [
+      0,
+      1,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      -0.2,
+      -2.7,
+      1.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "lord",
+      "x": 0.5,
+      "d": 0.2,
+      "act": [
+       [
+        0,
+        "talk"
+       ],
+       [
+        0.45,
+        {
+         "pose": "whisper",
+         "face": "sly"
+        }
+       ]
+      ],
+      "face": "left",
+      "talk": 1
+     },
+     {
+      "who": "hero",
+      "x": -0.5,
+      "d": 0,
+      "act": {
+       "pose": "bound",
+       "face": "brave"
+      },
+      "face": "right"
+     },
+     {
+      "who": "tak",
+      "x": -1.1,
+      "d": 0.9,
+      "act": {
+       "face": "bored"
+      },
+      "face": "right",
+      "hold": "spear"
+     }
+    ],
+    "sets": []
+   }
+  },
+  {
+   "words": "Do it, and you live.\"",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.95,
+      -2.4,
+      1.4
+     ],
+     "look": [
+      0.1,
+      0.8,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      -0.85,
+      -2.1,
+      1.35
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.72,
+      "d": -0.45,
+      "act": {
+       "pose": "bound",
+       "back": 1
+      },
+      "face": "right"
+     },
+     {
+      "who": "lord",
+      "x": 0.42,
+      "d": 0.5,
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "face": "proud"
+        }
+       ],
+       [
+        0.35,
+        {
+         "pose": "shrug",
+         "face": "sly",
+         "kindL": "open"
+        }
+       ]
+      ],
+      "face": "left",
+      "talk": 1
+     }
+    ],
+    "sets": []
+   }
+  },
+  {
+   "words": "He looks at the castle.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.55,
+      -2.2,
+      1.35
+     ],
+     "look": [
+      0.3,
+      3,
+      1.75
+     ],
+     "lens": 28,
+     "to": [
+      -0.45,
+      -1.9,
+      1.35
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.35,
+      "d": -0.4,
+      "act": {
+       "pose": "bound",
+       "back": 1
+      },
+      "face": "right"
+     },
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "And he says yes.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.2,
+      -1.7,
+      1.1
+     ],
+     "look": [
+      0,
+      1,
+      1.05
+     ],
+     "lens": 28,
+     "to": [
+      0.1,
+      -1.35,
+      1.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "face": "sad"
+        }
+       ],
+       [
+        0.35,
+        {
+         "pose": "bound",
+         "face": "calm",
+         "tilt": 10
+        }
+       ],
+       [
+        0.65,
+        {
+         "pose": "bound",
+         "face": "calm",
+         "tilt": -3
+        }
+       ]
+      ],
+      "face": "right"
+     }
+    ],
+    "sets": []
+   }
+  },
+  {
+   "words": "So they march him up to the wall.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -0.7,
+      -3.6,
+      1.0
+     ],
+     "look": [
+      0.1,
+      2.5,
+      1.4
+     ],
+     "lens": 28,
+     "to": [
+      -0.1,
+      -3.4,
+      1.0
+     ],
+     "look_to": [
+      0.5,
+      2.5,
+      1.4
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.7,
+      "d": 0,
+      "act": {
+       "pose": "bound",
+       "face": "sad",
+       "keep": 1
+      },
+      "face": "right",
+      "gait": "walk",
+      "to": [
+       0.45,
+       0.3
+      ]
+     },
+     {
+      "who": "tak",
+      "x": -1.45,
+      "d": 0.25,
+      "act": {
+       "keep": 1,
+       "handR": [
+        170,
+        -480
+       ],
+       "face": "angry"
+      },
+      "face": "right",
+      "gait": "walk",
+      "to": [
+       -0.3,
+       0.5
+      ],
+      "hold": "spear"
+     },
+     {
+      "who": "tak2",
+      "x": 0.05,
+      "d": 0.5,
+      "act": {
+       "keep": 1,
+       "handR": [
+        170,
+        -480
+       ],
+       "face": "proud"
+      },
+      "face": "right",
+      "gait": "walk",
+      "to": [
+       1.2,
+       0.8
+      ],
+      "hold": "spear"
+     },
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "His friends look down.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -1.5,
+      1.0
+     ],
+     "look": [
+      0,
+      3.4,
+      2.85
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -0.9,
+      1.2
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "x": -1.0,
+      "d": 3.62,
+      "act": {
+       "face": "shock",
+       "look": [
+        0,
+        1
+       ]
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.35,
+      "d": 3.6,
+      "act": {
+       "face": "worried",
+       "look": [
+        0,
+        1
+       ]
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.35,
+      "d": 3.62,
+      "act": {
+       "face": "shock",
+       "look": [
+        0,
+        1
+       ]
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.0,
+      "d": 3.6,
+      "act": {
+       "face": "worried",
+       "look": [
+        0,
+        1
+       ]
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 4
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "\"Is help coming?!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      -0.5,
+      1.9,
+      2.35
+     ],
+     "look": [
+      0.1,
+      3.6,
+      2.95
+     ],
+     "lens": 28,
+     "to": [
+      -0.35,
+      2.0,
+      2.4
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal2",
+      "x": 0.05,
+      "d": 3.62,
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        0.25,
+        {
+         "pose": "shout",
+         "lean": 10,
+         "face": "shout"
+        }
+       ]
+      ],
+      "face": "left",
+      "up": 2.02,
+      "talk": 1
+     },
+     {
+      "who": "pal3",
+      "x": 0.85,
+      "d": 3.8,
+      "act": {
+       "face": "worried"
+      },
+      "face": "left",
+      "up": 2.02
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "Suneemon takes a deep breath:",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0.15,
+      -2.6,
+      1.0
+     ],
+     "look": [
+      0,
+      1,
+      1.1
+     ],
+     "lens": 28,
+     "to": [
+      0.1,
+      -1.8,
+      1.1
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": -0.1,
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "face": "sad",
+         "tilt": 8
+        }
+       ],
+       [
+        0.35,
+        {
+         "pose": "bound",
+         "face": "breath",
+         "lean": -5,
+         "tilt": -4
+        }
+       ],
+       [
+        0.8,
+        {
+         "pose": "bound",
+         "face": "breath",
+         "lean": -8,
+         "tilt": -6
+        }
+       ]
+      ],
+      "face": "right"
+     },
+     {
+      "who": "lord",
+      "x": 0.95,
+      "d": 0.5,
+      "act": {
+       "pose": "hips",
+       "face": "sly"
+      },
+      "face": "left"
+     },
+     {
+      "who": "tak",
+      "x": -0.95,
+      "d": 0.5,
+      "act": {
+       "face": "bored"
+      },
+      "face": "right",
+      "hold": "spear"
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "\"Thirty thousand men are coming!",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      -0.2,
+      -1.75,
+      0.75
+     ],
+     "look": [
+      0,
+      1,
+      1.15
+     ],
+     "lens": 28,
+     "to": [
+      -0.1,
+      -1.5,
+      0.8
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": {
+       "pose": "bound",
+       "face": "shout",
+       "lean": -4,
+       "shake": 0.6
+      },
+      "face": "right",
+      "talk": 1
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   },
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "Three more days! Hold on!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0.1,
+      -3.0,
+      1.05
+     ],
+     "look": [
+      0,
+      2,
+      1.45
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -2.6,
+      1.05
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": {
+       "pose": "bound",
+       "face": "yell",
+       "lean": -8,
+       "tilt": -8
+      },
+      "face": "right",
+      "talk": 1
+     },
+     {
+      "who": "lord",
+      "x": 0.86,
+      "d": 0.5,
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "face": "sly"
+        }
+       ],
+       [
+        0.2,
+        "shock"
+       ]
+      ],
+      "face": "left"
+     },
+     {
+      "who": "tak",
+      "x": -0.86,
+      "d": 0.5,
+      "act": [
+       [
+        0,
+        {
+         "face": "bored"
+        }
+       ],
+       [
+        0.3,
+        "shock"
+       ]
+      ],
+      "face": "right"
+     },
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "It costs him his life.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0,
+      -1.9,
+      1.15
+     ],
+     "look": [
+      0,
+      1,
+      1.1
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -2.3,
+      1.15
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "face": "calm"
+        }
+       ],
+       [
+        0.4,
+        {
+         "pose": "bound",
+         "face": "smile",
+         "look": [
+          0.3,
+          -0.6
+         ]
+        }
+       ]
+      ],
+      "face": "right"
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "But his friends hold on.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0.3,
+      -0.4,
+      1.3
+     ],
+     "look": [
+      0,
+      3.4,
+      2.95
+     ],
+     "lens": 28,
+     "to": [
+      0.1,
+      0.0,
+      1.4
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "x": -1.05,
+      "d": 3.62,
+      "act": [
+       [
+        0,
+        "cheer"
+       ]
+      ],
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.3,
+      "d": 3.6,
+      "act": {
+       "pose": "cheer",
+       "face": "shout"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.45,
+      "d": 3.62,
+      "act": "cheer",
+      "face": "right",
+      "up": 2.02,
+      "seed": 5
+     },
+     {
+      "who": "pal",
+      "x": 1.2,
+      "d": 3.6,
+      "act": "cheer",
+      "face": "left",
+      "up": 2.02,
+      "seed": 6
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     },
+     {
+      "set": "banner",
+      "x": -1.75,
+      "d": 4.2,
+      "h": 5.6,
+      "col": "blue",
+      "crest": "white"
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "And the army comes.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -3.4,
+      0.7
+     ],
+     "look": [
+      0,
+      3,
+      1.25
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -4.0,
+      0.9
+     ]
+    },
+    "cast": [
+     {
+      "who": "ally",
+      "x": 0,
+      "d": 1.0,
+      "act": {
+       "keep": 1,
+       "handR": [
+        170,
+        -480
+       ],
+       "face": "brave"
+      },
+      "face": "right",
+      "gait": "walk",
+      "many": [
+       5,
+       4,
+       1.0,
+       1.15
+      ],
+      "hold": "spear",
+      "to": [
+       0.8,
+       1.0
+      ]
+     },
+     {
+      "who": "oda",
+      "x": -0.6,
+      "d": -0.4,
+      "act": {
+       "keep": 1,
+       "handR": [
+        330,
+        -640
+       ],
+       "face": "shout"
+      },
+      "face": "right",
+      "gait": "walk",
+      "hold": "warfan",
+      "to": [
+       0.2,
+       -0.4
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 8.5,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "You see, he couldn't sneak past",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0,
+      -3.6,
+      1.7
+     ],
+     "look": [
+      0,
+      2,
+      1.0
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -3.2,
+      1.6
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.28,
+      "d": -1.1,
+      "act": [
+       [
+        0,
+        {
+         "pose": "sneak",
+         "back": 1
+        }
+       ],
+       [
+        0.5,
+        {
+         "pose": "shrug",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "right"
+     },
+     {
+      "who": "tak",
+      "x": 0,
+      "d": 0.4,
+      "act": {
+       "pose": "crossed",
+       "face": "angry"
+      },
+      "face": "right",
+      "many": [
+       4,
+       3,
+       0.95,
+       1.1
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 5,
+      "n": 7,
+      "col": "red",
+      "crest": "black"
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "that army twice.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "at": [
+      0.3,
+      -1.9,
+      0.8
+     ],
+     "look": [
+      0,
+      1,
+      1.1
+     ],
+     "lens": 28,
+     "to": [
+      0.2,
+      -1.6,
+      0.85
+     ]
+    },
+    "cast": [
+     {
+      "who": "tak",
+      "x": -0.4,
+      "d": 0.2,
+      "act": {
+       "pose": "crossed",
+       "face": "angry"
+      },
+      "face": "right"
+     },
+     {
+      "who": "tak2",
+      "x": 0.45,
+      "d": 0.2,
+      "act": {
+       "pose": "crossed",
+       "face": "bored"
+      },
+      "face": "left"
+     },
+     {
+      "who": "tak",
+      "x": 0,
+      "d": 1.1,
+      "act": {
+       "face": "angry"
+      },
+      "face": "right",
+      "hold": "spear",
+      "seed": 2
+     }
+    ],
+    "sets": [
+     {
+      "set": "brazier",
+      "x": 1.1,
+      "d": 1.4
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So he let it walk him",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      -1.0,
+      -3.0,
+      0.85
+     ],
+     "look": [
+      -0.1,
+      2,
+      1.15
+     ],
+     "lens": 28,
+     "to": [
+      -0.2,
+      -2.9,
+      0.85
+     ],
+     "look_to": [
+      0.5,
+      2,
+      1.15
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": -0.6,
+      "d": 0,
+      "act": {
+       "pose": "bound",
+       "keep": 1,
+       "face": "sly"
+      },
+      "face": "right",
+      "gait": "walk",
+      "to": [
+       0.5,
+       0
+      ]
+     },
+     {
+      "who": "tak",
+      "x": -1.35,
+      "d": 0.3,
+      "act": {
+       "keep": 1,
+       "handR": [
+        170,
+        -480
+       ],
+       "face": "proud"
+      },
+      "face": "right",
+      "gait": "walk",
+      "to": [
+       -0.25,
+       0.3
+      ],
+      "hold": "spear"
+     },
+     {
+      "who": "lord",
+      "x": 0.35,
+      "d": 0.5,
+      "act": {
+       "pose": "hips",
+       "keep": 1,
+       "face": "proud"
+      },
+      "face": "right",
+      "gait": "walk",
+      "to": [
+       1.4,
+       0.5
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "right to the wall.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "at": [
+      0.05,
+      -1.35,
+      1.1
+     ],
+     "look": [
+      0,
+      1.2,
+      1.12
+     ],
+     "lens": 28,
+     "to": [
+      0,
+      -2.9,
+      1.2
+     ],
+     "look_to": [
+      0,
+      2.6,
+      1.6
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "x": 0,
+      "d": 0,
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "face": "sly"
+        }
+       ],
+       [
+        0.4,
+        {
+         "pose": "bound",
+         "face": "smile"
+        }
+       ]
+      ],
+      "face": "right"
+     },
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   },
+   "fx": [
+    "flash"
+   ]
+  }
+ ]
+}

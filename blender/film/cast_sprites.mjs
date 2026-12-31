@@ -6,6 +6,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const src = fs.readFileSync(path.join(ROOT, 'engine/ink/stage.js'), 'utf8');
 const grab = (name) => { const i = src.indexOf(`const ${name} = {`); let d = 0, j = src.indexOf('{', i); for (let k = j; k < src.length; k++) { if (src[k] === '{') d++; else if (src[k] === '}' && --d === 0) return src.slice(j, k + 1); } };
 const T = { TYPES: eval('(' + grab('TYPES') + ')'), POSES: eval('(' + grab('POSES') + ')') };
+if (JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).clips) { await import('./cast_sticks.mjs'); process.exit(0); }   // stickmen have a drawer of their own
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), OUT = path.resolve(process.argv[3]), ONLY = process.argv[4] ? process.argv[4].split(',') : null;
 // cast "teeth": "black" | "white" shows teeth in open mouths (engine/ink/people.js reads window.TEETH)
 // 御用 ("official business", the mark on a shogunate courier's lantern), outlines from the Yuji Syuku font (SIL OFL), 1000 units per em
