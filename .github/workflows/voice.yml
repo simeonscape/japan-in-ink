@@ -27,7 +27,7 @@ jobs:
         run: |
           EP="${{ inputs.episode }}"
           [ -z "$EP" ] && EP=$(git diff --name-only HEAD~1 HEAD -- 'episodes/sample-*/episode.json' | tail -1 | xargs -r dirname)
-          [ -z "$EP" ] && { echo "No episode found"; exit 1; }
+          [ -z "$EP" ] && { echo "No episode changed in this push: nothing to voice"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; }
           echo "EP=$EP" >> "$GITHUB_ENV"; echo "Voicing $EP"
           # a later edit to the shots (not the narration) keeps the voice it already has
           if [ -z "${{ inputs.episode }}" ] && [ -f "$EP/voice.mp3" ] && python3 -c 'import json, subprocess, sys; g = lambda r: json.loads(subprocess.run(["git", "show", r + ":" + sys.argv[1] + "/episode.json"], capture_output=True, text=True, check=True).stdout)["voiceover"]; sys.exit(g("HEAD~1") != g("HEAD"))' "$EP" 2>/dev/null; then
