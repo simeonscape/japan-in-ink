@@ -56,6 +56,52 @@ def align(script_words, timed, total=None):
             y["end"] = max(y["end"], y["start"] + 0.1)
     return out
 
+def voiced(mp3):
+    """[(start, end)] of the stretches where somebody speaks."""
+    r = subprocess.run(["ffmpeg", "-i", mp3, "-af", "silencedetect=noise=-35dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r)]; en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True).stdout or 0)
+    out, t = [], 0.0
+    for i, x in enumerate(st):
+        if x > t + 0.05: out.append((t, x))
+        t = en[i] if i < len(en) else dur
+    if dur > t + 0.05: out.append((t, dur))
+    return out
+
+def unsqueeze(words, talk):
+    """Whisper sometimes skips a sentence: its words then sit in a heap of a few hundredths of a second next to a long hole, and the captions
+    and the shot cuts are wrong there. Find each heap, take in the words up to the hole, and lay them over the speech that is really there."""
+    n = len(words); i = fixed = 0
+    while i < n:
+        j = i + 1
+        while j < n and words[j]["start"] - words[j - 1]["start"] < 0.05: j += 1
+        if j - i < 3: i += 1; continue
+        hole = lambda k: words[k]["start"] - (words[k - 1]["end"] if k else 0.0)
+        need = 0.03 * sum(len(w["word"]) for w in words[i:j]); a, b = i, j          # words a..b-1 are laid out again
+        if (words[b]["start"] if b < n else words[-1]["end"]) - (words[a - 1]["end"] if a else 0) < need:
+            L = next((k for k in range(i, max(-1, i - 6), -1) if hole(k) > need * .8), None); R = next((k for k in range(j + 1, min(n, j + 6)) if hole(k) > need * .8), None)
+            if L is not None: a = L
+            elif R is not None: b = R
+            else: i = j + 1; continue
+        t0 = words[a - 1]["end"] if a else 0.0; t1 = words[b]["start"] if b < n else (talk[-1][1] if talk else words[-1]["end"])
+        sp = [(max(x, t0), min(y, t1)) for x, y in talk if min(y, t1) - max(x, t0) > 0.12] or [(t0, t1)]
+        groups, g = [], []
+        for k in range(a, b):
+            g.append(k)
+            if re.search(r"[.!?,;:]", words[k]["word"]) or k == b - 1: groups.append(g); g = []
+        if len(groups) != len(sp): groups, sp = [list(range(a, b))], ([(sp[0][0], sp[-1][1])] if len(sp) > 1 and sp[-1][1] - sp[0][0] < 1.3 * sum(y - x for x, y in sp) else sp)
+        for G, S in (zip(groups, sp) if len(groups) == len(sp) else [(groups[0], None)]):
+            S = [S] if S else sp; tot = sum(y - x for x, y in S); ws = [max(2, len(clean(words[k]["word"]))) for k in G]; u = 0.0
+            def at(v):
+                for x, y in S:
+                    if v <= y - x + 1e-9: return x + v
+                    v -= y - x
+                return S[-1][1]
+            for k, wt in zip(G, ws): d = tot * wt / sum(ws); words[k].update(start=at(u + 1e-6), end=max(at(u + 1e-6) + .05, at(u + d * .95))); u += d
+        fixed += b - a; i = b + 1
+    if fixed: print(f"timing: {fixed} words the transcript had skipped were laid over the speech again")
+    return words
+
 def kokoro_tts(text, voice, speed, wav_path):
     import numpy as np, soundfile as sf
     from kokoro import KPipeline
@@ -147,7 +193,7 @@ def main():
     if len(timed) < 20:
         sys.exit(f"{a.provider} returned only {len(timed)} word timings")
     dur0 = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True).stdout or 0)
-    words = align(text.split(), timed, dur0 - 0.15)
+    words = unsqueeze(align(text.split(), timed, dur0 - 0.15), voiced(mp3))
     matched = sum(1 for w in words if any(abs(w["start"] - t["start"]) < 1e-6 for t in timed))
     print(f"timing: {matched}/{len(words)} script words matched to the voice")
     # nudge toward the channel pace (target_wpm), but only a little: big speed-ups sound rushed and robotic

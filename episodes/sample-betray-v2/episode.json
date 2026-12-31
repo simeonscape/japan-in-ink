@@ -10,6 +10,7 @@
  "music_mood": "edo",
  "title": "He Agreed to Betray 500 Friends",
  "film_mood": "day",
+ "film_only": "0,7,12,13,14,23",
  "voiceover": "He's crawling out of a castle through the sewer. Behind him, five hundred friends are trapped. The enemy burned all their food. In a few days, they starve. So Suneemon, a simple foot soldier, has to sneak out and find help. \"You'll never make it!\" Because fifteen thousand enemies wait outside. First, the river. It's strung with ropes and wooden clappers. One bump, and he's dead. So he swims without a sound. Then he runs forty miles, over the mountains. And he finds thirty thousand soldiers ready to march. His friends are saved! But his friends don't know that. They could give up tonight. So he turns around, and runs all the way back. But right outside the castle, they catch him. Now the enemy lord smiles. \"Tell your friends nobody is coming. Do it, and you live.\" He looks at the castle. And he says yes. So they march him up to the wall. His friends look down. \"Is help coming?!\" Suneemon takes a deep breath: \"Thirty thousand men are coming! Three more days! Hold on!\" It costs him his life. But his friends hold on. And the army comes. You see, he couldn't sneak past that army twice. So he let it walk him right to the wall.",
  "film_cast": {
   "hero": {
@@ -135,8 +136,8 @@
       "face": "right",
       "gait": "crawl",
       "to": [
-       0.1,
-       1.35
+       -0.2,
+       1.6
       ]
      }
     ],
@@ -604,27 +605,27 @@
     "frame": "medium",
     "cam": {
      "at": [
-      0.75,
-      -1.1,
+      0.55,
+      -1.5,
       0.95
      ],
      "look": [
-      0.35,
+      0.42,
       2.4,
       1.0
      ],
      "lens": 28,
      "to": [
-      0.7,
-      -0.9,
+      0.5,
+      -1.25,
       0.95
      ]
     },
     "cast": [
      {
       "who": "pal3",
-      "x": -0.05,
-      "d": 2.55,
+      "x": -0.1,
+      "d": 2.3,
       "act": [
        [
         0,
@@ -639,11 +640,14 @@
          "pose": "crouch",
          "face": "shout",
          "handR": [
-          215,
-          -520
+          270,
+          -330
          ],
-         "kindR": "open",
-         "bendR": -1
+         "kindR": "point",
+         "handL": [
+          -120,
+          -260
+         ]
         }
        ]
       ],
@@ -651,29 +655,25 @@
       "talk": 1,
       "ease": 1,
       "to": [
-       -0.1,
-       2.0
+       -0.05,
+       1.55
       ]
      },
      {
       "who": "hero",
-      "x": 0.95,
-      "d": 1.6,
+      "x": 0.88,
+      "d": 1.7,
       "act": [
        [
         0,
         {
-         "face": "worried",
-         "look": [
-          1,
-          0
-         ]
+         "face": "worried"
         }
        ],
        [
         0.45,
         {
-         "pose": "shrug",
+         "pose": "hips",
          "face": "bored"
         }
        ]
@@ -1719,7 +1719,7 @@
   {
    "words": "and runs all the way back.",
    "film": {
-    "view": "town/hamlet",
+    "view": "village/terraces",
     "frame": "medium",
     "cam": {
      "at": [

@@ -56,3 +56,4 @@ TWO objects the story turns on with care (the right shape for its time, from the
    the sound off? Is anyone cut off, floating, inside something, or covering a face? Is the object from the sentence visible? Does anything
    cross the picture that does not belong? Is it different from the shot before? Fix, and preview again until every shot is good (usually 2 or 3 rounds).
 3. After the film run, look at `contact_sheet_1fps.jpg` and at the frames of the finished video the same way before the slot.
+   To film only some shots of a `sample-*` again (numbers from 0), put `"film_only": "3,7"` in its episode.json and push: about 15 minutes instead of 45.
