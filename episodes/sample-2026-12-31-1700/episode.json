@@ -171,13 +171,16 @@
    "faces": {
     "stand": "neutral",
     "scared": "shock",
-    "laugh": "happy",
+    "offer_h": "happy",
     "cheer": "happy"
    },
    "talks": [
     "scared",
     "cheer"
-   ]
+   ],
+   "items": {
+    "offer_h": "oyster"
+   }
   },
   "wm": {
    "type": "woman",
@@ -262,14 +265,14 @@
      {
       "who": "hero",
       "pose": "talk_h",
-      "x": -0.5,
+      "x": -0.45,
       "d": -0.7,
       "face": "right"
      },
      {
       "who": "furnace",
       "pose": "hold_h",
-      "x": 0.5,
+      "x": 0.55,
       "d": 0.4,
       "face": "right",
       "h": 2.5
@@ -277,7 +280,7 @@
      {
       "who": "arc",
       "pose": "talk_h",
-      "x": 0.02,
+      "x": 0.17,
       "d": -0.5,
       "face": "right",
       "h": 1.5
@@ -458,10 +461,10 @@
      {
       "who": "tray",
       "pose": "offer_h",
-      "x": 0.45,
-      "d": -0.4,
+      "x": 0.4,
+      "d": -0.1,
       "face": "right",
-      "h": 1.5
+      "h": 1.2
      }
     ]
    }
@@ -581,9 +584,9 @@
       "who": "tide",
       "pose": "offer_h",
       "x": 0,
-      "d": -1,
+      "d": -1.85,
       "face": "right",
-      "h": 4.2
+      "h": 3.2
      }
     ]
    }
@@ -701,16 +704,16 @@
     "frame": "medium",
     "cast": [
      {
-      "who": "lender",
+      "who": "d3",
       "pose": "offer_h",
-      "x": -0.6,
+      "x": -0.5,
       "d": -0.3,
       "face": "right"
      },
      {
-      "who": "d3",
-      "pose": "laugh",
-      "x": 0.45,
+      "who": "wm",
+      "pose": "cheer",
+      "x": 0.5,
       "d": -0.3,
       "face": "left"
      }
@@ -823,7 +826,7 @@
      {
       "who": "arc",
       "pose": "talk_h",
-      "x": 0,
+      "x": 0.05,
       "d": -0.2,
       "face": "right",
       "h": 1.5
@@ -974,10 +977,17 @@
     "move": "push",
     "cast": [
      {
+      "who": "d2",
+      "pose": "scared",
+      "x": -0.6,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
       "who": "furnace",
       "pose": "hold_h",
-      "x": 0,
-      "d": 0.2,
+      "x": 0.35,
+      "d": 0.3,
       "face": "right",
       "h": 2.6
      }
