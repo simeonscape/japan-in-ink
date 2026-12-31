@@ -4,13 +4,17 @@ const dir = process.argv[2]; const ep = JSON.parse(fs.readFileSync(path.join(dir
 // a Short filmed in the 3D town ("art": "film") describes each shot in a "film" block (blender/film/kit.py checks those):
 // map it onto the 2D fields so the story gates below work the same way
 const FILM = ep.art === 'film' && ep.film_cast;
+const STICK = FILM && ep.figures === 'stick';      // stickmen (docs/stick_reference.md): a shot's "act" says pose, face and what changes during the shot
+const acts = c => { const a = c.act ?? c.pose ?? 'stand', L = Array.isArray(a) ? a.map(k => k[1]) : [a]; let pose = 'stand', face = 'calm'; return L.map(k => { if (typeof k === 'string') pose = k; else { if (k.pose) pose = k.pose; if (k.face) face = k.face; } return { pose, face: k.face || (typeof k === 'string' || k.pose ? { shock: 'shock', cheer: 'happy', headhold: 'worried', shout: 'shout' }[pose] || face : face), own: Object.keys(k).some(x => /^(hand|lean|tilt|hip|foot|look)/.test(x)) }; }); };
 if (FILM) {
   ep.cast = Object.fromEntries(Object.entries(ep.film_cast).map(([k, c]) => [k, { type: c.type }]));
   for (const s of ep.shots) { const f = s.film || {};
     s.scene = f.view || 'none'; s.shot = { establish: 'wide', aerial: 'wide' }[f.frame] || f.frame || 'medium';
     s.cast = (f.cast || []).map(c => ({ id: c.who, pose: (c.pose || 'stand').replace(/_h$/, ''), face: ep.film_cast[c.who]?.faces?.[c.pose] || 'neutral' }));
     s.props = (f.props || []).map(q => ({ type: q.kind === 'fire' ? 'fire' : 'umbrella' }));
-    s._est = ['establish', 'aerial'].includes(f.frame); }
+    s._est = ['establish', 'aerial'].includes(f.frame);
+    if (STICK) { s.cast = s.cast.map((q, i) => { const c = f.cast[i], A = acts(c); return { id: c.who, pose: c.gait || (A.at(-1).pose === 'stand' && (A.length > 1 || A[0].own || c.to) ? 'act' : A.at(-1).pose), face: A.at(-1).face, faces: A.map(a => a.face) }; });
+      s.props = s.props.concat((f.sets || []).map(q => ({ type: q.set })), (f.cast || []).filter(c => c.hold).map(c => ({ type: c.hold }))); } }
 }
 const SCENES = ['valley', 'field', 'village', 'castle', 'temple', 'court', 'road', 'sea', 'night', 'snow', 'battlefield', 'market', 'shrine', 'room', 'bamboo'];
 const SHOTS = ['wide', 'medium', 'close', 'insert'];
@@ -55,7 +59,7 @@ if (hero) {
   const h0 = (s0.cast || []).find(c => c.id === hero);
   if (!h0) err.push(`shot 1 must show the hero (${hero}) doing the strange action`);
   else if (!h0.pose || ['stand', 'bow'].includes(h0.pose)) err.push(`shot 1: the hero (${hero}) is just standing: give him an action pose and the key object`);
-  const faces = new Set(ep.shots.flatMap(s => (s.cast || []).filter(c => c.id === hero).map(c => c.face || 'neutral')));
+  const faces = new Set(ep.shots.flatMap(s => (s.cast || []).filter(c => c.id === hero).flatMap(c => c.faces || [c.face || 'neutral'])));
   if (faces.size < 4) err.push(`the hero (${hero}) has only ${faces.size} different faces: change his face with the story (want 4+)`);
 }
 if (!ep.shots.some(s => s.shot === 'insert')) err.push('no insert shot: show the key object up close when the why is explained, so the mechanism is seen');
@@ -68,7 +72,7 @@ if (ep.title && ep.title.length > 60) err.push(`title is ${ep.title.length} char
 else if (ep.title && ep.title.length > 50) warn.push(`title is ${ep.title.length} characters (aim for under 50)`);
 const fxN = ep.shots.reduce((n, s) => n + (s.fx || []).length, 0); if (fxN < 2 || fxN > 6) err.push(`${fxN} fx in total (want 2-6: restraint looks premium)`);
 const coN = ep.shots.filter(s => s.callout).length; if (coN < 1 || coN > 3) err.push(`${coN} callouts (want 1-3, only the single most important name, date or number)`);
-let run = 1; ep.shots.forEach((s, i) => { const p = ep.shots[i - 1]; if (!p) return; run = p.scene === s.scene ? run + 1 : 1; if (run === 7) err.push(`shots ${i - 5}-${i + 1}: 7 shots in a row in ${s.scene} (cut away to another scene now and then)`);
+let run = 1; ep.shots.forEach((s, i) => { const p = ep.shots[i - 1]; if (!p) return; run = p.scene === s.scene ? run + 1 : 1; if (run === (STICK ? 15 : 7)) err.push(`shots ${i - run + 2}-${i + 1}: ${run} shots in a row in ${s.scene} (cut away to another scene now and then)`);
   const sig = x => [x.scene, x.shot || 'medium', (x.cast || []).map(c => c.id + c.pose + c.face).sort().join(), (x.props || []).map(q => q.type).sort().join()].join('|');
   if (sig(s) === sig(p)) err.push(`shots ${i}-${i + 1} look the same (change the framing, pose, face or scene)`); });
 for (const k of ['title', 'place', 'year', 'description', 'facts', 'hashtags', 'first_comment']) if (!ep[k]) err.push(`missing ${k}`);
@@ -78,12 +82,24 @@ ep.shots.forEach((s, i) => { const n = `shot ${i + 1}`;
   if (s.shot && !SHOTS.includes(s.shot)) err.push(`${n}: unknown shot ${s.shot}`);
   const wc = s.words.trim().split(/\s+/).length; if (wc > 12) warn.push(`${n}: ${wc} words in one shot (split it)`);
   for (const c of s.cast || []) { if (!ep.cast?.[c.id]) err.push(`${n}: cast id ${c.id} not in cast`); if (FILM) continue; if (c.pose && !POSES.includes(c.pose)) err.push(`${n}: pose ${c.pose}`); if (c.face && !FACES.includes(c.face)) err.push(`${n}: face ${c.face}`); if (c.holds && !HOLDS.includes(c.holds)) err.push(`${n}: holds ${c.holds}`); if (c.x != null && (c.x < 0.1 || c.x > 0.9)) warn.push(`${n}: ${c.id} x=${c.x} near the edge`); }
-  for (const p of s.props || []) if (!PROPS.includes(p.type)) err.push(`${n}: prop ${p.type}`);
+  for (const p of s.props || []) if (!FILM && !PROPS.includes(p.type)) err.push(`${n}: prop ${p.type}`);
   for (const f of s.fx || []) if (!FX.includes(f)) err.push(`${n}: fx ${f}`);
   if ((s.shot === 'close' || s.shot === 'insert') && s.focus && !(s.cast || []).some(c => c.id === s.focus) && !(s.props || []).some(p => (p.id || p.type) === s.focus)) err.push(`${n}: focus ${s.focus} is not in this shot`);
   if (!s._est && !(s.cast || []).length && !(s.props || []).length) err.push(`${n}: nobody and nothing in the shot (add the people or the prop the words are about)`);
   if (!s._est && s.shot === 'wide' && (s.cast || []).length === 1 && !(s.props || []).length) err.push(`${n}: one tiny person in a wide shot reads as empty (add people or a prop, or use medium)`);
 });
+if (STICK) {
+  // ---- what made the first film Shorts feel stiff (Sonny, 2026-12-31): one frozen pose a shot, the same camera, people cut off ----
+  const F = ep.shots.map(s => s.film || {}), still = F.filter(f => (f.cast || []).length && !(f.cast || []).some(c => c.gait || c.to || c.talk || (Array.isArray(c.act) && c.act.length > 1))).length;
+  if (still > F.length / 3) err.push(`in ${still} of ${F.length} shots nobody changes: let somebody act during the shot ("act": [[0, ...], [0.4, ...]], "gait", "talk", "to"; max 1 in 3 still)`);
+  const free = F.filter(f => f.cam).length; if (free < F.length * .6) err.push(`only ${free} of ${F.length} shots have a camera of their own ("cam"; want 6 in 10)`);
+  F.forEach((f, i) => { if (i && f.cam && F[i - 1].cam && JSON.stringify(f.cam.at) === JSON.stringify(F[i - 1].cam.at) && f.view === F[i - 1].view) err.push(`shots ${i}-${i + 1}: the same camera twice: change the side, height or distance`); });
+  const moods = F.map(f => f.mood || ep.film_mood || 'day'); let sw = 0; moods.forEach((m, i) => { if (i && m !== moods[i - 1]) sw++; }); if (sw > 6) warn.push(`day and night change ${sw} times: is the story told in the order it happens?`);
+  const { spawnSync } = await import('node:child_process'), r = spawnSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'blender/film/framing.py'), dir], { encoding: 'utf8' });
+  if (!r.stdout && r.status) err.push('framing.py failed: ' + r.stderr.trim().split('\n').at(-1));
+  for (const l of r.stdout.split('\n').filter(Boolean)) (l.startsWith('ERROR') ? err : warn).push(l.replace(/^\w+: /, ''));
+}
+const back = /\b(years? (earlier|before|ago)|back in \d|earlier that|it all began|flash ?back)\b/i.exec(ep.voiceover); if (back) err.push(`"${back[0]}": the story jumps back in time. Tell it in the order it happens`);
 const scenes = new Set(ep.shots.map(s => s.scene)); if (scenes.size < 3) warn.push(`only ${scenes.size} different scenes`);
 console.log(`${words.length} words, ${ep.shots.length} shots, ${scenes.size} scenes, about ${(words.length / 210 * 60).toFixed(0)} s at 210 wpm`);
 warn.forEach(w => console.log('warn:', w)); err.forEach(e => console.log('ERROR:', e)); process.exit(err.length ? 1 : 0);

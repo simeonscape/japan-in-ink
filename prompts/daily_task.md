@@ -2,7 +2,7 @@
 
 You are running unattended in the simeonscape/japan-in-ink repo. Nobody is watching, so don't ask questions.
 
-**Budget (Sonny's rule, 2026-12-21): this task must stay small: about 40 minutes of work, never more than 60.** It starts about 2 hours before the slot; the publish workflow renders the Short and waits for the slot time before uploading, so push as soon as the review passes. Read only the files named here (no browsing the repo), fact-check with at most 6 web searches, pick from the topic queue when it has one, and do at most 2 rounds of fixes after the first full review (check.mjs, kit.py, the optional preview). Never render the full video yourself: the workflow does that.
+**Time (Sonny, 2026-12-31: "make the production longer, so the videos are better"): take about 2 hours, most of it on the pictures.** The publish workflow films the Short (45 minutes) and waits for the slot time before uploading, so push at least 75 minutes before the slot. Read only the files named here (no browsing the repo), fact-check with at most 6 web searches, pick from the topic queue when it has one, and do up to 3 rounds of previews. Never render the full video yourself: the workflow does that. **If the Short is not good by then, do not push it: a missed day is better than a weak Short.**
 
 Goal: every Short must beat the swipe. People scroll past anything that looks like a history lesson. Every episode is **one story scene with one hero, told in the present tense, where the strange move is shown first and explained last.** The plan behind these rules (with the data) is Sonny's "Japan in Ink: the plan to 10k views a Short" (2026-12-05).
 
@@ -25,7 +25,7 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
 
 3. **Study the model first:** open `episodes/example-inamura/episode.json`, the standard for the new formula (the same true story as `episodes/2026-12-05-1700`, retold). Compare the two to see the difference between a summary and a story. Never reuse its story or publish it.
 
-4. **Write `EP/episode.json`** (including `description`, `hashtags`, `title_options` and `first_comment`) in the format in `docs/ink_reference.md`. **Since 2026-12-22 every daily Short is filmed in the 3D town:** set `"art": "film"`, give `film_cast` and `film_mood`, and picture each shot with a `film` block instead of `scene`/`cast`/`props`, exactly as `docs/film_reference.md` describes (read it in full; `episodes/sample-umbrellas-kit/episode.json` is a finished example). Everything else (voiceover, words, fx, callouts, facts, titles) works as in `docs/ink_reference.md`.
+4. **Write `EP/episode.json`** (including `description`, `hashtags`, `title_options` and `first_comment`) in the format in `docs/ink_reference.md`. **Since 2026-12-22 every daily Short is filmed in the 3D town:** set `"art": "film"`, give `film_cast` and `film_mood`, and picture each shot with a `film` block instead of `scene`/`cast`/`props`, exactly as `docs/stick_reference.md` describes (stickmen in Japanese clothes, `"figures": "stick"`; read it in full, and `episodes/sample-betray-v2/episode.json` with its `sets.py`, the finished example; the list of views is in `docs/film_reference.md`). Everything else (voiceover, words, fx, callouts, facts, titles) works as in `docs/ink_reference.md`.
 
    **The story formula (the same six beats every time):**
 
@@ -35,6 +35,12 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
    4. **Escalation (12-40 s): three beats.** Each beat makes things worse or stranger: the plan looks more foolish, the danger gets closer, a second clue appears. Start each beat's first sentence with a turn word: "But", "Then", "So", "Until", "Now", "Still".
    5. **The why (about 40-50 s).** One plain beat that starts "You see," or "It's called" or "Well," and explains the mechanism in everyday words.
    6. **Payoff as the last line (50-60 s).** The moment the trick works, on the biggest picture of the video (big fx). **Nothing after it**: no quip, no "and that's why", no later history. The video then loops straight back to the hook. Extra history (what happened years later) goes in `first_comment` or becomes its own Short.
+
+   **Told in the order it happens (Sonny, 2026-12-31: some stories were "confusing and strange").** The hook is the first moment of the story, and the next sentence goes on from there. No jumps to years before or after, no "it began when". Then test it like this before you make any picture:
+   * Write the story as 6-8 plain lines, "X does this, SO/BUT that happens". If two lines are only joined by "and then", or need a fact the viewer has not heard yet, fix the story.
+   * After every sentence a 12-year-old must be able to answer: who is he, what does he want, what stands in his way right now?
+   * One goal, one enemy, one place to get to. At most 2 names (the hero, and one more only if needed). Everyone else is "the enemy lord", "his friends". No Japanese word without its meaning in the same sentence.
+   * Every number must be something you can picture ("fifteen thousand enemies wait outside").
 
    Rules for the words:
    * **175-215 words** (about 50-60 s at 210 words a minute). The middle is where the escalation lives; if a story can't fill 50 s with rising stakes, it is the wrong story. Every sentence must move the story: try deleting each one, and if the story still works, delete it.
@@ -58,7 +64,7 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
    * In film Shorts: the `insert` frame shows the key object in the hero's hands (an umbrella, a prop) with the why in a callout; the payoff is a crowded `wide` or `aerial`. Stay in 2-5 places of the town, change the view, framing, angle and pose every shot, and open each new place with an `establish` shot.
    * 2-6 `fx` and 1-3 `callout`s in total. It must still feel premium, like a real old Japanese ink painting.
 
-5. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its gates exist because weak episodes went out), then `python3 blender/film/kit.py EP /tmp/kit --fake-timing` until it prints no errors (unknown views, poses or cast names). Do not run `engine/qa.mjs` or `engine/render.mjs` on a film Short: they draw the old 2D look. If there is time left in the budget, do the optional preview in `docs/film_reference.md` and fix what the sheet shows. Score each of these 1-5 and fix anything below 4:
+5. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its gates exist because weak episodes went out), then `python3 blender/film/kit.py EP /tmp/kit --fake-timing` until it prints no errors (unknown views or cast names). Do not run `engine/qa.mjs` or `engine/render.mjs` on a film Short: they draw the old 2D look. Then do the preview in `docs/stick_reference.md` ("Before filming"). It is not optional: look at every shot and fix it until you would show it to Sonny. Score each of these 1-5 and fix anything below 4:
    * **Hook:** read line 1 out loud. Present tense, about 2 seconds, starts with the hero doing something strange, and the answer is hidden? Would a stranger stop scrolling? Does frame 1 show that action at a glance on a phone?
    * **Story:** a clock in the first 10 s, a doubter by 12 s, three escalation beats that each raise the stakes, the why in the last 15 s, and the payoff as the very last line?
    * **Faces and action:** do the faces change with the story and match the words? Is the hero *doing* things, not standing?
@@ -69,4 +75,5 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
 6. Re-read `facts` once more. If one is shaky, fix the script.
 7. Add a line to `topics_used.md`: `SLOT | title | main person | era | scenes used | rubric score`.
 8. Commit `EP/episode.json`, `topics_used.md` and `prompts/topic_queue.md` if you took or skipped a queued topic (never `EP/out/`) with the message "Episode SLOT: <title>", then push straight to `main` (if the push is rejected because the stats bot pushed first, `git pull --rebase` and push again). The push starts the film workflow, which voices the Short, films it in the 3D town on 20 GitHub machines (about 40 minutes), then hands it to Publish Short, which waits for 17:00 UTC and uploads it.
-9. Finish with a 2-line summary: the title and rubric score, and the hook line.
+9. **Watch the finished video.** When the film workflow's cut is on the branch `films` (`films/SLOT/video`), look at `contact_sheet_1fps.jpg` and at one frame of every shot. If something is broken (a person cut off, floating or missing, a wrong object, an empty shot), cancel the waiting publish run, fix it and push again if at least 75 minutes are left; else leave the slot empty and say so.
+10. Finish with a 2-line summary: the title and rubric score, and the hook line.
