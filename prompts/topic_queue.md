@@ -99,7 +99,7 @@ Facts checked on 2026-12-28 (sources in brackets). Same rules as above: hook ide
 - Careful: don't claim anyone was executed for getting in the way. The song link is "said to".
 - Film: town/print_procession, town/hamlet, room/wide_room. Cast: farmer, child, lord, soldier. New picture: the tea jar in its carrying box (`letterbox` can stand in).
 
-## [ ] 13. The man who burned 720,000 pearls
+## [x] 2026-12-31-1700 13. The man who burned 720,000 pearls
 - Hook idea: "He's shoveling his own pearls into a furnace, and dealers cheer."
 - Facts: Mikimoto Kokichi made cultured pearls (first half-round ones in 1893, round ones about 12 years later). In the early 1930s cheap pearls flooded the market and prices fell. In October 1932, in front of leading pearl dealers, he shovelled 720,000 pearls into a furnace; they turned to ash in about three minutes, and prices rose about 30%. It was a stunt to show he sold only good pearls. [time.com/archive/6767169/foreign-news-three-minute-pearls, en.wikipedia.org/wiki/Kokichi_Mikimoto]
 - Careful: TIME calls them his "best" pearls, other accounts say low-quality ones: say neither "best" nor "worthless" without checking again. Don't name a city (not confirmed). No brand talk.

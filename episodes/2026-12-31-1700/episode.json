@@ -1,0 +1,1065 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "hero": "hero",
+ "place": "Kobe",
+ "year": 1932,
+ "seal": "珠",
+ "music_mood": "edo",
+ "title": "He Shoveled 720,000 Pearls Into a Fire",
+ "title_options": [
+  "He Shoveled 720,000 Pearls Into a Fire",
+  "He's Burning His Own Pearls, on Purpose",
+  "The Dealers Cheered as He Burned His Pearls"
+ ],
+ "voiceover": "He's shoveling his own pearls into a roaring furnace. Seven hundred and twenty thousand of them. In three minutes, they'll all be ash. And Japan's top pearl dealers have come to watch. \"Stop! That's a fortune!\" He doesn't stop. His name is Mikimoto, and he nearly went broke growing just one of these. Go back forty years. He borrows money for an oyster farm. He slips a tiny bead inside each shell, and lowers them into the sea. Then a red tide kills almost every oyster he has. \"Give it up!\" Still, he and his wife keep opening shells. Empty. Empty. Empty. Until one summer day, there it is. A pearl. But soon, farms all over Japan are growing them. By 1932, the market is drowning in cheap pearls, and the price keeps falling. So today, he rolls up his sleeves and picks up a spade. Shovel after shovel, into the flames. You see, the more cheap pearls there are, the less every pearl is worth. So he's showing the world he'd rather burn a pearl than sell it cheap. One minute. Two. Three. Nothing left but flakes of ash. Now the dealers throw up their arms. \"Banzai! The price of pearls has risen!\"",
+ "film_mood": "day",
+ "film_cast": {
+  "hero": {
+   "type": "merchant",
+   "robe": "#33507a",
+   "obi": "#c9a23a",
+   "hat": "monk",
+   "old": true,
+   "faces": {
+    "talk_h": "angry",
+    "hold_h": "proud",
+    "angry": "angry",
+    "stand": "proud",
+    "offer_h": "sad",
+    "think": "sly",
+    "point": "proud"
+   },
+   "talks": [],
+   "items": {
+    "talk_h": "spade_toss",
+    "hold_h": "spade",
+    "offer_h": "handful"
+   }
+  },
+  "herob": {
+   "type": "merchant",
+   "robe": "#33507a",
+   "obi": "#c9a23a",
+   "hat": "monk",
+   "old": true,
+   "faces": {
+    "offer_h": "sly",
+    "stand": "happy"
+   },
+   "talks": [],
+   "items": {
+    "offer_h": "handful"
+   }
+  },
+  "heroa": {
+   "type": "merchant",
+   "robe": "#33507a",
+   "obi": "#c9a23a",
+   "hat": "monk",
+   "old": true,
+   "faces": {
+    "hold_h": "sly"
+   },
+   "talks": [],
+   "items": {
+    "hold_h": "spade_ash"
+   }
+  },
+  "heroy": {
+   "type": "merchant",
+   "robe": "#4f8a6a",
+   "obi": "#c9a23a",
+   "hat": "none",
+   "moustache": true,
+   "faces": {
+    "talk": "happy",
+    "kneel": "proud",
+    "shock": "shock",
+    "scared": "worried",
+    "think": "sad",
+    "offer_h": "happy"
+   },
+   "talks": [
+    "talk"
+   ],
+   "items": {
+    "offer_h": "oyster"
+   }
+  },
+  "heroe": {
+   "type": "merchant",
+   "robe": "#4f8a6a",
+   "obi": "#c9a23a",
+   "hat": "none",
+   "moustache": true,
+   "faces": {
+    "offer_h": "proud"
+   },
+   "talks": [],
+   "items": {
+    "offer_h": "oyster_empty"
+   }
+  },
+  "wife": {
+   "type": "woman",
+   "robe": "#c0607a",
+   "obi": "#e0b44a",
+   "faces": {
+    "scared": "worried",
+    "bow": "neutral",
+    "offer_h": "sad"
+   },
+   "talks": [],
+   "items": {
+    "offer_h": "oyster_empty"
+   }
+  },
+  "lender": {
+   "type": "merchant",
+   "robe": "#7a4a8a",
+   "obi": "#3a3a3a",
+   "faces": {
+    "offer_h": "neutral",
+    "angry": "angry"
+   },
+   "talks": [
+    "angry"
+   ],
+   "items": {
+    "offer_h": "letter"
+   }
+  },
+  "d1": {
+   "type": "merchant",
+   "robe": "#5a5a66",
+   "obi": "#b03a2e",
+   "hat": "none",
+   "moustache": true,
+   "faces": {
+    "shock": "shock",
+    "stand": "worried",
+    "walk": "worried",
+    "point": "angry",
+    "cheer": "happy"
+   },
+   "talks": [
+    "point",
+    "cheer"
+   ]
+  },
+  "d2": {
+   "type": "merchant",
+   "robe": "#a0622f",
+   "obi": "#2a2a2a",
+   "hat": "monk",
+   "faces": {
+    "think": "worried",
+    "scared": "worried",
+    "stand": "bored",
+    "cheer": "happy"
+   },
+   "talks": [
+    "cheer"
+   ]
+  },
+  "d3": {
+   "type": "merchant",
+   "robe": "#2f6d6a",
+   "obi": "#e0b44a",
+   "hat": "none",
+   "faces": {
+    "stand": "neutral",
+    "scared": "shock",
+    "offer_h": "happy",
+    "cheer": "happy"
+   },
+   "talks": [
+    "scared",
+    "cheer"
+   ],
+   "items": {
+    "offer_h": "oyster"
+   }
+  },
+  "wm": {
+   "type": "woman",
+   "robe": "#8a4a9a",
+   "obi": "#e0b44a",
+   "faces": {
+    "cheer": "happy"
+   },
+   "talks": []
+  },
+  "furnace": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "talks": [],
+   "items": {
+    "hold_h": "furnace"
+   }
+  },
+  "tray": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "talks": [],
+   "items": {
+    "offer_h": "pearls"
+   }
+  },
+  "arc": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "talks": [],
+   "items": {
+    "talk_h": "pearl_arc"
+   }
+  },
+  "tide": {
+   "type": "foreigner",
+   "robe": "#333333",
+   "obi": "#333333",
+   "faces": {},
+   "talks": [],
+   "items": {
+    "offer_h": "redtide"
+   }
+  }
+ },
+ "facts": [
+  "In October 1932 Mikimoto Kokichi shoveled 720,000 of his own cultured pearls into a furnace in front of pearl dealers; within three minutes they were flaky ash [TIME, 31 Oct 1932, time.com/archive/6767169].",
+  "It was in Kobe, in front of the Chamber of Commerce [Manawatu Standard, 12 Oct 1932, paperspast MS19321012.2.100; newworldencyclopedia.org/entry/Mikimoto_Kokichi].",
+  "He rolled up his kimono sleeves and used a blunt spade [TIME 1932].",
+  "The dealers cheered 'Banzai!' and 'The price of pearls has risen!'; prices rose about 30% [TIME 1932].",
+  "He took a loan in 1888 to start an oyster farm, came close to bankruptcy, and got his first (half-round) cultured pearl on 11 July 1893 by putting a seed of mother of pearl in the oysters [en.wikipedia.org/wiki/Mikimoto_Kokichi]. His wife Ume worked with him.",
+  "A red tide wiped out nearly all of his early oysters [newworldencyclopedia.org/entry/Mikimoto_Kokichi].",
+  "Farms spread: 51 in Japan in 1931, about 350 by 1935, and the industry faced oversupply and falling prices [GIA; Wikipedia].",
+  "The burning was a publicity act against cheap, poor pearls. Sources disagree on whether the burned ones were his best (TIME) or inferior (Wikipedia, New World Encyclopedia), so the script does not say.",
+  "The spoken lines of the doubters are dramatized; the dealers' last line is the one TIME printed."
+ ],
+ "description": "In October 1932 the pearl grower Mikimoto Kokichi rolled up his kimono sleeves in Kobe and shoveled 720,000 of his own pearls into a furnace, in front of Japan's pearl dealers. Cheap pearls had flooded the market and prices were falling. Three minutes later the pearls were ash, and TIME reported prices up about 30 percent.\n\n#japan #japanesehistory #pearls #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#pearls",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "TIME wrote in 1932 that he burned his best pearls. Others say they were the bad ones. Which would you have thrown in?",
+ "shots": [
+  {
+   "words": "He's shoveling his own pearls",
+   "fx": [
+    "splash"
+   ],
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": -0.45,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "furnace",
+      "pose": "hold_h",
+      "x": 0.55,
+      "d": 0.4,
+      "face": "right",
+      "h": 2.5
+     },
+     {
+      "who": "arc",
+      "pose": "talk_h",
+      "x": 0.17,
+      "d": -0.5,
+      "face": "right",
+      "h": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "words": "into a roaring furnace.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "furnace",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 1.2,
+      "face": "right",
+      "h": 2.5
+     }
+    ]
+   }
+  },
+  {
+   "words": "Seven hundred and twenty thousand of them.",
+   "callout": "720,000 pearls",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "tray",
+      "pose": "offer_h",
+      "x": -0.05,
+      "d": -0.7,
+      "face": "right",
+      "h": 2.0
+     },
+     {
+      "who": "d1",
+      "pose": "shock",
+      "x": 0.55,
+      "d": 0.3,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "In three minutes, they'll all be ash.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.15,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "And Japan's top pearl dealers",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "d1",
+      "pose": "walk",
+      "x": -0.55,
+      "d": -0.3,
+      "face": "right",
+      "to": [
+       -0.3,
+       -0.6
+      ]
+     },
+     {
+      "who": "d2",
+      "pose": "walk",
+      "x": 0.05,
+      "d": 0.4,
+      "face": "right",
+      "to": [
+       0.25,
+       0.1
+      ]
+     },
+     {
+      "who": "d3",
+      "pose": "walk",
+      "x": 0.5,
+      "d": -0.2,
+      "face": "right",
+      "to": [
+       0.7,
+       -0.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "have come to watch.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "angle": "left",
+    "cast": [
+     {
+      "who": "d2",
+      "pose": "scared",
+      "x": -0.55,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": 0.1,
+      "d": -0.5,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Stop! That's a fortune!\"",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "d1",
+      "pose": "point",
+      "x": -0.1,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He doesn't stop.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "His name is Mikimoto,",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": -0.4,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "tray",
+      "pose": "offer_h",
+      "x": 0.4,
+      "d": -0.1,
+      "face": "right",
+      "h": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "words": "and he nearly went broke growing just one of these.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "offer_h",
+      "x": -0.3,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Go back forty years.",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "harbour/shore",
+    "frame": "establish"
+   }
+  },
+  {
+   "words": "He borrows money for an oyster farm.",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "heroy",
+      "pose": "talk",
+      "x": -0.4,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "lender",
+      "pose": "offer_h",
+      "x": 0.4,
+      "d": -0.7,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "He slips a tiny bead inside each shell,",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "heroe",
+      "pose": "offer_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and lowers them into the sea.",
+   "film": {
+    "view": "harbour/pier",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "heroy",
+      "pose": "kneel",
+      "x": -0.35,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "wife",
+      "pose": "bow",
+      "x": 0.45,
+      "d": -0.5,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then a red tide",
+   "fx": [
+    "red"
+   ],
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "heroy",
+      "pose": "shock",
+      "x": -0.35,
+      "d": -0.1,
+      "face": "right"
+     },
+     {
+      "who": "wife",
+      "pose": "scared",
+      "x": 0.4,
+      "d": -0.1,
+      "face": "left"
+     },
+     {
+      "who": "tide",
+      "pose": "offer_h",
+      "x": 0,
+      "d": -1.55,
+      "face": "right",
+      "h": 5
+     }
+    ]
+   }
+  },
+  {
+   "words": "kills almost every oyster he has.",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "heroy",
+      "pose": "scared",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Give it up!\"",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "lender",
+      "pose": "angry",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Still, he and his wife keep opening shells.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "wife",
+      "pose": "offer_h",
+      "x": -0.55,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "heroy",
+      "pose": "think",
+      "x": 0.4,
+      "d": -0.5,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Empty. Empty. Empty.",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "wife",
+      "pose": "offer_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Until one summer day,",
+   "film": {
+    "view": "room/garden_view",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "heroy",
+      "pose": "shock",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "there it is. A pearl.",
+   "fx": [
+    "flash"
+   ],
+   "film": {
+    "view": "room/garden_view",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "heroy",
+      "pose": "offer_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "But soon, farms all over Japan are growing them.",
+   "film": {
+    "view": "town/coast",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "d3",
+      "pose": "offer_h",
+      "x": -0.35,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "By 1932, the market is drowning in cheap pearls,",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "tray",
+      "pose": "offer_h",
+      "x": -0.35,
+      "d": -0.6,
+      "face": "right",
+      "h": 1.6
+     },
+     {
+      "who": "d1",
+      "pose": "shock",
+      "x": 0.5,
+      "d": -0.1,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and the price keeps falling.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "d2",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So today, he rolls up his sleeves",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": 0,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "and picks up a spade.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "angle": "right",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "hold_h",
+      "x": -0.2,
+      "d": -0.7,
+      "face": "right"
+     },
+     {
+      "who": "tray",
+      "pose": "offer_h",
+      "x": 0.55,
+      "d": 0.2,
+      "face": "right",
+      "h": 1.4
+     }
+    ]
+   }
+  },
+  {
+   "words": "Shovel after shovel,",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "angle": "low",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "talk_h",
+      "x": -0.55,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "furnace",
+      "pose": "hold_h",
+      "x": 0.5,
+      "d": 0.6,
+      "face": "right",
+      "h": 2.5
+     },
+     {
+      "who": "arc",
+      "pose": "talk_h",
+      "x": 0.05,
+      "d": -0.2,
+      "face": "right",
+      "h": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "words": "into the flames.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "close",
+    "move": "pull",
+    "cast": [
+     {
+      "who": "furnace",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 0.9,
+      "face": "right",
+      "h": 2.5
+     }
+    ]
+   }
+  },
+  {
+   "words": "You see, the more cheap pearls there are,",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "tray",
+      "pose": "offer_h",
+      "x": 0,
+      "d": -0.6,
+      "face": "right",
+      "h": 2.1
+     },
+     {
+      "who": "d3",
+      "pose": "stand",
+      "x": -0.6,
+      "d": 0.6,
+      "face": "right"
+     },
+     {
+      "who": "d2",
+      "pose": "stand",
+      "x": 0.6,
+      "d": 0.6,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "the less every pearl is worth.",
+   "callout": "Too many pearls",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "herob",
+      "pose": "offer_h",
+      "x": -0.3,
+      "d": 0,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "So he's showing the world",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": -0.45,
+      "d": -0.6,
+      "face": "right"
+     },
+     {
+      "who": "d2",
+      "pose": "stand",
+      "x": 0.35,
+      "d": 0.1,
+      "face": "left"
+     },
+     {
+      "who": "d1",
+      "pose": "stand",
+      "x": 0.7,
+      "d": 0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "he'd rather burn a pearl than sell it cheap.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "close",
+    "cast": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0,
+      "d": 0,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "One minute. Two. Three.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "move": "push",
+    "cast": [
+     {
+      "who": "d2",
+      "pose": "scared",
+      "x": -0.6,
+      "d": -0.5,
+      "face": "right"
+     },
+     {
+      "who": "furnace",
+      "pose": "hold_h",
+      "x": 0.35,
+      "d": 0.3,
+      "face": "right",
+      "h": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "words": "Nothing left but flakes of ash.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "insert",
+    "cast": [
+     {
+      "who": "heroa",
+      "pose": "hold_h",
+      "x": -0.45,
+      "d": 0.1,
+      "face": "right"
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now the dealers throw up their arms.",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "cast": [
+     {
+      "who": "d2",
+      "pose": "cheer",
+      "x": -0.4,
+      "d": -0.4,
+      "face": "right"
+     },
+     {
+      "who": "d3",
+      "pose": "cheer",
+      "x": 0.4,
+      "d": -0.4,
+      "face": "left"
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Banzai! The price of pearls has risen!\"",
+   "fx": [
+    "flash",
+    "shake"
+   ],
+   "callout": "Up 30%",
+   "film": {
+    "view": "town/plaza_south",
+    "frame": "medium",
+    "move": "pull",
+    "cast": [
+     {
+      "who": "d1",
+      "pose": "cheer",
+      "x": -0.72,
+      "d": 0.1,
+      "face": "right"
+     },
+     {
+      "who": "d2",
+      "pose": "cheer",
+      "x": -0.36,
+      "d": 0.9,
+      "face": "right"
+     },
+     {
+      "who": "wm",
+      "pose": "cheer",
+      "x": 0.4,
+      "d": 0.9,
+      "face": "left"
+     },
+     {
+      "who": "d3",
+      "pose": "cheer",
+      "x": 0.74,
+      "d": 0.1,
+      "face": "left"
+     },
+     {
+      "who": "furnace",
+      "pose": "hold_h",
+      "x": 0,
+      "d": 2.0,
+      "face": "right",
+      "h": 2.6
+     },
+     {
+      "who": "herob",
+      "pose": "stand",
+      "x": 0,
+      "d": -0.6,
+      "face": "right"
+     }
+    ]
+   }
+  }
+ ]
+}
