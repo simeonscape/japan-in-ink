@@ -180,7 +180,7 @@ def build(ep_dir, fake=False):
         xs = [p[0] for p in d['pts']]; ys = [p[1] for p in d['pts']]; cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
         spread = max(math.hypot(x - cx, y - cy) for x, y in d['pts'])
         G[g] = dict(mood=d['mood'], center=[round(cx, 2), round(cy, 2)], radius=round((650 if d['aerial'] else 150) + spread))
-        if d['aerial']: G[g].update(fog=[60, 500], step=2)
+        if d['aerial']: G[g].update(fog=[60, 500])      # every frame is filmed, also from high up: every second one made drone shots stutter (Sonny, 2026-12-31)
     spec = dict(fps=24, cast_dir='/tmp/castspr', mark='/tmp/mark_film.png', groups=G, shots=shots)
     if os.path.exists(os.path.join(ep_dir, 'sets.py')): spec['sets_py'] = os.path.relpath(os.path.join(ep_dir, 'sets.py'), ROOT)
     cast = dict(poses=POSES, cast={k: {**v, 'poses': sorted(used.get(k, {'stand'}))} for k, v in cast_def.items()})

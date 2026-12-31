@@ -307,7 +307,7 @@ jobs:
           rm -rf "$EP/film" && ln -s /tmp/film "$EP/film"
           node engine/render.mjs "$EP"
           mkdir -p /tmp/video
-          ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -c:v libx264 -crf 28 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart /tmp/video/$(basename "$EP").mp4
+          ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart /tmp/video/$(basename "$EP").mp4
           ffmpeg -y -loglevel error -i "$EP/out/episode.mp4" -vf "fps=1,scale=180:320,tile=11x6" -frames:v 1 /tmp/video/contact_sheet_1fps.jpg
           cp /tmp/filmspec/words.json /tmp/video/
           tar -cf /tmp/video/film_frames.tar -C /tmp film

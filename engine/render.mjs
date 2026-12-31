@@ -4,8 +4,10 @@ import { createRequire } from 'node:module'; import os from 'node:os'; import { 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = createRequire(import.meta.url)('playwright')); }
 const args = process.argv.slice(2); const ep = args.find(a => !a.startsWith('--')); if (!ep) { console.error('usage: render.mjs <episode-folder>'); process.exit(1); }
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
-const SCALE = parseFloat(opt('scale', '1')), FPS = 30, ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const SCALE = parseFloat(opt('scale', '1')), ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const epDir = path.resolve(ep), epRel = '/' + path.relative(ROOT, epDir).split(path.sep).join('/');
+// the 3D films are shot at 24 pictures a second: the video runs at 24 too, or every fourth picture shows twice and camera moves stutter
+const FPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8')).art === 'film' ? 24 : 30; } catch { return 30; } })();
 if (epRel.startsWith('/..')) { console.error('episode folder must be inside', ROOT); process.exit(1); }
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
