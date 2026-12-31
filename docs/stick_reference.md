@@ -22,42 +22,61 @@ the story needs it. Accurate means right for the year: a kimono closes with the 
 left), foot soldiers wear a plain cuirass and a flat war hat, only lords and samurai in armour wear a kabuto, swords only on samurai and lords.
 A shot with two or three people who act well beats a crowd.
 
+## Takes: something always happens
+
+Sonny, 2026-12-31: "in Rick's Shorts there is always action, and something happening. And his movement and physics and overall motion are really good."
+So a Short is **20 to 30 takes of 2 to 4 seconds**, not 45 still cuts. In every take:
+
+1. **Somebody does something physical in the first half second**, with a cause and an effect you can see: he kicks the bars, they fly off, he crawls out; a guard sticks
+   his spear out, the hero trips, slides, two spears pin him. Never "he stands and looks sad". A quiet line gets a small deed: a spear dropped over the wall, a bowl that rolls away.
+2. **The camera travels with it.** It goes from one beat to the next inside the take (from the hero up over the wall to his friends; past him to the army) or runs along with him.
+3. **People around react**: they jump back, run in, duck, look. Two or three things overlap, so nobody waits for his turn.
+4. The deed lands **on its word**: use word cues for every time.
+
 ## A shot
 
 ```json
-{"words": "Suneemon takes a deep breath:",
- "film": {"view": "camp/plain", "frame": "medium", "mood": "day",
-  "cam": {"at": [0.15, -2.6, 1.0], "look": [0, 1, 1.1], "to": [0.1, -1.8, 1.1], "lens": 28},
-  "cast": [{"who": "hero", "x": 0, "d": -0.1, "act": [[0, {"pose": "bound", "face": "sad", "tilt": 8}], [0.35, {"pose": "bound", "face": "breath", "lean": -5}]]},
-           {"who": "lord", "x": 0.74, "d": 1.1, "face": "left", "act": {"pose": "hips", "face": "sly"}}],
-  "sets": [{"set": "fort", "x": 0, "d": 2.5}]}}
+{"words": "But right outside the castle, they catch him.",
+ "film": {"view": "camp/plain", "frame": "medium",
+  "cam": {"keys": [[0, [-1.5,-3.6,1.1], [-1.2,2,1.4]], ["@castle", [-0.3,-3.4,1.0], [0.2,2,1.15]], [1, [1.15,-2.9,0.85], [1.4,1.5,0.85]]], "kick": [["@catch+.18", 1.3]]},
+  "cast": [{"who": "hero", "path": [[0,-2.3,0.2], ["@castle+.2",0.05,0.2], ["@him",1.05,0.2], [1,1.05,0.2]], "jump": [["@castle+.27",0.22]],
+            "act": [[0,{"face":"happy"}], ["@castle+.28",{"pose":"tripped"},"snap"], ["@catch",{"pose":"liefront","face":"shock"},"fall"]]}],
+  "sets": [{"set": "fort", "x": 0, "d": 2.5}, {"set": "dust", "x": 0.95, "d": 0.1, "t": "@catch+.15", "size": 0.24, "w": 1.7}]}}
 ```
 
-* `cam`: `at` and `look` are [x, d, height]; `to` / `look_to` where they are at the end; `lens`, `lens_to`. Move it a little in every shot. Change side,
-  height or distance from one shot to the next: low (0.6) makes people strong, high (2+) makes them small, over a shoulder shows who faces whom.
-* `act`: a pose name, or `{pose, face, ...}`, or a list of `[moment 0..1, ...]`. **Let something change in the shot**: a face turns, an arm goes up.
-  Poses: stand talk point pointself think shrug crossed hips shock headhold cheer bow crouch sneak kneel sit beg shout bound hold lift swim wave whisper.
+* **Times** everywhere: `0`..`1` along the take, `"@castle"` when the voice says that word of this shot, `"@castle+.2"`, `"@the#2"` the second one, `"1.2s"`.
+* `cam`: `keys` = `[time, [x, d, height], [looks at x, d, height], lens]`. `follow`: a cast name (all the keys are then measured from him), `kick`: jolts `[[time, 0.3..1.5]]`.
+  The camera eases by itself and is held by hand a little. Shots melt into each other over 4 frames; `"cut": true` in the film block makes a hard cut.
+  In a take that follows a runner, put `{"set": "roadside"}` on the road, or the speed does not show.
+* `path`: `[[time, x, d, up], ...]`. The person walks or runs by himself at the speed the path asks for (over 2 m/s it is a run: 40 cm to 6 m in a take look right), turns where the path turns,
+  leans into the start and skids at the stop, and stirs up dust. Two keys at the same place = he stands there. `jump`: `[[time, height]]`: he crouches, flies, lands.
+* `act`: `[[time, pose or {pose, face, ...}, how], ...]`. Poses are targets for a body with weight: it winds up, overshoots and settles. how: `"snap"` (a hit, a fright), `"soft"`, `"fall"`.
+  Poses: stand talk point pointself think shrug crossed hips shock headhold cheer bow crouch sneak kneel sit beg shout bound hold lift swim wave whisper, and for action
+  **windup push kick reach tripped liefront lieback crawl**. A blow is three keys: `windup`, then `push` or `kick` with `"snap"`, then what follows.
   Faces: calm smile happy proud sly think worried sad cry scared shock angry shout yell brave bored breath strain dead.
-  Fine control on top of any pose: `handR`, `handL` ([right, up] in drawing units from the feet: 700 units = 1 m, up is negative, a shoulder is at -640),
-  `kindR`/`kindL` (flat open fist point), `lean`, `tilt` (head), `look` ([-1..1, -1..1]), `back`: 1 (seen from behind), `shake`.
-* On a cast entry: `x`, `d`, `face` (left or right), `to` [x, d] (moves there), `gait` (walk run crawl; with `keep`: 1 in the act the hands stay in the
-  pose), `pace`, `talk`: 1 (mouth moves: only for the one who says the quoted line), `up` (stands higher or lower: on a wall, in water),
-  `hold` (spear sword warfan torch lantern bucket letter, or an own one), `tilt` (degrees the held thing leans), `many`: [columns, rows, dx, dd] (a block of people).
-* `sets`: 3D things built for the shot, each with `set`, `x`, `d`, `rot`: fort (options drain, tower; men on the walkway: d of the wall + 1.1, `up` 2.02),
-  river (ropes, near, swim), campfire, brazier, banner (col, crest, h), banners (n, dx), wood.
-* `hide`: parts of the town that do not belong: `["Set: camp"]`, or names that start with something: `["sk1*"]`.
+  Fine control on top of a pose: `handR`, `handL` ([right, up] in drawing units from the feet: 700 units = 1 m, up is negative, a shoulder is at -640), `kindR`/`kindL` (flat open fist
+  point), `lean`, `tilt` (head), `look` ([-1..1, -1..1]), `dir` ("left"/"right": turn round), `back`: 1 (from behind), `backward`: 1 (walks backwards), `keep`: 1 (hands stay while walking),
+  `shake`, `struggle`, `rot` (the whole body tips over).
+* Other fields of a cast entry: `x`, `d` (when he stays), `face` (left or right), `up` (in the path: on a wall 2.02, swimming -.52), `talk`: `[[from, to]]` only while he says the quoted line,
+  `hold` (spear sword warfan torch lantern bucket letter, or an own one), `tilt` (degrees, or `[[time, deg], ...]`: a spear that swings down), `throw`: `[time, forward m/s, up m/s, turns/s]` or
+  `drop`: time (it falls, bounces and stays there), `many`: [columns, rows, dx, dd] with `vary`: 3 to 5 (so nobody moves in step), `seed`, `lag`, `dust`: 0.
+* `ropes`: `[{"a": "hero", "b": "tak", "len": 1.1}]` a rope from a's body to b's hand. `"flat": 1`: the ground is level here (a set stands on it).
+* `sets`: 3D things built for the shot, each with `set`, `x`, `d`, `rot`. Scenery: fort (options drain, `kick` time the bars fly off, tower; men on the walkway: d of the wall + 1.1, `up` 2.02),
+  river (ropes, near, swim, `alarm` [time, y]: the clappers knock), campfire, brazier, banner, banners, wood, roadside, ladder (`push`). Events: arrow (`from`, `hit`, `t`, `fire`), splash,
+  dust, sparks (`t`, `size`). `hide`: parts of the town that do not belong: `["Set: camp"]`, or names that start with something: `["sk1*"]`.
 
 ## Own objects
 
 Put them in `EP/sets.py`: `def set_NAME(a, q)` and `def held_NAME(a)`. `a` is the modelling kit at the top of `blender/film/sets.py`: `box tube lathe rock cloth
-mesh` with colours by name (wood, stone, straw, rope, iron, gold, red, paper...) or `a.tint((r, g, b))`; `a.anims.append(fn(frame, t))` moves things. Build the ONE or
+mesh` with colours by name (wood, stone, straw, rope, iron, gold, red, paper...) or `a.tint((r, g, b))`; `a.anims.append(fn(frame, t))` moves things. For things that move, build them with `ob = a.group(make)` and use `a.throw(ob, t, place, speed,
+spin, lie=...)` (real flight, bounces, comes to rest; `roll=True`, `water=height`), `a.puff`, `a.splash`, `a.sparks`, `flame(a, at, h, grow=[t0, t1])`. Build the ONE or
 TWO objects the story turns on with care (the right shape for its time, from the fact-check), 10 to 30 lines each.
 
 ## Before filming
 
 1. `node scripts/check.mjs EP`: story, acting, cameras, and who is cut off or hidden (`blender/film/framing.py`). No ERROR may stay; look at each warn.
 2. **Preview, always:** copy EP to `episodes/sample-SLOT`, add `"film_preview": true`, push it to a new branch `claude/preview-SLOT`. About 10 minutes later
-   `films/sample-SLOT/preview/preview_sheet.jpg` is on the branch `films`. Look at every shot, enlarged, and ask: Can a stranger tell what happens with
+   `films/sample-SLOT/preview/preview_sheet.jpg` is on the branch `films`. Look at every shot, enlarged, and ask: Does something physical happen, and does the next picture show what it caused? Can a stranger tell what happens with
    the sound off? Is anyone cut off, floating, inside something, or covering a face? Is the object from the sentence visible? Does anything
    cross the picture that does not belong? Is it different from the shot before? Fix, and preview again until every shot is good (usually 2 or 3 rounds).
 3. After the film run, look at `contact_sheet_1fps.jpg` and at the frames of the finished video the same way before the slot.

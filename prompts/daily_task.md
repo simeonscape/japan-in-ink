@@ -58,17 +58,17 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
    **Pictures that act, not illustrate:**
    * **Shot 1** is a `close` or `medium` shot of the hero already doing the strange action (an action pose, never `stand`), holding or next to the key object, with an fx. It is the frame people see while scrolling.
    * Big faces on every emotional line: use `close` shots on the hero's reactions, and change his face with the story (at least 4 different faces on the hero). Faces must match the words: worried when danger comes, sly when he has a plan, shock on the reveal.
-   * At least one `insert` shot on the key object when the why is explained, so the mechanism is *seen*.
-   * The last shot is the payoff: a `wide` or `medium` shot of the moment it works, with the biggest fx (`splash`, `shake` or `flash`), crowded with the people and props of the climax.
-   * No more than 1 in 4 shots shows one person standing with nothing happening. Prefer 2 people per shot, facing each other, with a prop.
-   * In film Shorts: the `insert` frame shows the key object in the hero's hands (an umbrella, a prop) with the why in a callout; the payoff is a crowded `wide` or `aerial`. Stay in 2-5 places of the town, change the view, framing, angle and pose every shot, and open each new place with an `establish` shot.
+   * **20 to 30 takes of 2-4 seconds, and something physical happens in every one** (the section "Takes" in `docs/stick_reference.md`). For each take write one line first: who does what, what flies, breaks, falls or splashes because of it, how the others react, and where the camera travels. If a line says only "he stands, looks, thinks, is sad", find the deed that shows it.
+   * The mechanism is *seen* working once, close up, when the why is explained.
+   * The last take is the payoff: the moment it works, with the people of the climax and the biggest fx (`shake` or `flash`).
+   * Stay in 2-5 places of the town. Change side, height and distance from take to take.
    * 2-6 `fx` and 1-3 `callout`s in total. It must still feel premium, like a real old Japanese ink painting.
 
 5. **Quality review. Nobody checks this Short after you, so you are the reviewer.** `npm install` if `node_modules` is missing. Run `node scripts/check.mjs EP` until it passes with no ERROR lines (its gates exist because weak episodes went out), then `python3 blender/film/kit.py EP /tmp/kit --fake-timing` until it prints no errors (unknown views or cast names). Do not run `engine/qa.mjs` or `engine/render.mjs` on a film Short: they draw the old 2D look. Then do the preview in `docs/stick_reference.md` ("Before filming"). It is not optional: look at every shot and fix it until you would show it to Sonny. Score each of these 1-5 and fix anything below 4:
    * **Hook:** read line 1 out loud. Present tense, about 2 seconds, starts with the hero doing something strange, and the answer is hidden? Would a stranger stop scrolling? Does frame 1 show that action at a glance on a phone?
    * **Story:** a clock in the first 10 s, a doubter by 12 s, three escalation beats that each raise the stakes, the why in the last 15 s, and the payoff as the very last line?
    * **Faces and action:** do the faces change with the story and match the words? Is the hero *doing* things, not standing?
-   * **Mechanism and payoff shots:** from the film blocks alone, would the insert shot and the last shot show what is happening (right view, framing, people and props)?
+   * **Mechanism and payoff shots:** from the film blocks alone, would the take with the why and the last take show what is happening (right view, framing, people and props)?
    * **Pace:** nothing to cut; no sentence repeats a point.
    * **Readability:** callouts sit away from where people stand (`x` near 0 in close shots).
 
