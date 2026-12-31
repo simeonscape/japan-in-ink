@@ -1,0 +1,46 @@
+"""Look at a stickman episode's shots before anything is filmed: who is cut off at the edge, hidden behind somebody, or too small to read.
+python3 blender/film/framing.py EPISODE_DIR   (also run by scripts/check.mjs). It works from the numbers alone, in a second. "ERROR" lines must be fixed; "warn" lines are worth a look."""
+import math, os, sys
+from collections import Counter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HEAD, RAD, HALF_W, HALF_H = 1.22, 0.27, 13.225 * 9 / 16, 13.225      # head centre and radius in metres; half the picture at lens 1 (mm)
+
+
+def project(cam, look, lens, p):
+    f = [look[i] - cam[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)); f = [v / n for v in f]
+    r = [f[1], -f[0], 0]; m = math.hypot(*r[:2]); r = [v / m for v in r]; u = [r[1] * f[2], -r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    q = [p[i] - cam[i] for i in range(3)]; z = sum(a * b for a, b in zip(q, f))
+    if z < 0.25: return None
+    return sum(a * b for a, b in zip(q, r)) / z * lens / HALF_W, sum(a * b for a, b in zip(q, u)) / z * lens / HALF_H, RAD / z * lens / HALF_W, z      # x, y and head radius: 1 = the edge of the picture
+
+
+def look_at(spec, hero):
+    out = []
+    for s in spec['shots']:
+        if not s.get('cam_rel') or not s.get('cast'): continue
+        n = f"shot {s['id'] + 1}"; k0, k1 = s['cam'][0], s['cam'][-1]; same = Counter(c['pose'] for c in s['cast']); seen = {}
+        for t in (0, .5, 1):
+            mix = lambda a, b: [x + (y - x) * t for x, y in zip(a, b)]
+            cam, look, lens = mix(k0[1], k1[1]), mix(k0[2], k1[2]), s['lens'] + (s.get('lens_to', s['lens']) - s['lens']) * t; heads = []
+            for j, c in enumerate(s['cast']):
+                if same[c['pose']] > 1: continue          # one of a crowd
+                x, y = mix(c['at'], c.get('to', c['at'])); q = project(cam, look, lens, (x, y, HEAD + c.get('up', 0)))
+                heads.append((c['who'], j, q))
+            for who, j, q in heads:
+                gone = q is None or abs(q[0]) - q[2] > 1 or abs(q[1]) > 1.1
+                if who == hero and gone: seen.setdefault((who, 'ERROR', 'is out of the picture'), []).append(t)
+                elif who == hero and not s['cast'][j].get('back') and abs(q[0]) + q[2] * .5 > 1: seen.setdefault((who, 'ERROR', 'has his face cut off at the edge'), []).append(t)
+                elif not gone and abs(q[0]) > .97: seen.setdefault((who, 'warn', 'shows only a slice at the edge: move him in or out'), []).append(t)
+                if q and not gone and q[2] < .07 and who == hero: seen.setdefault((who, 'warn', 'is tiny: come closer'), []).append(t)
+                for w2, j2, p in heads:
+                    if q and p and j2 != j and p[3] < q[3] - .1 and not gone and math.hypot(p[0] - q[0], (p[1] - q[1]) * 16 / 9) < p[2] * .9: seen.setdefault((who, 'warn', f'has his face hidden behind {w2}'), []).append(t)
+        for (who, lv, what), ts in seen.items(): out.append((lv, f"{n}: {who} {what} ({', '.join({0: 'start', .5: 'middle', 1: 'end'}[t] for t in ts)})"))
+    return out
+
+
+if __name__ == '__main__':
+    import json, kit
+    ep = json.load(open(os.path.join(sys.argv[1], 'episode.json'))); spec, _, err = kit.build(sys.argv[1], True)
+    rows = [('ERROR', e) for e in err] + look_at(spec, ep.get('hero', 'hero'))
+    for lv, m in rows: print(f'{lv}: {m}')
+    sys.exit(any(lv == 'ERROR' for lv, _ in rows))

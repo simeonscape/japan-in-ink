@@ -127,6 +127,7 @@ def build(ep_dir, fake=False):
                 key = json.dumps([who, c.get('act', pose), c.get('gait'), c.get('pace'), c.get('talk'), c.get('hold'), c.get('seed', 0)]); sig = (i, key)
                 if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), gait=c.get('gait'), pace=c.get('pace'), talk=c.get('talk'), grip=bool(c.get('hold')), seed=c.get('seed', 0), dur=round(st[i + 1] - st[i], 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
                 e = dict(who=who, pose=clips[sig]['id'], clip=1, at=spot(c.get('x', 0), c.get('d', 0)))
+                if '"back": 1' in key: e['back'] = 1
                 for k in ('up', 'hold', 'h', 'tilt', 'ease'):
                     if k in c: e[k] = c[k]
                 if 'to' in c: e['to'] = spot(*c['to'][:2])
