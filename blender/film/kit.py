@@ -124,8 +124,8 @@ def build(ep_dir, fake=False):
             who, pose = c.get('who'), c.get('pose', 'stand')
             if who not in cast_def: err.append(f'{n}: {who} is not in film_cast'); continue
             if ep.get('figures') == 'stick':      # stickmen (stick.js): every shot has its own clip, drawn on twos
-                key = json.dumps([who, c.get('act', pose), c.get('gait'), c.get('pace'), c.get('talk'), c.get('hold'), c.get('seed', 0)]); sig = (i, key)
-                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), gait=c.get('gait'), pace=c.get('pace'), talk=c.get('talk'), grip=bool(c.get('hold')), seed=c.get('seed', 0), dur=round(st[i + 1] - st[i], 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
+                key = json.dumps([who, c.get('act', pose), c.get('gait'), c.get('pace'), c.get('talk'), c.get('hold'), c.get('seed', 0), c.get('face') == 'left']); sig = (i, key)
+                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), gait=c.get('gait'), pace=c.get('pace'), talk=c.get('talk'), grip=bool(c.get('hold')), mirror=c.get('face') == 'left', seed=c.get('seed', 0), dur=round(st[i + 1] - st[i], 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
                 e = dict(who=who, pose=clips[sig]['id'], clip=1, at=spot(c.get('x', 0), c.get('d', 0)))
                 if '"back": 1' in key: e['back'] = 1
                 for k in ('up', 'hold', 'h', 'tilt', 'ease'):

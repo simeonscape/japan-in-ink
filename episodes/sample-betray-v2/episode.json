@@ -10,7 +10,6 @@
  "music_mood": "edo",
  "title": "He Agreed to Betray 500 Friends",
  "film_mood": "day",
- "film_only": "0,7,12,13,14,23",
  "voiceover": "He's crawling out of a castle through the sewer. Behind him, five hundred friends are trapped. The enemy burned all their food. In a few days, they starve. So Suneemon, a simple foot soldier, has to sneak out and find help. \"You'll never make it!\" Because fifteen thousand enemies wait outside. First, the river. It's strung with ropes and wooden clappers. One bump, and he's dead. So he swims without a sound. Then he runs forty miles, over the mountains. And he finds thirty thousand soldiers ready to march. His friends are saved! But his friends don't know that. They could give up tonight. So he turns around, and runs all the way back. But right outside the castle, they catch him. Now the enemy lord smiles. \"Tell your friends nobody is coming. Do it, and you live.\" He looks at the castle. And he says yes. So they march him up to the wall. His friends look down. \"Is help coming?!\" Suneemon takes a deep breath: \"Thirty thousand men are coming! Three more days! Hold on!\" It costs him his life. But his friends hold on. And the army comes. You see, he couldn't sneak past that army twice. So he let it walk him right to the wall.",
  "film_cast": {
   "hero": {
@@ -22,6 +21,8 @@
   "lord": {
    "type": "lord",
    "hat": "kabuto",
+   "lac": "#7a2026",
+   "lace": "#e0b44a",
    "robe": "#8c1f28",
    "obi": "#e0b44a"
   },
@@ -49,8 +50,7 @@
    "type": "farmer",
    "hat": "topknot",
    "robe": "#c48c3c",
-   "obi": "#2a4a5c",
-   "pattern": "stripes"
+   "obi": "#2a4a5c"
   },
   "pal3": {
    "type": "soldier",
@@ -75,7 +75,8 @@
    "robe": "#2f4a8c",
    "obi": "#e0b44a",
    "hak": "#3c4262",
-   "lace": "#3f6fc0"
+   "lac": "#2c3f74",
+   "lace": "#e8dcb8"
   }
  },
  "facts": [

@@ -14,7 +14,7 @@ await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async ()
         const t = n > 1 ? k / (n - 1) : 0, sec = k / 12, act = typeof c.act === 'string' || !Array.isArray(c.act) ? [[0, c.act]] : c.act; let p = Stick.at(act, t, sec, { dur: c.dur, seed: c.seed || who.type.length });
         if (c.gait) { const i = act.filter(a => a[0] <= t).pop()[1], x = typeof i === 'string' ? { pose: i } : i; p = { ...Stick.gait(c.gait, sec * (c.pace || { walk: 1.15, run: 1.9, crawl: 1.0 }[c.gait]), x), blink: p.blink }; }
         if (c.talk) { const q = Math.abs(Math.sin(sec * 11.3)) * .7 + Math.abs(Math.sin(sec * 17.1 + 1)) * .4; p.talk = Math.max(.01, Math.min(1, q)); p.tilt += Math.sin(sec * 5.2) * 2.4; }
-        if (c.grip) p.kindR = 'fist'; const o = Stick.draw(g, who, p, S); return [cv.toDataURL('image/webp', .94), [W / 2 + o.handR[0] * S * (who.type === 'child' ? .74 : 1), fy + o.handR[1] * S * (who.type === 'child' ? .74 : 1)]]; }, [spec.cast[c.who], c, k, n, S, W, H, fy]);
+        if (c.mirror) p.mirror = 1; if (c.grip) p.kindR = 'fist';  const o = Stick.draw(g, who, p, S); return [cv.toDataURL('image/webp', .94), [W / 2 + o.handR[0] * S * (who.type === 'child' ? .74 : 1), fy + o.handR[1] * S * (who.type === 'child' ? .74 : 1)]]; }, [spec.cast[c.who], c, k, n, S, W, H, fy]);
       fs.writeFileSync(path.join(OUT, c.who, `${c.id}_${String(k + 1).padStart(4, '0')}.webp`), Buffer.from(d.split(',')[1], 'base64')); hand.push(h.map(v => Math.round(v * 10) / 10)); }
     hands[c.who][c.id] = { n, size: [W, H, fy], hand }; } }));
 fs.writeFileSync(hf, JSON.stringify(hands)); await browser.close(); console.log(`drew the clips in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

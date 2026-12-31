@@ -17,6 +17,11 @@ at D 3, two people at D 3, a group at D 4.5. Captions cover the picture from abo
 foreigner. Hats and hair: topknot bun towel band ponytail child none bald wig hood jingasa kasa kabuto eboshi. Also `pattern` (kasuri, stripes...),
 `hak` (hakama), and for armour `lac` (plates), `lace`, `hatCol`. Give the hero one strong colour nobody else wears, and each side of a war its own colour.
 
+Keep people simple (Sonny, 2026-12-31: "a bit simpler, and accurate, quality over quantity"): plain cloth in one colour, no extra ornaments; a `pattern` only when
+the story needs it. Accurate means right for the year: a kimono closes with the wearer's left side on top (the renderer does this, also for people who face
+left), foot soldiers wear a plain cuirass and a flat war hat, only lords and samurai in armour wear a kabuto, swords only on samurai and lords.
+A shot with two or three people who act well beats a crowd.
+
 ## A shot
 
 ```json
