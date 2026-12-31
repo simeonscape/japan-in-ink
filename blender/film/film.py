@@ -105,11 +105,11 @@ def card(who, pose):
     clip = (HANDS.get(who, {}).get(pose) or {}) if isinstance(HANDS.get(who, {}).get(pose), dict) else None
     d = os.path.join(CAST_DIR, who); fn = f'{d}/{pose}_0001.png'
     l = t = 1.0; r = b = 0.0
-    if clip:      # drawn on twos: two film frames show one drawing
+    if clip:      # one drawing per film frame
         run = f'{d}/{pose}_24'; os.makedirs(run, exist_ok=True)
-        for k in range(2 * clip['n']):
+        for k in range(clip['n']):
             q = f'{run}/{k + 1:04d}.webp'
-            if not os.path.exists(q): os.symlink(os.path.abspath(f'{d}/{pose}_{k // 2 + 1:04d}.webp'), q)
+            if not os.path.exists(q): os.symlink(os.path.abspath(f'{d}/{pose}_{k + 1:04d}.webp'), q)
         fn = f'{run}/0001.webp'
     for k in (range(1, 25, 3) if not clip else range(1, clip['n'] + 1)):
         im = Image.open(f'{d}/{pose}_{k:04d}.' + ('webp' if clip else 'png')); bb = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
@@ -121,9 +121,9 @@ def card(who, pose):
     me.uv_layers.new(); uvd = me.uv_layers[0].data
     for i, (u, w) in enumerate([(u0, 1 - b), (u1, 1 - b), (u1, 1 - t), (u0, 1 - t)]): uvd[i].uv = (u, w)
     mat, iu = card_material(name, img); me.materials.append(mat)
-    if clip: iu.frame_duration = 2 * clip['n']; iu.use_cyclic = False
+    if clip: iu.frame_duration = clip['n']; iu.use_cyclic = False
     col = bpy.data.collections.new(f'cast_{who}_{pose}'); ob = bpy.data.objects.new(name, me); ob.pass_index = 32000; col.objects.link(ob)
-    if SHADOW: so = bpy.data.objects.new(name + '_sh', SHADOW); so.location = (0, 0, 0.012); so.pass_index = 20002; col.objects.link(so)
+    if SHADOW and not clip: so = bpy.data.objects.new(name + '_sh', SHADOW); so.location = (0, 0, 0.012); so.pass_index = 20002; col.objects.link(so)
     CARDS[(who, pose)] = (col, iu); return CARDS[(who, pose)]
 
 # ------------------------------------------------------------------ the shop's umbrellas: oiled paper, the mark brushed on
@@ -391,10 +391,18 @@ def resolve(S):
     if S.get('cam_rel') and not S.get('_resolved'):
         z = floor(*S['anchor'], S['eye'] + 0.3, 4.3) if 'eye' in S else None; gz = ground(*S['anchor']) if z is None else z      # the view's own camera height tells which floor is meant
         if S.get('cast') and not S.get('free'): gz = shore(S, gz)
-        S['cam'] = [[t, [a[0], a[1], a[2] + gz], [b[0], b[1], b[2] + gz]] for t, a, b in S['cam']]; S['_resolved'] = 1
+        S['cam'] = [[t, [a[0], a[1], a[2] + gz], [b[0], b[1], b[2] + gz]] for t, a, b in S['cam']]; S['_resolved'] = 1; S['gz'] = gz
+        if 'camf' in S: S['camf'] = [[[*a[:2], a[2] + gz], [*b[:2], b[2] + gz], l] for a, b, l in S['camf']]
         if S.get('free'):      # the shot has its own camera and marks: everybody stands on the ground there (plus "up")
             for c in S.get('cast', []):
-                z = floor(*c['at'], gz + 1.1, 2.6); z = gz if z is None or abs(z - gz) > 0.35 else z; c['at'] = [*c['at'], (gz if 'up' in c else z) + c.get('up', 0)]
+                z = floor(*c['at'], gz + 1.1, 2.6); z = gz if z is None or abs(z - gz) > 0.35 else z; 
+                if 'track' in c:      # he walks over real ground: its height under each step, evened out
+                    T = c['track']; k_ = max(1, len(T) // 8); zs = []; last = z
+                    for q in T[::k_] + [T[-1]]:
+                        v = floor(q[0], q[1], last + 1.1, 2.6); last = last if v is None or abs(v - last) > 0.35 else v; zs.append(last)
+                    if abs(c.get('up', 0)) > .01 or S.get('flat'): zs = [gz] * len(zs)
+                    c['zs'] = [float(np.interp(i, [min(j * k_, len(T) - 1) for j in range(len(zs))], zs)) for i in range(len(T))]; c['at'] = [*c['at'], c['zs'][0] + c.get('up', 0)]; continue
+                c['at'] = [*c['at'], (gz if 'up' in c else z) + c.get('up', 0)]
         else: S['cam'] = [[t, unblock(a, b), b] for t, a, b in S['cam']]; stand(S, gz)
         for q in S.get('sets', []): q['at'] = [*q['at'], gz]
     for c in S.get('cast', []):
@@ -432,7 +440,7 @@ for S in SPEC['shots']:
     nf = max(1, round((S['end'] - S['start']) * FPS)); F0 = S.get('frame0', 10)   # town frame of the shot's first frame
     cd.lens = S.get('lens', 24)
     # cast members: an empty instancing the pose card, turned to the camera, facing the way asked
-    people = []; API.start(collS)
+    people = []; API.start(collS); API.dur = S['end'] - S['start']; API.n = nf
     for q in S.get('sets', []): sets.build(API, q)
     for c in S.get('cast', []):
         col, iu = card(c['who'], c['pose'])
@@ -447,7 +455,11 @@ for S in SPEC['shots']:
         if c.get('hold') in ('open', 'closed'):
             hold = umbrella(f"brolly_{c['who']}", collS, c['hold'] == 'open')
         elif c.get('hold'): hold = sets.held(API, c['hold'])
-        people.append(dict(c=c, e=e, a=a, b=b, h=h, hold=hold, hands=HANDS.get(c['who'], {}).get(c['pose'])))
+        if c.get('clip') and SHADOW and not c.get('noshadow'):
+            so = bpy.data.objects.new('noline_sh_' + c['who'], SHADOW); so.pass_index = 20002; so.scale = (h, h, h); collS.objects.link(so)
+        else: so = None
+        people.append(dict(nf=nf, sh=so, c=c, e=e, a=a, b=b, h=h, hold=hold, hands=HANDS.get(c['who'], {}).get(c['pose'])))
+    sets.life(API, S, people, HANDS)
     for p in S.get('props', []):
         x, y, z = (*p['at'][:2], p['at'][2] if len(p['at']) > 2 else 0.0)
         if p['kind'] == 'fire':
@@ -486,15 +498,21 @@ for S in SPEC['shots']:
     d = os.path.join(OUT, str(S['id'])); os.makedirs(d, exist_ok=True)
     look.light(sc, mood); spot = S.get('anchor') or (S['cast'][0]['at'] if S.get('cast') else cam_at(S['cam'], 0.5)[1])     # new materials of this shot get their light; is it filmed under a roof?
     bpy.context.view_layer.update(); indoor = look.indoors(sc, spot[:2], ground(*spot[:2]))
-    frames = sorted(set(range(1, nf + 1, STEP)) | {nf}) if '--preview' not in argv else sorted({1, nf // 2 + 1, nf})
+    frames = sorted(set(range(1, nf + 1, STEP)) | {nf}) if '--preview' not in argv else sorted({1, nf // 2 + 1, nf}) if not opt('--every') else sorted(set(range(1, nf + 1, int(opt('--every')))) | {nf})
     for f in frames:
         t = (f - 1) / max(1, nf - 1); sc.frame_set(F0 + f - 1)
-        pos, aim = cam_at(S['cam'], t); CAM.location = pos; CAM.rotation_euler = (aim - pos).to_track_quat('-Z', 'Y').to_euler()
+        pos, aim = cam_at(S['cam'], t)
+        if 'camf' in S: a_, b_, l_ = S['camf'][min(f - 1, len(S['camf']) - 1)]; pos, aim, cd.lens = Vector(a_), Vector(b_), l_
+        CAM.location = pos; CAM.rotation_euler = (aim - pos).to_track_quat('-Z', 'Y').to_euler()
         if 'lens_to' in S: cd.lens = S.get('lens', 24) + (S['lens_to'] - S.get('lens', 24)) * smooth(t)
         if TOWNCAM: TOWNCAM.matrix_world = CAM.matrix_world.copy()
         for q in people:
             c = q['c']; wt = smooth(t) if c.get('ease') else t
             q['e'].location = q['a'].lerp(q['b'], wt)
+            if 'track' in c:
+                i_ = min(f - 1, len(c['track']) - 1); x_, y_, u_, j_ = c['track'][i_]; z_ = c['zs'][i_] if 'zs' in c else q['a'].z - c.get('up', 0); q['e'].location = (x_, y_, z_ + u_ + j_); hd = q['hands']; q['dir'] = hd['dir'][min(f - 1, len(hd['dir']) - 1)] if hd else 1
+                if q['sh']: q['sh'].location = (x_, y_, z_ + u_ + .012); s_ = q['h'] * max(.35, 1 - j_ * .5); q['sh'].scale = (s_, s_, s_); q['sh'].hide_render = u_ < -.1
+                R = (CAM.matrix_world.to_3x3() @ Vector((1, 0, 0))); R.z = 0; R.normalize(); q['e']['face'] = (R.x, R.y, 0.0); q['fv'] = R * q['dir']; q['side'] = 1; continue
             fc = c.get('face', 'cam')
             if fc == 'cam': fv = pos - q['e'].location
             elif isinstance(fc, str): other = next((r for r in people if r['c']['who'] == fc), None); fv = (other['e'].location - q['e'].location) if other else (pos - q['e'].location)
@@ -511,12 +529,13 @@ for S in SPEC['shots']:
         for o in PETALS: o.hide_render = (o.matrix_world.translation - pos).length < 3.0   # a petal right at the lens is a big pink square
         for q in people:   # held umbrellas go to the drawn hand, mirrored with the drawing
             if not q['hold'] or not q['hands']: continue
-            if isinstance(q['hands'], dict): k = min(q['hands']['n'] - 1, (f - 1) // 2); hx, hy = q['hands']['hand'][k]; cw, ch, cy = q['hands']['size']; hx = 500 + (hx - cw / 2) * 1500 / ch; hy = hy * 1500 / ch
+            if isinstance(q['hands'], dict): k = min(q['hands']['n'] - 1, f - 1); hx, hy = q['hands']['hand'][k]; cw, ch, cy = q['hands']['size']; hx = 500 + (hx - cw / 2) * 1500 / ch; hy = hy * 1500 / ch
             else: k = (F0 + f - 1 + q['c'].get('phase', 0)) % 24; hx, hy = q['hands'][k] or q['hands'][0]
             M = q['e'].matrix_world; X = (M.to_3x3() @ Vector((1, 0, 0))).normalized(); flip = -1 if X.dot(q['fv']) < 0 else 1
+            if 'dir' in q: X = q['fv'] * q['dir']; flip = 1
             lx = (hx - 500) / 1500 * H1 * flip; lz = ((1500 - hy) / 1500 * H1 - ZF)
             hand = q['e'].location + X * lx * q['h'] + Vector((0, 0, lz * q['h']))
-            if isinstance(q['hands'], dict): sets.grip(q, hand, pos, X * flip); continue
+            if isinstance(q['hands'], dict): sets.grip(q, hand, pos, X * q.get('dir', flip), f - 1); continue
             q['hold'].location = hand - Vector((0, 0, 0.08)); s = q['c'].get('s', 1.0); q['hold'].scale = (s, s, s)
             orient(q['hold'], math.radians(q['c'].get('tilt', 10)), (pos - hand) if q['c'].get('mark_cam', True) else q['fv'])
         API.animate(f - 1, t)

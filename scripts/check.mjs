@@ -62,7 +62,7 @@ if (hero) {
   const faces = new Set(ep.shots.flatMap(s => (s.cast || []).filter(c => c.id === hero).flatMap(c => c.faces || [c.face || 'neutral'])));
   if (faces.size < 4) err.push(`the hero (${hero}) has only ${faces.size} different faces: change his face with the story (want 4+)`);
 }
-if (!ep.shots.some(s => s.shot === 'insert')) err.push('no insert shot: show the key object up close when the why is explained, so the mechanism is seen');
+if (!STICK && !ep.shots.some(s => s.shot === 'insert')) err.push('no insert shot: show the key object up close when the why is explained, so the mechanism is seen');
 const last = ep.shots.at(-1) || {};
 if (!(last.fx || []).length) err.push('the last shot is the payoff: give it the big fx (splash, shake or flash)');
 if (ep.cast?.[(last.cast || [])[0]?.id]?.type === 'scribe' && (last.cast || []).length === 1) err.push('the last shot is the payoff moment, not the Scribe: end on the climax');
@@ -90,11 +90,15 @@ ep.shots.forEach((s, i) => { const n = `shot ${i + 1}`;
 });
 if (STICK) {
   // ---- what made the first film Shorts feel stiff (Sonny, 2026-12-31): one frozen pose a shot, the same camera, people cut off ----
-  const F = ep.shots.map(s => s.film || {}), still = F.filter(f => (f.cast || []).length && !(f.cast || []).some(c => c.gait || c.to || c.talk || (Array.isArray(c.act) && c.act.length > 1))).length;
-  if (still > F.length / 3) err.push(`in ${still} of ${F.length} shots nobody changes: let somebody act during the shot ("act": [[0, ...], [0.4, ...]], "gait", "talk", "to"; max 1 in 3 still)`);
+  // ---- and what makes a good one ("there is always action, and something happening"): something physical happens in every take ----
+  const F = ep.shots.map(s => s.film || {}), far = p => Array.isArray(p) && p.slice(1).reduce((a, k, i) => a + Math.hypot(k[1] - p[i][1], k[2] - p[i][2]), 0) > .8, deed = /"(?:push|kick|windup|reach|tripped|liefront|lieback|lift|cheer|shock|swim|crawl)"|"struggle"/;
+  const happens = f => (f.cast || []).some(c => far(c.path) || c.to || c.gait || c.jump || c.throw || c.drop != null || deed.test(JSON.stringify(c.act || ''))) || (f.sets || []).some(q => ['t', 'kick', 'alarm', 'push', 'grow'].some(k => q[k] != null));
+  const idle = F.map((f, i) => happens(f) ? 0 : i + 1).filter(Boolean); if (idle.length > F.length * .1) err.push(`nothing physical happens in shots ${idle.join(', ')}: somebody runs, falls, throws, pushes, pulls, or a thing flies, breaks, burns, splashes (max 1 in 10 without)`);
+  const still = F.filter(f => (f.cast || []).length && !(f.cast || []).some(c => c.path || c.gait || c.to || c.talk || (Array.isArray(c.act) && c.act.length > 1))).length; if (still) err.push(`in ${still} of ${F.length} shots nobody acts: "act": [[0, ...], ["@word", ...]], "path", "jump"`);
   const free = F.filter(f => f.cam).length; if (free < F.length * .6) err.push(`only ${free} of ${F.length} shots have a camera of their own ("cam"; want 6 in 10)`);
-  F.forEach((f, i) => { if (i && f.cam && F[i - 1].cam && JSON.stringify(f.cam.at) === JSON.stringify(F[i - 1].cam.at) && f.view === F[i - 1].view) err.push(`shots ${i}-${i + 1}: the same camera twice: change the side, height or distance`); });
-  const moods = F.map(f => f.mood || ep.film_mood || 'day'); let sw = 0; moods.forEach((m, i) => { if (i && m !== moods[i - 1]) sw++; }); if (sw > 6) warn.push(`day and night change ${sw} times: is the story told in the order it happens?`);
+  F.forEach((f, i) => { if (i && f.cam && F[i - 1].cam && JSON.stringify(f.cam.keys?.[0] ?? f.cam.at) === JSON.stringify(F[i - 1].cam.keys?.[0] ?? F[i - 1].cam.at) && f.view === F[i - 1].view) err.push(`shots ${i}-${i + 1}: the same camera twice: change the side, height or distance`); });
+  const moods = F.map(f => f.mood || ep.film_mood || 'day'); let sw = 0; moods.forEach((m, i) => { if (i && m !== moods[i - 1]) sw++; }); if (ep.shots.length > 34) err.push(`${ep.shots.length} cuts: join them into 20-30 takes of 2-4 s, the camera travels from one beat to the next`);
+  if (sw > 6) warn.push(`day and night change ${sw} times: is the story told in the order it happens?`);
   const { spawnSync } = await import('node:child_process'), r = spawnSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'blender/film/framing.py'), dir], { encoding: 'utf8' });
   if (!r.stdout && r.status) err.push('framing.py failed: ' + r.stderr.trim().split('\n').at(-1));
   for (const l of r.stdout.split('\n').filter(Boolean)) (l.startsWith('ERROR') ? err : warn).push(l.replace(/^\w+: /, ''));

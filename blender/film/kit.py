@@ -28,6 +28,8 @@ episode.json (art "film"):
   }
 """
 import json, math, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import moves
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 BM = json.load(open(os.path.join(ROOT, 'blender/town/bookmarks.json')))
@@ -59,7 +61,9 @@ def place(view):
 def many(c):
     """{"many": [columns, rows, dx, dd]} on a cast entry: a block of people doing the same thing."""
     if 'many' not in c: return [c]
-    nx, nd, dx, dd = c['many']; return [{**{k: v for k, v in c.items() if k != 'many'}, 'x': c.get('x', 0) + (i - (nx - 1) / 2) * dx + (j % 2) * dx * .5, 'd': c.get('d', 0) + j * dd,
+    nx, nd, dx, dd = c['many']; vary = c.get('vary', 1)
+    if 'path' in c or vary > 1: return [{**{k: v for k, v in c.items() if k not in ('many', 'vary')}, 'seed': c.get('seed', 0) + ((i * 3 + j) % vary), 'lag': c.get('lag', 0) + ((i * 3 + j) % vary) * .23, 'x': c.get('x', 0) + ox, 'd': c.get('d', 0) + j * dd, **({'path': [[q[0], q[1] + ox, q[2] + j * dd, *q[3:]] for q in c['path']]} if 'path' in c else {})} for j in range(nd) for i in range(nx) for ox in [(i - (nx - 1) / 2) * dx + (j % 2) * dx * .5]]
+    return [{**{k: v for k, v in c.items() if k != 'many'}, 'x': c.get('x', 0) + (i - (nx - 1) / 2) * dx + (j % 2) * dx * .5, 'd': c.get('d', 0) + j * dd,
              **({'to': [c['to'][0] + (i - (nx - 1) / 2) * dx + (j % 2) * dx * .5, c['to'][1] + j * dd]} if 'to' in c else {})} for j in range(nd) for i in range(nx)]
 
 
@@ -82,6 +86,11 @@ def build(ep_dir, fake=False):
     for i, s in enumerate(ep['shots']):
         f = s.get('film'); n = f'shot {i + 1}'
         if not f: err.append(f'{n}: no "film" block'); continue
+        stick = ep.get('figures') == 'stick'
+        if stick:      # time cues ("@word") become places in the take; people and cameras get one position per film frame
+            w0 = sum(len([t for t in q['words'].split() if norm(t)]) for q in ep['shots'][:i]); mine = [t for t in s['words'].split() if norm(t)]; dur = max(.2, st[i + 1] - st[i]); nf = max(1, round((round(st[i + 1], 3) - round(st[i], 3)) * 24)); miss = []
+            f = moves.cues({k: v for k, v in f.items() if k not in ('view', 'frame', 'mood')}, [(norm(t), W[min(w0 + j, len(W) - 1)]['start'] - st[i]) for j, t in enumerate(mine)], dur, miss) | {k: f[k] for k in ('view', 'frame', 'mood') if k in f}
+            for m in miss: err.append(f'{n}: the cue {m} is not a word of this shot')
         v = f.get('view'); fr = f.get('frame', 'medium'); mood = f.get('mood', mood0)
         if v not in V: err.append(f'{n}: unknown view {v} (see kit.py --views)'); continue
         if mood not in MOODS: err.append(f'{n}: mood {mood} (day, rain, night, snow)'); mood = 'day'
@@ -110,28 +119,35 @@ def build(ep_dir, fake=False):
         if eye is not None: sh['eye'] = eye
         sh.update(anchor=list(A), cam_rel=True, cam=[[0, c0, look], [1, c1, look]], lens=F['lens'], cam_clear=min(1.6, D * 0.4))
         free = f.get('cam')      # a camera of its own: metres from the spot, [right, forward, up]
-        if free:
+        if free and stick:
+            F = dict(F, sx=1.0, sd=1.0); cast_ = [q for c in f.get('cast', []) for q in many(c)]; tr = {}
+            for c in cast_: tr.setdefault(c.get('as', c.get('who')), moves.track(c, nf, 24, dur))
+            if free.get('follow') and free['follow'] not in tr: err.append(f"{n}: the camera follows {free['follow']}, who is not in the shot")
+            R_ = moves.camera(free, nf, 24, dur, tr, i + 1); at_ = lambda q: [round(A[0] + dx * q[1] + rx * q[0], 4), round(A[1] + dy * q[1] + ry * q[0], 4), q[2]]
+            sh['camf'] = [[at_(r[:3]), at_(r[3:6]), r[6]] for r in R_]; sh.update(cam=[[k / 6, *sh['camf'][round(k / 6 * (nf - 1))][:2]] for k in range(7)], lens=R_[0][6], free=1, cam_clear=0.8, clear=1.6); cdx, cdy, crx, cry = dx, dy, rx, ry
+        elif free:
             F = dict(F, sx=1.0, sd=1.0); at_ = lambda q: [A[0] + dx * q[1] + rx * q[0], A[1] + dy * q[1] + ry * q[0], q[2]]
             a0, l0 = free['at'], free['look']; sh.update(cam=[[0, at_(a0), at_(l0)], [1, at_(free.get('to', a0)), at_(free.get('look_to', l0))]], lens=free.get('lens', 28), free=1, cam_clear=0.8, clear=1.6)
             if 'lens_to' in free: sh['lens_to'] = free['lens_to']
             cdx, cdy, crx, cry = dx, dy, rx, ry
         if f.get('crowd', ep.get('film_crowd', True)) is False: sh['nocrowd'] = 1
-        for k in ('sky', 'mist', 'hide'):
+        for k in ('sky', 'mist', 'hide', 'flat'):
             if k in f: sh[k] = f[k]
         def spot(x, d): return [round(A[0] + crx * x * F['sx'] + cdx * d * F['sd'], 3), round(A[1] + cry * x * F['sx'] + cdy * d * F['sd'], 3)]
         cast = []
-        for c in [q for c in f.get('cast', []) for q in many(c)]:
+        for ci, c in enumerate([q for c in f.get('cast', []) for q in many(c)]):
             who, pose = c.get('who'), c.get('pose', 'stand')
             if who not in cast_def: err.append(f'{n}: {who} is not in film_cast'); continue
             if ep.get('figures') == 'stick':      # stickmen (stick.js): every shot has its own clip, drawn on twos
-                key = json.dumps([who, c.get('act', pose), c.get('gait'), c.get('pace'), c.get('talk'), c.get('hold'), c.get('seed', 0), c.get('face') == 'left']); sig = (i, key)
-                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), gait=c.get('gait'), pace=c.get('pace'), talk=c.get('talk'), grip=bool(c.get('hold')), mirror=c.get('face') == 'left', seed=c.get('seed', 0), dur=round(st[i + 1] - st[i], 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
-                e = dict(who=who, pose=clips[sig]['id'], clip=1, at=spot(c.get('x', 0), c.get('d', 0)))
+                tr_ = moves.track(c, nf, 24, dur); rel = [[round(r[0] - tr_[0][0], 3), round(r[1] - tr_[0][1], 3), round(r[2] - tr_[0][2], 3), r[3]] for r in tr_]
+                key = json.dumps([who, c.get('act', pose), c.get('talk'), c.get('hold'), c.get('seed', 0), c.get('lag', 0), c.get('face') == 'left', c.get('jump'), rel]); sig = (i, key)
+                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), talk=c.get('talk'), grip=bool(c.get('hold')), left=c.get('face') == 'left', seed=c.get('seed', 0), lag=c.get('lag', 0), jump=c.get('jump'), track=rel, dur=round(dur, 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
+                e = dict(who=who, pose=clips[sig]['id'], clip=1, at=spot(*tr_[0][:2]), up=tr_[0][2], track=[[*spot(r[0], r[1]), r[2], r[3]] for r in tr_])
+                if 'as' in c: e['as'] = c['as']
                 if '"back": 1' in key: e['back'] = 1
-                for k in ('up', 'hold', 'h', 'tilt', 'ease'):
+                for k in ('hold', 'h', 'tilt', 'dust', 'noshadow', 'drop', 'throw'):
                     if k in c: e[k] = c[k]
-                if 'to' in c: e['to'] = spot(*c['to'][:2])
-                if 'up_to' in c: e['up_to'] = c['up_to']
+                if len(tr_) > 1 and math.hypot(tr_[-1][0] - tr_[0][0], tr_[-1][1] - tr_[0][1]) > .05: e['to'] = spot(*tr_[-1][:2])
                 e['face'] = {'left': [-crx, -cry], 'right': [crx, cry]}.get(c.get('face', 'right')) or c['face']; cast.append(e); continue
             if pose not in POSES: err.append(f'{n}: pose {pose} (one of {", ".join(POSES)})'); continue
             if c.get('hold') and not pose.endswith('_h'): err.append(f'{n}: {who} holds an umbrella: use a *_h pose (give_h, hold_h, walk_h, run_h, cheer_h, talk_h, carry_h)')
@@ -155,6 +171,7 @@ def build(ep_dir, fake=False):
             props.append(q)
         sh.update(cast=cast, props=props)
         if f.get('sets'): sh['sets'] = [dict(q, at=spot(q.get('x', 0), q.get('d', 0)), yaw=round(math.degrees(math.atan2(dy, dx)) - 90 + q.get('rot', 0), 2)) for q in f['sets']]
+        if f.get('ropes'): sh['ropes'] = f['ropes']
         if any(p['kind'] == 'fire' for p in props): sh['keep_clear'] = [[*p['at'], p.get('w', 4) * 0.7] for p in props if p['kind'] == 'fire']
         g = f'{place(v)}_{mood}'; groups.setdefault(g, dict(mood=mood, pts=[], aerial=False))['pts'].append(A)
         sh['group'] = g; shots.append(sh)

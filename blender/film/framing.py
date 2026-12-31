@@ -19,12 +19,16 @@ def look_at(spec, hero):
     for s in spec['shots']:
         if not s.get('cam_rel') or not s.get('cast'): continue
         n = f"shot {s['id'] + 1}"; k0, k1 = s['cam'][0], s['cam'][-1]; same = Counter(c['pose'] for c in s['cast']); seen = {}
-        for t in (0, .5, 1):
+        TS = (0, .5, 1) if 'camf' not in s else (0, .25, .5, .75, 1)
+        for t in TS:
             mix = lambda a, b: [x + (y - x) * t for x, y in zip(a, b)]
             cam, look, lens = mix(k0[1], k1[1]), mix(k0[2], k1[2]), s['lens'] + (s.get('lens_to', s['lens']) - s['lens']) * t; heads = []
+            if 'camf' in s: cam, look, lens = s['camf'][round(t * (len(s['camf']) - 1))]
             for j, c in enumerate(s['cast']):
                 if same[c['pose']] > 1: continue          # one of a crowd
-                x, y = mix(c['at'], c.get('to', c['at'])); q = project(cam, look, lens, (x, y, HEAD + c.get('up', 0)))
+                x, y = mix(c['at'], c.get('to', c['at'])); z = c.get('up', 0)
+                if 'track' in c: x, y, z, j_ = c['track'][round(t * (len(c['track']) - 1))]; z += j_
+                q = project(cam, look, lens, (x, y, HEAD + z))
                 heads.append((c['who'], j, q))
             for who, j, q in heads:
                 gone = q is None or abs(q[0]) - q[2] > 1 or abs(q[1]) > 1.1
@@ -34,7 +38,9 @@ def look_at(spec, hero):
                 if q and not gone and q[2] < .07 and who == hero: seen.setdefault((who, 'warn', 'is tiny: come closer'), []).append(t)
                 for w2, j2, p in heads:
                     if q and p and j2 != j and p[3] < q[3] - .1 and not gone and math.hypot(p[0] - q[0], (p[1] - q[1]) * 16 / 9) < p[2] * .9: seen.setdefault((who, 'warn', f'has his face hidden behind {w2}'), []).append(t)
-        for (who, lv, what), ts in seen.items(): out.append((lv, f"{n}: {who} {what} ({', '.join({0: 'start', .5: 'middle', 1: 'end'}[t] for t in ts)})"))
+        for (who, lv, what), ts in seen.items():
+            if 'camf' in s and lv == 'ERROR': lv = 'ERROR' if len(ts) >= 4 else 'warn'      # in a take people may come in and leave
+            out.append((lv, f"{n}: {who} {what} (at {', '.join(f'{t * 100:.0f}%' for t in ts)} of the shot)"))
     return out
 
 
