@@ -127,7 +127,7 @@ def gemini_38(text, voice, style, wav_path, key):
         try:
             j = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=json.dumps(body).encode(), headers={"content-type": "application/json", "x-goog-api-key": key}), timeout=300))
             raw = base64.b64decode(j["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); open(wav_path + ".raw", "wb").write(raw)
-            subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *([] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]), "-i", wav_path + ".raw", "-af", "silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-38dB:stop_silence=0.2",   # these voices act, with long pauses: none longer than 0.2 s
+            subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *([] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]), "-i", wav_path + ".raw", "-af", "silenceremove=stop_periods=-1:stop_duration=0.38:stop_threshold=-40dB:stop_silence=0.38",   # these voices act, with long pauses: none longer than 0.38 s
                                    "-ar", "24000", "-ac", "1", wav_path]); os.remove(wav_path + ".raw")
             print("gemini model:", model, voice); return whisper_words(wav_path)
         except Exception as e:
@@ -168,6 +168,36 @@ def whisper_words(path):
     segs, _ = m.transcribe(np.frombuffer(raw, dtype=np.float32), word_timestamps=True, language="en", vad_filter=False,
                            condition_on_previous_text=False, initial_prompt=os.environ.get("WHISPER_PROMPT"))
     return [{"word": w.word.strip(), "start": w.start, "end": w.end} for seg in segs for w in (seg.words or [])]
+
+def syllables(w):
+    w = re.sub(r"[^a-z]", "", w.lower()); n = len(re.findall(r"[aeiouy]+", w))
+    return max(1, n - (w.endswith("e") and not w.endswith("le") and n > 1))
+
+def even_pace(mp3, words, top=6.0):
+    """A designed voice sometimes rushes one sentence at 1.5 times the speed of the others (Sonny heard it, 2027-01-01).
+    Measure every sentence in syllables a second and slow the rushed ones down to the rest; the words move with the sound."""
+    sent = [[]]
+    for w in words:
+        sent[-1].append(w)
+        if re.search(r"[.!?][\"'”’]*$", w["word"]): sent.append([])
+    sent = [s for s in sent if s]; talk = voiced(mp3)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True, check=True).stdout)
+    cut = [0.0] + [(a[-1]["end"] + b[0]["start"]) / 2 for a, b in zip(sent, sent[1:])] + [dur]; rate = []
+    for s, t0, t1 in zip(sent, cut, cut[1:]):
+        on = [(max(x, t0), min(y, t1)) for x, y in talk if min(y, t1) - max(x, t0) > 0.04]
+        rate.append(sum(syllables(w["word"]) for w in s) / max(0.25, on[-1][1] - on[0][0] if on else t1 - t0))
+    mid = sorted(rate)[len(rate) // 2]; lim = min(top, mid * 1.15)
+    f = [max(0.72, lim / r) if r > lim * 1.03 else 1.0 for r in rate]
+    if min(f) == 1.0: return words
+    chain = ";".join(f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,atempo={k:.4f}[s{i}]" for i, (a, b, k) in enumerate(zip(cut, cut[1:], f)))
+    tmp = mp3 + ".even.mp3"
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-filter_complex", chain + ";" + "".join(f"[s{i}]" for i in range(len(f))) + f"concat=n={len(f)}:v=0:a=1[o]", "-map", "[o]", "-b:a", "160k", tmp]); os.replace(tmp, mp3)
+    t = 0.0
+    for s, a, b, k in zip(sent, cut, cut[1:], f):
+        for w in s: w["start"] = t + max(0.0, w["start"] - a) / k; w["end"] = t + max(0.0, min(b, w["end"]) - a) / k
+        t += (b - a) / k
+    print(f"even pace: slowed {sum(k < 1 for k in f)} of {len(f)} sentences (fastest was {max(rate):.1f} syllables a second, now at most {lim:.1f})")
+    return words
 
 async def edge_tts_run(text, voice, rate, mp3_path):
     import edge_tts
@@ -218,11 +248,13 @@ def main():
     print(f"timing: {matched}/{len(words)} script words matched to the voice")
     # nudge toward the channel pace (target_wpm), but only a little: big speed-ups sound rushed and robotic
     wpm = len(words) / words[-1]["end"] * 60; target = float(channel_setting("target_wpm", "185"))
+    designed = a.provider == "gemini" and (a.voice or "").startswith("voice_")   # these sound best at their own speed
     if abs(wpm - target) > 8:
-        f = max(0.92, min(1.12, target / wpm)); tmp = mp3 + ".tmp.mp3"
+        f = max(0.92, min(1.03 if designed else 1.12, target / wpm)); tmp = mp3 + ".tmp.mp3"
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-filter:a", f"atempo={f:.4f}", "-b:a", "160k", tmp]); os.replace(tmp, mp3)
         for w in words: w["start"] /= f; w["end"] /= f
         print(f"tempo x{f:.2f} ({wpm:.0f} -> {target:.0f} wpm)")
+    if designed: words = even_pace(mp3, words)
     json.dump(words, open(os.path.join(a.dir, "words.json"), "w"), indent=1)
     dur = words[-1]["end"]
     print(f"{a.provider}: voice.mp3 + words.json, {len(words)} words, {dur:.1f} s, {len(words) / dur * 60:.0f} wpm")

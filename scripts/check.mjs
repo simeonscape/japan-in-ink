@@ -26,8 +26,8 @@ const HOLDS = ['sword', 'scroll', 'coin', 'cup', 'gun', 'letter', 'lantern', 'bu
 const FX = ['splash', 'flash', 'red', 'speed', 'snow', 'rain', 'shake'];
 const err = [], warn = [];
 const words = ep.voiceover.trim().split(/\s+/); const sents = ep.voiceover.split(/(?<=[.!?])\s+/);
-if (words.length < 170 || words.length > 220) err.push(`word count ${words.length} (want 175-215, about 50-60 s at 210 wpm: hook, stakes, doubt, three escalation beats, the why, the payoff)`);
-else if (words.length < 175 || words.length > 215) warn.push(`word count ${words.length} (aim for 175-215)`);
+if (words.length < 155 || words.length > 212) err.push(`word count ${words.length} (want 165-195, about 52-62 s at 190 wpm: hook, stakes, doubt, three escalation beats, the why, the payoff)`);
+else if (words.length < 165 || words.length > 195) warn.push(`word count ${words.length} (aim for 165-195)`);
 const hook = sents[0].trim(), hookN = hook.split(/\s+/).length;
 if (hookN > 12) err.push(`the hook (first sentence) has ${hookN} words: 12 or fewer, so it is said in about 2 seconds`);
 if (/^(in|on|at|during|back in|long ago|once)\b/i.test(hook) || /^\d/.test(hook)) err.push('the hook starts with a setting or date: start with the person and the strange action (see prompts/daily_task.md)');
@@ -105,5 +105,5 @@ if (STICK) {
 }
 const back = /\b(years? (earlier|before|ago)|back in \d|earlier that|it all began|flash ?back)\b/i.exec(ep.voiceover); if (back) err.push(`"${back[0]}": the story jumps back in time. Tell it in the order it happens`);
 const scenes = new Set(ep.shots.map(s => s.scene)); if (scenes.size < 3) warn.push(`only ${scenes.size} different scenes`);
-console.log(`${words.length} words, ${ep.shots.length} shots, ${scenes.size} scenes, about ${(words.length / 210 * 60).toFixed(0)} s at 210 wpm`);
+console.log(`${words.length} words, ${ep.shots.length} shots, ${scenes.size} scenes, about ${(words.length / 190 * 60).toFixed(0)} s at 190 wpm`);
 warn.forEach(w => console.log('warn:', w)); err.forEach(e => console.log('ERROR:', e)); process.exit(err.length ? 1 : 0);
