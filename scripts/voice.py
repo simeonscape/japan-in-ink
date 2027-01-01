@@ -122,7 +122,7 @@ def gemini_38(text, voice, style, wav_path, key):
     """The newer Gemini voices: a designed voice ("voice_...", made with scripts/voice_samples.py) or a prebuilt name. The style is a few words."""
     import base64, time, urllib.request
     body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}
-    for k, model in enumerate(["gemini-3.8-flash-tts", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]):
+    for k, model in enumerate(["gemini-3.8-flash-tts", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-lite-tts"]):
         if k: time.sleep(25)          # the free tier allows three requests a minute
         try:
             j = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=json.dumps(body).encode(), headers={"content-type": "application/json", "x-goog-api-key": key}), timeout=300))
