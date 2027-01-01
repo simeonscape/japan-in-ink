@@ -16,7 +16,7 @@ voice_provider: "gemini"    # gemini (free tier, GEMINI_API_KEY) | kokoro (free,
 voice_name: "voice_4qshu7tw4oe0"   # a designed Gemini voice, the woman storyteller (Sonny, 2027-01-01: "switch to it permanently"); backup is Puck | or gemini: Puck Fenrir Zephyr Charon | kokoro: am_puck am_fenrir af_heart | edge: en-US-AndrewMultilingualNeural
 elevenlabs_voice_id: ""     # only for voice_provider elevenlabs
 voice_mood: "calm, confident storyteller at a steady lively pace, the same speed all the way through, a playful smile, leaning in to share a great story, hushed at the tense moments, in control, never rushed, panicked or shouting"   # how a designed Gemini voice reads
-target_wpm: 190             # the narrator's natural pace, for a story of 165-195 words; a designed voice is sped up 3% at most
+target_wpm: 190             # the narrator's natural pace, for a story of 165-195 words; sped up 12% at most, and no sentence faster than the rest
 engine: "ink"               # Japan in Ink: sumi-e 2D engine (docs/ink_reference.md). The old 3D engine is still there for "engine" missing.
 voice_style: "Read this like a warm, energetic YouTube Shorts storyteller telling a clever story from old Japan: brisk and confident like a friend telling a great story, never rushed, with clear natural pauses at commas and full stops, a little smirk on the twists, and light character voices for quoted lines:"
 banned_topics: ["graphic violence or gore", "suicide or seppuku shown or described in detail", "real tragedies played for laughs", "living private individuals", "the atomic bombings, Nanjing, comfort women and other modern atrocities (not this channel's tone)", "anything you cannot verify"]

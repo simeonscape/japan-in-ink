@@ -127,11 +127,12 @@ def gemini_38(text, voice, style, wav_path, key):
         try:
             j = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=json.dumps(body).encode(), headers={"content-type": "application/json", "x-goog-api-key": key}), timeout=300))
             raw = base64.b64decode(j["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); open(wav_path + ".raw", "wb").write(raw)
-            subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *([] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]), "-i", wav_path + ".raw", "-af", "silenceremove=stop_periods=-1:stop_duration=0.38:stop_threshold=-40dB:stop_silence=0.38",   # these voices act, with long pauses: none longer than 0.38 s
+            subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *([] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]), "-i", wav_path + ".raw", "-af", "silenceremove=stop_periods=-1:stop_duration=0.3:stop_threshold=-40dB:stop_silence=0.3",   # these voices act, with long pauses: none longer than 0.3 s
                                    "-ar", "24000", "-ac", "1", wav_path]); os.remove(wav_path + ".raw")
             print("gemini model:", model, voice); return whisper_words(wav_path)
         except Exception as e:
-            print("gemini", model, "failed:", getattr(e, "read", lambda: b"")()[:300] or e)
+            b = getattr(e, "read", lambda: b"")().decode("utf8", "ignore")
+            print("gemini", model, "failed:", b[:160] or e, "| limit:", ", ".join(x for t in re.findall(r'"quotaId": "([^"]+)"|"quotaValue": "(\d+)"|"retryDelay": "([^"]+)"', b) for x in t if x))
     raise RuntimeError("no Gemini 3.8 voice")
 
 def gemini_tts(text, voice, style, wav_path):
@@ -248,9 +249,9 @@ def main():
     print(f"timing: {matched}/{len(words)} script words matched to the voice")
     # nudge toward the channel pace (target_wpm), but only a little: big speed-ups sound rushed and robotic
     wpm = len(words) / words[-1]["end"] * 60; target = float(channel_setting("target_wpm", "185"))
-    designed = a.provider == "gemini" and (a.voice or "").startswith("voice_")   # these sound best at their own speed
+    designed = a.provider == "gemini" and (a.voice or "").startswith("voice_")   # one even speed for the whole story (even_pace)
     if abs(wpm - target) > 8:
-        f = max(0.92, min(1.03 if designed else 1.12, target / wpm)); tmp = mp3 + ".tmp.mp3"
+        f = max(0.92, min(1.12, target / wpm)); tmp = mp3 + ".tmp.mp3"
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-filter:a", f"atempo={f:.4f}", "-b:a", "160k", tmp]); os.replace(tmp, mp3)
         for w in words: w["start"] /= f; w["end"] /= f
         print(f"tempo x{f:.2f} ({wpm:.0f} -> {target:.0f} wpm)")
