@@ -1,30 +1,27 @@
 [
  {
-  "key": "1a_grandpa_whisper",
-  "id": "voice_1dclqo6ilxgk",
-  "style": "starts as a fast, tense whisper, then bursts out loud with excitement on the last sentence",
-  "model": "gemini-3.8-flash-tts"
- },
- {
-  "key": "1b_midnight_whisper",
-  "gender": "male",
-  "design": "A man in his late thirties with a close, breathy, half-whispered voice, warm and a little husky, like someone telling you a dangerous true story in the dark. American accent, crisp consonants, wide expressive range.",
-  "style": "urgent half-whisper, wide-eyed, quick pace, gets more excited with every word",
-  "id": "voice_znnrndwohde7",
-  "model": "gemini-3.8-flash-tts"
- },
- {
-  "key": "4a_trickster_lively",
-  "id": "voice_81vangli4s51",
-  "style": "fast and thrilled, big ups and downs, gasping at the twist, grinning",
-  "model": "gemini-3.8-flash-tts"
- },
- {
-  "key": "4b_cheeky_storyteller",
+  "key": "4c_natural_actress",
   "gender": "female",
-  "design": "A woman in her late twenties with a bright but slightly husky, cheeky voice, like a witty friend who knows the best story in the room. American accent, very expressive, huge pitch range, crisp and clear.",
-  "style": "fast, astonished and amused, big ups and downs, building suspense",
-  "id": "voice_nnocb6ruklvo",
+  "design": "A professional animation and audiobook actress in her early thirties. Warm, rich, slightly smoky mid-low voice that sounds completely natural and human, with a smile you can hear, real breaths and huge expressive range. American accent, crisp and clear, studio quality.",
+  "style": "fast and thrilled, drops low and secretive on 'through the sewer', then bursts with excitement, grinning",
+  "id": "voice_4qshu7tw4oe0",
+  "model": "gemini-3.8-flash-tts"
+ },
+ {
+  "key": "4d_british_actress",
+  "gender": "female",
+  "lang": "en-GB",
+  "design": "A witty British actress in her early thirties telling a brilliant true story. Velvety, mischievous, natural and human, never robotic, with lively ups and downs and perfect comic timing. Crisp and clear, studio quality.",
+  "style": "fast and thrilled, big ups and downs, gasping at the twist, grinning",
+  "id": "voice_xxlh6xlh101l",
+  "model": "gemini-3.8-flash-tts"
+ },
+ {
+  "key": "7_clever_storyteller",
+  "gender": "male",
+  "design": "A charming man in his late twenties with a warm, bright tenor voice, a natural storyteller with a playful smirk. Sounds completely human and close, quick and clear, with his voice jumping up and down as the story twists. American accent, studio quality.",
+  "style": "fast, playful and gripping, amused disbelief, big ups and downs, building excitement",
+  "id": "voice_1gx9rv1ppadg",
   "model": "gemini-3.8-flash-tts"
  }
 ]
