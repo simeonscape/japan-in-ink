@@ -1,0 +1,25 @@
+1_campfire_grandpa
+   voice_1dclqo6ilxgk
+[mp3 @ 0x555866daa8c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/1_campfire_grandpa.mp3 6.350998 s
+2_samurai_narrator
+   voice_um94fnyk8nho
+[mp3 @ 0x5613f84a88c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/2_samurai_narrator.mp3 9.260340 s
+3_hyped_best_friend
+   voice_d9wtawkcsglv
+[mp3 @ 0x55bacbde18c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/3_hyped_best_friend.mp3 6.726122 s
+4_sly_trickster
+   voice_81vangli4s51
+[mp3 @ 0x562b34f9d8c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/4_sly_trickster.mp3 6.595624 s
+5_movie_trailer
+   voice_dxz97wm5jk9j
+[mp3 @ 0x5624f29de8c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/5_movie_trailer.mp3 6.232041 s
+6_british_wit
+   voice_6vatyvd322v4
+[mp3 @ 0x55f2335068c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/6_british_wit.mp3 6.599410 s
+6 of 6 voices
