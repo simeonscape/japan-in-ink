@@ -1,7 +1,6 @@
 {"text": "He's crawling out of a castle... through the SEWER. Behind him, five HUNDRED friends are trapped!",
  "voices": [
-  {"key": "1a_grandpa_whisper", "id": "voice_1dclqo6ilxgk", "style": "starts as a fast, tense whisper, then bursts out loud with excitement on the last sentence"},
-  {"key": "1b_midnight_whisper", "gender": "male", "design": "A man in his late thirties with a close, breathy, half-whispered voice, warm and a little husky, like someone telling you a dangerous true story in the dark. American accent, crisp consonants, wide expressive range.", "style": "urgent half-whisper, wide-eyed, quick pace, gets more excited with every word"},
-  {"key": "4a_trickster_lively", "id": "voice_81vangli4s51", "style": "fast and thrilled, big ups and downs, gasping at the twist, grinning"},
-  {"key": "4b_cheeky_storyteller", "gender": "female", "design": "A woman in her late twenties with a bright but slightly husky, cheeky voice, like a witty friend who knows the best story in the room. American accent, very expressive, huge pitch range, crisp and clear.", "style": "fast, astonished and amused, big ups and downs, building suspense"}
+  {"key": "4e_calm_confident", "id": "voice_4qshu7tw4oe0", "style": "calm, confident and quick, a playful smile, leaning in to share a great story, in control, never panicked or shouting"},
+  {"key": "4f_cool_amused", "id": "voice_4qshu7tw4oe0", "style": "cool, sly and amused, smooth quick pace, relaxed, enjoying the twist"},
+  {"key": "8_deep_shorts_voice", "gender": "male", "design": "A man around forty with a deep, rich, resonant American voice, confident and punchy, like the narrator of a hugely popular true-story channel. Smooth low tone with a strong character, natural and human, crisp and clear, studio quality.", "style": "gripping and confident, quick and punchy, strong emphasis on the key words, suspense that builds to the twist"}
  ]}

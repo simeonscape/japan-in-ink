@@ -127,7 +127,8 @@ def gemini_38(text, voice, style, wav_path, key):
         try:
             j = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=json.dumps(body).encode(), headers={"content-type": "application/json", "x-goog-api-key": key}), timeout=300))
             raw = base64.b64decode(j["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); open(wav_path + ".raw", "wb").write(raw)
-            subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *([] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]), "-i", wav_path + ".raw", "-ar", "24000", "-ac", "1", wav_path]); os.remove(wav_path + ".raw")
+            subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *([] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]), "-i", wav_path + ".raw", "-af", "silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-38dB:stop_silence=0.2",   # these voices act, with long pauses: none longer than 0.2 s
+                                   "-ar", "24000", "-ac", "1", wav_path]); os.remove(wav_path + ".raw")
             print("gemini model:", model, voice); return whisper_words(wav_path)
         except Exception as e:
             print("gemini", model, "failed:", getattr(e, "read", lambda: b"")()[:300] or e)
