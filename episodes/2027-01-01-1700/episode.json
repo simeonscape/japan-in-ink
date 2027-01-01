@@ -1,0 +1,7091 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "figures": "stick",
+ "film_crowd": false,
+ "hero": "hero",
+ "place": "Nagashino",
+ "year": 1575,
+ "seal": "叫",
+ "music_mood": "edo",
+ "title": "He Escapes Through the Castle Sewer",
+ "film_mood": "day",
+ "voiceover": "He's crawling out of a castle through the sewer. Behind him, five hundred friends are trapped. The enemy burned all their food. In a few days, they starve. So Suneemon, a simple foot soldier, has to sneak out and find help. \"You'll never make it!\" Because fifteen thousand enemies wait outside. First, the river. It's strung with ropes and wooden clappers. One bump, and he's dead. So he swims without a sound. Then he runs forty miles, over the mountains. And he finds thirty thousand soldiers ready to march. His friends are saved! But his friends don't know that. They could give up tonight. So he turns around, and runs all the way back. But right outside the castle, they catch him. Now the enemy lord smiles. \"Tell your friends nobody is coming. Do it, and you live.\" He looks at the castle. And he says yes. So they march him up to the wall. His friends look down. \"Is help coming?!\" Suneemon takes a deep breath: \"Thirty thousand men are coming! Three more days! Hold on!\" It costs him his life. But his friends hold on. And the army comes. You see, he couldn't sneak past that army twice. So he let it walk him right to the wall.",
+ "film_cast": {
+  "hero": {
+   "type": "farmer",
+   "hat": "band",
+   "robe": "#2f6fb0",
+   "obi": "#e8e0ce"
+  },
+  "lord": {
+   "type": "lord",
+   "hat": "kabuto",
+   "lac": "#7a2026",
+   "lace": "#e0b44a",
+   "robe": "#8c1f28",
+   "obi": "#e0b44a"
+  },
+  "tak": {
+   "type": "soldier",
+   "robe": "#a8332c",
+   "obi": "#2a2a2a",
+   "lac": "#6e2026"
+  },
+  "tak2": {
+   "type": "soldier",
+   "robe": "#5a2030",
+   "obi": "#e0b44a",
+   "lac": "#8a2a28",
+   "hatCol": "#7a2024"
+  },
+  "pal": {
+   "type": "soldier",
+   "robe": "#2f7f8c",
+   "obi": "#e8e0ce",
+   "lac": "#2c4a5c",
+   "lace": "#e8e0ce"
+  },
+  "pal2": {
+   "type": "farmer",
+   "hat": "topknot",
+   "robe": "#c48c3c",
+   "obi": "#2a4a5c"
+  },
+  "pal3": {
+   "type": "soldier",
+   "robe": "#4d8a5c",
+   "obi": "#e8e0ce",
+   "lac": "#2c4a5c",
+   "lace": "#e8e0ce",
+   "hat": "band",
+   "band": "#f2ead6"
+  },
+  "ally": {
+   "type": "soldier",
+   "robe": "#2c4f94",
+   "obi": "#e0b44a",
+   "lac": "#2f4f8c",
+   "lace": "#e8dcb8",
+   "hatCol": "#28406e"
+  },
+  "oda": {
+   "type": "samurai",
+   "hat": "kabuto",
+   "robe": "#2f4a8c",
+   "obi": "#e0b44a",
+   "hak": "#3c4262",
+   "lac": "#2c3f74",
+   "lace": "#e8dcb8"
+  }
+ },
+ "facts": [
+  "In May 1575 Takeda Katsuyori besieged Nagashino Castle with about 15,000 men; about 500 defended it, and its food storehouse had burned, leaving it only days of food [ja.wikipedia.org/wiki/鳥居強右衛門; aichinow.pref.aichi.jp/en/columns/detail/135].",
+  "Torii Suneemon, a low-ranked foot soldier (ashigaru), was sent for help on the night of the 14th; he left through the castle's drain and got past the Takeda nets hung with clappers in the river [ja.wikipedia.org; tabi-mag.jp/ai0255; intojapanwaraku.com/culture/107138].",
+  "The way to Okazaki was about 65 km, 40 miles; there he found Oda Nobunaga's army of about 30,000 with Tokugawa Ieyasu's men [ja.wikipedia.org; intojapanwaraku.com/culture/107138].",
+  "He turned straight back and was caught near the castle on the 16th [tabi-mag.jp/ai0255; serai.jp/hobby/1128712].",
+  "The Takeda offered him his life and a good position if he told the castle no help was coming; he outwardly agreed [ja.wikipedia.org; serai.jp/hobby/1128712/2].",
+  "In front of the castle he shouted that help would arrive in two or three days and to hold out until then. He was killed for it [ja.wikipedia.org; en.wikipedia.org/wiki/Torii_Suneemon].",
+  "The castle held until the relief army came and beat the Takeda at the Battle of Nagashino on the 21st [en.wikipedia.org/wiki/Battle_of_Nagashino]."
+ ],
+ "description": "Nagashino Castle, 1575. Foot soldier Torii Suneemon slips out of a besieged castle to find help, is caught on the way back, and agrees to tell his friends that nobody is coming. What he shouted instead made him one of the most famous foot soldiers in Japan. The soldiers' lines are dramatized.\n\n#japan #japanesehistory #samurai #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#samurai",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "This really happened, at Nagashino Castle in 1575. Would you have shouted it?",
+ "title_options": [
+  "He Escapes Through the Castle Sewer",
+  "He Said Yes to the Enemy",
+  "The Enemy Walked Him to the Wall"
+ ],
+ "shots": [
+  {
+   "words": "He's crawling out of a castle through the sewer.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.35,
+        -0.25,
+        0.42
+       ],
+       [
+        0.05,
+        2.4,
+        0.42
+       ],
+       30
+      ],
+      [
+       "@out",
+       [
+        -0.75,
+        -0.9,
+        0.6
+       ],
+       [
+        0.05,
+        2.0,
+        0.5
+       ]
+      ],
+      [
+       1,
+       [
+        -0.8,
+        -1.6,
+        0.95
+       ],
+       [
+        0.4,
+        1.5,
+        0.8
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@crawling-.1",
+       0.8
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "crawl",
+         "face": "strain"
+        }
+       ],
+       [
+        "@through+.1",
+        {
+         "pose": "crouch",
+         "face": "worried",
+         "look": [
+          -1,
+          0
+         ]
+        }
+       ],
+       [
+        "@sewer+.15",
+        {
+         "pose": "crouch",
+         "face": "worried",
+         "look": [
+          1,
+          -0.3
+         ],
+         "dir": "right"
+        }
+       ]
+      ],
+      "face": "right",
+      "dust": 0,
+      "path": [
+       [
+        0,
+        0.0,
+        2.98
+       ],
+       [
+        "@crawling",
+        0.0,
+        2.8
+       ],
+       [
+        "@castle+.2",
+        0.05,
+        1.75
+       ],
+       [
+        "@sewer",
+        0.2,
+        1.35
+       ],
+       [
+        1,
+        0.2,
+        1.35
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6,
+      "kick": "@crawling-.1"
+     },
+     {
+      "set": "splash",
+      "x": 0.05,
+      "d": 2.0,
+      "z": 0.02,
+      "t": "@out",
+      "size": 0.25
+     },
+     {
+      "set": "splash",
+      "x": 0.05,
+      "d": 1.7,
+      "z": 0.02,
+      "t": "@castle",
+      "size": 0.3
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   },
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "Behind him, five hundred friends are trapped.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.75,
+        -1.3,
+        1.0
+       ],
+       [
+        0.15,
+        1.5,
+        0.95
+       ]
+      ],
+      [
+       "@him",
+       [
+        0.7,
+        -1.3,
+        1.1
+       ],
+       [
+        0.15,
+        1.6,
+        1.1
+       ]
+      ],
+      [
+       "@friends",
+       [
+        0.15,
+        0.55,
+        2.9
+       ],
+       [
+        0.0,
+        3.9,
+        2.95
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0.75,
+        3.0
+       ],
+       [
+        0,
+        3.9,
+        2.95
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "face": "worried"
+        }
+       ],
+       [
+        "@him-.1",
+        {
+         "back": 1,
+         "tilt": -8
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.2,
+      "d": 1.35
+     },
+     {
+      "who": "pal",
+      "act": [
+       [
+        0,
+        {
+         "face": "scared"
+        }
+       ],
+       [
+        "@hundred",
+        {
+         "pose": "headhold",
+         "face": "scared"
+        }
+       ],
+       [
+        "@trapped",
+        {
+         "pose": "shrug",
+         "face": "worried"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -1.9,
+        4.0,
+        2.02
+       ],
+       [
+        "@hundred-.2",
+        -1.6,
+        4.0,
+        2.02
+       ],
+       [
+        "@friends+.3",
+        -0.55,
+        3.85,
+        2.02
+       ],
+       [
+        1,
+        -0.5,
+        3.85,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal2",
+      "act": [
+       [
+        0,
+        {
+         "pose": "wave",
+         "face": "worried"
+        }
+       ],
+       [
+        "@are",
+        {
+         "pose": "reach",
+         "face": "worried",
+         "lean": 10,
+         "look": [
+          0,
+          1
+         ]
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        0.5,
+        3.7,
+        2.02
+       ],
+       [
+        1,
+        0.5,
+        3.7,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal3",
+      "act": [
+       [
+        0,
+        {
+         "face": "scared"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        3.2,
+        4.6,
+        2.02
+       ],
+       [
+        "@five",
+        3.0,
+        4.6,
+        2.02
+       ],
+       [
+        1,
+        -2.2,
+        4.6,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal",
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "seed": 3,
+      "path": [
+       [
+        0,
+        -3.5,
+        5.0,
+        2.02
+       ],
+       [
+        "@hundred",
+        -2.6,
+        5.0,
+        2.02
+       ],
+       [
+        1,
+        1.6,
+        5.0,
+        2.02
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "The enemy burned all their food. In a few days, they starve.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.5,
+        -3.1,
+        1.35
+       ],
+       [
+        0.2,
+        1.0,
+        1.15
+       ]
+      ],
+      [
+       "@burned",
+       [
+        -0.1,
+        -2.9,
+        1.2
+       ],
+       [
+        0.2,
+        1.0,
+        0.95
+       ]
+      ],
+      [
+       "@food+.4",
+       [
+        0.0,
+        -2.9,
+        1.15
+       ],
+       [
+        0,
+        1,
+        0.95
+       ]
+      ],
+      [
+       "@days",
+       [
+        -0.35,
+        -2.1,
+        0.85
+       ],
+       [
+        -0.38,
+        0.2,
+        0.8
+       ]
+      ],
+      [
+       1,
+       [
+        -0.3,
+        -1.9,
+        0.8
+       ],
+       [
+        -0.38,
+        0.2,
+        0.76
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@burned-.05",
+       0.6
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "act": [
+       [
+        0,
+        {
+         "face": "shock"
+        }
+       ],
+       [
+        "@burned",
+        {
+         "pose": "shock",
+         "face": "shock"
+        }
+       ],
+       [
+        "@all",
+        {
+         "keep": 1,
+         "handR": [
+          250,
+          -560
+         ],
+         "handL": [
+          210,
+          -520
+         ],
+         "face": "scared"
+        }
+       ],
+       [
+        "@food",
+        {
+         "pose": "shock",
+         "lean": -20,
+         "face": "scared"
+        },
+        "snap"
+       ],
+       [
+        "@In",
+        {
+         "pose": "headhold",
+         "face": "cry"
+        }
+       ],
+       [
+        "@few",
+        {
+         "pose": "kneel",
+         "handL": [
+          70,
+          -260
+         ],
+         "handR": [
+          150,
+          -265
+         ],
+         "kindL": "open",
+         "kindR": "open",
+         "face": "sad",
+         "tilt": 8
+        },
+        "soft"
+       ],
+       [
+        "@starve",
+        {
+         "pose": "kneel",
+         "face": "cry",
+         "tilt": 24,
+         "lean": 18
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -2.6,
+        -0.2
+       ],
+       [
+        "@burned-.3",
+        -2.4,
+        -0.1
+       ],
+       [
+        "@all+.2",
+        -0.62,
+        0.25
+       ],
+       [
+        1,
+        -0.62,
+        0.25
+       ]
+      ]
+     },
+     {
+      "who": "pal2",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@burned",
+        {
+         "pose": "shock"
+        }
+       ],
+       [
+        "@all",
+        {
+         "face": "scared"
+        }
+       ]
+      ],
+      "face": "left",
+      "jump": [
+       [
+        "@burned",
+        0.28
+       ]
+      ],
+      "path": [
+       [
+        0,
+        0.95,
+        0.5
+       ],
+       [
+        "@burned+.1",
+        0.95,
+        0.5
+       ],
+       [
+        "@food",
+        2.6,
+        0.1
+       ],
+       [
+        1,
+        3.2,
+        0.1
+       ]
+      ]
+     },
+     {
+      "who": "pal3",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@food",
+        {
+         "pose": "shrug",
+         "face": "sad"
+        }
+       ],
+       [
+        "@few",
+        {
+         "pose": "sit",
+         "face": "sad",
+         "tilt": 12,
+         "dir": "left"
+        },
+        "soft"
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        1.9,
+        2.3
+       ],
+       [
+        "@burned+.2",
+        1.9,
+        2.3
+       ],
+       [
+        "@food+.2",
+        1.0,
+        2.0
+       ],
+       [
+        1,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "burnt",
+      "x": 0.25,
+      "d": 1.35,
+      "s": 1.15,
+      "grow": [
+       "@burned",
+       "@food+.2"
+      ]
+     },
+     {
+      "set": "arrow",
+      "x": 0.25,
+      "d": 1.2,
+      "from": [
+       -3.5,
+       2.0,
+       4.6
+      ],
+      "hit": [
+       -0.25,
+       -0.12,
+       1.15
+      ],
+      "t": "@burned-.05",
+      "fire": 1,
+      "flight": 0.5
+     },
+     {
+      "set": "arrow",
+      "x": 0.25,
+      "d": 1.2,
+      "from": [
+       -3.0,
+       2.6,
+       4.8
+      ],
+      "hit": [
+       0.55,
+       -0.1,
+       0.72
+      ],
+      "t": "@all+.05",
+      "fire": 1
+     },
+     {
+      "set": "arrow",
+      "x": -1.35,
+      "d": 0.9,
+      "from": [
+       -3.5,
+       3,
+       4.8
+      ],
+      "hit": [
+       0,
+       0,
+       0.02
+      ],
+      "t": "@their+.1",
+      "fire": 1
+     },
+     {
+      "set": "sparks",
+      "x": 0.1,
+      "d": 1.0,
+      "z": 1.0,
+      "t": "@burned-.03",
+      "n": 24
+     },
+     {
+      "set": "bowl",
+      "x": -0.42,
+      "d": 0.18,
+      "z": 0.45,
+      "t": "@starve",
+      "show": "@a"
+     }
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So Suneemon, a simple foot soldier, has to sneak out and find help.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.1,
+        -0.95,
+        0.95
+       ],
+       [
+        0.1,
+        1.4,
+        0.95
+       ]
+      ],
+      [
+       "@soldier",
+       [
+        0.05,
+        -1.2,
+        1.0
+       ],
+       [
+        0.15,
+        1.4,
+        1.05
+       ]
+      ],
+      [
+       "@sneak",
+       [
+        0.7,
+        -1.9,
+        1.0
+       ],
+       [
+        0.9,
+        1.3,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        2.6,
+        -2.1,
+        1.05
+       ],
+       [
+        2.7,
+        1.3,
+        1.0
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "face": "worried"
+        }
+       ],
+       [
+        "@Suneemon",
+        {
+         "handL": [
+          -150,
+          -860
+         ],
+         "handR": [
+          120,
+          -880
+         ],
+         "bendL": 1,
+         "bendR": -1,
+         "face": "brave",
+         "lean": -3
+        }
+       ],
+       [
+        "@a",
+        {
+         "handL": [
+          -190,
+          -820
+         ],
+         "handR": [
+          -40,
+          -850
+         ],
+         "bendL": 1,
+         "bendR": -1,
+         "face": "strain",
+         "tilt": 6
+        },
+        "snap"
+       ],
+       [
+        "@simple",
+        {
+         "pose": "hips",
+         "face": "brave"
+        }
+       ],
+       [
+        "@soldier",
+        {
+         "pose": "crossed",
+         "face": "proud",
+         "tilt": -4
+        }
+       ],
+       [
+        "@has",
+        {
+         "pose": "sneak",
+         "face": "worried"
+        },
+        "snap"
+       ],
+       [
+        "@out",
+        {
+         "pose": "sneak",
+         "face": "worried",
+         "look": [
+          -1,
+          0
+         ]
+        }
+       ],
+       [
+        "@find",
+        {
+         "pose": "sneak",
+         "face": "scared",
+         "dir": "left",
+         "hip": [
+          -20,
+          -250
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@help-.1",
+        {
+         "pose": "sneak",
+         "face": "worried"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        0.1,
+        1.3
+       ],
+       [
+        "@has+.1",
+        0.1,
+        1.3
+       ],
+       [
+        "@and",
+        1.75,
+        1.25
+       ],
+       [
+        "@find+.15",
+        1.8,
+        1.25
+       ],
+       [
+        1,
+        2.9,
+        1.2
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6,
+      "kick": -2
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   },
+   "callout": "Suneemon"
+  },
+  {
+   "words": "\"You'll never make it!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.7,
+        -1.5,
+        0.95
+       ],
+       [
+        0.25,
+        2.0,
+        0.85
+       ]
+      ],
+      [
+       1,
+       [
+        0.55,
+        -1.05,
+        0.85
+       ],
+       [
+        0.25,
+        2.0,
+        0.8
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@it",
+       0.5
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal3",
+      "act": [
+       [
+        0,
+        {
+         "pose": "crawl",
+         "face": "scared"
+        }
+       ],
+       [
+        "@never",
+        {
+         "pose": "crouch",
+         "face": "shout",
+         "handR": [
+          270,
+          -330
+         ],
+         "kindR": "point",
+         "handL": [
+          -120,
+          -260
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@it-.05",
+        {
+         "pose": "crouch",
+         "lean": -26,
+         "handL": [
+          -190,
+          -360
+         ],
+         "handR": [
+          150,
+          -420
+         ],
+         "kindL": "open",
+         "kindR": "open",
+         "face": "scared"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "talk": [
+       [
+        "@You'll",
+        "@it"
+       ]
+      ],
+      "dust": 0,
+      "path": [
+       [
+        0,
+        -0.1,
+        2.7
+       ],
+       [
+        "@never",
+        -0.05,
+        1.95
+       ],
+       [
+        "@it",
+        -0.05,
+        1.95
+       ],
+       [
+        "@it+.25",
+        -0.1,
+        3.1
+       ],
+       [
+        1,
+        -0.1,
+        3.3
+       ]
+      ]
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried",
+         "dir": "left"
+        }
+       ],
+       [
+        "@make",
+        {
+         "pose": "windup",
+         "face": "bored",
+         "dir": "left"
+        }
+       ],
+       [
+        "@it",
+        {
+         "pose": "push",
+         "face": "bored",
+         "dir": "left"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        0.95,
+        1.75
+       ],
+       [
+        "@make",
+        0.85,
+        1.75
+       ],
+       [
+        "@it",
+        0.52,
+        1.85
+       ],
+       [
+        1,
+        0.6,
+        1.8
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5,
+      "drain": 1,
+      "tower": 4.6,
+      "kick": -2
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "Because fifteen thousand enemies wait outside.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.3,
+        -2.9,
+        0.95
+       ],
+       [
+        0.2,
+        1.2,
+        0.95
+       ]
+      ],
+      [
+       "@thousand",
+       [
+        -0.1,
+        -3.1,
+        1.3
+       ],
+       [
+        0.15,
+        2,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        0.1,
+        -3.9,
+        3.3
+       ],
+       [
+        0.1,
+        4.5,
+        0.6
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "back": 1
+        }
+       ],
+       [
+        "@fifteen",
+        {
+         "pose": "crouch",
+         "back": 1,
+         "hip": [
+          -30,
+          -150
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@wait",
+        {
+         "pose": "headhold",
+         "back": 1,
+         "hip": [
+          -30,
+          -190
+         ],
+         "footL": [
+          -90,
+          0
+         ],
+         "footR": [
+          90,
+          0
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.35,
+        -1.1
+       ],
+       [
+        1,
+        -0.35,
+        -1.1
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "bored"
+      },
+      "face": "right",
+      "hold": "spear",
+      "path": [
+       [
+        0,
+        -2.2,
+        0.3
+       ],
+       [
+        1,
+        1.7,
+        0.3
+       ]
+      ]
+     },
+     {
+      "who": "tak2",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "angry"
+      },
+      "face": "right",
+      "hold": "torch",
+      "lag": 0.4,
+      "path": [
+       [
+        0,
+        -3.2,
+        0.45
+       ],
+       [
+        1,
+        0.7,
+        0.45
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "bored"
+      },
+      "face": "right",
+      "hold": "spear",
+      "seed": 2,
+      "lag": 0.7,
+      "path": [
+       [
+        0,
+        -4.2,
+        0.3
+       ],
+       [
+        1,
+        -0.3,
+        0.3
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "face": "bored"
+        }
+       ],
+       [
+        "@wait",
+        {
+         "face": "angry",
+         "look": [
+          -1,
+          0
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "many": [
+       6,
+       4,
+       1.05,
+       1.25
+      ],
+      "hold": "spear",
+      "vary": 3,
+      "x": 0.3,
+      "d": 3.2
+     },
+     {
+      "who": "tak2",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hold",
+         "face": "bored"
+        }
+       ],
+       [
+        "@thousand",
+        {
+         "pose": "push",
+         "lean": 12,
+         "handR": [
+          230,
+          -560
+         ],
+         "handL": [
+          180,
+          -520
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@wait",
+        {
+         "pose": "hips",
+         "face": "proud"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": -1.3,
+      "d": 2.0
+     }
+    ],
+    "sets": [
+     {
+      "set": "brazier",
+      "x": -0.65,
+      "d": 2.1
+     },
+     {
+      "set": "sparks",
+      "x": -0.65,
+      "d": 2.05,
+      "z": 1.45,
+      "t": "@thousand",
+      "n": 22
+     },
+     {
+      "set": "brazier",
+      "x": 1.9,
+      "d": 3.4
+     },
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 8.6,
+      "n": 8,
+      "col": "red",
+      "crest": "black"
+     }
+    ],
+    "hide": [
+     "sk1*",
+     "skb*"
+    ],
+    "mood": "night"
+   },
+   "callout": "15,000 enemies"
+  },
+  {
+   "words": "First, the river. It's strung with ropes and wooden clappers.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -1.3,
+        -5.6,
+        2.0
+       ],
+       [
+        -0.9,
+        1.2,
+        1.35
+       ]
+      ],
+      [
+       "@river",
+       [
+        -1.0,
+        -4.6,
+        1.9
+       ],
+       [
+        -0.4,
+        1.4,
+        1.0
+       ]
+      ],
+      [
+       "@It's",
+       [
+        -0.5,
+        -2.6,
+        1.4
+       ],
+       [
+        0.5,
+        1.6,
+        0.9
+       ]
+      ],
+      [
+       "@ropes",
+       [
+        0.3,
+        -1.2,
+        1.1
+       ],
+       [
+        1.55,
+        1.3,
+        1.2
+       ]
+      ],
+      [
+       1,
+       [
+        0.72,
+        -1.05,
+        1.12
+       ],
+       [
+        1.6,
+        1.2,
+        1.12
+       ],
+       32
+      ]
+     ],
+     "kick": [
+      [
+       "@river",
+       0.3
+      ],
+      [
+       "@clappers+.1",
+       0.4
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "brave"
+        }
+       ],
+       [
+        "@the",
+        {
+         "pose": "shock",
+         "face": "strain"
+        }
+       ],
+       [
+        "@river",
+        {
+         "pose": "crouch",
+         "face": "breath"
+        },
+        "fall"
+       ],
+       [
+        "@It's",
+        {
+         "face": "breath",
+         "tilt": -8
+        }
+       ],
+       [
+        "@wooden",
+        {
+         "face": "worried",
+         "look": [
+          1,
+          -1
+         ],
+         "tilt": -16
+        }
+       ],
+       [
+        "@clappers+.12",
+        {
+         "face": "shock",
+         "look": [
+          1,
+          -1
+         ],
+         "tilt": -10
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "jump": [
+       [
+        "@river-.42",
+        0.45
+       ]
+      ],
+      "dust": 0,
+      "path": [
+       [
+        0,
+        -2.0,
+        -2.6,
+        0.78
+       ],
+       [
+        "@First+.25",
+        -1.4,
+        -2.1,
+        0.78
+       ],
+       [
+        "@river",
+        -0.55,
+        -0.1,
+        0.4
+       ],
+       [
+        "@river+.12",
+        -0.5,
+        0.1,
+        -0.7
+       ],
+       [
+        "@river+.45",
+        -0.4,
+        0.2,
+        -0.52
+       ],
+       [
+        "@It's+.25",
+        0.1,
+        0.5,
+        -1.35
+       ],
+       [
+        "@and",
+        1.1,
+        0.9,
+        -1.35
+       ],
+       [
+        "@wooden+.2",
+        1.22,
+        0.95,
+        -0.46
+       ],
+       [
+        1,
+        1.25,
+        0.95,
+        -0.52
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": {
+       "face": "bored"
+      },
+      "face": "right",
+      "hold": "spear",
+      "up": 1.12,
+      "x": 1.0,
+      "d": 9.0
+     },
+     {
+      "who": "tak2",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "bored"
+      },
+      "face": "right",
+      "hold": "torch",
+      "path": [
+       [
+        0,
+        3.6,
+        9.1,
+        1.12
+       ],
+       [
+        1,
+        2.2,
+        9.1,
+        1.12
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": -1.7,
+      "rope_from": -1.7,
+      "alarm": [
+       "@clappers+.1",
+       0.6
+      ],
+      "swim": [
+       [
+        "@river+.05",
+        -0.45,
+        -0.9
+       ],
+       [
+        "@and",
+        1.05,
+        -0.1
+       ],
+       [
+        1,
+        1.2,
+        -0.1
+       ]
+      ]
+     },
+     {
+      "set": "splash",
+      "x": -0.5,
+      "d": 0.05,
+      "z": 0.55,
+      "t": "@river",
+      "size": 1.25,
+      "n": 40
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "One bump, and he's dead.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.55,
+        -1.9,
+        1.15
+       ],
+       [
+        0.75,
+        0.9,
+        1.0
+       ]
+      ],
+      [
+       "@bump",
+       [
+        0.65,
+        -1.8,
+        1.1
+       ],
+       [
+        0.85,
+        0.9,
+        1.02
+       ]
+      ],
+      [
+       1,
+       [
+        0.5,
+        -1.9,
+        1.1
+       ],
+       [
+        0.75,
+        0.9,
+        1.02
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@bump",
+       0.7
+      ],
+      [
+       "@dead-.05",
+       1
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ],
+       [
+        "@bump",
+        {
+         "face": "shock",
+         "look": [
+          1,
+          0
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@dead",
+        {
+         "face": "scared",
+         "tilt": -14,
+         "lean": -12
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        0.55,
+        0.35,
+        -0.52
+       ],
+       [
+        "@bump",
+        0.55,
+        0.35,
+        -0.52
+       ],
+       [
+        1,
+        0.38,
+        0.3,
+        -0.6
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "bored"
+        }
+       ],
+       [
+        "@bump+.05",
+        {
+         "face": "angry",
+         "keep": 1,
+         "handR": [
+          120,
+          -840
+         ],
+         "handL": [
+          60,
+          -560
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@dead-.1",
+        {
+         "pose": "push",
+         "keep": 1,
+         "face": "shout",
+         "handR": [
+          320,
+          -600
+         ]
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "hold": "spear",
+      "throw": [
+       "@dead-.12",
+       -3,
+       1,
+       0
+      ],
+      "path": [
+       [
+        0,
+        0.95,
+        3.6,
+        0.66
+       ],
+       [
+        1,
+        0.95,
+        3.6,
+        0.66
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": null,
+      "rope_from": -1.7,
+      "alarm": [
+       "@bump",
+       0.0
+      ],
+      "swim": [
+       [
+        0.55,
+        -0.65
+       ],
+       [
+        0.45,
+        -0.7
+       ]
+      ]
+     },
+     {
+      "set": "log",
+      "x": 1.45,
+      "d": 1.0,
+      "z": 0.55,
+      "from": -2.6,
+      "t": "@bump"
+     },
+     {
+      "set": "splash",
+      "x": 1.4,
+      "d": 1.0,
+      "z": 0.55,
+      "t": "@bump",
+      "size": 0.5
+     },
+     {
+      "set": "arrow",
+      "x": 1.3,
+      "d": 1.0,
+      "from": [
+       -0.4,
+       2.6,
+       1.7
+      ],
+      "hit": [
+       0.05,
+       0,
+       0.62
+      ],
+      "t": "@dead",
+      "flight": 0.2,
+      "arc": 0.08,
+      "spear": 1
+     },
+     {
+      "set": "boat",
+      "x": 1.0,
+      "d": 3.6
+     },
+     {
+      "set": "splash",
+      "x": 1.3,
+      "d": 1.0,
+      "z": 0.55,
+      "t": "@dead",
+      "size": 1.1
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So he swims without a sound.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.1,
+        -2.2,
+        1.15
+       ],
+       [
+        0.5,
+        0.8,
+        0.85
+       ]
+      ],
+      [
+       "@swims",
+       [
+        0.35,
+        -2.1,
+        1.1
+       ],
+       [
+        0.75,
+        0.8,
+        0.85
+       ]
+      ],
+      [
+       "@a",
+       [
+        1.2,
+        -2.0,
+        1.05
+       ],
+       [
+        1.8,
+        0.8,
+        0.88
+       ]
+      ],
+      [
+       1,
+       [
+        1.75,
+        -1.9,
+        1.05
+       ],
+       [
+        2.2,
+        0.8,
+        0.9
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried",
+         "look": [
+          1,
+          -0.6
+         ]
+        }
+       ],
+       [
+        "@he",
+        {
+         "face": "breath",
+         "tilt": -12
+        }
+       ],
+       [
+        "@swims",
+        {
+         "face": "breath",
+         "tilt": 10,
+         "lean": 12
+        },
+        "soft"
+       ],
+       [
+        "@sound-.1",
+        {
+         "face": "breath",
+         "tilt": -14
+        },
+        "snap"
+       ],
+       [
+        "@sound+.35",
+        {
+         "face": "smile"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        0.55,
+        0.45,
+        -0.52
+       ],
+       [
+        "@he+.1",
+        0.65,
+        0.45,
+        -0.48
+       ],
+       [
+        "@swims+.25",
+        1.1,
+        0.45,
+        -1.45
+       ],
+       [
+        "@a",
+        1.95,
+        0.45,
+        -1.45
+       ],
+       [
+        "@sound+.15",
+        2.25,
+        0.45,
+        -0.44
+       ],
+       [
+        1,
+        2.4,
+        0.45,
+        -0.5
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "river",
+      "x": 0,
+      "d": 1.0,
+      "ropes": [
+       1.6
+      ],
+      "near": null,
+      "rope_from": -1.7,
+      "swim": [
+       [
+        0,
+        0.55,
+        -0.55
+       ],
+       [
+        "@swims",
+        1.0,
+        -0.55
+       ],
+       [
+        "@a",
+        1.95,
+        -0.55
+       ],
+       [
+        1,
+        2.4,
+        -0.55
+       ]
+      ]
+     },
+     {
+      "set": "splash",
+      "x": 2.25,
+      "d": 0.8,
+      "z": 0.55,
+      "t": "@sound+.05",
+      "size": 0.5
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "Then he runs forty miles,",
+   "film": {
+    "view": "bamboo/path",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.5,
+        -3.0,
+        0.75
+       ],
+       [
+        0.05,
+        1,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -2.7,
+        0.7
+       ],
+       [
+        0.05,
+        1,
+        1.02
+       ]
+      ]
+     ],
+     "follow": "hero"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "strain"
+        }
+       ],
+       [
+        "@forty+.1",
+        {
+         "face": "brave"
+        }
+       ]
+      ],
+      "face": "right",
+      "jump": [
+       [
+        "@forty+.05",
+        0.45
+       ]
+      ],
+      "path": [
+       [
+        0,
+        -0.9,
+        6.5
+       ],
+       [
+        1,
+        0.5,
+        -0.3
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "log",
+      "x": -0.25,
+      "d": 2.9,
+      "z": 0.12,
+      "from": 0,
+      "t": 9
+     }
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "over the mountains.",
+   "film": {
+    "view": "pass/road",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.35,
+        -3.0,
+        0.7
+       ],
+       [
+        0,
+        1,
+        1.1
+       ]
+      ],
+      [
+       1,
+       [
+        0.15,
+        -2.7,
+        0.65
+       ],
+       [
+        0.35,
+        1,
+        1.1
+       ]
+      ]
+     ],
+     "follow": "hero"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "strain"
+        }
+       ],
+       [
+        "@mountains",
+        {
+         "face": "happy"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -2.6,
+        1.2
+       ],
+       [
+        1,
+        1.6,
+        -0.2
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "roadside",
+      "x": 0,
+      "d": 0.5,
+      "len": 12,
+      "near": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "words": "And he finds thirty thousand soldiers ready to march.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.9,
+        -3.3,
+        1.0
+       ],
+       [
+        -0.6,
+        1,
+        1.05
+       ]
+      ],
+      [
+       "@finds",
+       [
+        -0.3,
+        -3.4,
+        1.05
+       ],
+       [
+        0,
+        1,
+        1.05
+       ]
+      ],
+      [
+       "@soldiers",
+       [
+        0,
+        -3.6,
+        2.1
+       ],
+       [
+        0,
+        4,
+        1.4
+       ]
+      ],
+      [
+       "@ready",
+       [
+        0,
+        -3.8,
+        2.5
+       ],
+       [
+        0.1,
+        4,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        0.3,
+        -2.6,
+        1.2
+       ],
+       [
+        0.55,
+        2,
+        1.25
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@march-.05",
+       0.6
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "ally",
+      "act": [
+       [
+        0,
+        {
+         "pose": "stand",
+         "face": "brave"
+        }
+       ],
+       [
+        "@ready",
+        {
+         "pose": "stand",
+         "face": "brave",
+         "hip": [
+          0,
+          -370
+         ]
+        }
+       ],
+       [
+        "@march-.02",
+        {
+         "keep": 1,
+         "handR": [
+          170,
+          -760
+         ],
+         "face": "shout"
+        },
+        "snap"
+       ],
+       [
+        "@march+.3",
+        {
+         "keep": 1,
+         "handR": [
+          170,
+          -560
+         ],
+         "face": "brave"
+        }
+       ]
+      ],
+      "face": "left",
+      "many": [
+       7,
+       5,
+       0.95,
+       1.15
+      ],
+      "hold": "spear",
+      "vary": 2,
+      "x": 0,
+      "d": 2.6
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "strain"
+        }
+       ],
+       [
+        "@finds+.1",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "back": 1
+        }
+       ],
+       [
+        "@soldiers",
+        {
+         "pose": "headhold",
+         "back": 1
+        }
+       ],
+       [
+        "@march",
+        {
+         "pose": "cheer",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -3.0,
+        -0.6
+       ],
+       [
+        "@he+.25",
+        -0.75,
+        -0.6
+       ],
+       [
+        "@finds+.3",
+        -0.35,
+        -0.6
+       ],
+       [
+        1,
+        -0.35,
+        -0.6
+       ]
+      ]
+     },
+     {
+      "who": "oda",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips"
+        }
+       ],
+       [
+        "@ready",
+        {
+         "pose": "windup",
+         "keep": 1
+        }
+       ],
+       [
+        "@march",
+        {
+         "pose": "point",
+         "handR": [
+          330,
+          -840
+         ],
+         "face": "shout",
+         "lean": 14
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "hold": "warfan",
+      "tilt": 0,
+      "path": [
+       [
+        0,
+        1.7,
+        1.4
+       ],
+       [
+        "@soldiers",
+        1.7,
+        1.4
+       ],
+       [
+        "@ready",
+        1.05,
+        1.0
+       ],
+       [
+        1,
+        1.05,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 9.3,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "His friends are saved! But his friends don't know that.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.3,
+        -2.9,
+        1.0
+       ],
+       [
+        0,
+        1,
+        1.1
+       ]
+      ],
+      [
+       "@saved",
+       [
+        0,
+        -2.7,
+        0.95
+       ],
+       [
+        0,
+        1,
+        1.2
+       ]
+      ],
+      [
+       "@But",
+       [
+        0,
+        -2.2,
+        1.05
+       ],
+       [
+        0,
+        1,
+        1.12
+       ]
+      ],
+      [
+       1,
+       [
+        0.05,
+        -1.35,
+        1.08
+       ],
+       [
+        0,
+        1,
+        1.1
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy"
+        }
+       ],
+       [
+        "@friends",
+        {
+         "pose": "cheer"
+        }
+       ],
+       [
+        "@But",
+        {
+         "pose": "cheer",
+         "face": "shock"
+        },
+        "snap"
+       ],
+       [
+        "@friends#2",
+        {
+         "pose": "headhold",
+         "face": "scared"
+        }
+       ],
+       [
+        "@know",
+        {
+         "pose": "think",
+         "face": "worried"
+        }
+       ]
+      ],
+      "face": "right",
+      "jump": [
+       [
+        "@friends",
+        0.38
+       ],
+       [
+        "@saved+.05",
+        0.5
+       ]
+      ],
+      "x": 0,
+      "d": 0
+     },
+     {
+      "who": "oda",
+      "act": [
+       [
+        0,
+        {
+         "pose": "cheer",
+         "face": "happy"
+        }
+       ],
+       [
+        "@But+.2",
+        {
+         "pose": "stand",
+         "face": "worried"
+        }
+       ],
+       [
+        "@know",
+        {
+         "pose": "shrug"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        0.95,
+        1.2
+       ],
+       [
+        1,
+        0.95,
+        1.2
+       ]
+      ]
+     },
+     {
+      "who": "ally",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy"
+        }
+       ],
+       [
+        "@saved",
+        {
+         "pose": "cheer",
+         "keep": 1
+        }
+       ],
+       [
+        "@But+.2",
+        {
+         "face": "worried"
+        }
+       ]
+      ],
+      "face": "left",
+      "many": [
+       7,
+       4,
+       0.95,
+       1.15
+      ],
+      "hold": "spear",
+      "vary": 3,
+      "jump": [
+       [
+        "@saved",
+        0.25
+       ]
+      ],
+      "x": 0,
+      "d": 2.9
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 9.3,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "They could give up tonight.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.6,
+        1.55,
+        2.75
+       ],
+       [
+        0.15,
+        4.0,
+        2.8
+       ]
+      ],
+      [
+       "@up",
+       [
+        -0.6,
+        1.3,
+        2.6
+       ],
+       [
+        0.05,
+        3.8,
+        2.7
+       ]
+      ],
+      [
+       1,
+       [
+        -0.7,
+        1.2,
+        2.5
+       ],
+       [
+        0.0,
+        3.6,
+        2.6
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "sad"
+        }
+       ],
+       [
+        "@give",
+        {
+         "keep": 1,
+         "handR": [
+          230,
+          -400
+         ],
+         "face": "sad",
+         "tilt": 10
+        }
+       ],
+       [
+        "@up",
+        {
+         "pose": "stand",
+         "face": "sad",
+         "tilt": 20,
+         "lean": 12,
+         "handR": [
+          150,
+          -330
+         ]
+        },
+        "soft"
+       ]
+      ],
+      "face": "right",
+      "hold": "spear",
+      "throw": [
+       "@up-.05",
+       1.2,
+       0.2,
+       0.35
+      ],
+      "path": [
+       [
+        0,
+        -0.1,
+        3.75,
+        2.02
+       ],
+       [
+        1,
+        -0.1,
+        3.75,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal2",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@up+.05",
+        {
+         "pose": "shock",
+         "face": "shock"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        1.5,
+        4.0,
+        2.02
+       ],
+       [
+        "@could",
+        1.3,
+        4.0,
+        2.02
+       ],
+       [
+        1,
+        0.85,
+        3.9,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal3",
+      "act": [
+       [
+        0,
+        {
+         "pose": "headhold",
+         "face": "sad"
+        }
+       ],
+       [
+        "@up",
+        {
+         "pose": "crouch",
+         "face": "cry",
+         "handL": [
+          -60,
+          -460
+         ],
+         "handR": [
+          110,
+          -460
+         ],
+         "hip": [
+          0,
+          -240
+         ]
+        },
+        "soft"
+       ]
+      ],
+      "face": "right",
+      "up": 2.02,
+      "x": -0.95,
+      "d": 4.4
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So he turns around,",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.1,
+        -2.6,
+        1.05
+       ],
+       [
+        0.1,
+        1,
+        1.05
+       ]
+      ],
+      [
+       "@turns",
+       [
+        0.1,
+        -2.7,
+        1.0
+       ],
+       [
+        0.0,
+        1,
+        1.05
+       ]
+      ],
+      [
+       1,
+       [
+        -0.1,
+        -3.0,
+        0.95
+       ],
+       [
+        -0.15,
+        1,
+        1.05
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@turns",
+        {
+         "pose": "windup",
+         "face": "brave"
+        },
+        "snap"
+       ],
+       [
+        "@around",
+        {
+         "face": "strain"
+        }
+       ]
+      ],
+      "face": "right",
+      "dust": 1.5,
+      "path": [
+       [
+        0,
+        0.0,
+        0
+       ],
+       [
+        "@turns+.05",
+        0.1,
+        0
+       ],
+       [
+        "@around+.15",
+        -0.9,
+        -0.05
+       ],
+       [
+        1,
+        -3.6,
+        -0.1
+       ]
+      ]
+     },
+     {
+      "who": "oda",
+      "act": [
+       [
+        0,
+        {
+         "pose": "talk"
+        }
+       ],
+       [
+        "@turns+.1",
+        {
+         "pose": "reach",
+         "face": "shock"
+        },
+        "snap"
+       ],
+       [
+        "@around+.1",
+        {
+         "pose": "shrug",
+         "face": "worried"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        0.95,
+        0.9
+       ],
+       [
+        "@turns",
+        0.95,
+        0.9
+       ],
+       [
+        "@around",
+        0.6,
+        0.8
+       ],
+       [
+        1,
+        0.55,
+        0.8
+       ]
+      ]
+     },
+     {
+      "who": "ally",
+      "act": [
+       [
+        0,
+        "stand"
+       ],
+       [
+        "@around",
+        {
+         "face": "shock",
+         "look": [
+          -1,
+          0
+         ]
+        }
+       ]
+      ],
+      "face": "left",
+      "many": [
+       7,
+       3,
+       0.95,
+       1.15
+      ],
+      "hold": "spear",
+      "vary": 2,
+      "x": 0,
+      "d": 2.9
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 9.3,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     },
+     {
+      "set": "dust",
+      "x": -0.1,
+      "d": 0,
+      "t": "@turns+.1",
+      "size": 0.2,
+      "n": 4,
+      "w": 1.5
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "and runs all the way back.",
+   "film": {
+    "view": "village/terraces",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.9,
+        -3.2,
+        0.75
+       ],
+       [
+        -0.3,
+        1,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        0.4,
+        -2.8,
+        0.65
+       ],
+       [
+        -0.5,
+        1,
+        1.05
+       ]
+      ]
+     ],
+     "follow": "hero"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "strain"
+        }
+       ],
+       [
+        "@way",
+        {
+         "face": "brave"
+        }
+       ]
+      ],
+      "face": "left",
+      "jump": [
+       [
+        "@the",
+        0.34
+       ]
+      ],
+      "path": [
+       [
+        0,
+        3.4,
+        0
+       ],
+       [
+        1,
+        -3.8,
+        0
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "roadside",
+      "x": 0,
+      "d": 0,
+      "len": 15
+     }
+    ]
+   }
+  },
+  {
+   "words": "But right outside the castle, they catch him.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -1.5,
+        -3.6,
+        1.1
+       ],
+       [
+        -1.2,
+        2,
+        1.4
+       ]
+      ],
+      [
+       "@castle",
+       [
+        -0.3,
+        -3.4,
+        1.0
+       ],
+       [
+        0.2,
+        2,
+        1.15
+       ]
+      ],
+      [
+       "@catch",
+       [
+        0.7,
+        -3.2,
+        0.85
+       ],
+       [
+        1.0,
+        1.5,
+        0.95
+       ]
+      ],
+      [
+       1,
+       [
+        1.15,
+        -2.9,
+        0.85
+       ],
+       [
+        1.4,
+        1.5,
+        0.85
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@castle+.28",
+       0.5
+      ],
+      [
+       "@catch+.18",
+       1.3
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy"
+        }
+       ],
+       [
+        "@castle+.28",
+        {
+         "pose": "tripped"
+        },
+        "snap"
+       ],
+       [
+        "@catch",
+        {
+         "pose": "liefront",
+         "face": "shock",
+         "tilt": -20
+        },
+        "fall"
+       ],
+       [
+        "@him",
+        {
+         "pose": "liefront",
+         "face": "strain",
+         "tilt": -34,
+         "handL": [
+          -60,
+          -700
+         ],
+         "handR": [
+          180,
+          -760
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "jump": [
+       [
+        "@castle+.27",
+        0.22
+       ]
+      ],
+      "path": [
+       [
+        0,
+        -2.3,
+        0.2
+       ],
+       [
+        "@castle+.2",
+        0.05,
+        0.2
+       ],
+       [
+        "@catch+.1",
+        0.85,
+        0.2
+       ],
+       [
+        "@him",
+        1.05,
+        0.2
+       ],
+       [
+        1,
+        1.05,
+        0.2
+       ]
+      ]
+     },
+     {
+      "who": "tak2",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "pose": "crouch",
+         "face": "sly"
+        }
+       ],
+       [
+        "@castle+.2",
+        {
+         "pose": "push",
+         "keep": 1,
+         "handR": [
+          300,
+          -250
+         ],
+         "handL": [
+          200,
+          -330
+         ],
+         "hip": [
+          -20,
+          -260
+         ],
+         "lean": 34,
+         "face": "sly"
+        },
+        "snap"
+       ],
+       [
+        "@catch+.1",
+        {
+         "keep": 1,
+         "handR": [
+          215,
+          -430
+         ],
+         "face": "angry"
+        }
+       ]
+      ],
+      "face": "left",
+      "hold": "spear",
+      "tilt": [
+       [
+        0,
+        30
+       ],
+       [
+        "@castle",
+        40
+       ],
+       [
+        "@castle+.2",
+        96
+       ],
+       [
+        "@catch",
+        70
+       ],
+       [
+        "@him",
+        100
+       ],
+       [
+        1,
+        104
+       ]
+      ],
+      "path": [
+       [
+        0,
+        1.35,
+        0.65
+       ],
+       [
+        "@castle",
+        1.3,
+        0.65
+       ],
+       [
+        "@catch+.1",
+        1.75,
+        0.7
+       ],
+       [
+        1,
+        1.65,
+        0.6
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          215,
+          -430
+         ],
+         "face": "angry"
+        }
+       ],
+       [
+        "@him",
+        {
+         "keep": 1,
+         "pose": "push",
+         "handR": [
+          250,
+          -400
+         ],
+         "handL": [
+          160,
+          -440
+         ],
+         "face": "angry"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "hold": "spear",
+      "tilt": [
+       [
+        0,
+        20
+       ],
+       [
+        "@catch",
+        50
+       ],
+       [
+        "@him",
+        102
+       ],
+       [
+        1,
+        106
+       ]
+      ],
+      "path": [
+       [
+        0,
+        -3.6,
+        0.9
+       ],
+       [
+        "@castle",
+        -2.0,
+        0.9
+       ],
+       [
+        "@him",
+        0.05,
+        0.65
+       ],
+       [
+        1,
+        0.1,
+        0.65
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     },
+     {
+      "set": "dust",
+      "x": 0.95,
+      "d": 0.1,
+      "t": "@catch+.15",
+      "size": 0.24,
+      "n": 9,
+      "w": 1.7
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ]
+   },
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "words": "Now the enemy lord smiles.",
+   "film": {
+    "view": "camp/gate",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.75,
+        -2.7,
+        0.75
+       ],
+       [
+        -0.45,
+        1,
+        0.95
+       ]
+      ],
+      [
+       "@lord",
+       [
+        -0.4,
+        -2.75,
+        0.8
+       ],
+       [
+        -0.1,
+        1,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        -0.15,
+        -2.45,
+        0.95
+       ],
+       [
+        -0.02,
+        1,
+        1.0
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "strain",
+         "hip": [
+          -40,
+          -128
+         ],
+         "footL": [
+          -190,
+          0
+         ],
+         "footR": [
+          -150,
+          0
+         ],
+         "kneeDir": 1,
+         "struggle": 0.6
+        }
+       ],
+       [
+        "@lord",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "worried",
+         "hip": [
+          -40,
+          -128
+         ],
+         "footL": [
+          -190,
+          0
+         ],
+         "footR": [
+          -150,
+          0
+         ],
+         "kneeDir": 1,
+         "tilt": -14,
+         "look": [
+          0.6,
+          -1
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "dust": 0,
+      "path": [
+       [
+        0,
+        -0.42,
+        -0.1
+       ],
+       [
+        1,
+        -0.42,
+        -0.1
+       ]
+      ]
+     },
+     {
+      "who": "lord",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "keep": 1,
+         "face": "bored"
+        }
+       ],
+       [
+        "@lord+.1",
+        {
+         "pose": "hips",
+         "face": "bored",
+         "lean": 6
+        }
+       ],
+       [
+        "@smiles",
+        {
+         "pose": "hips",
+         "face": "sly",
+         "lean": 20,
+         "tilt": 8
+        },
+        "soft"
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        2.0,
+        0.5
+       ],
+       [
+        "@lord+.1",
+        0.46,
+        0.3
+       ],
+       [
+        1,
+        0.42,
+        0.3
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "angry"
+      },
+      "face": "right",
+      "hold": "spear",
+      "x": -1.15,
+      "d": 0.7
+     },
+     {
+      "who": "tak2",
+      "act": "crossed",
+      "face": "right",
+      "many": [
+       4,
+       1,
+       1.0,
+       1
+      ],
+      "x": 0,
+      "d": 2.2
+     }
+    ],
+    "sets": [
+     {
+      "set": "brazier",
+      "x": 1.7,
+      "d": 2.2
+     }
+    ],
+    "ropes": [
+     {
+      "a": "hero",
+      "b": "tak",
+      "len": 0.8
+     }
+    ],
+    "flat": 1
+   }
+  },
+  {
+   "words": "\"Tell your friends nobody is coming. Do it, and you live.\"",
+   "film": {
+    "view": "camp/gate",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.25,
+        -2.7,
+        1.1
+       ],
+       [
+        0,
+        1,
+        1.05
+       ]
+      ],
+      [
+       "@nobody",
+       [
+        0.1,
+        -2.5,
+        1.1
+       ],
+       [
+        0.1,
+        1,
+        1.05
+       ]
+      ],
+      [
+       "@Do",
+       [
+        0.1,
+        -2.3,
+        1.05
+       ],
+       [
+        0.05,
+        1,
+        1.05
+       ]
+      ],
+      [
+       1,
+       [
+        -0.05,
+        -2.2,
+        1.05
+       ],
+       [
+        0.05,
+        1,
+        1.08
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@live",
+       0.4
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "brave"
+        }
+       ],
+       [
+        "@friends",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "brave",
+         "look": [
+          -1,
+          0
+         ],
+         "tilt": -4
+        }
+       ],
+       [
+        "@coming",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "worried",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ],
+       [
+        "@Do+.05",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "scared",
+         "lean": -14,
+         "tilt": -8
+        }
+       ],
+       [
+        "@live",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "worried",
+         "lean": -6
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.35,
+        0
+       ],
+       [
+        1,
+        -0.35,
+        0
+       ]
+      ]
+     },
+     {
+      "who": "lord",
+      "act": [
+       [
+        0,
+        {
+         "pose": "talk",
+         "face": "sly",
+         "dir": "left"
+        }
+       ],
+       [
+        "@friends",
+        {
+         "pose": "point",
+         "dir": "right",
+         "face": "sly",
+         "keep": 1
+        }
+       ],
+       [
+        "@nobody",
+        {
+         "pose": "shrug",
+         "dir": "left",
+         "face": "sly",
+         "keep": 1
+        }
+       ],
+       [
+        "@Do",
+        {
+         "pose": "point",
+         "handR": [
+          330,
+          -640
+         ],
+         "dir": "left",
+         "face": "angry",
+         "lean": 16,
+         "keep": 1
+        },
+        "snap"
+       ],
+       [
+        "@live",
+        {
+         "pose": "hips",
+         "face": "proud",
+         "dir": "left",
+         "lean": -6,
+         "keep": 1
+        }
+       ]
+      ],
+      "face": "left",
+      "talk": [
+       [
+        "@Tell",
+        "@coming+.4"
+       ],
+       [
+        "@Do",
+        "@live+.4"
+       ]
+      ],
+      "hold": "warfan",
+      "path": [
+       [
+        0,
+        0.6,
+        0.35
+       ],
+       [
+        "@Tell+.1",
+        0.65,
+        0.35
+       ],
+       [
+        "@friends+.2",
+        0.95,
+        0.4
+       ],
+       [
+        "@nobody",
+        0.95,
+        0.4
+       ],
+       [
+        "@Do-.05",
+        0.42,
+        0.3
+       ],
+       [
+        "@and",
+        0.42,
+        0.3
+       ],
+       [
+        1,
+        0.52,
+        0.35
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "bored"
+        }
+       ],
+       [
+        "@Do",
+        {
+         "pose": "push",
+         "keep": 1,
+         "handR": [
+          240,
+          -480
+         ],
+         "face": "angry"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "hold": "spear",
+      "tilt": [
+       [
+        0,
+        0
+       ],
+       [
+        "@it",
+        0
+       ],
+       [
+        "@and",
+        70
+       ],
+       [
+        1,
+        74
+       ]
+      ],
+      "x": -1.05,
+      "d": 0.7
+     },
+     {
+      "who": "tak2",
+      "act": [
+       [
+        0,
+        "crossed"
+       ],
+       [
+        "@coming",
+        {
+         "pose": "crossed",
+         "face": "happy"
+        }
+       ]
+      ],
+      "face": "right",
+      "many": [
+       4,
+       1,
+       1.0,
+       1
+      ],
+      "vary": 2,
+      "x": 0.25,
+      "d": 2.2
+     }
+    ],
+    "sets": [
+     {
+      "set": "brazier",
+      "x": 1.7,
+      "d": 2.2
+     }
+    ],
+    "ropes": [
+     {
+      "a": "hero",
+      "b": "tak",
+      "len": 1.1
+     }
+    ],
+    "flat": 1
+   }
+  },
+  {
+   "words": "He looks at the castle. And he says yes.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.1,
+        -1.6,
+        1.0
+       ],
+       [
+        0,
+        1,
+        1.1
+       ]
+      ],
+      [
+       "@looks",
+       [
+        -0.2,
+        -1.7,
+        1.05
+       ],
+       [
+        0,
+        1.5,
+        1.15
+       ]
+      ],
+      [
+       "@castle",
+       [
+        -0.55,
+        -2.5,
+        1.25
+       ],
+       [
+        0.2,
+        3,
+        1.7
+       ]
+      ],
+      [
+       "@And",
+       [
+        -0.35,
+        -2.2,
+        1.2
+       ],
+       [
+        0.1,
+        2,
+        1.4
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        -1.35,
+        1.05
+       ],
+       [
+        0,
+        1,
+        1.12
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "worried"
+        }
+       ],
+       [
+        "@at",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sad",
+         "back": 1,
+         "tilt": -6
+        }
+       ],
+       [
+        "@castle+.3",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "shock",
+         "tilt": 12,
+         "lean": -16
+        },
+        "snap"
+       ],
+       [
+        "@says-.15",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sad",
+         "tilt": 8
+        }
+       ],
+       [
+        "@yes",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "calm",
+         "tilt": 20,
+         "lean": 14
+        },
+        "snap"
+       ],
+       [
+        "@yes+.35",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "calm",
+         "tilt": -4
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "bored"
+        }
+       ],
+       [
+        "@castle",
+        {
+         "pose": "reach",
+         "keep": 1,
+         "face": "angry"
+        }
+       ],
+       [
+        "@castle+.3",
+        {
+         "pose": "windup",
+         "keep": 1,
+         "face": "angry",
+         "handR": [
+          60,
+          -480
+         ]
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "x": -0.95,
+      "d": 0.9
+     },
+     {
+      "who": "tak2",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "bored"
+      },
+      "face": "left",
+      "hold": "spear",
+      "x": 0.95,
+      "d": 0.9
+     },
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "flat": 1,
+    "ropes": [
+     {
+      "a": "hero",
+      "b": "tak",
+      "len": 1.0
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "So they march him up to the wall. His friends look down. \"Is help coming?!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -1.5,
+        -3.3,
+        1.0
+       ],
+       [
+        -0.7,
+        2,
+        1.1
+       ]
+      ],
+      [
+       "@wall",
+       [
+        -0.2,
+        -3.2,
+        1.05
+       ],
+       [
+        0.35,
+        2,
+        1.2
+       ]
+      ],
+      [
+       "@friends",
+       [
+        -0.1,
+        -1.6,
+        1.9
+       ],
+       [
+        0.15,
+        3.4,
+        2.5
+       ]
+      ],
+      [
+       "@down",
+       [
+        -0.1,
+        0.4,
+        2.5
+       ],
+       [
+        0.05,
+        3.7,
+        2.95
+       ]
+      ],
+      [
+       1,
+       [
+        0.0,
+        1.2,
+        2.7
+       ],
+       [
+        0.1,
+        3.7,
+        3.0
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@him+.1",
+       0.4
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sad"
+        }
+       ],
+       [
+        "@him+.05",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "shock",
+         "lean": 30,
+         "tilt": -10
+        },
+        "snap"
+       ],
+       [
+        "@up+.1",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sad"
+        }
+       ],
+       [
+        "@wall",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sad",
+         "back": 1,
+         "tilt": -8
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -1.6,
+        0.2
+       ],
+       [
+        "@him",
+        -0.75,
+        0.2
+       ],
+       [
+        "@him+.25",
+        -0.2,
+        0.2
+       ],
+       [
+        "@wall",
+        0.45,
+        0.25
+       ],
+       [
+        1,
+        0.5,
+        0.25
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "angry"
+        }
+       ],
+       [
+        "@him-.02",
+        {
+         "pose": "push",
+         "keep": 1,
+         "face": "shout"
+        },
+        "snap"
+       ],
+       [
+        "@up+.1",
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "angry"
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "spear",
+      "path": [
+       [
+        0,
+        -2.5,
+        0.45
+       ],
+       [
+        "@him",
+        -1.45,
+        0.4
+       ],
+       [
+        "@wall",
+        -0.85,
+        0.5
+       ],
+       [
+        1,
+        -0.85,
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "tak2",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "proud"
+      },
+      "face": "right",
+      "hold": "spear",
+      "path": [
+       [
+        0,
+        -0.6,
+        0.7
+       ],
+       [
+        "@wall",
+        1.3,
+        0.7
+       ],
+       [
+        1,
+        1.3,
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "pal",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@look",
+        {
+         "pose": "reach",
+         "face": "shock",
+         "look": [
+          0,
+          1
+         ],
+         "lean": 14
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -3.4,
+        4.2,
+        2.02
+       ],
+       [
+        "@wall",
+        -2.4,
+        4.2,
+        2.02
+       ],
+       [
+        "@friends+.2",
+        -0.95,
+        3.7,
+        2.02
+       ],
+       [
+        1,
+        -0.95,
+        3.7,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal2",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@look",
+        {
+         "face": "worried",
+         "look": [
+          0,
+          1
+         ],
+         "lean": 12
+        }
+       ],
+       [
+        "@Is",
+        {
+         "pose": "shout",
+         "lean": 14,
+         "face": "shout"
+        },
+        "snap"
+       ],
+       [
+        "@coming",
+        {
+         "pose": "shout",
+         "lean": 24,
+         "face": "shout",
+         "handR": [
+          330,
+          -560
+         ],
+         "kindR": "open"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "talk": [
+       [
+        "@Is",
+        1
+       ]
+      ],
+      "path": [
+       [
+        0,
+        3.6,
+        4.0,
+        2.02
+       ],
+       [
+        "@the",
+        3.2,
+        4.0,
+        2.02
+       ],
+       [
+        "@friends+.3",
+        0.2,
+        3.62,
+        2.02
+       ],
+       [
+        1,
+        0.12,
+        3.6,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal3",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@down",
+        {
+         "pose": "headhold",
+         "face": "worried",
+         "look": [
+          0,
+          1
+         ],
+         "lean": 10
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        4.6,
+        4.4,
+        2.02
+       ],
+       [
+        "@wall",
+        3.4,
+        4.4,
+        2.02
+       ],
+       [
+        "@down",
+        0.85,
+        3.8,
+        2.02
+       ],
+       [
+        1,
+        0.8,
+        3.8,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal",
+      "act": {
+       "face": "shock",
+       "look": [
+        0,
+        1
+       ]
+      },
+      "face": "right",
+      "seed": 4,
+      "path": [
+       [
+        0,
+        -5,
+        4.6,
+        2.02
+       ],
+       [
+        "@wall",
+        -3.2,
+        4.6,
+        2.02
+       ],
+       [
+        "@down+.1",
+        -0.35,
+        4.3,
+        2.02
+       ],
+       [
+        1,
+        -0.35,
+        4.3,
+        2.02
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "flat": 1,
+    "ropes": [
+     {
+      "a": "hero",
+      "b": "tak2",
+      "len": 1.2
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "Suneemon takes a deep breath:",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.25,
+        -3.0,
+        1.0
+       ],
+       [
+        0,
+        1,
+        1.1
+       ]
+      ],
+      [
+       1,
+       [
+        0.05,
+        -1.45,
+        1.1
+       ],
+       [
+        0,
+        1,
+        1.14
+       ]
+      ]
+     ],
+     "soft": 0.05
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sad",
+         "tilt": 10
+        }
+       ],
+       [
+        "@takes",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "brave",
+         "tilt": 0
+        }
+       ],
+       [
+        "@deep",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "breath",
+         "lean": -10,
+         "tilt": -10,
+         "hip": [
+          0,
+          -396
+         ]
+        },
+        "soft"
+       ],
+       [
+        "@breath+.1",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "breath",
+         "lean": -16,
+         "tilt": -14,
+         "hip": [
+          0,
+          -398
+         ]
+        },
+        "soft"
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        0,
+        -0.1
+       ],
+       [
+        1,
+        0,
+        -0.1
+       ]
+      ]
+     },
+     {
+      "who": "lord",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "keep": 1,
+         "face": "sly"
+        }
+       ],
+       [
+        "@deep",
+        {
+         "pose": "crossed",
+         "face": "proud"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        1.9,
+        1.0
+       ],
+       [
+        "@takes",
+        0.8,
+        1.0
+       ],
+       [
+        1,
+        0.8,
+        1.0
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "bored"
+        }
+       ],
+       [
+        "@deep",
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "sly",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "spear",
+      "x": -0.85,
+      "d": 1.0
+     },
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "\"Thirty thousand men are coming! Three more days! Hold on!\"",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.1,
+        -1.4,
+        0.85
+       ],
+       [
+        0,
+        1,
+        1.15
+       ]
+      ],
+      [
+       "@men",
+       [
+        -0.15,
+        -1.9,
+        0.8
+       ],
+       [
+        0,
+        1,
+        1.2
+       ]
+      ],
+      [
+       "@coming",
+       [
+        -0.1,
+        -2.9,
+        0.85
+       ],
+       [
+        0,
+        2,
+        1.5
+       ]
+      ],
+      [
+       "@Three",
+       [
+        0,
+        -2.8,
+        0.95
+       ],
+       [
+        0,
+        1.5,
+        1.25
+       ]
+      ],
+      [
+       "@days",
+       [
+        0,
+        -2.6,
+        0.95
+       ],
+       [
+        0,
+        1.2,
+        1.12
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        -2.1,
+        0.9
+       ],
+       [
+        0,
+        1,
+        1.15
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@Thirty",
+       1.2
+      ],
+      [
+       "@coming",
+       0.8
+      ],
+      [
+       "@Three",
+       0.8
+      ],
+      [
+       "@Hold",
+       1.6
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "yell",
+         "lean": 10,
+         "tilt": -10,
+         "shake": 0.5
+        },
+        "snap"
+       ],
+       [
+        "@men",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "shout",
+         "lean": -6,
+         "tilt": -8,
+         "shake": 0.4
+        },
+        "snap"
+       ],
+       [
+        "@coming",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "yell",
+         "lean": 14,
+         "tilt": -12,
+         "shake": 0.6
+        },
+        "snap"
+       ],
+       [
+        "@Three",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "shout",
+         "struggle": 1.0
+        }
+       ],
+       [
+        "@days+.3",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "strain",
+         "struggle": 1.3
+        }
+       ],
+       [
+        "@Hold",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "yell",
+         "lean": -14,
+         "tilt": -16,
+         "shake": 0.8
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "talk": [
+       [
+        0,
+        "@coming+.5"
+       ],
+       [
+        "@Three",
+        "@days+.35"
+       ],
+       [
+        "@Hold",
+        1
+       ]
+      ],
+      "jump": [
+       [
+        "@Hold-.05",
+        0.12
+       ]
+      ],
+      "path": [
+       [
+        0,
+        0,
+        -0.1
+       ],
+       [
+        "@Three",
+        0,
+        -0.1
+       ],
+       [
+        "@days",
+        0.12,
+        -0.1
+       ],
+       [
+        "@Hold",
+        -0.05,
+        -0.25
+       ],
+       [
+        1,
+        0,
+        -0.3
+       ]
+      ]
+     },
+     {
+      "who": "lord",
+      "act": [
+       [
+        0,
+        {
+         "pose": "crossed",
+         "face": "proud"
+        }
+       ],
+       [
+        "@men-.1",
+        {
+         "pose": "shock",
+         "face": "shock"
+        },
+        "snap"
+       ],
+       [
+        "@coming+.2",
+        {
+         "pose": "headhold",
+         "face": "scared"
+        }
+       ],
+       [
+        "@Three",
+        {
+         "pose": "point",
+         "face": "shout",
+         "keep": 1
+        },
+        "snap"
+       ],
+       [
+        "@Hold",
+        {
+         "pose": "shock",
+         "face": "shock"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "jump": [
+       [
+        "@men-.1",
+        0.22
+       ]
+      ],
+      "path": [
+       [
+        0,
+        0.8,
+        1.0
+       ],
+       [
+        "@thousand",
+        0.8,
+        1.0
+       ],
+       [
+        "@men+.1",
+        1.0,
+        1.05
+       ],
+       [
+        1,
+        1.0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "sly"
+        }
+       ],
+       [
+        "@men-.05",
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "shock"
+        },
+        "snap"
+       ],
+       [
+        "@Three+.1",
+        {
+         "pose": "reach",
+         "face": "angry",
+         "keep": 1
+        }
+       ],
+       [
+        "@days+.1",
+        {
+         "pose": "push",
+         "face": "strain",
+         "keep": 1,
+         "struggle": 0.8
+        }
+       ],
+       [
+        "@Hold",
+        {
+         "pose": "tripped",
+         "rot": -28,
+         "oy": 0,
+         "face": "shock",
+         "keep": 1
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.85,
+        1.0
+       ],
+       [
+        "@coming+.2",
+        -0.85,
+        1.0
+       ],
+       [
+        "@days",
+        -0.45,
+        0.1
+       ],
+       [
+        "@Hold",
+        -0.5,
+        0.1
+       ],
+       [
+        "@Hold+.3",
+        -1.05,
+        0.2
+       ],
+       [
+        1,
+        -1.05,
+        0.2
+       ]
+      ]
+     },
+     {
+      "who": "tak2",
+      "act": [
+       [
+        0,
+        {
+         "face": "shock"
+        }
+       ],
+       [
+        "@Three+.2",
+        {
+         "pose": "reach",
+         "face": "angry",
+         "keep": 1
+        }
+       ],
+       [
+        "@days+.2",
+        {
+         "pose": "push",
+         "face": "strain",
+         "keep": 1,
+         "struggle": 0.8
+        }
+       ],
+       [
+        "@Hold",
+        {
+         "pose": "tripped",
+         "rot": -28,
+         "oy": 0,
+         "face": "shock",
+         "keep": 1
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        2.6,
+        0.3
+       ],
+       [
+        "@coming+.3",
+        2.4,
+        0.3
+       ],
+       [
+        "@days+.1",
+        0.6,
+        0.05
+       ],
+       [
+        "@Hold",
+        0.62,
+        0.05
+       ],
+       [
+        "@Hold+.3",
+        1.15,
+        0.1
+       ],
+       [
+        1,
+        1.15,
+        0.1
+       ]
+      ]
+     },
+     {
+      "who": "pal",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@coming",
+        {
+         "pose": "cheer"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "up": 2.02,
+      "jump": [
+       [
+        "@coming",
+        0.3
+       ],
+       [
+        "@days",
+        0.3
+       ]
+      ],
+      "x": -0.95,
+      "d": 3.7
+     },
+     {
+      "who": "pal2",
+      "act": [
+       [
+        0,
+        {
+         "face": "shock"
+        }
+       ],
+       [
+        "@coming+.1",
+        {
+         "pose": "cheer"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "up": 2.02,
+      "jump": [
+       [
+        "@coming+.15",
+        0.35
+       ]
+      ],
+      "x": 0.05,
+      "d": 3.65
+     },
+     {
+      "who": "pal3",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried"
+        }
+       ],
+       [
+        "@coming+.05",
+        {
+         "pose": "cheer"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "up": 2.02,
+      "jump": [
+       [
+        "@coming+.05",
+        0.3
+       ]
+      ],
+      "x": 0.95,
+      "d": 3.7
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     },
+     {
+      "set": "dust",
+      "x": -0.9,
+      "d": 0.15,
+      "t": "@Hold+.2",
+      "size": 0.2
+     },
+     {
+      "set": "dust",
+      "x": 1.05,
+      "d": 0.1,
+      "t": "@Hold+.2",
+      "size": 0.2
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ]
+   },
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "It costs him his life.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "close",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.1,
+        -1.75,
+        1.1
+       ],
+       [
+        0,
+        1,
+        1.12
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        -1.35,
+        1.12
+       ],
+       [
+        0,
+        1,
+        1.12
+       ]
+      ]
+     ],
+     "soft": 0.05
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "shout",
+         "lean": -4
+        }
+       ],
+       [
+        "@costs",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "calm",
+         "lean": 0
+        }
+       ],
+       [
+        "@his",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "smile",
+         "look": [
+          0.3,
+          -0.8
+         ],
+         "tilt": -6
+        },
+        "soft"
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        0,
+        -0.1
+       ],
+       [
+        1,
+        0,
+        -0.1
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "angry"
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "spear",
+      "tilt": [
+       [
+        0,
+        10
+       ],
+       [
+        "@costs",
+        20
+       ],
+       [
+        "@him+.2",
+        64
+       ],
+       [
+        1,
+        66
+       ]
+      ],
+      "path": [
+       [
+        0,
+        -1.6,
+        0.5
+       ],
+       [
+        1,
+        -0.86,
+        0.42
+       ]
+      ]
+     },
+     {
+      "who": "tak2",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          190,
+          -470
+         ],
+         "face": "angry"
+        }
+       ]
+      ],
+      "face": "left",
+      "hold": "spear",
+      "tilt": [
+       [
+        0,
+        10
+       ],
+       [
+        "@costs",
+        20
+       ],
+       [
+        "@him+.25",
+        64
+       ],
+       [
+        1,
+        66
+       ]
+      ],
+      "path": [
+       [
+        0,
+        1.6,
+        0.5
+       ],
+       [
+        1,
+        0.86,
+        0.42
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "But his friends hold on.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -1.5,
+        -2.6,
+        1.6
+       ],
+       [
+        0.0,
+        3,
+        2.2
+       ]
+      ],
+      [
+       "@friends",
+       [
+        -1.4,
+        -2.9,
+        1.5
+       ],
+       [
+        0.1,
+        3,
+        2.0
+       ]
+      ],
+      [
+       1,
+       [
+        -1.1,
+        -3.7,
+        1.35
+       ],
+       [
+        0.15,
+        2.2,
+        1.45
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@friends+.15",
+       0.8
+      ],
+      [
+       "@on",
+       0.8
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "pal",
+      "act": [
+       [
+        0,
+        {
+         "pose": "windup",
+         "face": "strain"
+        }
+       ],
+       [
+        "@friends",
+        {
+         "pose": "push",
+         "face": "shout"
+        },
+        "snap"
+       ],
+       [
+        "@on",
+        {
+         "pose": "cheer"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.55,
+        3.85,
+        2.02
+       ],
+       [
+        "@friends",
+        -0.4,
+        3.66,
+        2.02
+       ],
+       [
+        1,
+        -0.4,
+        3.66,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal2",
+      "act": [
+       [
+        0,
+        {
+         "pose": "windup",
+         "face": "strain"
+        }
+       ],
+       [
+        "@friends",
+        {
+         "pose": "push",
+         "face": "strain"
+        },
+        "snap"
+       ],
+       [
+        "@on",
+        {
+         "pose": "cheer"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        0.95,
+        3.85,
+        2.02
+       ],
+       [
+        "@friends",
+        0.8,
+        3.66,
+        2.02
+       ],
+       [
+        1,
+        0.8,
+        3.66,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "pal3",
+      "act": [
+       [
+        0,
+        {
+         "pose": "lift",
+         "face": "strain"
+        }
+       ],
+       [
+        "@on",
+        {
+         "pose": "cheer"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -1.6,
+        3.8,
+        2.02
+       ],
+       [
+        1,
+        -1.55,
+        3.75,
+        2.02
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "pose": "reach",
+         "back": 1,
+         "handR": [
+          90,
+          -760
+         ],
+         "handL": [
+          -90,
+          -700
+         ]
+        }
+       ],
+       [
+        "@friends+.05",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "rot": -20
+        },
+        "snap"
+       ],
+       [
+        "@on",
+        {
+         "pose": "lieback",
+         "face": "dead"
+        },
+        "fall"
+       ]
+      ],
+      "face": "right",
+      "dust": 0,
+      "path": [
+       [
+        0,
+        0.2,
+        2.45,
+        1.1
+       ],
+       [
+        "@friends",
+        0.2,
+        2.45,
+        1.25
+       ],
+       [
+        "@friends+.25",
+        0.2,
+        1.9,
+        1.4
+       ],
+       [
+        "@on",
+        0.25,
+        0.45,
+        0.15
+       ],
+       [
+        "@on+.1",
+        0.25,
+        0.3,
+        0
+       ],
+       [
+        1,
+        0.25,
+        0.3,
+        0
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     },
+     {
+      "set": "ladder",
+      "x": 0.2,
+      "d": 1.9,
+      "push": "@friends"
+     },
+     {
+      "set": "dust",
+      "x": 0.25,
+      "d": 0.3,
+      "t": "@on+.05",
+      "size": 0.28,
+      "n": 9,
+      "w": 1.7
+     },
+     {
+      "set": "banner",
+      "x": -2.3,
+      "d": 4.4,
+      "h": 5.6,
+      "col": "blue",
+      "crest": "white"
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "Set: camp"
+    ]
+   }
+  },
+  {
+   "words": "And the army comes.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.6,
+        -3.4,
+        0.75
+       ],
+       [
+        0,
+        3,
+        1.3
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -3.1,
+        0.7
+       ],
+       [
+        0,
+        3,
+        1.35
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@army",
+       0.4
+      ],
+      [
+       "@comes",
+       0.6
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "oda",
+      "act": {
+       "keep": 1,
+       "handR": [
+        330,
+        -700
+       ],
+       "face": "shout"
+      },
+      "face": "right",
+      "hold": "warfan",
+      "path": [
+       [
+        0,
+        -1.7,
+        0.6
+       ],
+       [
+        1,
+        0.75,
+        -0.8
+       ]
+      ]
+     },
+     {
+      "who": "ally",
+      "act": {
+       "keep": 1,
+       "handR": [
+        200,
+        -520
+       ],
+       "face": "shout"
+      },
+      "face": "right",
+      "many": [
+       7,
+       5,
+       0.95,
+       1.05
+      ],
+      "hold": "spear",
+      "vary": 5,
+      "dust": 1.3,
+      "tilt": 22,
+      "path": [
+       [
+        0,
+        -2.2,
+        2.4
+       ],
+       [
+        1,
+        1.0,
+        0.9
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 9.3,
+      "n": 9,
+      "col": "blue",
+      "crest": "white",
+      "dx": 1.2
+     },
+     {
+      "set": "dust",
+      "x": 0,
+      "d": 2.0,
+      "t": 0,
+      "till": 1,
+      "w": 7,
+      "size": 0.34,
+      "n": 26
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "sk1*",
+     "skb*"
+    ]
+   }
+  },
+  {
+   "words": "You see, he couldn't sneak past that army twice.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -1.6,
+        -3.0,
+        1.0
+       ],
+       [
+        -0.8,
+        1.5,
+        1.0
+       ]
+      ],
+      [
+       "@couldn't",
+       [
+        -0.9,
+        -3.0,
+        1.0
+       ],
+       [
+        -0.1,
+        1.5,
+        1.0
+       ]
+      ],
+      [
+       "@past",
+       [
+        -0.4,
+        -3.1,
+        1.05
+       ],
+       [
+        0.25,
+        1.5,
+        1.05
+       ]
+      ],
+      [
+       1,
+       [
+        -0.75,
+        -3.1,
+        1.0
+       ],
+       [
+        -0.35,
+        1.5,
+        1.0
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@past",
+       0.6
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "sneak",
+         "face": "worried"
+        }
+       ],
+       [
+        "@past",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "dir": "right"
+        },
+        "snap"
+       ],
+       [
+        "@army",
+        {
+         "pose": "shrug",
+         "face": "worried",
+         "dir": "right",
+         "backward": 1
+        }
+       ],
+       [
+        "@twice",
+        {
+         "pose": "shrug",
+         "face": "bored",
+         "backward": 1,
+         "dir": "right",
+         "kindL": "open"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -1.9,
+        -0.3
+       ],
+       [
+        "@sneak+.2",
+        -0.45,
+        -0.3
+       ],
+       [
+        "@past",
+        -0.35,
+        -0.3
+       ],
+       [
+        "@army",
+        -0.55,
+        -0.3
+       ],
+       [
+        1,
+        -0.8,
+        -0.3
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "pose": "stand",
+         "face": "bored",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ],
+       [
+        "@past-.05",
+        {
+         "keep": 1,
+         "pose": "push",
+         "handR": [
+          240,
+          -440
+         ],
+         "face": "angry",
+         "dir": "left"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "hold": "spear",
+      "tilt": [
+       [
+        0,
+        0
+       ],
+       [
+        "@past-.05",
+        0
+       ],
+       [
+        "@past+.15",
+        -66
+       ],
+       [
+        1,
+        -70
+       ]
+      ],
+      "x": 0.75,
+      "d": 0.3
+     },
+     {
+      "who": "tak2",
+      "act": [
+       [
+        0,
+        {
+         "pose": "stand",
+         "face": "bored",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ],
+       [
+        "@past-.05",
+        {
+         "keep": 1,
+         "pose": "push",
+         "handR": [
+          240,
+          -440
+         ],
+         "face": "angry",
+         "dir": "left"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "hold": "torch",
+      "x": 1.5,
+      "d": 1.1
+     },
+     {
+      "who": "tak",
+      "act": [
+       [
+        0,
+        {
+         "pose": "stand",
+         "face": "bored",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ],
+       [
+        "@past-.05",
+        {
+         "keep": 1,
+         "pose": "push",
+         "handR": [
+          240,
+          -440
+         ],
+         "face": "angry",
+         "dir": "left"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "many": [
+       4,
+       2,
+       1.05,
+       1.2
+      ],
+      "hold": "spear",
+      "seed": 2,
+      "tilt": [
+       [
+        0,
+        0
+       ],
+       [
+        "@past",
+        0
+       ],
+       [
+        "@past+.2",
+        -60
+       ],
+       [
+        1,
+        -62
+       ]
+      ],
+      "x": 0.4,
+      "d": 2.0
+     }
+    ],
+    "sets": [
+     {
+      "set": "brazier",
+      "x": -1.6,
+      "d": 2.6
+     },
+     {
+      "set": "banners",
+      "x": 0,
+      "d": 6,
+      "n": 7,
+      "col": "red",
+      "crest": "black"
+     }
+    ],
+    "flat": 1,
+    "hide": [
+     "sk1*",
+     "skb*"
+    ],
+    "mood": "night"
+   }
+  },
+  {
+   "words": "So he let it walk him right to the wall.",
+   "film": {
+    "view": "camp/plain",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -1.6,
+        -3.1,
+        0.95
+       ],
+       [
+        -0.8,
+        2,
+        1.15
+       ]
+      ],
+      [
+       "@him",
+       [
+        -0.2,
+        -2.9,
+        0.95
+       ],
+       [
+        0.3,
+        2,
+        1.2
+       ]
+      ],
+      [
+       "@to",
+       [
+        0.5,
+        -2.0,
+        1.05
+       ],
+       [
+        0.75,
+        1.5,
+        1.15
+       ]
+      ],
+      [
+       1,
+       [
+        0.78,
+        -1.15,
+        1.1
+       ],
+       [
+        0.75,
+        1.2,
+        1.13
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sad"
+        }
+       ],
+       [
+        "@walk",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sly"
+        }
+       ],
+       [
+        "@to",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "sly",
+         "tilt": -6
+        }
+       ],
+       [
+        "@wall",
+        {
+         "pose": "bound",
+         "keep": 1,
+         "face": "smile",
+         "tilt": 6,
+         "look": [
+          0,
+          0.4
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -1.7,
+        0
+       ],
+       [
+        "@to+.1",
+        0.75,
+        0
+       ],
+       [
+        1,
+        0.75,
+        0
+       ]
+      ]
+     },
+     {
+      "who": "tak",
+      "act": {
+       "keep": 1,
+       "handR": [
+        190,
+        -470
+       ],
+       "face": "proud"
+      },
+      "face": "right",
+      "hold": "spear",
+      "path": [
+       [
+        0,
+        -2.7,
+        0.4
+       ],
+       [
+        "@to+.1",
+        -0.3,
+        0.4
+       ],
+       [
+        1,
+        -0.3,
+        0.4
+       ]
+      ]
+     },
+     {
+      "who": "lord",
+      "act": {
+       "pose": "hips",
+       "keep": 1,
+       "face": "proud"
+      },
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.5,
+        0.7
+       ],
+       [
+        "@to+.1",
+        1.8,
+        0.7
+       ],
+       [
+        1,
+        2.0,
+        0.7
+       ]
+      ]
+     },
+     {
+      "who": "pal",
+      "x": -1.5,
+      "d": 3.62,
+      "act": "stand",
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal2",
+      "x": -0.55,
+      "d": 3.6,
+      "act": {
+       "pose": "headhold"
+      },
+      "face": "left",
+      "up": 2.02
+     },
+     {
+      "who": "pal3",
+      "x": 0.5,
+      "d": 3.62,
+      "act": {
+       "face": "worried"
+      },
+      "face": "right",
+      "up": 2.02
+     },
+     {
+      "who": "pal",
+      "x": 1.45,
+      "d": 3.6,
+      "act": {
+       "face": "sad"
+      },
+      "face": "left",
+      "up": 2.02,
+      "seed": 3
+     }
+    ],
+    "sets": [
+     {
+      "set": "fort",
+      "x": 0,
+      "d": 2.5
+     }
+    ],
+    "flat": 1,
+    "ropes": [
+     {
+      "a": "hero",
+      "b": "tak",
+      "len": 1.1
+     }
+    ],
+    "hide": [
+     "Set: camp"
+    ]
+   },
+   "fx": [
+    "flash"
+   ]
+  }
+ ]
+}
