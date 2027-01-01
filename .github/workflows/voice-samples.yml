@@ -1,0 +1,31 @@
+name: Try new voices
+
+# Makes a few seconds of speech with each narrator voice listed in scripts/voice_samples.json and puts the MP3s on the branch
+# 'films' (films/voice-samples), to choose the channel's voice. Runs when that list changes on a claude/** branch. Never touches YouTube.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/voice_samples.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record the samples
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          bash scripts/steady.sh apt ffmpeg
+          python3 -u scripts/voice_samples.py scripts/voice_samples.json /tmp/vs 2>&1 | tee /tmp/vs.log; cp /tmp/vs.log /tmp/vs/log.txt
+      - name: Put them on the 'films' branch
+        run: |
+          D=films/voice-samples; mkdir -p /tmp/fb && cd /tmp/fb && git init -q && git config user.name "ink-bot" && git config user.email "ink-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin films && git checkout -q FETCH_HEAD || git checkout -q --orphan films
+          mkdir -p "$D" && cp /tmp/vs/* "$D/" && git add -A "$D" && git commit -qm "$D (run $GITHUB_RUN_ID)" && git push -q origin HEAD:refs/heads/films

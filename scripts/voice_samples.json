@@ -1,0 +1,9 @@
+{"text": "He's crawling out of a castle... through the SEWER. Behind him, five HUNDRED friends are trapped!",
+ "voices": [
+  {"key": "1_campfire_grandpa", "gender": "male", "design": "A 65-year-old master storyteller with a deep, gravelly, warm American voice, like a grandfather telling a dangerous story by the campfire. Rich low tone, a hint of a grin.", "style": "leaning in, hushed suspense that bursts into excitement, brisk pace"},
+  {"key": "2_samurai_narrator", "gender": "male", "design": "A Japanese man in his forties speaking fluent, clear English with a light natural Japanese accent. Low, resonant, intense voice with quiet authority and dry humor.", "style": "intense and gripping, dramatic pauses, brisk pace"},
+  {"key": "3_hyped_best_friend", "gender": "male", "design": "A 24-year-old American guy with a bright, slightly raspy, very expressive voice, who tells stories like he just cannot believe what happened. Huge range, funny.", "style": "wide-eyed disbelief, fast, excited, almost laughing"},
+  {"key": "4_sly_trickster", "gender": "female", "design": "A woman in her thirties with a smoky, sly, playful voice, like a charming thief sharing a secret. Crisp diction, teasing tone.", "style": "conspiratorial and teasing, fast, a smirk in the voice"},
+  {"key": "5_movie_trailer", "gender": "male", "design": "An epic movie trailer narrator with a very deep, powerful, cinematic American voice, huge chest resonance and razor sharp delivery.", "style": "high stakes, tense and urgent, brisk pace"},
+  {"key": "6_british_wit", "gender": "male", "lang": "en-GB", "design": "A witty British man in his late thirties with a quick, crisp, theatrical voice, like a comedian presenting a history show. Dry, mischievous, full of energy.", "style": "amused and astonished, quick, building excitement"}
+ ]}
