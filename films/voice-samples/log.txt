@@ -1,13 +1,13 @@
-4c_natural_actress
-   voice_4qshu7tw4oe0
-[mp3 @ 0x55ad536e08c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
-  wrote /tmp/vs/4c_natural_actress.mp3 6.858458 s
-4d_british_actress
-   voice_xxlh6xlh101l
-[mp3 @ 0x55bcc96f38c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
-  wrote /tmp/vs/4d_british_actress.mp3 7.592358 s
-7_clever_storyteller
-   voice_1gx9rv1ppadg
-[mp3 @ 0x5605109818c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
-  wrote /tmp/vs/7_clever_storyteller.mp3 6.893311 s
+4e_calm_confident
+[mp3 @ 0x55c77ff8f8c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/4e_calm_confident.mp3 6.307234 s
+4f_cool_amused
+   models/gemini-3.8-flash-tts:generateContent failed: b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, li'
+   no sound from gemini-3.8-flash-tts None
+[mp3 @ 0x561b54b628c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/4f_cool_amused.mp3 6.749048 s
+8_deep_shorts_voice
+   voice_4wyaw1sxgq5x
+[mp3 @ 0x55e72f5bf8c0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1199 >= -9223372036854773457
+  wrote /tmp/vs/8_deep_shorts_voice.mp3 8.000000 s
 3 of 3 voices
