@@ -43,7 +43,7 @@ Goal: every Short must beat the swipe. People scroll past anything that looks li
    * Every number must be something you can picture ("fifteen thousand enemies wait outside").
 
    Rules for the words:
-   * **175-215 words** (about 50-60 s at 210 words a minute). The middle is where the escalation lives; if a story can't fill 50 s with rising stakes, it is the wrong story. Every sentence must move the story: try deleting each one, and if the story still works, delete it.
+   * **165-190 words** (about 54-62 s at 185 words a minute, the natural pace of the narrator. Sonny, 2027-01-01: when a longer text is squeezed in, she "goes too fast", so never write more). The middle is where the escalation lives; if a story can't fill 50 s with rising stakes, it is the wrong story. Every sentence must move the story: try deleting each one, and if the story still works, delete it.
    * Present tense from the hook to the payoff ("He grabs the torch. The sea is coming."). Short spoken sentences, simple words.
    * **One hero.** Name him in the first 10 s. If the real story has no single named person, follow one representative person ("one guard", "a young runner") and say only what was true of people like him.
    * **Quoted lines:** 1-3 short quoted reactions from people in the scene (a doubter, a guard, a crowd). They may be dramatized, but they must be something a person there could plausibly say, add no new fact (no names, numbers or events), and are **never put in the mouth of a named historical figure** unless the source records those words.

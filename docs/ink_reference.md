@@ -11,7 +11,7 @@ An episode is one folder `episodes/YYYY-MM-DD/` with one file, `episode.json`. T
 | `place`, `year` | painted letter by letter in the top right for the first 3 s, e.g. `"Kyoto"`, `1588` |
 | `seal` | one kanji in the red seal under the place stamp (e.g. 刀 sword, 城 castle, 火 fire, 金 gold, 海 sea, 墨 ink) |
 | `music_mood` | `"edo"` (koto + taiko). The 3D moods also work: playful, tense, mystery, heroic, calm |
-| `voiceover` | the full narration, 175-215 words (about 50-60 s at 210 words a minute), told as one present-tense scene in the six beats of prompts/daily_task.md: hook, stakes and clock, doubt (a quoted line), three escalation beats, the why ("You see,"), and the payoff as the very last line. Hook of 12 words or fewer, the hero doing the strange action, never a setting, date, question or the answer |
+| `voiceover` | the full narration, 165-195 words (about 52-62 s at 190 words a minute), told as one present-tense scene in the six beats of prompts/daily_task.md: hook, stakes and clock, doubt (a quoted line), three escalation beats, the why ("You see,"), and the payoff as the very last line. Hook of 12 words or fewer, the hero doing the strange action, never a setting, date, question or the answer |
 | `hero` | the cast id of the one hero; the checker uses it for the shot-1 and face-variety gates |
 | `cast` | `{ id: { type, robe?, obi?, scale? } }`. Colours are hex. Give each person a distinct robe colour |
 | `shots` | list of shots, in order. Joined together, their `words` must equal `voiceover` exactly |
@@ -64,7 +64,7 @@ Every scene has living details: drifting clouds and birds, falling petals or lea
 
 ## Quality gates (scripts/check.mjs fails the episode otherwise)
 
-* 170-220 words (aim 175-215). Hook of 12 words or fewer with no year and no question.
+* 155-212 words (aim 165-195). Hook of 12 words or fewer with no year and no question.
 * A quoted line (the doubter), at least 3 sentences that start with a turn word (But / Then / So / Until / Now / Still), and a "You see," / "It's called" / "Well," beat.
 * Shot 1 is close or medium, shows the hero in an action pose (not `stand`) with an fx and at least 2 people or props.
 * The hero shows at least 4 different faces; at least one `insert` shot; the last shot has an fx and is the payoff, not the Scribe.
