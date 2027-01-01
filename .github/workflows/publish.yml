@@ -49,7 +49,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 330   # the writer starts 2 h before the slot; the job waits for the slot time before uploading
+    timeout-minutes: 350   # the writer starts 5 h before the slot; the job waits for the slot time before uploading
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2, ref: "${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}" } # a dispatch on a branch tests that branch
@@ -164,7 +164,7 @@ jobs:
           SLOT=$(basename "$EP")
           T=$(python3 -c "import datetime as d,sys; s='$SLOT'; print(int(d.datetime.strptime(s,'%Y-%m-%d-%H%M').replace(tzinfo=d.timezone.utc).timestamp()))" 2>/dev/null || echo 0)
           NOW=$(date +%s); W=$((T - NOW))
-          if [ "$W" -gt 0 ] && [ "$W" -lt 16200 ]; then echo "Waiting $((W / 60)) min for the $SLOT slot"; sleep "$W"; else echo "Posting now (slot $SLOT, $((W / 60)) min away)"; fi
+          if [ "$W" -gt 0 ] && [ "$W" -lt 19800 ]; then echo "Waiting $((W / 60)) min for the $SLOT slot"; sleep "$W"; else echo "Posting now (slot $SLOT, $((W / 60)) min away)"; fi
 
       - name: Upload to YouTube
         id: upload

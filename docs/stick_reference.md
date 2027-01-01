@@ -76,8 +76,8 @@ TWO objects the story turns on with care (the right shape for its time, from the
 
 1. `node scripts/check.mjs EP`: story, acting, cameras, and who is cut off or hidden (`blender/film/framing.py`). No ERROR may stay; look at each warn.
 2. **Preview, always:** copy EP to `episodes/sample-SLOT`, add `"film_preview": true`, push it to a new branch `claude/preview-SLOT`. About 10 minutes later
-   `films/sample-SLOT/preview/preview_sheet.jpg` is on the branch `films`. Look at every shot, enlarged, and ask: Does something physical happen, and does the next picture show what it caused? Can a stranger tell what happens with
+   `films/sample-SLOT/preview/` is on the branch `films`: `preview_takes_1.jpg`, `_2` ... show every take as a strip of pictures (three a second). Look at every strip, enlarged, and ask: Does something physical happen, and does the next picture show what it caused? Can a stranger tell what happens with
    the sound off? Is anyone cut off, floating, inside something, or covering a face? Is the object from the sentence visible? Does anything
    cross the picture that does not belong? Is it different from the shot before? Fix, and preview again until every shot is good (usually 2 or 3 rounds).
 3. After the film run, look at `contact_sheet_1fps.jpg` and at the frames of the finished video the same way before the slot.
-   To film only some shots of a `sample-*` again (numbers from 0), put `"film_only": "3,7"` in its episode.json and push: about 15 minutes instead of 45.
+   To film only some shots of a `sample-*` again (numbers from 0), put `"film_only": "3,7"` in its episode.json and push: about 30 minutes instead of 50.
