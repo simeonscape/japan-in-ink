@@ -190,7 +190,7 @@ def even_pace(mp3, words, top=6.0):
     mid = sorted(rate)[len(rate) // 2]; lim = min(top, mid * 1.15)
     f = [max(0.72, lim / r) if r > lim * 1.03 else 1.0 for r in rate]
     if min(f) == 1.0: return words
-    chain = ";".join(f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,atempo={k:.4f}[s{i}]" for i, (a, b, k) in enumerate(zip(cut, cut[1:], f)))
+    chain = ";".join(f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS" + (f",atempo={k:.4f},apad,atrim=0:{(b - a) / k:.4f}" if k < 1 else "") + f"[s{i}]" for i, (a, b, k) in enumerate(zip(cut, cut[1:], f)))   # exact lengths, or the captions drift
     tmp = mp3 + ".even.mp3"
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-filter_complex", chain + ";" + "".join(f"[s{i}]" for i in range(len(f))) + f"concat=n={len(f)}:v=0:a=1[o]", "-map", "[o]", "-b:a", "160k", tmp]); os.replace(tmp, mp3)
     t = 0.0
