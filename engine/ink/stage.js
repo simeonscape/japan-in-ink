@@ -488,7 +488,8 @@ const stampCache = {}; function drawStamp(t) { const txt = [...(ep.place || '').
 function fx(shot, t) { const since = t - (shot.fxStart ?? shot.start); const list = shot.part ? [] : (shot.fx || []);
   for (const f of list) {
     if (f === 'splash' && since < 0.5) { S.setSeed(shot.i + 11); ctx.save(); ctx.globalAlpha = 1 - since / 0.5; S.splatter(ctx, W * (0.2 + (shot.i % 3) * 0.3), H * 0.32, 0.7, 14); ctx.restore(); }
-    if (f === 'flash' && since < 0.25) { ctx.fillStyle = `rgba(250,246,236,${0.55 * (1 - since / 0.25)})`; ctx.fillRect(0, 0, W, H); }
+    if (f === 'flash' && since < 0.25 && !(FILM && shot.start < 0.1)) {   // (never over the very first picture: it is the one people decide on)
+      ctx.fillStyle = `rgba(250,246,236,${0.55 * (1 - since / 0.25)})`; ctx.fillRect(0, 0, W, H); }
     if (f === 'red' && since < 0.6) { ctx.save(); ctx.globalAlpha = 0.16 * (1 - since / 0.6); S.setSeed(7); S.wash(ctx, [[0, 0], [W, 0], [W, H], [0, H]], { alpha: 1, color: [180, 40, 30], blur: 0, layers: 1, mid: 0.5 }); ctx.restore(); }
     if (f === 'speed') { S.setSeed(Math.floor(t * 15)); ctx.save(); ctx.globalAlpha = 0.5; for (let k = 0; k < 12; k++) { const y = S.R(0, H); S.stroke(ctx, [[S.R(-200, 300), y], [S.R(600, 1300), y + S.R(-10, 10)]], { width: S.R(3, 8), ink: 0.6, dry: 0.7, bristles: 6 }); } ctx.restore(); }
     if (f === 'snow' || shot.scene === 'snow') { S.setSeed(3); for (let k = 0; k < 70; k++) { const x0 = S.R(0, W), sp = S.R(60, 160), y = (S.R(0, H) + t * sp) % H; ctx.fillStyle = 'rgba(250,248,244,.9)'; ctx.beginPath(); ctx.arc(x0 + Math.sin(t + k) * 12, y, S.R(3, 7), 0, 6.283); ctx.fill(); } }
@@ -597,7 +598,9 @@ let lastKey = null;
 function filmSrc(shot, t) { const id = shot.wn ?? shot.i, t0 = shot.fxStart ?? shot.start; const fr = FILM.shots[String(id)] || [1]; const want = 1 + Math.floor((t - t0) * (FILM.fps || 24) + 1e-6);
   let f = fr[0]; for (const v of fr) { if (v <= want) f = v; else break; } return Q.get('ep') + '/' + ep.film + '/' + id + '/' + String(f).padStart(4, '0') + '.jpg'; }
 async function filmLoad(t) { const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx]; const src = filmSrc(shot, t);
-  if (!FILMC[src]) { for (const k of Object.keys(FILMC)) delete FILMC[k]; FILMC[src] = await loadImg(src); } return FILMC[src]; }
+  const mix = filmMix(idx, t); if (!FILMC[src] || (mix && !FILMC[mix[0]])) { const keep = {}; for (const k of [src, mix && mix[0]]) if (k) keep[k] = FILMC[k] || await loadImg(k); for (const k of Object.keys(FILMC)) delete FILMC[k]; Object.assign(FILMC, keep); } return FILMC[src]; }
+// stickman films melt from one take into the next over four frames ("cut": true on a shot's film block: a hard cut)
+function filmMix(idx, t) { if (ep.figures !== 'stick' || idx < 1) return null; const s = shots[idx], p = shots[idx - 1]; if ((s.wn ?? s.i) === (p.wn ?? p.i) || (s.film && s.film.cut)) return null; const a = 1 - (t - (s.fxStart ?? s.start)) * 24 / 4; return a > .05 && a <= 1 ? [filmSrc(p, p.end - 1e-3), a] : null; }
 const frameSync = (t, q = 0.92) => {
   const idx = shots.findIndex(s => t >= s.start && t < s.end); const shot = shots[idx === -1 ? shots.length - 1 : idx];
   const ph = Math.floor(t * FPS / 2) % 3; const key = shot.i + ':' + Math.floor(t * FPS / 2); // characters re-inked on twos = living line
@@ -607,7 +610,7 @@ const frameSync = (t, q = 0.92) => {
     window.LAST = { t, shot: { i: shot.i, n: shot.wn, part: shot.part || 0, scene: shot.scene || 'film', shot: shot.shot || 'medium', focus: null, start: shot.start, end: shot.end, words: shot.words || '' }, cam: { cx: PW / 2, cy: PH / 2, z: 1 }, W, H, PW, PH, ground: 0, ents: [], film: true,
       caption: cap ? { text: cap, cx: W / 2, cy: 1520, w: 900, h: 150 } : null, callout: CALLOUTS.some(x => x.t <= t && t < x.t + 1.15) ? { cx: W / 2, cy: 400, w: 900, h: 300 } : null };
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f1ebde'; ctx.fillRect(0, 0, W, H); const im = FILMC[filmSrc(shot, t)];
-    if (im) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, 0, 0, W, H); }
+    if (im) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, 0, 0, W, H); const mx = filmMix(idx, t); if (mx && FILMC[mx[0]]) { ctx.save(); ctx.globalAlpha = Math.min(1, mx[1] * .8); ctx.drawImage(FILMC[mx[0]], 0, 0, W, H); ctx.restore(); } }
     fx(shot, t); finish(t); drawStamp(HOOK ? t - HOOK_END : t); drawHook(t); drawCallout(t); drawCaption(t);
     octx.drawImage(main, 0, 0, OW, OH); return out.toDataURL('image/jpeg', q).split(',')[1]; }
   if (key !== lastKey) { lctx.clearRect(0, 0, PW, PH); ENT = []; PEOPLE = [];
