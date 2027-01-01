@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-31T11:30:23+00:00",
+  "updated": "2027-01-01T08:52:56+00:00",
   "channel": {
     "id": "UCE_rtTD_2u7t7EKM9Ys2ctw",
     "title": "Japan in Ink 墨",
     "url": "https://www.youtube.com/channel/UCE_rtTD_2u7t7EKM9Ys2ctw",
     "subscribers": 44,
-    "views": 59217,
-    "views_youtube_counter": 58573,
-    "likes": 1654,
-    "videos": 19
+    "views": 64671,
+    "views_youtube_counter": 61776,
+    "likes": 1786,
+    "videos": 20
   },
   "videos": [
+    {
+      "id": "ZzR0azTJZ1A",
+      "title": "He Shoveled 720,000 Pearls Into a Fire",
+      "published": "2026-12-31T17:00:26Z",
+      "episode": "2026-12-31-1700",
+      "url": "https://youtube.com/shorts/ZzR0azTJZ1A",
+      "privacy": "public",
+      "views": 5068,
+      "likes": 122,
+      "comments": 1
+    },
     {
       "id": "FIJ26BxFYu4",
       "title": "A Whole Village Hid From This Jar",
@@ -18,8 +29,8 @@
       "episode": "2026-12-30-1700",
       "url": "https://youtube.com/shorts/FIJ26BxFYu4",
       "privacy": "public",
-      "views": 1743,
-      "likes": 45,
+      "views": 1889,
+      "likes": 46,
       "comments": 2
     },
     {
@@ -29,8 +40,8 @@
       "episode": "2026-12-29-1700",
       "url": "https://youtube.com/shorts/M4hbQ3elHHk",
       "privacy": "public",
-      "views": 5667,
-      "likes": 222,
+      "views": 5862,
+      "likes": 230,
       "comments": 2
     },
     {
@@ -40,8 +51,8 @@
       "episode": "2026-12-28-1700",
       "url": "https://youtube.com/shorts/qssyfnVz02c",
       "privacy": "public",
-      "views": 1522,
-      "likes": 45,
+      "views": 1541,
+      "likes": 46,
       "comments": 3
     },
     {
@@ -51,7 +62,7 @@
       "episode": "2026-12-27-1700",
       "url": "https://youtube.com/shorts/bh76ELaxAEU",
       "privacy": "public",
-      "views": 1344,
+      "views": 1345,
       "likes": 38,
       "comments": 1
     },
@@ -62,7 +73,7 @@
       "episode": "2026-12-26-1700",
       "url": "https://youtube.com/shorts/4ofnlll_iPk",
       "privacy": "public",
-      "views": 5728,
+      "views": 5743,
       "likes": 207,
       "comments": 8
     },
@@ -73,7 +84,7 @@
       "episode": "2026-12-25-1700",
       "url": "https://youtube.com/shorts/W4ESv1WiQLs",
       "privacy": "public",
-      "views": 3103,
+      "views": 3104,
       "likes": 62,
       "comments": 1
     },
@@ -95,7 +106,7 @@
       "episode": "2026-12-23-1700",
       "url": "https://youtube.com/shorts/8Qh55N9OuGs",
       "privacy": "public",
-      "views": 6487,
+      "views": 6488,
       "likes": 158,
       "comments": 1
     },
@@ -106,7 +117,7 @@
       "episode": "2026-12-22-1700",
       "url": "https://youtube.com/shorts/XYCLC5tdbYo",
       "privacy": "public",
-      "views": 17736,
+      "views": 17742,
       "likes": 436,
       "comments": 6
     },
@@ -117,7 +128,7 @@
       "episode": "2026-12-21-1700",
       "url": "https://youtube.com/shorts/yH9wiZBTB5A",
       "privacy": "public",
-      "views": 6427,
+      "views": 6429,
       "likes": 138,
       "comments": 1
     },
