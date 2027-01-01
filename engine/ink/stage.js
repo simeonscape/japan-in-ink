@@ -488,7 +488,8 @@ const stampCache = {}; function drawStamp(t) { const txt = [...(ep.place || '').
 function fx(shot, t) { const since = t - (shot.fxStart ?? shot.start); const list = shot.part ? [] : (shot.fx || []);
   for (const f of list) {
     if (f === 'splash' && since < 0.5) { S.setSeed(shot.i + 11); ctx.save(); ctx.globalAlpha = 1 - since / 0.5; S.splatter(ctx, W * (0.2 + (shot.i % 3) * 0.3), H * 0.32, 0.7, 14); ctx.restore(); }
-    if (f === 'flash' && since < 0.25) { ctx.fillStyle = `rgba(250,246,236,${0.55 * (1 - since / 0.25)})`; ctx.fillRect(0, 0, W, H); }
+    if (f === 'flash' && since < 0.25 && !(FILM && shot.start < 0.1)) {   // (never over the very first picture: it is the one people decide on)
+      ctx.fillStyle = `rgba(250,246,236,${0.55 * (1 - since / 0.25)})`; ctx.fillRect(0, 0, W, H); }
     if (f === 'red' && since < 0.6) { ctx.save(); ctx.globalAlpha = 0.16 * (1 - since / 0.6); S.setSeed(7); S.wash(ctx, [[0, 0], [W, 0], [W, H], [0, H]], { alpha: 1, color: [180, 40, 30], blur: 0, layers: 1, mid: 0.5 }); ctx.restore(); }
     if (f === 'speed') { S.setSeed(Math.floor(t * 15)); ctx.save(); ctx.globalAlpha = 0.5; for (let k = 0; k < 12; k++) { const y = S.R(0, H); S.stroke(ctx, [[S.R(-200, 300), y], [S.R(600, 1300), y + S.R(-10, 10)]], { width: S.R(3, 8), ink: 0.6, dry: 0.7, bristles: 6 }); } ctx.restore(); }
     if (f === 'snow' || shot.scene === 'snow') { S.setSeed(3); for (let k = 0; k < 70; k++) { const x0 = S.R(0, W), sp = S.R(60, 160), y = (S.R(0, H) + t * sp) % H; ctx.fillStyle = 'rgba(250,248,244,.9)'; ctx.beginPath(); ctx.arc(x0 + Math.sin(t + k) * 12, y, S.R(3, 7), 0, 6.283); ctx.fill(); } }

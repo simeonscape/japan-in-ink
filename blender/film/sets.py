@@ -98,24 +98,41 @@ class Api:
             if L is not None and not roll: B = Vector([x + (math.tau * round((x - y) / math.tau) + y - x) * min(1, d) for x, y in zip(A, L)]); A = B
             self.pose(objs, T @ Matrix.Translation(P) @ Matrix.Rotation(A.z, 4, 'Z') @ Matrix.Rotation(A.y, 4, 'Y') @ Matrix.Rotation(A.x, 4, 'X') @ R0)
         self.anims.append(mv); mv(0, 0); return K
+    def billow(self, name, tones, lobes):
+        """A flat drawn cloud of overlapping rounds, always turned to the camera: [(x, y, radius, tone)], no shadow, no light on it."""
+        m = 18; vs, fs, mt = [], [], []
+        for i, (x, y, r, k) in enumerate(lobes): vs += [(x, y, -.03 * k)] * m; fs.append(tuple(range(i * m, i * m + m))); mt.append(k)
+        o = self.mesh(vs, fs, tones[0], line=False, name=name); [o.data.materials.append(t) for t in tones[1:]]; o.data.polygons.foreach_set('material_index', mt)
+        o.pass_index = 20004; o.visible_shadow = o.visible_diffuse = o.visible_glossy = False; ring_ = [(math.cos(math.tau * j / m), math.sin(math.tau * j / m)) for j in range(m)]
+        def draw(grow):      # grow(i) -> the size of round i now
+            co = []
+            for i, (x, y, r, k) in enumerate(lobes):
+                g = r * max(1e-4, grow(i))
+                for c, s in ring_: co += (x + c * g, y + s * g, -.03 * k)
+            o.data.vertices.foreach_set('co', co); o.data.update()
+        return o, draw
     def puff(self, f0, p, size=.3, col='dust', drift=(0, 0, .5), life=15, k=3, world=False):
-        """A puff of dust, smoke or spray: a few round clouds that swell, drift and shrink away."""
-        T = Matrix() if world else self.T.copy(); r = self.r
-        for i in range(k):
-            c_ = C[col] if isinstance(col, str) else col; c_ = tuple(v * ((.34, .38, .52)[j] if NIGHT else 1) * r.uniform(.94, 1.0) for j, v in enumerate(c_)); o = self.lathe([(.001, -.5), (.25, -.44), (.44, -.24), (.5, 0), (.44, .25), (.25, .43), (.001, .5)], self.mat(c_, 'puff_%s%d%d' % (col, i % 3, NIGHT), True), n=16, name='noline_puff'); veil(o.data.materials[0]); d = Vector((r.uniform(-1, 1), r.uniform(-.5, .5), r.uniform(0, .6))) * size * .8; g = r.uniform(.6, 1.1); l = life * r.uniform(.75, 1.15); sp = r.uniform(-1, 1); q = Vector(p) if not callable(p) else None
-            def mv(f, t, o=o, d=d, g=g, l=l, sp=sp, q=q):
-                u = (f - f0) / l
-                if not 0 <= u < 1: o.hide_render = True; return
-                o.hide_render = False; b = q if q is not None else p(); e = 1 - (1 - u) ** 3; w = size * g * (.35 + .85 * e) * (1 if u < .45 else max(.02, 1 - ((u - .45) / .55) ** 1.6)); o.matrix_basis = T @ Matrix.Translation(b + d * (.3 + e) + Vector(drift) * size * u * 2.2) @ Matrix.Rotation(sp * u * 2, 4, 'Z') @ Matrix.Diagonal((w, w, w * .9, 1))
-            self.anims.append(mv); o.hide_render = True
+        """A puff of dust, smoke or spray, drawn as in a cartoon: one cloud of a few rounds that bursts out, drifts, and breaks up into shrinking dots."""
+        T = Matrix() if world else self.T.copy(); r = self.r; c_ = C[col] if isinstance(col, str) else col; dark = (.50, .56, .74) if NIGHT else (1, 1, 1)
+        tone = [self.mat(tuple(v * d * s for v, d, s in zip(c_, dark, sh)), 'puff_%s%d%d' % (col, j, NIGHT), True) for j, sh in enumerate(((.97, .95, .93), (.80, .76, .75)))]
+        n = 2 + k; lobes = [((i / (n - 1) - .5) * 1.5 + r.uniform(-.1, .1), r.uniform(-.04, .16) + .22 * math.sin(math.pi * i / (n - 1)), r.uniform(.24, .34) + .14 * math.sin(math.pi * i / (n - 1))) for i in range(n)]
+        o, draw = self.billow('puff', tone, [(x + .05, y - .09, q * 1.04, 1) for x, y, q in lobes] + [(x, y, q, 0) for x, y, q in lobes]); l = life * r.uniform(.85, 1.15); q = Vector(p) if not callable(p) else None; late = [r.uniform(0, .35) for _ in range(n)]
+        def mv(f, t):
+            u = (f - f0) / l; o.hide_render = not 0 <= u < 1
+            if o.hide_render: return
+            b = q if q is not None else p(); e = 1 - (1 - u) ** 3; w = size * (.45 + .95 * e); draw(lambda i: min(1, max(0, (1 - u) / (.62 - late[i % n]))) ** .8)
+            cam = bpy.context.scene.camera.rotation_euler.to_matrix(); o.matrix_world = Matrix.Translation(T @ (b + Vector(drift) * size * u * 2.2) + Vector((0, 0, w * .25))) @ cam.to_4x4() @ Matrix.Scale(w, 4)
+        self.anims.append(mv); o.hide_render = True
     def splash(self, t0, p, size=1.0, col='foam', n=26):
-        """A splash: drops thrown up in a crown, a column, and rings running outward."""
-        T = self.T.copy(); f0 = self.frame(t0); r = self.r
+        """A splash: bright drops thrown up in a crown, stretched along their flight, and rings running outward."""
+        T = self.T.copy(); f0 = self.frame(t0); r = self.r; water = col in ('foam', 'spray', 'white'); dim = (.62, .74, .92) if NIGHT else (1, 1, 1); lit = [(.97, .99, 1.0), (.76, .88, .95)] if water else [C[col], tuple(v * .8 for v in C[col])]
+        tone = [self.mat(tuple(a * b for a, b in zip(c, dim)), 'drop_%s%d%d' % (col, j, NIGHT), True) for j, c in enumerate(lit)]
         for i in range(n):
-            o = self.rock((0, 0, 0), (1, 1, 1), self.mat(col if i % 3 else 'white'), name='noline_drop'); an = r.uniform(0, math.tau); up = r.uniform(1.6, 4.2) * math.sqrt(size); out = r.uniform(.25, 1.25) * math.sqrt(size); w = r.uniform(.035, .10) * size
+            o = self.lathe([(.001, -.5), (.34, -.36), (.46, -.12), (.36, .14), (.15, .48), (.001, .8)], tone[i % 3 == 0], n=10, name='noline_drop'); o.pass_index = 20004; o.visible_shadow = False
+            an = r.uniform(0, math.tau); up = r.uniform(1.6, 4.2) * math.sqrt(size); out = r.uniform(.25, 1.25) * math.sqrt(size); w = r.uniform(.045, .11) * size ** .7
             def mv(f, t, o=o, an=an, up=up, out=out, w=w):
                 s = (f - f0) / 24; z = up * s - 4.9 * s * s; o.hide_render = not (0 <= s and z > -.05)
-                if not o.hide_render: o.matrix_basis = T @ Matrix.Translation((p[0] + math.cos(an) * out * s, p[1] + math.sin(an) * out * s, p[2] + z)) @ Matrix.Diagonal((w, w, w * (1.4 if s < .2 else 1), 1))
+                if not o.hide_render: v = Vector((math.cos(an) * out, math.sin(an) * out, up - 9.8 * s)); o.matrix_basis = T @ Matrix.Translation((p[0] + v.x * s, p[1] + v.y * s, p[2] + z)) @ (-v).to_track_quat('Z', 'Y').to_matrix().to_4x4() @ Matrix.Diagonal((w * .8, w * .8, w * (.9 + .16 * v.length), 1))
             self.anims.append(mv); o.hide_render = True
         for k in range(3): self.ring(f0 + k * 5, p, size * 1.5, 34)
     def ring(self, f0, p, size, life=30, col='foam'):
@@ -282,7 +299,7 @@ def set_fort(a, q):
         def bars():
             for k in range(5): a.tube([(-.40 + k * .20, 0, -.44), (-.40 + k * .20, 0, .44)], .024, 'iron')
             for z in (-.26, .26): a.tube([(-.44, 0, z), (.44, 0, z)], .024, 'iron')
-        if 'kick' in q: a.throw(a.group(bars), q['kick'], (0, -.30, .46), q.get('kickv', (.75, -2.9, 1.9)), (1.1, .1, .15), r=.03, bounce=.3, lie=(math.pi / 2, 0, .3)); [a.puff(a.frame(q['kick']) + i, (.2 * i - .3, -.35, .25), .28, 'smoke', (0, -.8, .5), 16) for i in range(3)]
+        if 'kick' in q: a.throw(a.group(bars), q['kick'], (0, -.30, .46), q.get('kickv', (.75, -2.9, 1.9)), (1.1, .1, .15), r=.03, bounce=.3, lie=(math.pi / 2, 0, .3)); [a.puff(a.frame(q['kick']) + i, (.9 * i - .9, -.35, .05), .26, 'dust', (.6 * i - .6, -.4, .3), 14) for i in (0, 2)]
         else:
           for k in range(5): a.tube([(.92 + k * .15, -.42 + k * .03, .02), (.80 + k * .15, -.18 + k * .03, .92)], .022, 'iron')
           for z in (.2, .72): a.tube([(.88 - z * .1, -.40 + z * .26, z), (1.54 - z * .1, -.28 + z * .26, z)], .022, 'iron')
