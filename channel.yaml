@@ -13,9 +13,9 @@ Subscribe and learn one secret of old Japan at a time."
 post_times_utc: ["17:00"]   # one Short a day at noon New York (since 2026-12-06); the Claude task runs about 50 min before
 narrator_notes: "one warm, fast, playful storyteller (about 210 words a minute) with clear pauses at commas and full stops; light character voices for quoted lines"
 voice_provider: "gemini"    # gemini (free tier, GEMINI_API_KEY) | kokoro (free, unlimited, no key) | edge (free, no key) | elevenlabs (paid)
-voice_name: "voice_81vangli4s51"   # a designed Gemini voice, the sly woman storyteller (Sonny, 2027-01-01); backup is Puck | or gemini: Puck Fenrir Zephyr Charon | kokoro: am_puck am_fenrir af_heart | edge: en-US-AndrewMultilingualNeural
+voice_name: "voice_4qshu7tw4oe0"   # a designed Gemini voice, the woman storyteller (Sonny, 2027-01-01); backup is Puck | or gemini: Puck Fenrir Zephyr Charon | kokoro: am_puck am_fenrir af_heart | edge: en-US-AndrewMultilingualNeural
 elevenlabs_voice_id: ""     # only for voice_provider elevenlabs
-voice_mood: "very fast and thrilled, hardly pausing, big ups and downs, gasping at the twist, grinning"   # how a designed Gemini voice reads
+voice_mood: "calm, confident and very quick, hardly pausing, a playful smile, leaning in to share a great story, hushed at the tense moments, in control, never panicked or shouting"   # how a designed Gemini voice reads
 target_wpm: 210             # brisk storyteller pace for the 175-215 word story formula; the voice is only nudged (at most 12% faster)
 engine: "ink"               # Japan in Ink: sumi-e 2D engine (docs/ink_reference.md). The old 3D engine is still there for "engine" missing.
 voice_style: "Read this like a warm, energetic YouTube Shorts storyteller telling a clever story from old Japan: brisk and confident like a friend telling a great story, never rushed, with clear natural pauses at commas and full stops, a little smirk on the twists, and light character voices for quoted lines:"
