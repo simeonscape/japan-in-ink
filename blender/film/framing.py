@@ -14,22 +14,27 @@ def project(cam, look, lens, p):
     return sum(a * b for a, b in zip(q, r)) / z * lens / HALF_W, sum(a * b for a, b in zip(q, u)) / z * lens / HALF_H, RAD / z * lens / HALF_W, z      # x, y and head radius: 1 = the edge of the picture
 
 
-def look_at(spec, hero):
+def look_at(spec, hero, stamp=0):
     out = []
     for s in spec['shots']:
         if not s.get('cam_rel') or not s.get('cast'): continue
-        n = f"shot {s['id'] + 1}"; k0, k1 = s['cam'][0], s['cam'][-1]; same = Counter(c['pose'] for c in s['cast']); seen = {}
+        n = f"shot {s['id'] + 1}"; k0, k1 = s['cam'][0], s['cam'][-1]; same = Counter(c['pose'] for c in s['cast']); seen = {}; empty = []
         TS = (0, .5, 1) if 'camf' not in s else (0, .25, .5, .75, 1)
         for t in TS:
             mix = lambda a, b: [x + (y - x) * t for x, y in zip(a, b)]
             cam, look, lens = mix(k0[1], k1[1]), mix(k0[2], k1[2]), s['lens'] + (s.get('lens_to', s['lens']) - s['lens']) * t; heads = []
             if 'camf' in s: cam, look, lens = s['camf'][round(t * (len(s['camf']) - 1))]
+            somebody = 0
             for j, c in enumerate(s['cast']):
-                if same[c['pose']] > 1: continue          # one of a crowd
                 x, y = mix(c['at'], c.get('to', c['at'])); z = c.get('up', 0)
                 if 'track' in c: x, y, z, j_ = c['track'][round(t * (len(c['track']) - 1))]; z += j_
                 q = project(cam, look, lens, (x, y, HEAD + z))
+                somebody += q is not None and abs(q[0]) < .92 and abs(q[1]) < 1.05
+                if same[c['pose']] > 1: continue          # one of a crowd
                 heads.append((c['who'], j, q))
+                sec = s['start'] + (s['end'] - s['start']) * t      # the place and year are written down the right side for the first 3.2 s
+                if stamp and sec < 3.2 and q and q[0] + q[2] * .7 > .70 and abs(q[0]) < 1 and q[1] > .88 - stamp * .056: seen.setdefault((c['who'], 'warn', 'has the place and year written over his face: keep him left of the right edge'), []).append(t)
+            if not somebody: empty.append(t)
             for who, j, q in heads:
                 gone = q is None or abs(q[0]) - q[2] > 1 or abs(q[1]) > 1.1
                 if who == hero and gone: seen.setdefault((who, 'ERROR', 'is out of the picture'), []).append(t)
@@ -38,6 +43,7 @@ def look_at(spec, hero):
                 if q and not gone and q[2] < .07 and who == hero: seen.setdefault((who, 'warn', 'is tiny: come closer'), []).append(t)
                 for w2, j2, p in heads:
                     if q and p and j2 != j and p[3] < q[3] - .1 and not gone and math.hypot(p[0] - q[0], (p[1] - q[1]) * 16 / 9) < p[2] * .9: seen.setdefault((who, 'warn', f'has his face hidden behind {w2}'), []).append(t)
+        if 'camf' in s and {.75, 1} <= set(empty): out.append(('ERROR', f'{n}: the take ends on a picture with nobody in it: bring somebody in, so that something still happens'))
         for (who, lv, what), ts in seen.items():
             if 'camf' in s and lv == 'ERROR': lv = 'ERROR' if len(ts) >= 4 else 'warn'      # in a take people may come in and leave
             out.append((lv, f"{n}: {who} {what} (at {', '.join(f'{t * 100:.0f}%' for t in ts)} of the shot)"))
@@ -47,6 +53,6 @@ def look_at(spec, hero):
 if __name__ == '__main__':
     import json, kit
     ep = json.load(open(os.path.join(sys.argv[1], 'episode.json'))); spec, _, err = kit.build(sys.argv[1], True)
-    rows = [('ERROR', e) for e in err] + look_at(spec, ep.get('hero', 'hero'))
+    rows = [('ERROR', e) for e in err] + look_at(spec, ep.get('hero', 'hero'), len(str(ep.get('place', ''))) + 1 + len(str(ep.get('year', ''))) if ep.get('place') else 0)
     for lv, m in rows: print(f'{lv}: {m}')
     sys.exit(any(lv == 'ERROR' for lv, _ in rows))

@@ -194,6 +194,7 @@ jobs:
           J=/tmp/filmspec/film_job.json
           CAST=$(python3 -c "import json;print(json.load(open('$J'))['cast'])")
           CDIR=$(python3 -c "import json;j=json.load(open('$J'));print(json.load(open(j['spec']))['cast_dir'])")
+          [ "${{ needs.plan.outputs.preview }}" = "1" ] && export STICK_PX=.5      # half-size drawings are enough for a preview
           node blender/film/cast_sprites.mjs "$CAST" "$CDIR"
           mkdir -p /tmp/fonts && curl -sSfL -o /tmp/fonts/YujiSyuku-Regular.ttf https://github.com/google/fonts/raw/main/ofl/yujisyuku/YujiSyuku-Regular.ttf
           mkdir -p /tmp/castpack && cp -r "$CDIR" /tmp/castpack/cast && echo "$CDIR" > /tmp/castpack/CAST_DIR

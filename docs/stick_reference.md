@@ -79,5 +79,9 @@ TWO objects the story turns on with care (the right shape for its time, from the
    `films/sample-SLOT/preview/` is on the branch `films`: `preview_takes_1.jpg`, `_2` ... show every take as a strip of pictures (three a second). Look at every strip, enlarged, and ask: Does something physical happen, and does the next picture show what it caused? Can a stranger tell what happens with
    the sound off? Is anyone cut off, floating, inside something, or covering a face? Is the object from the sentence visible? Does anything
    cross the picture that does not belong? Is it different from the shot before? Fix, and preview again until every shot is good (usually 2 or 3 rounds).
+   **Awkward poses** (Sonny, 2027-01-01: "there are maybe 2-3 awkward shots and poses, so put even more time into high-quality production"). Look for these in every strip:
+   a body or legs cut flat by the ground or a wall; hands or arms across the face, or coming out of the wrong place (somebody tied up, kneeling or lying); a head cut off by a beam,
+   a post or the edge of the picture; the hero standing stiff while others act; a take that ends on scenery with nobody doing anything; the place and year written over a face;
+   a jump or fall where the feet or the landing do not match the ground. Give every take a mark from 1 to 5. Redo everything under 4, and in each round also the three weakest takes, even if they are fine.
 3. After the film run, look at `contact_sheet_1fps.jpg` and at the frames of the finished video the same way before the slot.
    To film only some shots of a `sample-*` again (numbers from 0), put `"film_only": "3,7"` in its episode.json and push: about 30 minutes instead of 50.

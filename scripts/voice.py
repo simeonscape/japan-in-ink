@@ -118,6 +118,21 @@ def kokoro_tts(text, voice, speed, wav_path):
     sf.write(wav_path, np.concatenate(audio), 24000)
     return timed
 
+def gemini_38(text, voice, style, wav_path, key):
+    """The newer Gemini voices: a designed voice ("voice_...", made with scripts/voice_samples.py) or a prebuilt name. The style is a few words."""
+    import base64, time, urllib.request
+    body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}
+    for k, model in enumerate(["gemini-3.8-flash-tts", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]):
+        if k: time.sleep(25)          # the free tier allows three requests a minute
+        try:
+            j = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=json.dumps(body).encode(), headers={"content-type": "application/json", "x-goog-api-key": key}), timeout=300))
+            raw = base64.b64decode(j["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); open(wav_path + ".raw", "wb").write(raw)
+            subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *([] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]), "-i", wav_path + ".raw", "-ar", "24000", "-ac", "1", wav_path]); os.remove(wav_path + ".raw")
+            print("gemini model:", model, voice); return whisper_words(wav_path)
+        except Exception as e:
+            print("gemini", model, "failed:", getattr(e, "read", lambda: b"")()[:300] or e)
+    raise RuntimeError("no Gemini 3.8 voice")
+
 def gemini_tts(text, voice, style, wav_path):
     import base64, urllib.request
     key = os.environ.get("GEMINI_API_KEY")
@@ -182,7 +197,11 @@ def main():
     if a.provider == "gemini":
         wav = os.path.join(a.dir, "voice.wav")
         style = channel_setting("voice_style", "Read this like an energetic, playful YouTube Shorts storyteller: fast and bright, with short natural pauses at commas and full stops, a little smirk on the jokes, and light character voices for the quoted lines:")
-        timed = gemini_tts(spoken, a.voice or "Puck", style, wav)
+        timed = None
+        if (a.voice or "").startswith("voice_"):
+            try: timed = gemini_38(spoken, a.voice, channel_setting("voice_mood", "gripping and lively, brisk pace"), wav, os.environ.get("GEMINI_API_KEY", ""))
+            except Exception as e: print("the channel's new voice failed, using the old one:", e); a.voice = "Puck"
+        timed = timed or gemini_tts(spoken, a.voice or "Puck", style, wav)
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ar", "44100", "-b:a", "160k", mp3]); os.remove(wav)
     elif a.provider == "edge":
         timed = asyncio.run(edge_tts_run(spoken, a.voice or "en-US-AndrewMultilingualNeural", "+12%", mp3))

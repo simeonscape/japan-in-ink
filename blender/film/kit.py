@@ -141,7 +141,7 @@ def build(ep_dir, fake=False):
             if ep.get('figures') == 'stick':      # stickmen (stick.js): every shot has its own clip, drawn on twos
                 tr_ = moves.track(c, nf, 24, dur); rel = [[round(r[0] - tr_[0][0], 3), round(r[1] - tr_[0][1], 3), round(r[2] - tr_[0][2], 3), r[3]] for r in tr_]
                 key = json.dumps([who, c.get('act', pose), c.get('talk'), c.get('hold'), c.get('seed', 0), c.get('lag', 0), c.get('face') == 'left', c.get('jump'), rel]); sig = (i, key)
-                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), talk=c.get('talk'), grip=bool(c.get('hold')), left=c.get('face') == 'left', seed=c.get('seed', 0), lag=c.get('lag', 0), jump=c.get('jump'), track=rel, dur=round(dur, 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
+                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), talk=c.get('talk'), grip=bool(c.get('hold')), left=c.get('face') == 'left', seed=c.get('seed', 0), lag=c.get('lag', 0), jump=c.get('jump'), wet=int(min(r[2] for r in tr_) < -.05), track=rel, dur=round(dur, 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
                 e = dict(who=who, pose=clips[sig]['id'], clip=1, at=spot(*tr_[0][:2]), up=tr_[0][2], track=[[*spot(r[0], r[1]), r[2], r[3]] for r in tr_])
                 if 'as' in c: e['as'] = c['as']
                 if '"back": 1' in key: e['back'] = 1
