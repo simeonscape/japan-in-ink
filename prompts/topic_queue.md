@@ -105,7 +105,7 @@ Facts checked on 2026-12-28 (sources in brackets). Same rules as above: hook ide
 - Careful: TIME calls them his "best" pearls, other accounts say low-quality ones: say neither "best" nor "worthless" without checking again. Don't name a city (not confirmed). No brand talk.
 - Film: town/merchant_south, town/plaza_south, harbour/shore. Cast: merchant (older), merchants, woman. Props: fire. New picture: a shovel of pearls.
 
-## [ ] 14. The whale that came from the mountains
+## [x] 2027-01-02-1700 14. The whale that came from the mountains
 - Hook idea: "He sells whale meat that was caught on a mountain."
 - Facts: meat eating was frowned on in Edo Japan, so shops sold wild boar as "mountain whale" (yamakujira). An 1832 book, Edo Hanjoki, describes many shops selling it. The government openly ended the old ban in 1872. [en.wikipedia.org/wiki/History_of_meat_consumption_in_Japan]
 - Careful: it was a taboo and on-and-off rules, not one law with a punishment: don't invent an arrest. "Medicine" excuses and other code names (sakura, momiji) need checking before use.
