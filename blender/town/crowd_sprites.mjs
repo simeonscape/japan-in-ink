@@ -10,7 +10,7 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'blender/sprites')),
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': p.endsWith('.html') ? 'text/html' : 'text/javascript' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}); const page = await browser.newPage(); page.on('pageerror', e => console.error(e.message));
-await page.goto(`http://127.0.0.1:${server.address().port}/engine/sprites.html`); await page.waitForFunction(() => window.READY);
+await page.goto(`http://127.0.0.1:${server.address().port}/engine/sprites.html?stick=1`); await page.waitForFunction(() => window.READY);
 const { variants } = JSON.parse(fs.readFileSync(path.join(ROOT, 'blender/town/crowd.json'), 'utf8'));
 for (const v of variants) { if (ONLY && !ONLY.includes(v.name)) continue; const dir = path.join(OUT, v.name); fs.mkdirSync(dir, { recursive: true });
   for (const pose of v.poses) { const cyc = pose === 'walk' || pose === 'run', n = cyc ? 24 : 1;

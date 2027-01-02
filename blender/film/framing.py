@@ -14,6 +14,35 @@ def project(cam, look, lens, p):
     return sum(a * b for a, b in zip(q, r)) / z * lens / HALF_W, sum(a * b for a, b in zip(q, u)) / z * lens / HALF_H, RAD / z * lens / HALF_W, z      # x, y and head radius: 1 = the edge of the picture
 
 
+def clashes(s, hero, same):
+    """Followed through the whole take (every 2nd film frame): a face behind somebody's body for longer than half a second, and a spear in front of a face."""
+    N = len(s['camf']); cover = Counter(); pole = Counter(); step = 2; lim = .5 * 24 / step; seen = Counter()
+    for k in range(0, N, step):
+        cam, look, lens = s['camf'][k]; P = []
+        fx, fy = look[0] - cam[0], look[1] - cam[1]; m = math.hypot(fx, fy) or 1; rx, ry = fy / m, -fx / m
+        for c in s['cast']:
+            x, y, u, j = c['track'][min(k, len(c['track']) - 1)]; x0, y0 = c['track'][max(0, min(k, len(c['track']) - 1) - 2)][:2]; v = (x - x0) * rx + (y - y0) * ry; z = u + j
+            dr = math.copysign(1, v) if abs(v) > .02 else (1 if not isinstance(c.get('face'), list) or c['face'][0] * rx + c['face'][1] * ry >= 0 else -1); crowd = same[c['pose']] > 1
+            P.append(dict(c=c, crowd=crowd, head=project(cam, look, lens, (x, y, HEAD + z)), low=project(cam, look, lens, (x, y, .45 + z)), dr=dr, at=(x, y, z)))
+        D = lambda a, b: math.hypot(a[0] - b[0], (a[1] - b[1]) * 16 / 9)
+        def seg(p, a, b):
+            ax, ay, bx, by, px, py = a[0], a[1] * 16 / 9, b[0], b[1] * 16 / 9, p[0], p[1] * 16 / 9; t = max(0, min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / max(1e-9, (bx - ax) ** 2 + (by - ay) ** 2))); return math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay)), a[3] + t * (b[3] - a[3])
+        for i, q in enumerate(P):
+            h = q['head']
+            if q['crowd'] or not h or abs(h[0]) > .95 or abs(h[1]) > 1 or h[2] < .07 or q['c'].get('back'): continue
+            w = q['c']['who']; seen[i, w] += 1
+            for j, o in enumerate(P):
+                if i == j or not o['head'] or not o['low']: continue
+                if o['head'][3] < h[3] - .05 and min(D(h, o['head']) / o['head'][2] / 1.35, abs(h[0] - o['head'][0]) / o['head'][2] / 1.0 if o['low'][1] < h[1] < o['head'][1] else 9) < .8: cover[i, w, o['c']['who']] += 1
+                if o['c'].get('hold') == 'spear' and not isinstance(o['c'].get('tilt'), list) and 'throw' not in o['c'] and 'drop' not in o['c']:
+                    tl = math.radians(o['c'].get('tilt') or 0) * o['dr']; x, y, z = o['at']; hx = .43 * o['dr']; E = [project(cam, look, lens, (x + rx * (hx + math.sin(tl) * l), y + ry * (hx + math.sin(tl) * l), z + .70 + math.cos(tl) * l)) for l in (-.95, 1.6)]
+                    if E[0] and E[1]:
+                        d, dep = seg(h, *E)
+                        if dep < h[3] and d < h[2] * .7: pole[i, w, o['c']['who']] += 1
+    R = [(w != hero or k < lim * 2, f"{w} has his face behind {o} for {k * step / 24:.1f} s: move one of them sideways") for (i, w, o), k in cover.items() if k > lim]
+    return R + [(True, f"the spear of {o} crosses the face of {w} for {k * step / 24:.1f} s: change its side or tilt") for (i, w, o), k in pole.items() if k > lim]
+
+
 def look_at(spec, hero, stamp=0):
     out = []
     for s in spec['shots']:
@@ -43,6 +72,7 @@ def look_at(spec, hero, stamp=0):
                 if q and not gone and q[2] < .07 and who == hero: seen.setdefault((who, 'warn', 'is tiny: come closer'), []).append(t)
                 for w2, j2, p in heads:
                     if q and p and j2 != j and p[3] < q[3] - .1 and not gone and math.hypot(p[0] - q[0], (p[1] - q[1]) * 16 / 9) < p[2] * .9: seen.setdefault((who, 'warn', f'has his face hidden behind {w2}'), []).append(t)
+        for m_ in clashes(s, hero, same) if 'camf' in s else []: out.append(('warn' if m_[0] else 'ERROR', f'{n}: {m_[1]}'))
         if 'camf' in s and {.75, 1} <= set(empty): out.append(('ERROR', f'{n}: the take ends on a picture with nobody in it: bring somebody in, so that something still happens'))
         for (who, lv, what), ts in seen.items():
             if 'camf' in s and lv == 'ERROR': lv = 'ERROR' if len(ts) >= 4 else 'warn'      # in a take people may come in and leave

@@ -273,7 +273,8 @@ for o in bpy.data.objects:
     if (o.instance_type == 'COLLECTION' and o.instance_collection and o.instance_collection.name.startswith('crowd_')) or (TREE.match(o.name) and o.type in ('EMPTY', 'MESH')):
         if not o.hide_render: movable.append(o)
 movable = list({o.name: o for o in movable}.values())
-CROWD = np.array([bool(o.instance_collection and o.instance_collection.name.startswith('crowd_')) or 'crowd' in o.name for o in movable], bool)
+CHARS = {o.name for c in bpy.data.collections if c.name.startswith('Chars') for o in c.all_objects}      # (the people of the single sets: the street, the camp, the village)
+CROWD = np.array([o.name in CHARS or bool(o.instance_collection and o.instance_collection.name.startswith('crowd_')) or 'crowd' in o.name for o in movable], bool)
 import sets; sets.NIGHT = mood == 'night'; API = sets.Api(sys.modules[__name__], os.path.join(os.path.dirname(os.path.dirname(HERE)), SPEC['sets_py']) if SPEC.get('sets_py') else None)
 PETALS = [o for o in bpy.data.objects if o.name.startswith('petal')]
 def positions(f):
@@ -484,6 +485,13 @@ for S in SPEC['shots']:
             for P in (P0, P1): bad |= np.linalg.norm(P - cp, axis=1) < S.get('cam_clear', 1.6)
         for k, cp in enumerate(cams):   # somebody walking past the lens during the shot is a huge cut-off sleeve at the edge of the picture
             bad |= np.linalg.norm(P0 + (P1 - P0) * k / 4 - cp, axis=1) < 1.6 * S.get('cam_clear', 1.6)
+        if 'camf' in S:     # stickman takes: the camera and the people move all the time, so follow them through the take
+            for k in range(13):
+                f_ = min(len(S['camf']) - 1, round(k / 12 * (nf - 1))); (ca, cb) = (np.array(v_[:2]) for v_ in S['camf'][f_][:2]); P = P0 + (P1 - P0) * k / 12; ax = (cb - ca) / (np.linalg.norm(cb - ca) or 1)
+                dep = (P - ca) @ ax; lat = np.abs((P - ca) @ np.array([-ax[1], ax[0]])); bad |= CROWD & (dep > -.3) & (dep < 2.7) & (lat < np.maximum(dep, 0) * .62 + .5)      # nobody walks right past the lens
+                for q in people:
+                    if 'track' not in q['c']: continue
+                    at = np.array(q['c']['track'][min(f_, len(q['c']['track']) - 1)][:2]); bad |= CROWD & ((segdist(P, ca, at) < .6) | (np.linalg.norm(P - at, axis=1) < .9))      # nor between the lens and the cast, nor through them
         if S.get('nocrowd'): bad |= CROWD
         for q in S.get('sets', []):
             for P in (P0, P1): bad |= np.linalg.norm(P - np.array(q['at'][:2]), axis=1) < q.get('clear', 11)
@@ -503,9 +511,9 @@ for S in SPEC['shots']:
         t = (f - 1) / max(1, nf - 1); sc.frame_set(F0 + f - 1)
         pos, aim = cam_at(S['cam'], t)
         if 'camf' in S: a_, b_, l_ = S['camf'][min(f - 1, len(S['camf']) - 1)]; pos, aim, cd.lens = Vector(a_), Vector(b_), l_
-        CAM.location = pos; CAM.rotation_euler = (aim - pos).to_track_quat('-Z', 'Y').to_euler()
+        M_ = (aim - pos).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); M_.translation = pos; CAM.matrix_world = M_      # (the matrix itself: read back from the camera it would still be the last picture's, and people would stand edge-on in the first one)
         if 'lens_to' in S: cd.lens = S.get('lens', 24) + (S['lens_to'] - S.get('lens', 24)) * smooth(t)
-        if TOWNCAM: TOWNCAM.matrix_world = CAM.matrix_world.copy()
+        if TOWNCAM: TOWNCAM.matrix_world = M_
         for q in people:
             c = q['c']; wt = smooth(t) if c.get('ease') else t
             q['e'].location = q['a'].lerp(q['b'], wt)
