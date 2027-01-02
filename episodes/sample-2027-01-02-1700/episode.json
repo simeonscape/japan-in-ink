@@ -1,0 +1,6301 @@
+{
+ "engine": "ink",
+ "art": "film",
+ "figures": "stick",
+ "hero": "hero",
+ "place": "Edo",
+ "year": 1832,
+ "seal": "鯨",
+ "music_mood": "edo",
+ "title": "He Caught a Whale on a Mountain",
+ "film_mood": "snow",
+ "voiceover": "He's selling a whale that he caught on a mountain. And he has to sell it all today, or he goes home broke. So he lights a fire, throws the whale in a pot, and shouts: \"Mountain whale!\" \"Don't touch that stuff!\" his neighbor yells. Because this whale has fur. And four legs. Eat it, and you're unclean. No temple visits for weeks. But he keeps stirring, and the smell drifts down the street. Then a great lord comes by. And the story goes, his men lift him high in the air, just to get past that pot. Now the whole street backs away. Nobody buys a bowl. The fire is dying. Until a stranger sneaks in, hat pulled low. He eats one bowl. Then two. Then five. Then his hat falls off. It's the neighbor! You see, good people don't eat animals with four legs. But fish is fine. And in old Japan, people think a whale is a fish. So this is not a wild boar. It's a mountain whale. The neighbor holds up his bowl. \"More whale, please!\" And the whole street comes running.",
+ "film_cast": {
+  "hero": {
+   "type": "merchant",
+   "hat": "band",
+   "robe": "#cf3b2d",
+   "obi": "#f0e3c4",
+   "apron": "#2e4a78"
+  },
+  "neigh": {
+   "type": "scribe",
+   "hat": "topknot",
+   "old": 1,
+   "robe": "#4f9a5b",
+   "obi": "#e6dcc2"
+  },
+  "strang": {
+   "type": "scribe",
+   "hat": "kasa",
+   "old": 1,
+   "robe": "#5a5268",
+   "obi": "#e6dcc2"
+  },
+  "neighd": {
+   "type": "scribe",
+   "hat": "topknot",
+   "old": 1,
+   "robe": "#5a5268",
+   "obi": "#e6dcc2"
+  },
+  "woman": {
+   "type": "woman",
+   "robe": "#d8607a",
+   "obi": "#f0c35a",
+   "pattern": "plain"
+  },
+  "child": {
+   "type": "child",
+   "robe": "#e8a23c",
+   "obi": "#3f7fb0"
+  },
+  "man": {
+   "type": "farmer",
+   "hat": "topknot",
+   "robe": "#2f8f92",
+   "obi": "#e8e0ce"
+  },
+  "child2": {
+   "type": "child",
+   "robe": "#7fae4a",
+   "obi": "#a8342a"
+  },
+  "man2": {
+   "type": "farmer",
+   "hat": "towel",
+   "robe": "#a8623a",
+   "obi": "#e8e0ce"
+  },
+  "sam": {
+   "type": "samurai",
+   "robe": "#3a5a92",
+   "obi": "#d9b45a"
+  },
+  "monk": {
+   "type": "monk",
+   "robe": "#e0a03c",
+   "obi": "#7a4a24"
+  },
+  "lord": {
+   "type": "lord",
+   "robe": "#6f4296",
+   "obi": "#e0b44a"
+  },
+  "bear": {
+   "type": "farmer",
+   "hat": "band",
+   "robe": "#34457a",
+   "obi": "#e8e0ce",
+   "band": "#f2ead6"
+  }
+ },
+ "facts": [
+  "In Edo Japan wild boar meat was sold under the name \"mountain whale\" (yamakujira); Terakado Seiken's Edo Hanjoki (1832) describes many shops selling it [en.wikipedia.org/wiki/History_of_meat_consumption_in_Japan; warwick.ac.uk \"Not Befitting Our Divine Country\"].",
+  "Shops hung out big signs reading \"yamakujira\"; Hiroshige painted one in the snow in One Hundred Famous Views of Edo, \"Bikuni Bridge in Snow\" [nippon.com/ja/articles/-/7189].",
+  "The name worked because whales were thought to be fish, and eating fish was accepted, while eating four-legged animals was frowned on for religious reasons [nippon.com/ja/articles/-/7189; foodinjapan.org/japan/yamakujira-nabe].",
+  "Eating meat was held to make a person unclean; people were supposed to stay away from temples for dozens of days afterwards [edococo.exblog.jp/18524489].",
+  "It is told that when a lord's procession had to pass a meat shop, his palanquin was lifted high in the air to keep him from the uncleanness (an anecdote: the script says \"the story goes\") [jbpress.ismedia.jp/articles/-/73124?page=4].",
+  "Game was shot by farmers near Edo and brought to the city's shops, and it was eaten in a hot pot; everyone knew what the code name meant, and ordinary healthy townspeople ate it more and more in the late Edo period [sengoku-his.com/2851; nippon.com/ja/articles/-/7189; foodinjapan.org].",
+  "The seller and his neighbor stand for people of the time; their scene and their lines are dramatized."
+ ],
+ "description": "Edo, 1832. One seller has a pot, a day to sell, and a very strange whale: it has fur and four legs. In old Japan eating four-legged animals was frowned on, so shops sold wild boar under another name, \"mountain whale\", and everybody knew. The seller, his neighbor and their lines are dramatized.\n\n#japan #japanesehistory #edo #history #shorts",
+ "hashtags": [
+  "#japan",
+  "#japanesehistory",
+  "#edo",
+  "#history",
+  "#shorts"
+ ],
+ "first_comment": "One Tokyo boar shop from 1718 is still open today, and boar is still called \"mountain whale\". Would you try a bowl?",
+ "title_options": [
+  "He Caught a Whale on a Mountain",
+  "This Whale Has Four Legs",
+  "He Sells a Whale From the Mountains"
+ ],
+ "shots": [
+  {
+   "words": "He's selling a whale that he caught on a mountain.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.15,
+        -2.0,
+        0.95
+       ],
+       [
+        0,
+        0.5,
+        1.12
+       ]
+      ],
+      [
+       "@whale",
+       [
+        -0.1,
+        -2.3,
+        1.0
+       ],
+       [
+        -0.05,
+        0.5,
+        1.0
+       ]
+      ],
+      [
+       "@caught",
+       [
+        -0.1,
+        -2.9,
+        1.15
+       ],
+       [
+        -0.15,
+        0.5,
+        1.1
+       ]
+      ],
+      [
+       1,
+       [
+        0.0,
+        -3.1,
+        1.25
+       ],
+       [
+        -0.16,
+        0.5,
+        1.16
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@whale",
+       1.2
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "lift",
+         "face": "strain",
+         "struggle": 1
+        }
+       ],
+       [
+        "@whale-.32",
+        {
+         "pose": "lift",
+         "face": "strain",
+         "lean": -8
+        }
+       ],
+       [
+        "@whale-.04",
+        {
+         "pose": "push",
+         "face": "strain",
+         "lean": 20,
+         "handR": [
+          240,
+          -430
+         ],
+         "handL": [
+          -130,
+          -430
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@he",
+        {
+         "pose": "hips",
+         "face": "proud"
+        }
+       ],
+       [
+        "@on",
+        {
+         "pose": "point",
+         "face": "happy",
+         "dir": "left",
+         "handR": [
+          345,
+          -650
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.14,
+      "d": 0.5,
+      "up": 0.22
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "bump": "@whale+.02",
+      "steam": 0,
+      "fire": 0,
+      "food": 0
+     },
+     {
+      "set": "load",
+      "x": 0,
+      "d": 0,
+      "clear": 1,
+      "keys": [
+       [
+        0,
+        0.0,
+        0.62,
+        1.56
+       ],
+       [
+        "@whale-.30",
+        0.0,
+        0.62,
+        1.64
+       ],
+       [
+        "@whale",
+        -0.28,
+        0.02,
+        0.505
+       ],
+       [
+        1,
+        -0.28,
+        0.02,
+        0.505
+       ]
+      ],
+      "land": "@whale"
+     },
+     {
+      "set": "poof",
+      "x": -0.28,
+      "d": -0.2,
+      "z": 0.52,
+      "t": "@whale",
+      "size": 0.2,
+      "w": 1.3,
+      "clear": 1
+     }
+    ]
+   },
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "And he has to sell it all today, or he goes home broke.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.55,
+        -2.3,
+        1.1
+       ],
+       [
+        -0.05,
+        0.5,
+        1.0
+       ]
+      ],
+      [
+       "@sell",
+       [
+        0.1,
+        -1.75,
+        1.15
+       ],
+       [
+        0.15,
+        0.5,
+        1.05
+       ]
+      ],
+      [
+       "@goes",
+       [
+        0.25,
+        -1.5,
+        1.05
+       ],
+       [
+        0.22,
+        0.5,
+        0.98
+       ]
+      ],
+      [
+       1,
+       [
+        0.24,
+        -1.45,
+        1.05
+       ],
+       [
+        0.2,
+        0.5,
+        0.98
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "handL": [
+          -230,
+          -480
+         ],
+         "kindL": "flat",
+         "handR": [
+          240,
+          -520
+         ],
+         "kindR": "fist",
+         "face": "smile"
+        }
+       ],
+       [
+        "@sell",
+        {
+         "handR": [
+          318,
+          -640
+         ],
+         "kindR": "fist",
+         "face": "worried",
+         "look": [
+          1,
+          -0.4
+         ]
+        }
+       ],
+       [
+        "@today",
+        {
+         "handR": [
+          318,
+          -650
+         ],
+         "kindR": "fist",
+         "face": "worried",
+         "tilt": 10,
+         "look": [
+          1,
+          -0.2
+         ]
+        }
+       ],
+       [
+        "@or",
+        {
+         "handR": [
+          322,
+          -670
+         ],
+         "kindR": "fist",
+         "face": "strain",
+         "shake": 0.6
+        }
+       ],
+       [
+        "@goes",
+        {
+         "handR": [
+          322,
+          -655
+         ],
+         "kindR": "fist",
+         "face": "shock",
+         "look": [
+          1,
+          1
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@broke",
+        {
+         "handR": [
+          322,
+          -640
+         ],
+         "kindR": "fist",
+         "face": "cry",
+         "tilt": 14,
+         "lean": 8
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.02,
+      "d": 0.5,
+      "up": 0.22,
+      "hold": "purse",
+      "tilt": [
+       [
+        0,
+        0
+       ],
+       [
+        "@today+.25",
+        0
+       ],
+       [
+        "@or+.2",
+        165
+       ],
+       [
+        1,
+        165
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 0,
+      "fire": 0,
+      "food": 0
+     },
+     {
+      "set": "load",
+      "x": 0,
+      "d": 0,
+      "clear": 1,
+      "keys": [
+       [
+        0,
+        -0.45,
+        0.0,
+        0.505
+       ]
+      ]
+     },
+     {
+      "set": "coin",
+      "x": 0.44,
+      "d": 0.34,
+      "t": "@goes-.05",
+      "from": [
+       0,
+       0,
+       1.06
+      ],
+      "v": [
+       -0.3,
+       -0.35,
+       0.5
+      ],
+      "floor": 0.505,
+      "clear": 1
+     }
+    ]
+   }
+  },
+  {
+   "words": "So he lights a fire,",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        1.1,
+        -2.9,
+        0.85
+       ],
+       [
+        1.34,
+        0.0,
+        0.72
+       ]
+      ],
+      [
+       "@fire",
+       [
+        1.15,
+        -2.7,
+        0.8
+       ],
+       [
+        1.36,
+        0,
+        0.72
+       ]
+      ],
+      [
+       1,
+       [
+        1.2,
+        -3.1,
+        0.95
+       ],
+       [
+        1.42,
+        0,
+        0.88
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@fire+.05",
+       0.5
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "crouch",
+         "face": "breath",
+         "handR": [
+          330,
+          -330
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        "@he",
+        {
+         "pose": "crouch",
+         "face": "strain",
+         "handR": [
+          345,
+          -190
+         ],
+         "kindR": "fist"
+        },
+        "snap"
+       ],
+       [
+        "@lights",
+        {
+         "pose": "crouch",
+         "face": "strain",
+         "handR": [
+          330,
+          -350
+         ],
+         "kindR": "fist"
+        },
+        "snap"
+       ],
+       [
+        "@a",
+        {
+         "pose": "crouch",
+         "face": "strain",
+         "handR": [
+          345,
+          -190
+         ],
+         "kindR": "fist"
+        },
+        "snap"
+       ],
+       [
+        "@fire+.08",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "lean": -16,
+         "handR": [
+          276,
+          -700
+         ],
+         "kindR": "fist"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "hold": "fan",
+      "path": [
+       [
+        0,
+        1.66,
+        -0.05
+       ],
+       [
+        "@fire+.05",
+        1.66,
+        -0.05
+       ],
+       [
+        "@fire+.35",
+        1.8,
+        -0.05
+       ],
+       [
+        1,
+        1.8,
+        -0.05
+       ]
+      ],
+      "jump": [
+       [
+        "@fire+.06",
+        0.16
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 0,
+      "food": 0,
+      "fire": [
+       [
+        0,
+        0.06
+       ],
+       [
+        "@lights",
+        0.12
+       ],
+       [
+        "@fire-.02",
+        0.3
+       ],
+       [
+        "@fire+.12",
+        1.9
+       ],
+       [
+        1,
+        1.15
+       ]
+      ]
+     },
+     {
+      "set": "sparks",
+      "x": 0.92,
+      "d": -0.35,
+      "z": 0.3,
+      "t": "@fire",
+      "n": 26,
+      "clear": 1
+     }
+    ]
+   }
+  },
+  {
+   "words": "throws the whale in a pot, and shouts: \"Mountain whale!\"",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.95,
+        -2.3,
+        1.35
+       ],
+       [
+        0.62,
+        0.3,
+        0.95
+       ]
+      ],
+      [
+       "@pot",
+       [
+        0.8,
+        -2.3,
+        1.3
+       ],
+       [
+        0.62,
+        0.3,
+        0.95
+       ]
+      ],
+      [
+       "@Mountain",
+       [
+        0.35,
+        -2.2,
+        1.1
+       ],
+       [
+        0.25,
+        0.5,
+        1.08
+       ]
+      ],
+      [
+       1,
+       [
+        0.05,
+        -2.8,
+        1.15
+       ],
+       [
+        -0.05,
+        0.5,
+        1.1
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@Mountain",
+       0.5
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "windup",
+         "face": "brave"
+        }
+       ],
+       [
+        "@the-.02",
+        {
+         "pose": "push",
+         "face": "happy",
+         "handR": [
+          330,
+          -610
+         ],
+         "kindR": "open"
+        },
+        "snap"
+       ],
+       [
+        "@in",
+        {
+         "pose": "windup",
+         "face": "brave"
+        }
+       ],
+       [
+        "@a-.05",
+        {
+         "pose": "push",
+         "face": "happy",
+         "handR": [
+          330,
+          -610
+         ],
+         "kindR": "open"
+        },
+        "snap"
+       ],
+       [
+        "@shouts",
+        {
+         "lean": -10,
+         "handL": [
+          -230,
+          -560
+         ],
+         "handR": [
+          236,
+          -560
+         ],
+         "face": "breath"
+        }
+       ],
+       [
+        "@Mountain",
+        {
+         "pose": "shout",
+         "face": "shout"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "x": 0.28,
+      "d": 0.5,
+      "up": 0.22,
+      "jump": [
+       [
+        "@Mountain",
+        0.14
+       ]
+      ],
+      "talk": [
+       [
+        "@Mountain",
+        1
+       ]
+      ]
+     },
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "face": "calm"
+        }
+       ],
+       [
+        "@pot",
+        {
+         "face": "think"
+        }
+       ],
+       [
+        "@Mountain+.1",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "lean": -6
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        2.3,
+        1.5
+       ],
+       [
+        "@shouts",
+        1.45,
+        1.3
+       ],
+       [
+        1,
+        1.35,
+        1.3
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1,
+      "toss": [
+       "@whale",
+       "@pot",
+       "@pot+.3"
+      ]
+     },
+     {
+      "set": "load",
+      "x": 0,
+      "d": 0,
+      "clear": 1,
+      "keys": [
+       [
+        0,
+        -0.5,
+        0.0,
+        0.505
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "\"Don't touch that stuff!\" his neighbor yells.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        1.5,
+        -3.7,
+        1.2
+       ],
+       [
+        1.22,
+        0.1,
+        0.98
+       ]
+      ],
+      [
+       "@stuff",
+       [
+        1.5,
+        -3.5,
+        1.15
+       ],
+       [
+        1.28,
+        0.1,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        1.35,
+        -3.1,
+        1.1
+       ],
+       [
+        1.2,
+        0.1,
+        1.05
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@touch",
+       0.6
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "neigh",
+      "act": [
+       [
+        0,
+        {
+         "face": "angry"
+        }
+       ],
+       [
+        "@touch",
+        {
+         "pose": "shout",
+         "face": "shout",
+         "lean": 10
+        },
+        "snap"
+       ],
+       [
+        "@stuff",
+        {
+         "pose": "point",
+         "face": "shout",
+         "handR": [
+          360,
+          -600
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@his",
+        {
+         "handR": [
+          250,
+          -800
+         ],
+         "kindR": "fist",
+         "handL": [
+          -170,
+          -420
+         ],
+         "face": "angry",
+         "lean": -6
+        }
+       ],
+       [
+        "@neighbor",
+        {
+         "pose": "point",
+         "face": "shout",
+         "handR": [
+          370,
+          -560
+         ],
+         "lean": 14
+        },
+        "snap"
+       ],
+       [
+        "@yells",
+        {
+         "handR": [
+          250,
+          -800
+         ],
+         "kindR": "fist",
+         "handL": [
+          -170,
+          -420
+         ],
+         "face": "angry",
+         "lean": -4
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        3.0,
+        -0.15
+       ],
+       [
+        "@touch",
+        1.95,
+        -0.1
+       ],
+       [
+        "@touch+.1",
+        1.72,
+        -0.1
+       ],
+       [
+        1,
+        1.66,
+        -0.1
+       ]
+      ],
+      "jump": [
+       [
+        "@touch-.15",
+        0.16
+       ]
+      ],
+      "talk": [
+       [
+        0,
+        "@stuff+.3"
+       ]
+      ]
+     },
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "pose": "reach",
+         "face": "happy",
+         "handR": [
+          330,
+          -560
+         ]
+        }
+       ],
+       [
+        "@touch",
+        {
+         "pose": "tripped",
+         "face": "shock"
+        },
+        "snap"
+       ],
+       [
+        "@his",
+        {
+         "pose": "shock",
+         "face": "scared"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        1.55,
+        0.35
+       ],
+       [
+        "@touch-.05",
+        1.55,
+        0.35
+       ],
+       [
+        "@touch+.3",
+        2.35,
+        0.5
+       ],
+       [
+        1,
+        2.45,
+        0.5
+       ]
+      ]
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "reach",
+         "face": "smile",
+         "handR": [
+          300,
+          -560
+         ]
+        }
+       ],
+       [
+        "@touch+.05",
+        {
+         "pose": "shock",
+         "face": "shock"
+        },
+        "snap"
+       ],
+       [
+        "@his",
+        {
+         "pose": "shrug",
+         "face": "worried"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.42,
+      "d": 0.5,
+      "up": 0.22
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1
+     },
+     {
+      "set": "load",
+      "x": 0,
+      "d": 0,
+      "clear": 1,
+      "keys": [
+       [
+        0,
+        -0.5,
+        0.0,
+        0.505
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "Because this whale has fur. And four legs.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.9,
+        -4.1,
+        1.2
+       ],
+       [
+        -0.6,
+        0.1,
+        0.98
+       ]
+      ],
+      [
+       "@fur",
+       [
+        -0.75,
+        -3.5,
+        1.1
+       ],
+       [
+        -0.58,
+        0.1,
+        0.92
+       ]
+      ],
+      [
+       "@four",
+       [
+        -0.7,
+        -3.5,
+        1.1
+       ],
+       [
+        -0.56,
+        0.1,
+        0.98
+       ]
+      ],
+      [
+       1,
+       [
+        -0.65,
+        -3.9,
+        1.15
+       ],
+       [
+        -0.58,
+        0.1,
+        1.0
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@four",
+       0.5
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "neigh",
+      "act": [
+       [
+        0,
+        {
+         "pose": "reach",
+         "face": "angry",
+         "handR": [
+          300,
+          -520
+         ]
+        }
+       ],
+       [
+        "@whale",
+        {
+         "pose": "push",
+         "face": "angry",
+         "handR": [
+          380,
+          -560
+         ],
+         "kindR": "point"
+        },
+        "snap"
+       ],
+       [
+        "@fur",
+        {
+         "face": "shock",
+         "lean": 16,
+         "look": [
+          1,
+          0.6
+         ],
+         "handR": [
+          260,
+          -470
+         ],
+         "kindR": "open",
+         "handL": [
+          -170,
+          -420
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@four",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "lean": -16
+        },
+        "snap"
+       ],
+       [
+        "@legs+.1",
+        {
+         "pose": "shock",
+         "face": "scared",
+         "lean": -12
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -1.38,
+        -0.15
+       ],
+       [
+        "@four",
+        -1.22,
+        -0.15
+       ],
+       [
+        "@four+.3",
+        -1.36,
+        -0.2
+       ],
+       [
+        1,
+        -1.36,
+        -0.2
+       ]
+      ],
+      "jump": [
+       [
+        "@four",
+        0.15
+       ]
+      ]
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "face": "smile"
+        }
+       ],
+       [
+        "@fur",
+        {
+         "handR": [
+          200,
+          -470
+         ],
+         "handL": [
+          -200,
+          -470
+         ],
+         "kindR": "flat",
+         "kindL": "flat",
+         "face": "worried",
+         "look": [
+          -1,
+          0.4
+         ]
+        }
+       ],
+       [
+        "@four",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "look": [
+          0,
+          1
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@legs",
+        {
+         "pose": "shrug",
+         "face": "sly"
+        }
+       ]
+      ],
+      "face": "left",
+      "x": 0.28,
+      "d": 0.52,
+      "up": 0.22
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 0.6,
+      "fire": 1
+     },
+     {
+      "set": "load",
+      "x": 0,
+      "d": 0,
+      "clear": 1,
+      "keys": [
+       [
+        0,
+        -0.42,
+        0.0,
+        0.505
+       ]
+      ],
+      "tear": "@fur-.05",
+      "legs": "@four-.05",
+      "turn": 0.12
+     },
+     {
+      "set": "splash",
+      "x": -0.55,
+      "d": -0.1,
+      "z": 0.95,
+      "t": "@whale+.08",
+      "size": 0.22,
+      "col": "straw",
+      "n": 14,
+      "clear": 1
+     }
+    ]
+   }
+  },
+  {
+   "words": "Eat it, and you're unclean.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        1.35,
+        -2.5,
+        1.15
+       ],
+       [
+        1.5,
+        0.1,
+        1.0
+       ]
+      ],
+      [
+       "@you're",
+       [
+        1.4,
+        -2.7,
+        1.1
+       ],
+       [
+        1.55,
+        0.1,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        1.5,
+        -3.1,
+        1.15
+       ],
+       [
+        1.6,
+        0.1,
+        1.0
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@you're",
+       0.5
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "man",
+      "act": [
+       [
+        0,
+        {
+         "handR": [
+          215,
+          -640
+         ],
+         "kindR": "fist",
+         "face": "happy"
+        }
+       ],
+       [
+        "@it",
+        {
+         "handR": [
+          195,
+          -710
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "tilt": -6
+        }
+       ],
+       [
+        "@you're",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "lean": -14
+        },
+        "snap"
+       ],
+       [
+        "@unclean",
+        {
+         "pose": "shock",
+         "face": "scared",
+         "lean": -8
+        }
+       ]
+      ],
+      "face": "left",
+      "hold": "bowl",
+      "throw": [
+       "@you're",
+       2.4,
+       1.9,
+       1.2
+      ],
+      "path": [
+       [
+        0,
+        1.62,
+        0.0
+       ],
+       [
+        "@you're",
+        1.62,
+        0.0
+       ],
+       [
+        "@unclean",
+        1.95,
+        0.0
+       ],
+       [
+        1,
+        1.95,
+        0.0
+       ]
+      ],
+      "jump": [
+       [
+        "@you're",
+        0.2
+       ]
+      ]
+     },
+     {
+      "who": "child",
+      "act": [
+       [
+        0,
+        {
+         "pose": "reach",
+         "face": "happy"
+        }
+       ],
+       [
+        "@you're+.05",
+        {
+         "face": "scared"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        2.2,
+        0.45
+       ],
+       [
+        "@you're+.05",
+        2.2,
+        0.45
+       ],
+       [
+        1,
+        3.1,
+        0.5
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1
+     }
+    ]
+   }
+  },
+  {
+   "words": "No temple visits for weeks.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.3,
+        -3.3,
+        1.15
+       ],
+       [
+        0.05,
+        0.3,
+        1.0
+       ]
+      ],
+      [
+       "@visits",
+       [
+        -0.2,
+        -3.2,
+        1.1
+       ],
+       [
+        0.02,
+        0.3,
+        1.0
+       ]
+      ],
+      [
+       1,
+       [
+        -0.1,
+        -3.5,
+        1.05
+       ],
+       [
+        -0.06,
+        0.3,
+        0.92
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@visits",
+       0.6
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "man",
+      "act": [
+       [
+        0,
+        {
+         "face": "smile"
+        }
+       ],
+       [
+        "@temple",
+        {
+         "pose": "bow",
+         "face": "calm"
+        }
+       ],
+       [
+        "@visits",
+        {
+         "pose": "tripped",
+         "face": "shock",
+         "lean": -20,
+         "rot": -20
+        },
+        "snap"
+       ],
+       [
+        "@visits+.25",
+        {
+         "pose": "sit",
+         "face": "shock",
+         "tilt": -6
+        },
+        "fall"
+       ],
+       [
+        "@weeks+.1",
+        {
+         "pose": "sit",
+         "face": "cry"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.85,
+        0.1
+       ],
+       [
+        "@temple",
+        -0.2,
+        0.1
+       ],
+       [
+        "@visits",
+        -0.2,
+        0.1
+       ],
+       [
+        "@visits+.3",
+        -0.55,
+        0.1
+       ],
+       [
+        1,
+        -0.57,
+        0.1
+       ]
+      ]
+     },
+     {
+      "who": "monk",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "face": "calm"
+        }
+       ],
+       [
+        "@temple",
+        {
+         "pose": "windup",
+         "face": "angry"
+        }
+       ],
+       [
+        "@visits",
+        {
+         "pose": "push",
+         "face": "shout"
+        },
+        "snap"
+       ],
+       [
+        "@weeks",
+        {
+         "pose": "crossed",
+         "face": "proud",
+         "tilt": -6
+        }
+       ]
+      ],
+      "face": "left",
+      "x": 0.5,
+      "d": 0.15
+     }
+    ],
+    "sets": [
+     {
+      "set": "dust",
+      "x": -0.72,
+      "d": 0.0,
+      "t": "@visits+.28",
+      "size": 0.24,
+      "n": 8,
+      "w": 1.0,
+      "col": "white"
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "But he keeps stirring, and the smell drifts down the street.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.9,
+        -2.5,
+        1.35
+       ],
+       [
+        0.72,
+        0.3,
+        0.98
+       ]
+      ],
+      [
+       "@stirring",
+       [
+        1.0,
+        -2.4,
+        1.3
+       ],
+       [
+        0.85,
+        0.3,
+        1.0
+       ]
+      ],
+      [
+       "@smell+.1",
+       [
+        1.8,
+        -2.6,
+        1.2
+       ],
+       [
+        1.9,
+        0.3,
+        1.08
+       ]
+      ],
+      [
+       "@down",
+       [
+        3.5,
+        -2.9,
+        1.15
+       ],
+       [
+        3.6,
+        0.3,
+        1.05
+       ]
+      ],
+      [
+       1,
+       [
+        3.5,
+        -2.7,
+        1.15
+       ],
+       [
+        3.55,
+        0.3,
+        1.05
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "handR": [
+          250,
+          -690
+         ],
+         "kindR": "fist",
+         "face": "brave"
+        }
+       ],
+       [
+        0.06,
+        {
+         "handR": [
+          330,
+          -690
+         ],
+         "kindR": "fist",
+         "face": "brave"
+        }
+       ],
+       [
+        0.12,
+        {
+         "handR": [
+          245,
+          -680
+         ],
+         "kindR": "fist",
+         "face": "brave"
+        }
+       ],
+       [
+        0.18,
+        {
+         "handR": [
+          330,
+          -690
+         ],
+         "kindR": "fist",
+         "face": "brave"
+        }
+       ],
+       [
+        0.24,
+        {
+         "handR": [
+          245,
+          -680
+         ],
+         "kindR": "fist",
+         "face": "smile"
+        }
+       ],
+       [
+        0.3,
+        {
+         "handR": [
+          330,
+          -690
+         ],
+         "kindR": "fist",
+         "face": "sly"
+        }
+       ],
+       [
+        0.38,
+        {
+         "handR": [
+          245,
+          -680
+         ],
+         "kindR": "fist",
+         "face": "sly"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.42,
+      "d": 0.35,
+      "hold": "ladle",
+      "tilt": [
+       [
+        0,
+        10
+       ],
+       [
+        0.1,
+        -10
+       ],
+       [
+        0.2,
+        10
+       ],
+       [
+        0.3,
+        -10
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "face": "calm"
+        }
+       ],
+       [
+        "@drifts+.3",
+        {
+         "face": "breath",
+         "tilt": -14
+        }
+       ],
+       [
+        "@the#2",
+        {
+         "face": "happy",
+         "tilt": -16,
+         "lean": -4
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        4.5,
+        0.3
+       ],
+       [
+        "@down",
+        3.95,
+        0.3
+       ],
+       [
+        "@the#2",
+        3.95,
+        0.3
+       ],
+       [
+        1,
+        3.55,
+        0.3
+       ]
+      ]
+     },
+     {
+      "who": "sam",
+      "act": [
+       [
+        0,
+        {
+         "face": "bored"
+        }
+       ],
+       [
+        "@down",
+        {
+         "face": "shock",
+         "look": [
+          1,
+          -0.6
+         ]
+        }
+       ],
+       [
+        "@street-.1",
+        {
+         "pose": "reach",
+         "face": "happy",
+         "tilt": -12
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        5.6,
+        0.75
+       ],
+       [
+        "@down",
+        4.45,
+        0.75
+       ],
+       [
+        1,
+        4.2,
+        0.75
+       ]
+      ]
+     },
+     {
+      "who": "child",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy"
+        }
+       ],
+       [
+        "@down+.1",
+        {
+         "pose": "cheer",
+         "face": "happy"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        3.6,
+        -0.1
+       ],
+       [
+        "@down",
+        3.1,
+        -0.1
+       ],
+       [
+        1,
+        2.95,
+        -0.1
+       ]
+      ],
+      "jump": [
+       [
+        "@down+.1",
+        0.15
+       ],
+       [
+        "@street",
+        0.15
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1,
+      "wind": 1.2
+     },
+     {
+      "set": "smell",
+      "x": 1.0,
+      "d": 1.15,
+      "x1": 3.6,
+      "t": "@stirring",
+      "till": "@the#2",
+      "clear": 1
+     }
+    ]
+   }
+  },
+  {
+   "words": "Then a great lord comes by.",
+   "film": {
+    "view": "town/print_procession",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.9,
+        -3.6,
+        1.2
+       ],
+       [
+        -0.7,
+        0.3,
+        0.95
+       ]
+      ],
+      [
+       "@lord",
+       [
+        -0.4,
+        -3.4,
+        1.1
+       ],
+       [
+        -0.35,
+        0.3,
+        0.95
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -2.6,
+        1.0
+       ],
+       [
+        0.15,
+        0.3,
+        0.78
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "lord",
+      "act": [
+       [
+        0,
+        {
+         "pose": "sit",
+         "face": "proud",
+         "handR": [
+          120,
+          -240
+         ],
+         "handL": [
+          -60,
+          -220
+         ]
+        }
+       ],
+       [
+        "@lord",
+        {
+         "pose": "sit",
+         "face": "bored",
+         "tilt": -8,
+         "handR": [
+          120,
+          -240
+         ],
+         "handL": [
+          -60,
+          -220
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "h": 1.15,
+      "path": [
+       [
+        0,
+        -2.1,
+        0.3,
+        0.12
+       ],
+       [
+        1,
+        0.15,
+        0.3,
+        0.12
+       ]
+      ],
+      "dust": 0,
+      "noshadow": 1
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          150,
+          -640
+         ],
+         "kindR": "fist",
+         "face": "strain"
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.65,
+        0.22
+       ],
+       [
+        1,
+        1.6,
+        0.22
+       ]
+      ]
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          150,
+          -640
+         ],
+         "kindR": "fist",
+         "face": "strain"
+        }
+       ]
+      ],
+      "face": "right",
+      "seed": 2,
+      "lag": 0.2,
+      "path": [
+       [
+        0,
+        -3.55,
+        0.22
+       ],
+       [
+        1,
+        -1.3,
+        0.22
+       ]
+      ]
+     },
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "face": "calm"
+        }
+       ],
+       [
+        "@great",
+        {
+         "pose": "bow"
+        }
+       ]
+      ],
+      "face": "left",
+      "x": 1.1,
+      "d": 1.6
+     },
+     {
+      "who": "man",
+      "act": [
+       [
+        0,
+        {
+         "face": "shock"
+        }
+       ],
+       [
+        "@lord",
+        {
+         "pose": "bow"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": -1.05,
+      "d": 1.7
+     }
+    ],
+    "sets": [
+     {
+      "set": "kago",
+      "x": 0,
+      "d": 0,
+      "keys": [
+       [
+        0,
+        -2.1,
+        0.3,
+        0
+       ],
+       [
+        1,
+        0.15,
+        0.3,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "words": "And the story goes, his men lift him high in the air,",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.9,
+        -5.0,
+        1.2
+       ],
+       [
+        -0.6,
+        -1.0,
+        0.95
+       ]
+      ],
+      [
+       "@goes",
+       [
+        -0.2,
+        -4.9,
+        1.15
+       ],
+       [
+        -0.05,
+        -1.0,
+        1.0
+       ]
+      ],
+      [
+       "@lift",
+       [
+        -0.1,
+        -5.1,
+        1.05
+       ],
+       [
+        -0.05,
+        -1.0,
+        1.1
+       ]
+      ],
+      [
+       "@high",
+       [
+        -0.05,
+        -5.6,
+        1.0
+       ],
+       [
+        -0.02,
+        -1.0,
+        1.35
+       ]
+      ],
+      [
+       1,
+       [
+        0.0,
+        -5.2,
+        0.95
+       ],
+       [
+        0.0,
+        -1.0,
+        1.4
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@lift+.1",
+       0.5
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "lord",
+      "act": [
+       [
+        0,
+        {
+         "pose": "sit",
+         "face": "bored",
+         "handR": [
+          120,
+          -240
+         ],
+         "handL": [
+          -60,
+          -220
+         ]
+        }
+       ],
+       [
+        "@goes+.1",
+        {
+         "pose": "sit",
+         "face": "shock",
+         "look": [
+          0,
+          1
+         ],
+         "handR": [
+          120,
+          -240
+         ],
+         "handL": [
+          -60,
+          -220
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@lift",
+        {
+         "pose": "sit",
+         "face": "shock",
+         "handR": [
+          210,
+          -430
+         ],
+         "handL": [
+          -190,
+          -430
+         ],
+         "kindR": "open",
+         "kindL": "open"
+        },
+        "snap"
+       ],
+       [
+        "@in",
+        {
+         "pose": "sit",
+         "face": "scared",
+         "handR": [
+          210,
+          -430
+         ],
+         "handL": [
+          -190,
+          -430
+         ],
+         "kindR": "open",
+         "kindL": "open"
+        }
+       ]
+      ],
+      "face": "right",
+      "h": 1.15,
+      "dust": 0,
+      "noshadow": 1,
+      "path": [
+       [
+        0,
+        -2.9,
+        -1.25,
+        0.12
+       ],
+       [
+        "@goes",
+        -0.38,
+        -1.25,
+        0.12
+       ],
+       [
+        "@lift-.12",
+        -0.3,
+        -1.25,
+        0.06
+       ],
+       [
+        "@lift+.16",
+        -0.15,
+        -1.25,
+        1.38
+       ],
+       [
+        "@high",
+        0.06,
+        -1.25,
+        1.42
+       ],
+       [
+        1,
+        0.08,
+        -1.25,
+        1.42
+       ]
+      ]
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          150,
+          -640
+         ],
+         "kindR": "fist",
+         "face": "strain"
+        }
+       ],
+       [
+        "@goes",
+        {
+         "pose": "shock",
+         "face": "shock"
+        },
+        "snap"
+       ],
+       [
+        "@lift-.12",
+        {
+         "pose": "crouch",
+         "face": "strain",
+         "handR": [
+          200,
+          -640
+         ],
+         "handL": [
+          -200,
+          -640
+         ]
+        }
+       ],
+       [
+        "@lift+.14",
+        {
+         "pose": "lift",
+         "face": "strain",
+         "keep": 1
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -1.45,
+        -1.33
+       ],
+       [
+        "@goes",
+        1.02,
+        -1.33
+       ],
+       [
+        "@men",
+        0.95,
+        -1.33
+       ],
+       [
+        "@lift",
+        0.68,
+        -1.33
+       ],
+       [
+        "@lift+.18",
+        0.3,
+        -1.33
+       ],
+       [
+        "@high",
+        0.47,
+        -1.33
+       ],
+       [
+        1,
+        0.49,
+        -1.33
+       ]
+      ]
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "keep": 1,
+         "handR": [
+          150,
+          -640
+         ],
+         "kindR": "fist",
+         "face": "strain"
+        }
+       ],
+       [
+        "@goes",
+        {
+         "pose": "shock",
+         "face": "scared"
+        },
+        "snap"
+       ],
+       [
+        "@lift-.12",
+        {
+         "pose": "crouch",
+         "face": "strain",
+         "handR": [
+          200,
+          -640
+         ],
+         "handL": [
+          -200,
+          -640
+         ]
+        }
+       ],
+       [
+        "@lift+.14",
+        {
+         "pose": "lift",
+         "face": "strain",
+         "keep": 1
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "seed": 2,
+      "lag": 0.1,
+      "path": [
+       [
+        0,
+        -4.35,
+        -1.33
+       ],
+       [
+        "@goes",
+        -1.78,
+        -1.33
+       ],
+       [
+        "@men",
+        -1.5,
+        -1.33
+       ],
+       [
+        "@lift",
+        -1.14,
+        -1.33
+       ],
+       [
+        "@lift+.18",
+        -0.56,
+        -1.33
+       ],
+       [
+        "@high",
+        -0.35,
+        -1.33
+       ],
+       [
+        1,
+        -0.33,
+        -1.33
+       ]
+      ]
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "face": "smile"
+        }
+       ],
+       [
+        "@goes",
+        {
+         "pose": "wave",
+         "face": "happy"
+        }
+       ],
+       [
+        "@lift+.1",
+        {
+         "face": "shock",
+         "look": [
+          0,
+          -1
+         ],
+         "pose": "shock"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "x": 0.07,
+      "d": 0.5,
+      "up": 0.22
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1
+     },
+     {
+      "set": "kago",
+      "x": 0,
+      "d": 0,
+      "keys": [
+       [
+        0,
+        -2.9,
+        -1.25,
+        0
+       ],
+       [
+        "@goes",
+        -0.38,
+        -1.25,
+        0
+       ],
+       [
+        "@lift-.12",
+        -0.3,
+        -1.25,
+        -0.06
+       ],
+       [
+        "@lift+.16",
+        -0.15,
+        -1.25,
+        1.26
+       ],
+       [
+        "@high",
+        0.06,
+        -1.25,
+        1.3
+       ],
+       [
+        1,
+        0.08,
+        -1.25,
+        1.3
+       ]
+      ],
+      "clear": 1
+     },
+     {
+      "set": "dust",
+      "x": 0,
+      "d": -1.4,
+      "t": "@lift",
+      "size": 0.2,
+      "n": 8,
+      "w": 1.8,
+      "col": "white",
+      "clear": 1
+     }
+    ]
+   }
+  },
+  {
+   "words": "just to get past that pot.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.25,
+        -5.2,
+        1.1
+       ],
+       [
+        0.25,
+        -1.0,
+        1.35
+       ]
+      ],
+      [
+       "@past",
+       [
+        0.7,
+        -5.3,
+        1.05
+       ],
+       [
+        0.75,
+        -1.0,
+        1.35
+       ]
+      ],
+      [
+       1,
+       [
+        1.05,
+        -5.5,
+        1.1
+       ],
+       [
+        1.12,
+        -1.0,
+        1.35
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "lord",
+      "act": [
+       [
+        0,
+        {
+         "pose": "sit",
+         "face": "scared",
+         "look": [
+          0,
+          1
+         ],
+         "handR": [
+          210,
+          -430
+         ],
+         "handL": [
+          -190,
+          -430
+         ],
+         "kindR": "open",
+         "kindL": "open"
+        }
+       ],
+       [
+        "@past",
+        {
+         "pose": "sit",
+         "face": "yell",
+         "handR": [
+          210,
+          -430
+         ],
+         "handL": [
+          -190,
+          -430
+         ],
+         "kindR": "open",
+         "kindL": "open",
+         "tilt": -8
+        }
+       ]
+      ],
+      "face": "right",
+      "h": 1.15,
+      "dust": 0,
+      "noshadow": 1,
+      "path": [
+       [
+        0,
+        0.3,
+        -1.25,
+        1.42
+       ],
+       [
+        "@past",
+        0.72,
+        -1.25,
+        1.42
+       ],
+       [
+        1,
+        2.5,
+        -1.25,
+        1.42
+       ]
+      ]
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "pose": "lift",
+         "face": "strain",
+         "keep": 1
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        0.71,
+        -1.33
+       ],
+       [
+        "@past",
+        1.13,
+        -1.33
+       ],
+       [
+        1,
+        2.91,
+        -1.33
+       ]
+      ]
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "pose": "lift",
+         "face": "strain",
+         "keep": 1
+        }
+       ]
+      ],
+      "face": "right",
+      "seed": 2,
+      "lag": 0.15,
+      "path": [
+       [
+        0,
+        -0.11,
+        -1.33
+       ],
+       [
+        "@past",
+        0.31,
+        -1.33
+       ],
+       [
+        1,
+        2.09,
+        -1.33
+       ]
+      ]
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "handR": [
+          250,
+          -690
+         ],
+         "kindR": "fist",
+         "face": "shock",
+         "look": [
+          -0.3,
+          -1
+         ]
+        }
+       ],
+       [
+        "@get",
+        {
+         "handR": [
+          290,
+          -760
+         ],
+         "kindR": "fist",
+         "face": "shock",
+         "look": [
+          1,
+          -1
+         ],
+         "tilt": -8
+        }
+       ],
+       [
+        "@past+.1",
+        {
+         "handR": [
+          290,
+          -690
+         ],
+         "kindR": "fist",
+         "handL": [
+          -300,
+          -600
+         ],
+         "kindL": "open",
+         "face": "worried",
+         "look": [
+          1,
+          -0.3
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "ladle",
+      "x": 0.36,
+      "d": 0.5,
+      "up": 0.22
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1
+     },
+     {
+      "set": "kago",
+      "x": 0,
+      "d": 0,
+      "keys": [
+       [
+        0,
+        0.3,
+        -1.25,
+        1.3
+       ],
+       [
+        "@past",
+        0.72,
+        -1.25,
+        1.3
+       ],
+       [
+        1,
+        2.5,
+        -1.25,
+        1.3
+       ]
+      ],
+      "clear": 1
+     }
+    ]
+   }
+  },
+  {
+   "words": "Now the whole street backs away.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.45,
+        -4.6,
+        1.25
+       ],
+       [
+        0.45,
+        0.2,
+        1.05
+       ]
+      ],
+      [
+       "@backs",
+       [
+        0.4,
+        -4.9,
+        1.3
+       ],
+       [
+        0.4,
+        0.2,
+        1.02
+       ]
+      ],
+      [
+       1,
+       [
+        0.2,
+        -4.2,
+        1.3
+       ],
+       [
+        0.2,
+        0.2,
+        1.05
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "reach",
+         "face": "smile"
+        }
+       ],
+       [
+        "@backs",
+        {
+         "pose": "reach",
+         "face": "worried",
+         "handR": [
+          400,
+          -640
+         ]
+        }
+       ],
+       [
+        "@away",
+        {
+         "pose": "headhold",
+         "face": "scared"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.2,
+      "d": 0.5,
+      "up": 0.22
+     },
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "pose": "shock",
+         "face": "scared"
+        }
+       ],
+       [
+        "@backs",
+        {
+         "pose": "shock",
+         "face": "scared",
+         "backward": 1
+        }
+       ],
+       [
+        "@away-.1",
+        {
+         "face": "scared",
+         "backward": 0
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        1.5,
+        -0.3
+       ],
+       [
+        "@whole",
+        1.5,
+        -0.3
+       ],
+       [
+        "@away-.1",
+        1.78,
+        -0.35
+       ],
+       [
+        1,
+        3.4,
+        -0.4
+       ]
+      ]
+     },
+     {
+      "who": "man",
+      "act": [
+       [
+        0,
+        {
+         "pose": "shock",
+         "face": "shock"
+        }
+       ],
+       [
+        "@street",
+        {
+         "face": "scared",
+         "backward": 1
+        }
+       ],
+       [
+        "@away",
+        {
+         "face": "scared",
+         "backward": 0
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.38,
+        -0.95
+       ],
+       [
+        "@whole",
+        -0.38,
+        -0.95
+       ],
+       [
+        "@away",
+        -0.72,
+        -1.0
+       ],
+       [
+        1,
+        -2.3,
+        -1.05
+       ]
+      ]
+     },
+     {
+      "who": "sam",
+      "act": [
+       [
+        0,
+        {
+         "pose": "shock",
+         "face": "worried"
+        }
+       ],
+       [
+        "@backs",
+        {
+         "face": "worried",
+         "backward": 1,
+         "pose": "shock"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        1.45,
+        1.0
+       ],
+       [
+        "@whole",
+        1.45,
+        1.0
+       ],
+       [
+        "@away",
+        1.8,
+        1.05
+       ],
+       [
+        1,
+        3.0,
+        1.1
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 0.8
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "Nobody buys a bowl.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.35,
+        -2.7,
+        1.2
+       ],
+       [
+        0.0,
+        0.5,
+        1.02
+       ]
+      ],
+      [
+       1,
+       [
+        -0.15,
+        -2.0,
+        1.1
+       ],
+       [
+        0.05,
+        0.5,
+        1.02
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "reach",
+         "face": "smile",
+         "dir": "left",
+         "handR": [
+          330,
+          -620
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        "@buys",
+        {
+         "pose": "reach",
+         "face": "worried",
+         "dir": "right",
+         "handR": [
+          340,
+          -620
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        "@bowl",
+        {
+         "handR": [
+          235,
+          -430
+         ],
+         "kindR": "fist",
+         "face": "sad",
+         "tilt": 14,
+         "lean": 8
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "bowl",
+      "x": 0.0,
+      "d": 0.5,
+      "up": 0.22
+     },
+     {
+      "who": "man",
+      "act": [
+       [
+        0,
+        {
+         "face": "scared"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        2.3,
+        1.35
+       ],
+       [
+        1,
+        -2.4,
+        1.5
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 0.6,
+      "fire": 0.5
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "The fire is dying.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        1.05,
+        -2.9,
+        0.85
+       ],
+       [
+        1.28,
+        0,
+        0.7
+       ]
+      ],
+      [
+       "@dying",
+       [
+        1.1,
+        -2.75,
+        0.9
+       ],
+       [
+        1.3,
+        0,
+        0.78
+       ]
+      ],
+      [
+       1,
+       [
+        1.15,
+        -2.5,
+        0.9
+       ],
+       [
+        1.34,
+        0,
+        0.8
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@dying",
+       0.35
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "kneel",
+         "face": "sad",
+         "handR": [
+          210,
+          -300
+         ],
+         "handL": [
+          170,
+          -280
+         ],
+         "kindR": "flat",
+         "kindL": "flat"
+        }
+       ],
+       [
+        "@is",
+        {
+         "pose": "kneel",
+         "face": "breath",
+         "handR": [
+          230,
+          -320
+         ],
+         "handL": [
+          190,
+          -290
+         ],
+         "kindR": "flat",
+         "kindL": "flat",
+         "lean": 10
+        }
+       ],
+       [
+        "@dying",
+        {
+         "pose": "kneel",
+         "face": "shock",
+         "handR": [
+          200,
+          -250
+         ],
+         "handL": [
+          -150,
+          -260
+         ],
+         "kindR": "open",
+         "kindL": "open",
+         "tilt": 4
+        },
+        "snap"
+       ],
+       [
+        "@dying+.35",
+        {
+         "pose": "kneel",
+         "face": "cry",
+         "handR": [
+          120,
+          -200
+         ],
+         "handL": [
+          30,
+          -200
+         ],
+         "tilt": 12
+        }
+       ]
+      ],
+      "face": "left",
+      "x": 1.62,
+      "d": -0.1
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 0,
+      "fire": [
+       [
+        0,
+        0.9
+       ],
+       [
+        "@is",
+        0.5
+       ],
+       [
+        "@dying",
+        0.16
+       ],
+       [
+        1,
+        0.08
+       ]
+      ]
+     },
+     {
+      "set": "snowfall",
+      "x": 1.6,
+      "d": -0.14,
+      "t": "@dying",
+      "z": 1.1,
+      "clear": 1
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "Until a stranger sneaks in, hat pulled low.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -1.25,
+        -3.3,
+        1.2
+       ],
+       [
+        -1.15,
+        0.9,
+        1.12
+       ]
+      ],
+      [
+       "@stranger+.2",
+       [
+        -1.1,
+        -3.2,
+        1.2
+       ],
+       [
+        -1.0,
+        0.8,
+        1.1
+       ]
+      ],
+      [
+       "@hat",
+       [
+        -0.1,
+        -2.9,
+        1.15
+       ],
+       [
+        -0.05,
+        0.5,
+        1.1
+       ]
+      ],
+      [
+       1,
+       [
+        -0.05,
+        -2.6,
+        1.12
+       ],
+       [
+        -0.03,
+        0.5,
+        1.08
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "strang",
+      "act": [
+       [
+        0,
+        {
+         "pose": "sneak",
+         "face": "worried"
+        }
+       ],
+       [
+        "@stranger",
+        {
+         "pose": "sneak",
+         "face": "worried",
+         "look": [
+          -1,
+          0
+         ],
+         "dir": "left"
+        }
+       ],
+       [
+        "@stranger+.35",
+        {
+         "pose": "sneak",
+         "face": "worried",
+         "dir": "right"
+        }
+       ],
+       [
+        "@hat",
+        {
+         "handR": [
+          250,
+          -800
+         ],
+         "kindR": "cup",
+         "handL": [
+          -246,
+          -800
+         ],
+         "kindL": "cup",
+         "face": "sly",
+         "tilt": 6,
+         "lean": 4
+        }
+       ],
+       [
+        "@low",
+        {
+         "handR": [
+          200,
+          -470
+         ],
+         "kindR": "flat",
+         "handL": [
+          -180,
+          -470
+         ],
+         "kindL": "flat",
+         "face": "sly",
+         "tilt": 4,
+         "lean": 6
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -2.15,
+        1.45
+       ],
+       [
+        "@a",
+        -1.38,
+        1.3
+       ],
+       [
+        "@stranger+.35",
+        -1.36,
+        1.32
+       ],
+       [
+        "@in-.1",
+        -0.14,
+        1.3,
+        0.1
+       ],
+       [
+        "@in+.2",
+        -0.46,
+        0.52,
+        0.22
+       ],
+       [
+        1,
+        -0.46,
+        0.52,
+        0.22
+       ]
+      ]
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "lean": 28,
+         "face": "breath",
+         "tilt": 16,
+         "handR": [
+          200,
+          -400
+         ],
+         "handL": [
+          110,
+          -400
+         ]
+        }
+       ],
+       [
+        "@in",
+        {
+         "face": "shock",
+         "pose": "shock",
+         "dir": "left"
+        },
+        "snap"
+       ],
+       [
+        "@low",
+        {
+         "pose": "stand",
+         "face": "smile",
+         "dir": "left",
+         "handR": [
+          240,
+          -560
+         ],
+         "kindR": "flat"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.42,
+      "d": 0.56,
+      "up": 0.22
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 0.5,
+      "fire": 0.35
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "He eats one bowl. Then two. Then five.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.12,
+        -2.45,
+        1.1
+       ],
+       [
+        -0.03,
+        0.5,
+        1.1
+       ]
+      ],
+      [
+       "@two",
+       [
+        -0.05,
+        -2.6,
+        1.1
+       ],
+       [
+        -0.02,
+        0.5,
+        1.1
+       ]
+      ],
+      [
+       "@five",
+       [
+        0.1,
+        -2.8,
+        1.15
+       ],
+       [
+        0.0,
+        0.4,
+        1.1
+       ]
+      ],
+      [
+       1,
+       [
+        0.1,
+        -2.9,
+        1.15
+       ],
+       [
+        0.01,
+        0.4,
+        1.1
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "strang",
+      "act": [
+       [
+        0,
+        {
+         "handR": [
+          250,
+          -560
+         ],
+         "kindR": "fist",
+         "face": "worried",
+         "tilt": 0,
+         "lean": 4,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        }
+       ],
+       [
+        "@eats",
+        {
+         "handR": [
+          170,
+          -735
+         ],
+         "kindR": "fist",
+         "face": "breath",
+         "tilt": -16,
+         "lean": -5,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        }
+       ],
+       [
+        "@bowl",
+        {
+         "handR": [
+          250,
+          -560
+         ],
+         "kindR": "fist",
+         "face": "shock",
+         "tilt": 0,
+         "lean": 4,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        },
+        "snap"
+       ],
+       [
+        "@Then",
+        {
+         "handR": [
+          170,
+          -735
+         ],
+         "kindR": "fist",
+         "face": "breath",
+         "tilt": -16,
+         "lean": -5,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        }
+       ],
+       [
+        "@two+.05",
+        {
+         "handR": [
+          250,
+          -560
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "tilt": 0,
+         "lean": 4,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        },
+        "snap"
+       ],
+       [
+        "@Then#2-.12",
+        {
+         "handR": [
+          170,
+          -735
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "tilt": -16,
+         "lean": -5,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        }
+       ],
+       [
+        "@Then#2+.14",
+        {
+         "handR": [
+          250,
+          -560
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "tilt": 0,
+         "lean": 4,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        },
+        "snap"
+       ],
+       [
+        "@five-.02",
+        {
+         "handR": [
+          170,
+          -735
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "tilt": -16,
+         "lean": -5,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        }
+       ],
+       [
+        "@five+.3",
+        {
+         "handR": [
+          250,
+          -560
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "tilt": 0,
+         "lean": 4,
+         "handL": [
+          -170,
+          -470
+         ],
+         "kindL": "fist"
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "x": -0.48,
+      "d": 0.52,
+      "up": 0.22,
+      "hold": "bowl"
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "worried",
+         "dir": "left",
+         "handR": [
+          200,
+          -470
+         ],
+         "handL": [
+          60,
+          -470
+         ]
+        }
+       ],
+       [
+        "@bowl",
+        {
+         "face": "smile",
+         "dir": "left"
+        }
+       ],
+       [
+        "@two",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "dir": "left"
+        }
+       ],
+       [
+        "@five",
+        {
+         "pose": "cheer",
+         "face": "happy",
+         "dir": "left"
+        }
+       ]
+      ],
+      "face": "left",
+      "x": 0.5,
+      "d": 0.58,
+      "up": 0.22,
+      "jump": [
+       [
+        "@five",
+        0.13
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": [
+       [
+        0,
+        0.4
+       ],
+       [
+        1,
+        1.1
+       ]
+      ]
+     },
+     {
+      "set": "pile",
+      "x": 0.06,
+      "d": -0.05,
+      "times": [
+       "@bowl",
+       "@two",
+       "@Then#2+.1",
+       "@five-.02",
+       "@five+.22"
+      ],
+      "side": -0.4,
+      "clear": 1
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "Then his hat falls off. It's the neighbor!",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.0,
+        -2.4,
+        1.15
+       ],
+       [
+        -0.08,
+        0.5,
+        1.15
+       ]
+      ],
+      [
+       "@falls",
+       [
+        -0.05,
+        -2.5,
+        1.15
+       ],
+       [
+        -0.05,
+        0.5,
+        1.2
+       ]
+      ],
+      [
+       "@It's",
+       [
+        -0.02,
+        -2.35,
+        1.12
+       ],
+       [
+        0.0,
+        0.5,
+        1.14
+       ]
+      ],
+      [
+       1,
+       [
+        0.0,
+        -2.55,
+        1.12
+       ],
+       [
+        0.02,
+        0.5,
+        1.12
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@falls+.02",
+       0.9
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "neighd",
+      "act": [
+       [
+        0,
+        {
+         "face": "breath",
+         "tilt": -4,
+         "handR": [
+          215,
+          -560
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        "@hat",
+        {
+         "face": "strain",
+         "tilt": -12,
+         "lean": -8,
+         "handR": [
+          215,
+          -560
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        "@falls",
+        {
+         "face": "yell",
+         "tilt": 18,
+         "lean": 18,
+         "handR": [
+          225,
+          -520
+         ],
+         "kindR": "fist"
+        },
+        "snap"
+       ],
+       [
+        "@off+.05",
+        {
+         "face": "shock",
+         "tilt": 0,
+         "lean": -4,
+         "handR": [
+          225,
+          -540
+         ],
+         "kindR": "fist",
+         "handL": [
+          -250,
+          -760
+         ],
+         "kindL": "open"
+        },
+        "snap"
+       ],
+       [
+        "@the",
+        {
+         "face": "scared",
+         "look": [
+          1,
+          0
+         ],
+         "handR": [
+          225,
+          -540
+         ],
+         "kindR": "fist",
+         "handL": [
+          -250,
+          -720
+         ],
+         "kindL": "open"
+        }
+       ],
+       [
+        "@neighbor+.15",
+        {
+         "face": "happy",
+         "handR": [
+          235,
+          -540
+         ],
+         "kindR": "fist",
+         "handL": [
+          -170,
+          -420
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "x": -0.48,
+      "d": 0.52,
+      "up": 0.22,
+      "hold": "bowl"
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "hips",
+         "face": "smile",
+         "dir": "left"
+        }
+       ],
+       [
+        "@falls+.1",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "dir": "left"
+        },
+        "snap"
+       ],
+       [
+        "@neighbor-.05",
+        {
+         "pose": "point",
+         "face": "shock",
+         "dir": "left",
+         "handR": [
+          300,
+          -600
+         ]
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "x": 0.55,
+      "d": 0.58,
+      "up": 0.22
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1
+     },
+     {
+      "set": "hat",
+      "x": -0.48,
+      "d": 0.47,
+      "t": "@falls+.02",
+      "from": [
+       0.0,
+       0,
+       1.62
+      ],
+      "v": [
+       1.1,
+       0.75,
+       3.9
+      ],
+      "clear": 1
+     },
+     {
+      "set": "pile",
+      "x": 0.06,
+      "d": -0.05,
+      "times": [
+       -1,
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "clear": 1
+     }
+    ],
+    "crowd": false
+   },
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "words": "You see, good people don't eat animals with four legs.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.2,
+        -3.3,
+        1.2
+       ],
+       [
+        0.32,
+        0.3,
+        1.02
+       ]
+      ],
+      [
+       "@people",
+       [
+        0.0,
+        -3.8,
+        1.15
+       ],
+       [
+        0.06,
+        0.3,
+        0.95
+       ]
+      ],
+      [
+       "@animals",
+       [
+        0.0,
+        -3.9,
+        1.05
+       ],
+       [
+        0.08,
+        0.3,
+        0.92
+       ]
+      ],
+      [
+       1,
+       [
+        0.05,
+        -3.75,
+        1.0
+       ],
+       [
+        0.09,
+        0.3,
+        0.92
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "monk",
+      "act": [
+       [
+        0,
+        {
+         "face": "calm"
+        }
+       ],
+       [
+        "@don't",
+        {
+         "pose": "crossed",
+         "face": "angry"
+        }
+       ],
+       [
+        "@animals",
+        {
+         "pose": "push",
+         "face": "shout",
+         "handR": [
+          360,
+          -560
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@legs",
+        {
+         "pose": "crossed",
+         "face": "proud"
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        0.74,
+        0.1
+       ],
+       [
+        "@animals",
+        0.86,
+        0.1
+       ],
+       [
+        "@animals+.3",
+        0.84,
+        0.1
+       ],
+       [
+        1,
+        0.84,
+        0.1
+       ]
+      ]
+     },
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "pose": "talk",
+         "face": "smile"
+        }
+       ],
+       [
+        "@people",
+        {
+         "pose": "shock",
+         "face": "shock",
+         "lean": -10
+        },
+        "snap"
+       ],
+       [
+        "@four",
+        {
+         "face": "scared",
+         "pose": "shock",
+         "lean": -14
+        }
+       ]
+      ],
+      "face": "left",
+      "path": [
+       [
+        0,
+        0.1,
+        0.5
+       ],
+       [
+        "@people",
+        0.1,
+        0.5
+       ],
+       [
+        "@eat",
+        0.08,
+        0.9
+       ],
+       [
+        1,
+        0.08,
+        0.9
+       ]
+      ],
+      "jump": [
+       [
+        "@people",
+        0.2
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "boar",
+      "x": 0,
+      "d": 0,
+      "keys": [
+       [
+        0,
+        -2.3,
+        0.0
+       ],
+       [
+        "@people",
+        -0.85,
+        0.0
+       ],
+       [
+        "@don't",
+        -0.58,
+        0.0
+       ],
+       [
+        1,
+        -0.55,
+        0.0
+       ]
+      ],
+      "size": 0.72,
+      "hop": [
+       "@animals+.1"
+      ],
+      "puffs": [
+       "@people",
+       "@don't"
+      ],
+      "look": -0.35
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "But fish is fine.",
+   "film": {
+    "view": "temple/courtyard",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.3,
+        -3.4,
+        1.15
+       ],
+       [
+        0.05,
+        0.3,
+        1.1
+       ]
+      ],
+      [
+       "@fine",
+       [
+        0.15,
+        -3.2,
+        1.15
+       ],
+       [
+        0.05,
+        0.3,
+        1.15
+       ]
+      ],
+      [
+       1,
+       [
+        0.1,
+        -3.1,
+        1.15
+       ],
+       [
+        0.05,
+        0.3,
+        1.15
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "handR": [
+          230,
+          -560
+         ],
+         "kindR": "fist",
+         "face": "smile"
+        }
+       ],
+       [
+        "@fish",
+        {
+         "handR": [
+          268,
+          -800
+         ],
+         "kindR": "fist",
+         "handL": [
+          -200,
+          -420
+         ],
+         "face": "happy",
+         "lean": -4
+        },
+        "snap"
+       ],
+       [
+        "@fine+.1",
+        {
+         "handR": [
+          262,
+          -905
+         ],
+         "kindR": "fist",
+         "handL": [
+          -260,
+          -700
+         ],
+         "kindL": "open",
+         "face": "happy"
+        }
+       ]
+      ],
+      "face": "right",
+      "hold": "fish",
+      "path": [
+       [
+        0,
+        -0.76,
+        0.3
+       ],
+       [
+        "@fish",
+        -0.58,
+        0.3
+       ],
+       [
+        1,
+        -0.56,
+        0.3
+       ]
+      ],
+      "jump": [
+       [
+        "@fine",
+        0.18
+       ]
+      ]
+     },
+     {
+      "who": "man",
+      "act": [
+       [
+        0,
+        {
+         "pose": "think",
+         "face": "think"
+        }
+       ],
+       [
+        "@is",
+        {
+         "pose": "reach",
+         "face": "shock",
+         "look": [
+          0,
+          -1
+         ]
+        }
+       ],
+       [
+        "@fine+.05",
+        {
+         "pose": "cheer",
+         "face": "happy"
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "x": 0.72,
+      "d": 0.45,
+      "jump": [
+       [
+        "@fine+.1",
+        0.18
+       ]
+      ]
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "And in old Japan, people think a whale is a fish.",
+   "film": {
+    "view": "harbour/shore",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.25,
+        -3.2,
+        1.35
+       ],
+       [
+        -0.1,
+        2,
+        1.15
+       ]
+      ],
+      [
+       "@Japan",
+       [
+        -0.15,
+        -3.5,
+        1.35
+       ],
+       [
+        0.0,
+        4,
+        1.35
+       ]
+      ],
+      [
+       "@whale",
+       [
+        -0.02,
+        -3.8,
+        1.3
+       ],
+       [
+        0.0,
+        8,
+        2.6
+       ]
+      ],
+      [
+       1,
+       [
+        0.0,
+        -4.1,
+        1.3
+       ],
+       [
+        0.0,
+        8,
+        2.4
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "pose": "point",
+         "face": "happy"
+        }
+       ],
+       [
+        "@people",
+        {
+         "pose": "point",
+         "back": 1
+        }
+       ],
+       [
+        "@whale",
+        {
+         "pose": "cheer",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "right",
+      "x": -0.7,
+      "d": 0.3,
+      "jump": [
+       [
+        "@whale+.2",
+        0.2
+       ],
+       [
+        "@fish",
+        0.2
+       ]
+      ]
+     },
+     {
+      "who": "child",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy"
+        }
+       ],
+       [
+        "@people",
+        {
+         "back": 1,
+         "pose": "point"
+        }
+       ],
+       [
+        "@whale-.1",
+        {
+         "pose": "cheer",
+         "back": 1
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        1.1,
+        -0.1
+       ],
+       [
+        "@old+.1",
+        0.58,
+        0.1
+       ],
+       [
+        1,
+        0.58,
+        0.1
+       ]
+      ],
+      "jump": [
+       [
+        "@whale",
+        0.22
+       ],
+       [
+        "@a#2",
+        0.2
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "sea",
+      "x": 0,
+      "d": 3.4,
+      "level": 0.03,
+      "clear": 3
+     },
+     {
+      "set": "whale",
+      "x": 0.45,
+      "d": 10.5,
+      "level": 0.0,
+      "t": "@whale+.5",
+      "s": 1.05,
+      "vz": 9.4,
+      "slow": 0.72,
+      "clear": 3
+     }
+    ],
+    "mood": "day",
+    "crowd": false,
+    "flat": 1
+   },
+   "fx": [
+    "splash"
+   ],
+   "callout": "Whale = fish"
+  },
+  {
+   "words": "So this is not a wild boar.",
+   "film": {
+    "view": "pass/road",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.2,
+        -3.8,
+        1.1
+       ],
+       [
+        0.0,
+        0.2,
+        0.92
+       ]
+      ],
+      [
+       "@not",
+       [
+        0.1,
+        -3.7,
+        1.05
+       ],
+       [
+        0.04,
+        0.2,
+        0.92
+       ]
+      ],
+      [
+       1,
+       [
+        0.05,
+        -3.4,
+        1.0
+       ],
+       [
+        0.04,
+        0.2,
+        0.92
+       ]
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "point",
+         "face": "smile",
+         "handR": [
+          330,
+          -480
+         ]
+        }
+       ],
+       [
+        "@not-.08",
+        {
+         "face": "bored",
+         "tilt": -14,
+         "handR": [
+          262,
+          -650
+         ],
+         "kindR": "point",
+         "handL": [
+          -150,
+          -400
+         ]
+        }
+       ],
+       [
+        "@not+.15",
+        {
+         "face": "bored",
+         "tilt": 12,
+         "handR": [
+          320,
+          -650
+         ],
+         "kindR": "point",
+         "handL": [
+          -150,
+          -400
+         ]
+        }
+       ],
+       [
+        "@a",
+        {
+         "face": "bored",
+         "tilt": -12,
+         "handR": [
+          262,
+          -650
+         ],
+         "kindR": "point",
+         "handL": [
+          -150,
+          -400
+         ]
+        }
+       ],
+       [
+        "@boar",
+        {
+         "face": "sly",
+         "tilt": 4,
+         "handR": [
+          320,
+          -650
+         ],
+         "kindR": "point",
+         "handL": [
+          -150,
+          -400
+         ]
+        }
+       ]
+      ],
+      "face": "right",
+      "path": [
+       [
+        0,
+        -0.82,
+        0.35
+       ],
+       [
+        "@this",
+        -0.55,
+        0.35
+       ],
+       [
+        1,
+        -0.55,
+        0.35
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "boar",
+      "x": 0,
+      "d": 0,
+      "keys": [
+       [
+        0,
+        1.3,
+        0.0
+       ],
+       [
+        "@this+.3",
+        0.5,
+        0.0
+       ],
+       [
+        1,
+        0.48,
+        0.0
+       ]
+      ],
+      "size": 0.72,
+      "left": 1,
+      "puffs": [
+       "@this",
+       "@not"
+      ],
+      "look": 0.35
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "It's a mountain whale.",
+   "film": {
+    "view": "pass/road",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.2,
+        -3.5,
+        1.0
+       ],
+       [
+        0.03,
+        0.2,
+        0.92
+       ]
+      ],
+      [
+       "@mountain",
+       [
+        0.18,
+        -3.3,
+        0.97
+       ],
+       [
+        0.04,
+        0.2,
+        0.92
+       ]
+      ],
+      [
+       1,
+       [
+        0.05,
+        -3.5,
+        1.05
+       ],
+       [
+        0.02,
+        0.2,
+        0.95
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@mountain+.06",
+       0.7
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "windup",
+         "face": "sly"
+        }
+       ],
+       [
+        "@mountain",
+        {
+         "pose": "push",
+         "face": "happy",
+         "handR": [
+          330,
+          -470
+         ]
+        },
+        "snap"
+       ],
+       [
+        "@whale",
+        {
+         "pose": "cheer",
+         "face": "happy"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": -0.55,
+      "d": 0.35,
+      "jump": [
+       [
+        "@whale",
+        0.18
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "boar",
+      "x": 0,
+      "d": 0,
+      "keys": [
+       [
+        0,
+        0.47,
+        0.0
+       ],
+       [
+        1,
+        0.47,
+        0.0
+       ]
+      ],
+      "size": 0.72,
+      "left": 1,
+      "sign": "@mountain+.06",
+      "hop": [
+       "@mountain+.08",
+       "@whale+.1"
+      ],
+      "look": 0.35
+     },
+     {
+      "set": "poof",
+      "x": 0.45,
+      "d": -0.25,
+      "z": 0.1,
+      "t": "@mountain+.08",
+      "size": 0.16,
+      "w": 1.0
+     }
+    ],
+    "crowd": false
+   },
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "words": "The neighbor holds up his bowl. \"More whale, please!\"",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        -0.2,
+        -2.5,
+        1.1
+       ],
+       [
+        -0.02,
+        0.5,
+        1.14
+       ]
+      ],
+      [
+       "@up",
+       [
+        -0.2,
+        -2.5,
+        1.05
+       ],
+       [
+        -0.05,
+        0.5,
+        1.18
+       ]
+      ],
+      [
+       1,
+       [
+        0.0,
+        -2.9,
+        1.1
+       ],
+       [
+        0.03,
+        0.5,
+        1.18
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@More",
+       0.5
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "neighd",
+      "act": [
+       [
+        0,
+        {
+         "handR": [
+          180,
+          -730
+         ],
+         "kindR": "fist",
+         "face": "breath",
+         "tilt": -14
+        }
+       ],
+       [
+        "@holds",
+        {
+         "handR": [
+          240,
+          -560
+         ],
+         "kindR": "fist",
+         "face": "happy"
+        }
+       ],
+       [
+        "@up",
+        {
+         "handR": [
+          270,
+          -890
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "lean": -4
+        },
+        "snap"
+       ],
+       [
+        "@More",
+        {
+         "handR": [
+          275,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -250,
+          -640
+         ],
+         "kindL": "open",
+         "face": "yell",
+         "lean": -6
+        },
+        "snap"
+       ]
+      ],
+      "face": "right",
+      "x": -0.5,
+      "d": 0.52,
+      "up": 0.22,
+      "hold": "empty",
+      "talk": [
+       [
+        "@More",
+        1
+       ]
+      ],
+      "jump": [
+       [
+        "@More",
+        0.16
+       ]
+      ]
+     },
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "face": "smile",
+         "dir": "left",
+         "handR": [
+          262,
+          -830
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        "@up",
+        {
+         "face": "shock",
+         "dir": "left",
+         "handR": [
+          268,
+          -800
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        "@whale",
+        {
+         "face": "happy",
+         "dir": "left",
+         "handR": [
+          250,
+          -880
+         ],
+         "kindR": "fist",
+         "handL": [
+          -200,
+          -420
+         ]
+        },
+        "snap"
+       ]
+      ],
+      "face": "left",
+      "x": 0.56,
+      "d": 0.58,
+      "up": 0.22,
+      "hold": "ladle",
+      "jump": [
+       [
+        "@please",
+        0.14
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1,
+      "fire": 1.1
+     },
+     {
+      "set": "pile",
+      "x": 0.06,
+      "d": -0.05,
+      "times": [
+       -1,
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "clear": 1
+     }
+    ],
+    "crowd": false
+   }
+  },
+  {
+   "words": "And the whole street comes running.",
+   "film": {
+    "view": "town/merchant_south",
+    "frame": "medium",
+    "cam": {
+     "keys": [
+      [
+       0,
+       [
+        0.0,
+        -2.9,
+        1.1
+       ],
+       [
+        0.03,
+        0.5,
+        1.12
+       ]
+      ],
+      [
+       "@street",
+       [
+        0.1,
+        -4.2,
+        1.5
+       ],
+       [
+        0.12,
+        0.2,
+        1.05
+       ]
+      ],
+      [
+       1,
+       [
+        0.18,
+        -5.3,
+        1.9
+       ],
+       [
+        0.2,
+        0.2,
+        1.02
+       ]
+      ]
+     ],
+     "kick": [
+      [
+       "@street",
+       0.4
+      ]
+     ]
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "act": [
+       [
+        0,
+        {
+         "pose": "shock",
+         "face": "shock"
+        }
+       ],
+       [
+        "@street",
+        {
+         "pose": "cheer",
+         "face": "happy"
+        }
+       ]
+      ],
+      "face": "right",
+      "x": 0.44,
+      "d": 0.5,
+      "up": 0.22,
+      "jump": [
+       [
+        "@street",
+        0.2
+       ],
+       [
+        "@running",
+        0.2
+       ]
+      ]
+     },
+     {
+      "who": "neighd",
+      "act": [
+       [
+        0,
+        {
+         "handR": [
+          270,
+          -890
+         ],
+         "kindR": "fist",
+         "face": "happy"
+        }
+       ],
+       [
+        "@street",
+        {
+         "handR": [
+          275,
+          -900
+         ],
+         "kindR": "fist",
+         "face": "happy",
+         "lean": -5
+        }
+       ]
+      ],
+      "face": "right",
+      "x": -0.5,
+      "d": 0.55,
+      "up": 0.22,
+      "hold": "bowl",
+      "jump": [
+       [
+        "@comes",
+        0.16
+       ]
+      ]
+     },
+     {
+      "who": "woman",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.5,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -500
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "left",
+      "seed": 1,
+      "path": [
+       [
+        0,
+        3.0,
+        0.35
+       ],
+       [
+        0.5,
+        1.42,
+        0.25
+       ],
+       [
+        1,
+        1.42,
+        0.25
+       ]
+      ],
+      "jump": [
+       [
+        0.52,
+        0.2
+       ],
+       [
+        0.7,
+        0.2
+       ]
+      ],
+      "hold": "empty"
+     },
+     {
+      "who": "man",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.52,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -500
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "right",
+      "seed": 2,
+      "path": [
+       [
+        0,
+        -3.2,
+        -0.5
+       ],
+       [
+        0.52,
+        -1.02,
+        -0.45
+       ],
+       [
+        1,
+        -1.02,
+        -0.45
+       ]
+      ],
+      "jump": [
+       [
+        0.54,
+        0.2
+       ],
+       [
+        0.72,
+        0.2
+       ]
+      ],
+      "hold": "empty"
+     },
+     {
+      "who": "child",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.55,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -905
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "left",
+      "seed": 3,
+      "path": [
+       [
+        0,
+        2.6,
+        -1.1
+       ],
+       [
+        0.55,
+        0.52,
+        -0.85
+       ],
+       [
+        1,
+        0.52,
+        -0.85
+       ]
+      ],
+      "jump": [
+       [
+        0.57,
+        0.16
+       ],
+       [
+        0.75,
+        0.16
+       ]
+      ]
+     },
+     {
+      "who": "sam",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.6,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -500
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "left",
+      "seed": 4,
+      "path": [
+       [
+        0,
+        3.8,
+        1.25
+       ],
+       [
+        0.6,
+        1.05,
+        1.25
+       ],
+       [
+        1,
+        1.05,
+        1.25
+       ]
+      ],
+      "jump": [
+       [
+        0.62,
+        0.2
+       ],
+       [
+        0.8,
+        0.2
+       ]
+      ],
+      "hold": "empty"
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.58,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -500
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "right",
+      "seed": 5,
+      "path": [
+       [
+        0,
+        -3.9,
+        1.5
+       ],
+       [
+        0.58,
+        -1.28,
+        1.5
+       ],
+       [
+        1,
+        -1.28,
+        1.5
+       ]
+      ],
+      "jump": [
+       [
+        0.6,
+        0.2
+       ],
+       [
+        0.78,
+        0.2
+       ]
+      ],
+      "hold": "empty"
+     },
+     {
+      "who": "bear",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.66,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -905
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "left",
+      "seed": 6,
+      "path": [
+       [
+        0,
+        4.6,
+        1.9
+       ],
+       [
+        0.66,
+        1.72,
+        1.7
+       ],
+       [
+        1,
+        1.72,
+        1.7
+       ]
+      ],
+      "jump": [
+       [
+        0.68,
+        0.2
+       ],
+       [
+        0.86,
+        0.2
+       ]
+      ]
+     },
+     {
+      "who": "child2",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.6,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -500
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "right",
+      "seed": 7,
+      "path": [
+       [
+        0,
+        -3.2,
+        -1.2
+       ],
+       [
+        0.6,
+        -0.3,
+        -0.95
+       ],
+       [
+        1,
+        -0.3,
+        -0.95
+       ]
+      ],
+      "jump": [
+       [
+        0.62,
+        0.16
+       ],
+       [
+        0.8,
+        0.16
+       ]
+      ],
+      "hold": "empty"
+     },
+     {
+      "who": "man2",
+      "act": [
+       [
+        0,
+        {
+         "face": "happy",
+         "keep": 1,
+         "handR": [
+          250,
+          -700
+         ],
+         "kindR": "fist"
+        }
+       ],
+       [
+        0.72,
+        {
+         "face": "happy",
+         "handR": [
+          262,
+          -900
+         ],
+         "kindR": "fist",
+         "handL": [
+          -238,
+          -905
+         ],
+         "kindL": "fist"
+        }
+       ]
+      ],
+      "face": "right",
+      "seed": 8,
+      "path": [
+       [
+        0,
+        -4.6,
+        2.0
+       ],
+       [
+        0.72,
+        -0.02,
+        1.8
+       ],
+       [
+        1,
+        -0.02,
+        1.8
+       ]
+      ],
+      "jump": [
+       [
+        0.74,
+        0.2
+       ],
+       [
+        0.92,
+        0.2
+       ]
+      ]
+     }
+    ],
+    "sets": [
+     {
+      "set": "stall",
+      "x": 0,
+      "d": 0,
+      "clear": 4.5,
+      "steam": 1.2,
+      "fire": 1.2
+     }
+    ]
+   },
+   "fx": [
+    "shake"
+   ]
+  }
+ ],
+ "film_preview": true
+}
