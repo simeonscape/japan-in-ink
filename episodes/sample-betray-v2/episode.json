@@ -632,8 +632,18 @@
        [
         "@In",
         {
-         "pose": "headhold",
-         "face": "cry"
+         "handL": [
+          70,
+          -470
+         ],
+         "handR": [
+          170,
+          -476
+         ],
+         "kindL": "open",
+         "kindR": "open",
+         "face": "cry",
+         "keep": 1
         }
        ],
        [
@@ -952,15 +962,15 @@
         "@Suneemon",
         {
          "handL": [
-          -150,
-          -860
+          -236,
+          -850
          ],
          "handR": [
-          120,
-          -880
+          238,
+          -856
          ],
-         "bendL": 1,
-         "bendR": -1,
+         "kindL": "fist",
+         "kindR": "fist",
          "face": "brave",
          "lean": -3
         }
@@ -969,17 +979,17 @@
         "@a",
         {
          "handL": [
-          -190,
-          -820
+          -300,
+          -800
          ],
          "handR": [
-          -40,
-          -850
+          300,
+          -806
          ],
-         "bendL": 1,
-         "bendR": -1,
+         "kindL": "fist",
+         "kindR": "fist",
          "face": "strain",
-         "tilt": 6
+         "tilt": 4
         },
         "snap"
        ],
@@ -1998,12 +2008,8 @@
          "face": "angry",
          "keep": 1,
          "handR": [
-          120,
-          -840
-         ],
-         "handL": [
-          60,
-          -560
+          300,
+          -760
          ]
         },
         "snap"
@@ -4947,11 +4953,11 @@
        [
         "@coming",
         {
-         "pose": "shout",
-         "lean": 24,
+         "pose": "reach",
+         "lean": 22,
          "face": "shout",
          "handR": [
-          330,
+          440,
           -560
          ],
          "kindR": "open"
