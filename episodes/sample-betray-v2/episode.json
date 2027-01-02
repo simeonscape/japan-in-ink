@@ -630,20 +630,21 @@
         "snap"
        ],
        [
-        "@In",
+        "@In-.1",
         {
+         "pose": "kneel",
          "handL": [
           70,
-          -470
+          -260
          ],
          "handR": [
-          170,
-          -476
+          150,
+          -265
          ],
          "kindL": "open",
          "kindR": "open",
          "face": "cry",
-         "keep": 1
+         "tilt": 8
         }
        ],
        [
