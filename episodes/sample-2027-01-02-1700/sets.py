@@ -35,6 +35,7 @@ def set_stall(a, q):
     def make():
         a.box((-.275, 0, .47), (1.52, .62, .07), 'wood_light', j=.006)
         for k in range(6): a.box((-.85 + k * .23, -.25, .22), (.215, .04, .44), a.tint('wood'))
+        a.box((-.275, -.215, .22), (1.42, .03, .43), 'wood_dark')          # no daylight between the boards
         for s in (-1.0, .45): a.box((s, .0, .22), (.07, .52, .44), 'wood_dark')
         a.box((-.275, -.285, .35), (1.48, .03, .06), 'wood_dark')
         a.box((-.68, .18, .525), (.60, .22, .045), 'white', j=.012)          # a little snow left on the counter
@@ -67,11 +68,11 @@ def set_stall(a, q):
     for t in q.get('toss', []): toss(a, q, t, X)
 def toss(a, q, t, X):
     def make(): a.rock((0, 0, 0), (.22, .16, .13), (.78, .26, .22)); a.box((0, 0, .055), (.19, .13, .035), 'white', j=.01)
-    ob = a.group(make); f1 = a.frame(t); f0 = f1 - 11; T = a.T; P = a.V(q.get('from', (.55, .32, 1.02)))
+    ob = a.group(make); f1 = a.frame(t); f0 = f1 - 11; T = a.T; P = a.V(q.get('from', (.84, .20, .95)))
     def mv(f, _):
         u = (f - f0) / 11
         for o in ob: o.hide_render = not 0 <= u < 1
-        if 0 <= u < 1: p = P.lerp(a.V((X, 0, .74)), u); a.pose(ob, T @ M(a, p.x, p.y, p.z + 2.6 * u * (1 - u), rx=u * 7, ry=u * 9))
+        if 0 <= u < 1: p = P.lerp(a.V((X, 0, .74)), u); a.pose(ob, T @ M(a, p.x, p.y, p.z + 1.3 * u * (1 - u), rx=u * 7, ry=u * 9))
     a.anims.append(mv); mv(0, 0); a.splash(t, (X, 0, .74), .17, 'earth', 16)
 
 
