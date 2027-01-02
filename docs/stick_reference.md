@@ -1,6 +1,6 @@
 # Stickman Shorts in the 3D town
 
-Set `"art": "film"`, `"figures": "stick"`, `"film_crowd": false` in episode.json. The story format (voiceover, words, fx, callouts, facts, titles) is the
+Set `"art": "film"`, `"figures": "stick"` in episode.json. The story format (voiceover, words, fx, callouts, facts, titles) is the
 same as always and the list of `view`s is in `docs/film_reference.md`. The finished example is `episodes/sample-betray-v2/episode.json` (with its own
 objects in `sets.py`). Two things are different from the older film Shorts: **every shot has its own acting and its own camera**, and **everything
 the story needs is a real 3D object in the scene, never a flat picture**.
@@ -20,7 +20,8 @@ foreigner. Hats and hair: topknot bun towel band ponytail child none bald wig ho
 Keep people simple (Sonny, 2026-12-31: "a bit simpler, and accurate, quality over quantity"): plain cloth in one colour, no extra ornaments; a `pattern` only when
 the story needs it. Accurate means right for the year: a kimono closes with the wearer's left side on top (the renderer does this, also for people who face
 left), foot soldiers wear a plain cuirass and a flat war hat, only lords and samurai in armour wear a kabuto, swords only on samurai and lords.
-A shot with two or three people who act well beats a crowd.
+A shot with two or three people who act well beats a crowd. The townspeople behind them are stickmen of the same kind and walk about by themselves in the town's streets.
+Where they would spoil the story (a secret, a battlefield, an empty road at night), put `"crowd": false` in that shot's `film` block.
 
 ## Takes: something always happens
 
@@ -55,8 +56,11 @@ So a Short is **20 to 30 takes of 2 to 4 seconds**, not 45 still cuts. In every 
   **windup push kick reach tripped liefront lieback crawl**. A blow is three keys: `windup`, then `push` or `kick` with `"snap"`, then what follows.
   Faces: calm smile happy proud sly think worried sad cry scared shock angry shout yell brave bored breath strain dead.
   Fine control on top of a pose: `handR`, `handL` ([right, up] in drawing units from the feet: 700 units = 1 m, up is negative, a shoulder is at -640), `kindR`/`kindL` (flat open fist
-  point), `lean`, `tilt` (head), `look` ([-1..1, -1..1]), `dir` ("left"/"right": turn round), `back`: 1 (from behind), `backward`: 1 (walks backwards), `keep`: 1 (hands stay while walking),
+  point cup), `lean`, `tilt` (head), `look` ([-1..1, -1..1]), `dir` ("left"/"right": turn round), `back`: 1 (from behind), `backward`: 1 (walks backwards), `keep`: 1 (hands stay while walking),
   `shake`, `struggle`, `rot` (the whole body tips over).
+  **Hands:** start from a pose and change a hand only when it really touches or shows something. The elbow finds its own side, sleeves follow, and a moving hand goes round the head by itself,
+  so `bendL`/`bendR` are not needed. Keep a hand off the face: nearer than 190 units to the head's middle (0, -870) only for `headhold`, `think`, `whisper`, `sad` and the like. Somebody who
+  waits shifts his weight and looks about by himself, and somebody who talks moves his hands, but give him something to do after 2 seconds all the same.
 * Other fields of a cast entry: `x`, `d` (when he stays), `face` (left or right), `up` (in the path: on a wall 2.02, swimming -.52), `talk`: `[[from, to]]` only while he says the quoted line,
   `hold` (spear sword warfan torch lantern bucket letter, or an own one), `tilt` (degrees, or `[[time, deg], ...]`: a spear that swings down), `throw`: `[time, forward m/s, up m/s, turns/s]` or
   `drop`: time (it falls, bounces and stays there), `many`: [columns, rows, dx, dd] with `vary`: 3 to 5 (so nobody moves in step), `seed`, `lag`, `dust`: 0.
@@ -74,7 +78,8 @@ TWO objects the story turns on with care (the right shape for its time, from the
 
 ## Before filming
 
-1. `node scripts/check.mjs EP`: story, acting, cameras, and who is cut off or hidden (`blender/film/framing.py`). No ERROR may stay; look at each warn.
+1. `node scripts/check.mjs EP`: story, acting, cameras, who is cut off or hidden, whose face is behind somebody or crossed by a spear (`blender/film/framing.py`), and, from the
+   drawn motion itself, hands that lie over a face and people who freeze (`blender/film/acting.mjs`). No ERROR may stay; fix each warn unless it is meant that way.
 2. **Preview, always:** copy EP to `episodes/sample-SLOT`, add `"film_preview": true`, push it to a new branch `claude/preview-SLOT`. About 10 minutes later
    `films/sample-SLOT/preview/` is on the branch `films`: `preview_takes_1.jpg`, `_2` ... show every take as a strip of pictures (three a second). Look at every strip, enlarged, and ask: Does something physical happen, and does the next picture show what it caused? Can a stranger tell what happens with
    the sound off? Is anyone cut off, floating, inside something, or covering a face? Is the object from the sentence visible? Does anything

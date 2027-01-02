@@ -8,7 +8,7 @@ const T = { TYPES: eval('(' + grab('TYPES') + ')'), POSES: eval('(' + grab('POSE
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': p.endsWith('.html') ? 'text/html' : 'text/javascript' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}); const page = await browser.newPage(); page.on('pageerror', e => console.error(e.message));
-await page.goto(`http://127.0.0.1:${server.address().port}/engine/sprites.html`); await page.waitForFunction(() => window.READY);
+await page.goto(`http://127.0.0.1:${server.address().port}/engine/sprites.html?stick=1`); await page.waitForFunction(() => window.READY);
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 for (const j of jobs) { const dir = path.join(ROOT, 'blender', 'sprites', j.type); fs.mkdirSync(dir, { recursive: true }); const n = j.frames || 1, name = j.name || j.kind;
   for (let k = 0; k < n; k++) { const d = await page.evaluate(a => window.drawFrame(...a), [j.type, T, j.kind, k, n, j.face]);

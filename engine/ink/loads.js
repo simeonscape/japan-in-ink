@@ -37,19 +37,19 @@
     bearer() { return { armHold: [60, -95], holdItem(ctx, hand, s, W, dir) { } }; }, // shoulder pole drawn by the palanquin
     // nothing drawn, the arm held as asked: the hand position is left in window.HAND for a 3D prop to be put there (Blender cast)
     hand(c, o = {}) { return { armHold: o.arm || [72, -78], holdItem(ctx, hand, s, W, dir) { window.HAND = near(hand, dir); } }; },
-    umbrella(c, o = {}) { const R = o.r || 104, tilt = o.tilt || 0; return { armHold: [72, -78], holdItem(ctx, hand, s, W, dir) {
-      const F = u => u * dir, e = near(hand, dir), ax = o.ax ?? 18, ap = W(F(ax), o.h || 300); window.HAND = e;
+    umbrella(c, o = {}) { const R = (o.r || 104) * (window.STICK_UMB && !o.ax ? 1.42 : 1), tilt = o.tilt || 0; if (window.STICK_UMB && o.ax === undefined) o = { ...o, ax: 46 }; return { armHold: [72, -78], holdItem(ctx, hand, s, W, dir) {
+      const F = u => u * dir, e = near(hand, dir), ax = o.ax ?? 18, ap = W(F(ax), o.h || window.STICK_UMB || 300); window.HAND = e;
       line(ctx, [[e[0], e[1] + 30 * s], ap], 3.2 * s, 0.9, [0.02, 0.02]); // shaft
       // canopy seen slightly from below: an outer shell from the apex to the rim, the ribs showing underneath
-      const shell = [ap]; for (let k = 0; k <= 10; k++) { const side = 1 - k / 5, a = W(F(ax + side * R), (o.h || 300) - 50 + side * tilt); const t = 1; shell.push([ap[0] + (a[0] - ap[0]) * t, ap[1] + (a[1] - ap[1]) * t + (1 - side * side) * 10 * s]); }
+      const shell = [ap]; for (let k = 0; k <= 10; k++) { const side = 1 - k / 5, a = W(F(ax + side * R), (o.h || window.STICK_UMB || 300) - 50 + side * tilt); const t = 1; shell.push([ap[0] + (a[0] - ap[0]) * t, ap[1] + (a[1] - ap[1]) * t + (1 - side * side) * 10 * s]); }
       shape(ctx, shell, c || [196, 150, 80], { s, lw: 2.8, shadeDir: -dir, light: 0.05 });
-      if (o.ring) { const band = []; for (const t of [0.42, 0.6]) for (let k = 0; k <= 10; k++) { const side = t === 0.42 ? -1 + k / 5 : 1 - k / 5, a = W(F(ax + side * R), (o.h || 300) - 50 + side * tilt);
+      if (o.ring) { const band = []; for (const t of [0.42, 0.6]) for (let k = 0; k <= 10; k++) { const side = t === 0.42 ? -1 + k / 5 : 1 - k / 5, a = W(F(ax + side * R), (o.h || window.STICK_UMB || 300) - 50 + side * tilt);
           band.push([ap[0] + (a[0] - ap[0]) * t, ap[1] + (a[1] - ap[1]) * t + (1 - side * side) * 10 * s * t]); }
         shape(ctx, band, WHITE, { s, lw: 1.2, shade: false }); }
-      for (let k = 0; k <= 8; k++) { const side = -1 + k / 4, a = W(F(ax + side * R), (o.h || 300) - 50 + side * tilt); line(ctx, [ap, [a[0], a[1] + (1 - side * side) * 10 * s]], 1.1 * s, 0.35); }
-      for (let k = 0; k <= 6; k++) { const side = -1 + k / 3, a = W(F(ax + side * R * 0.98), (o.h || 300) - 52 + side * tilt); line(ctx, [[e[0] + (ap[0] - e[0]) * 0.72, e[1] + (ap[1] - e[1]) * 0.72], a], 1 * s, 0.4); } // ribs underneath
+      for (let k = 0; k <= 8; k++) { const side = -1 + k / 4, a = W(F(ax + side * R), (o.h || window.STICK_UMB || 300) - 50 + side * tilt); line(ctx, [ap, [a[0], a[1] + (1 - side * side) * 10 * s]], 1.1 * s, 0.35); }
+      for (let k = 0; k <= 6; k++) { const side = -1 + k / 3, a = W(F(ax + side * R * 0.98), (o.h || window.STICK_UMB || 300) - 52 + side * tilt); line(ctx, [[e[0] + (ap[0] - e[0]) * 0.72, e[1] + (ap[1] - e[1]) * 0.72], a], 1 * s, 0.4); } // ribs underneath
     } }; },
-    parasol(c) { return LOADS.umbrella(c, { r: 84, tilt: 26, ax: -6, h: 286 }); },
+    parasol(c) { return LOADS.umbrella(c, window.STICK_UMB ? { r: 134, tilt: 22, ax: 34, h: 400 } : { r: 84, tilt: 26, ax: -6, h: 286 }); },
     bundle(c) { return { behind(ctx, W, s, dir) { const F = u => u * dir; const b = [W(F(-22), 132), W(F(-66), 126), W(F(-92), 96), W(F(-86), 56), W(F(-54), 38), W(F(-22), 50)];
         shape(ctx, b, c || [70, 110, 80], { s, lw: 2.8, shadeDir: -dir });
         for (let k = 0; k < 4; k++) { const cx = -50 - (k % 2) * 18, cy = 60 + k * 18; pen(ctx, [W(F(cx), cy), W(F(cx - 8), cy + 6), W(F(cx - 12), cy - 2), W(F(cx - 4), cy - 6)], 2 * s, 0.85, [0.2, 0.2], WHITE); } },
@@ -70,6 +70,7 @@
         const g = W(0, -190)[1] + 120 * s, k = (g - a[1]) / (uy || 0.01); line(ctx, [[a[0] - ux * 170 * s, a[1] - uy * 170 * s], [a[0] + ux * k, a[1] + uy * k]], 5.5 * s, 0.92, [0.02, 0.02]); } }; },
     staff() { return { armHold: [70, -40], holdItem(ctx, hand, s, W, dir) { const e = near(hand, dir), g = W(0, -188); line(ctx, [[e[0] + 6 * s * dir, e[1] - 80 * s], [e[0] - 4 * s * dir, g[1]]], 5 * s, 0.9, [0.02, 0.02]); } }; },
     keyari(c) { return { spear: true, armHold: [80, -70], holdItem(ctx, hand, s, W, dir) { const e = near(hand, dir), t = [e[0] + 4 * s * dir, e[1] - 300 * s];
+        if (window.STICK_POLE !== undefined) line(ctx, [[e[0], W(0, -186)[1]], t], 6 * s, 0.92, [0.02, 0.02]);      // (the old figure drew its own shaft)
         const p = [[t[0], t[1] - 80 * s], [t[0] + 22 * s, t[1] - 40 * s], [t[0] + 24 * s, t[1] + 10 * s], [t[0] + 10 * s, t[1] + 36 * s], [t[0] - 10 * s, t[1] + 36 * s], [t[0] - 24 * s, t[1] + 10 * s], [t[0] - 22 * s, t[1] - 40 * s]];
         shape(ctx, p, c || [30, 28, 30], { s, lw: 2.6, shade: false }); for (let k = -2; k <= 2; k++) line(ctx, [[t[0] + k * 6 * s, t[1] - 60 * s], [t[0] + k * 12 * s, t[1] + 30 * s]], 1.2 * s, 0.5); } }; },
     banner(c) { return { armHold: [80, -70], holdItem(ctx, hand, s, W, dir) { const e = near(hand, dir), top = [e[0] + 4 * s * dir, e[1] - 330 * s], bot = W(0, -150);
@@ -81,7 +82,7 @@
 
   // a kago (palanquin): two bearers in step under one pole, the basket hanging between them
   function kago(ctx, x, y, s, phase, o) {
-    const len = 340, front = x + 190 * s, back = x - 190 * s, pv = 122; // pole height in body units above the hip; hip ~ 190 above the feet
+    const len = 340, front = x + 190 * s, back = x - 190 * s, pv = window.STICK_POLE ?? 122; // pole height in body units above the hip; hip ~ 190 above the feet
     const py = y - (190 + pv) * s;
     const draw = (bx, ph) => S.person2(ctx, bx, y, s, { robe: o.robe || [60, 70, 96], obi: [40, 40, 40], hat: 'topknot', band: WHITE, look: 'right', armHold: [60, -95], detail: true, pattern: 'plain', legwear: 'bare', cycle: { kind: 'walk', phase: ph }, dry: 0.3 });
     draw(back, (phase + 0.5) % 1);
@@ -150,7 +151,7 @@
   }
   // a mikoshi (portable shrine) on two long poles, shouldered by bearers in white with headbands, bouncing as they chant
   function mikoshi(ctx, x, y, s, phase, o) {
-    const bob = Math.sin(phase * 6.283 * 2) * 6 * s, pv = 122, py = y - (190 + pv) * s + bob, len = 330, GOLD = [214, 176, 76], BLACK = [40, 34, 36];
+    const bob = Math.sin(phase * 6.283 * 2) * 6 * s, pv = window.STICK_POLE ?? 122, py = y - (190 + pv) * s + bob, len = 330, GOLD = [214, 176, 76], BLACK = [40, 34, 36];
     const bearer = (bx, ph, near) => S.person2(ctx, bx, y, s, { robe: near ? [236, 232, 222] : [214, 210, 200], obi: [60, 70, 110], hat: 'topknot', band: [236, 232, 222], look: 'right', armHold: [60, -95],
       detail: true, pattern: 'plain', legwear: 'bare', cycle: { kind: 'walk', phase: ph }, dry: 0.3 });
     for (const [bx, ph] of [[-250, 0.25], [-90, 0.75], [90, 0.25], [250, 0.75]]) bearer(x + bx * s, (phase + ph) % 1, false);
