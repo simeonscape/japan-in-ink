@@ -67,6 +67,20 @@ def many(c):
              **({'to': [c['to'][0] + (i - (nx - 1) / 2) * dx + (j % 2) * dx * .5, c['to'][1] + j * dd]} if 'to' in c else {})} for j in range(nd) for i in range(nx)]
 
 
+def keep_apart(cast, nf, dur):
+    """People are flat cards: two that stand at the same depth cut through each other. Whoever comes later in the list steps a little back (or forward) until every pair that meets is 0.24 m apart."""
+    one = [c for c in cast if 'many' not in c]; T = [moves.track(c, nf, 24, dur) for c in one]
+    for i, c in enumerate(one):
+        def hit(s): return any(abs(a[0] - b[0]) < .62 and abs(a[1] + s - b[1]) < .2 and abs(a[2] + a[3] - b[2] - b[3]) < 1.2 for j in range(i) for a, b in zip(T[i], T[j]))
+        if not hit(0): continue
+        s = next((s for k in range(1, 6) for s in (.24 * k, -.24 * k) if not hit(s)), 0)
+        if not s: continue
+        c['d'] = c.get('d', 0) + s
+        if 'path' in c: c['path'] = [[q[0], q[1], q[2] + s, *q[3:]] for q in c['path']]
+        if 'to' in c: c['to'] = [c['to'][0], c['to'][1] + s, *c['to'][2:]]
+        T[i] = [[r[0], r[1] + s, *r[2:]] for r in T[i]]
+
+
 def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
@@ -91,6 +105,7 @@ def build(ep_dir, fake=False):
             w0 = sum(len([t for t in q['words'].split() if norm(t)]) for q in ep['shots'][:i]); mine = [t for t in s['words'].split() if norm(t)]; dur = max(.2, st[i + 1] - st[i]); nf = max(1, round((round(st[i + 1], 3) - round(st[i], 3)) * 24)); miss = []
             f = moves.cues({k: v for k, v in f.items() if k not in ('view', 'frame', 'mood')}, [(norm(t), W[min(w0 + j, len(W) - 1)]['start'] - st[i]) for j, t in enumerate(mine)], dur, miss) | {k: f[k] for k in ('view', 'frame', 'mood') if k in f}
             for m in miss: err.append(f'{n}: the cue {m} is not a word of this shot')
+            keep_apart(f.get('cast', []), nf, dur)
         v = f.get('view'); fr = f.get('frame', 'medium'); mood = f.get('mood', mood0)
         if v not in V: err.append(f'{n}: unknown view {v} (see kit.py --views)'); continue
         if mood not in MOODS: err.append(f'{n}: mood {mood} (day, rain, night, snow)'); mood = 'day'
@@ -141,7 +156,7 @@ def build(ep_dir, fake=False):
             if ep.get('figures') == 'stick':      # stickmen (stick.js): every shot has its own clip, drawn on twos
                 tr_ = moves.track(c, nf, 24, dur); rel = [[round(r[0] - tr_[0][0], 3), round(r[1] - tr_[0][1], 3), round(r[2] - tr_[0][2], 3), r[3]] for r in tr_]
                 key = json.dumps([who, c.get('act', pose), c.get('talk'), c.get('hold'), c.get('seed', 0), c.get('lag', 0), c.get('face') == 'left', c.get('jump'), rel]); sig = (i, key)
-                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), talk=c.get('talk'), grip=bool(c.get('hold')), left=c.get('face') == 'left', seed=c.get('seed', 0), lag=c.get('lag', 0), jump=c.get('jump'), wet=int(min(r[2] for r in tr_) < -.05), track=rel, dur=round(dur, 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
+                if sig not in clips: clips[sig] = dict(who=who, id=f's{i}_{len(clips)}', act=c.get('act', pose), talk=c.get('talk'), grip=c.get('hold') or False, left=c.get('face') == 'left', seed=c.get('seed', 0), lag=c.get('lag', 0), jump=c.get('jump'), wet=int(min(r[2] for r in tr_) < -.05), track=rel, dur=round(dur, 3), scale=c.get('px') or (1.5 if fr in ('close', 'insert') else 1.0))
                 e = dict(who=who, pose=clips[sig]['id'], clip=1, at=spot(*tr_[0][:2]), up=tr_[0][2], track=[[*spot(r[0], r[1]), r[2], r[3]] for r in tr_])
                 if 'as' in c: e['as'] = c['as']
                 if '"back": 1' in key: e['back'] = 1

@@ -216,7 +216,8 @@ def grip(q, hand, cam, front, f=0):
         if s2 > 0: tb = v2 = 0; v2 = 1.5; tb = 2 * v2 / 9.8; b = max(0, v2 * s2 - 4.9 * s2 * s2) if s2 < tb else 0
         P = M.translation + F * go[1] * (s1 + .3 * (1 - math.exp(-3 * s2))) + Vector((0, 0, v * s1 - 4.9 * s1 * s1 + b)); side = Vector((-F.y, F.x, 0)); A = math.tau * go[3] * s1; e = min(1, s1 / fall) ** 2
         flat = math.pi / 2 - math.atan2(M.col[2].to_3d().dot(F), M.col[2].z); A = A + (flat + math.tau * round((A - flat) / math.tau) - A) * e; o.matrix_world = Matrix.Translation(P) @ Matrix.Rotation(A, 4, side) @ M.to_3x3().to_4x4(); return
-    o.matrix_world = Matrix.LocRotScale(hand + to * 0.05, Matrix((x2, y, z)).transposed(), Vector((1, 1, 1)))
+    side = abs((hand - q['e'].location).dot(x)) > .20 and q['c'].get('hold') in ('spear', 'torch', 'warfan', 'sword', 'banner')      # beside the body the fist closes over the shaft; in front of the body the thing is in front
+    o.matrix_world = Matrix.LocRotScale(hand + to * (-.035 if side else .05), Matrix((x2, y, z)).transposed(), Vector((1, 1, 1)))
 
 
 # ------------------------------------------------------------------ in the hand
@@ -288,10 +289,10 @@ def set_fort(a, q):
     a.box((0, 1.9, z1 - .06), (W, 2.6, .12), 'wood'); y = .50
     for k in range(int(W / .24)):       # upright planks, a loophole every so often
         x = -W / 2 + .12 + k * .24; top = 2.72 + a.r.uniform(-.03, .03)
-        if k % 9 == 4: a.box((x, y, (z1 + 2.12) / 2), (.232, .06, 2.12 - z1), a.tint('wood')); a.box((x, y, (2.46 + top) / 2), (.232, .06, top - 2.46), a.tint('wood'))
+        if k % 9 == 4: a.box((x, y, (z1 + 2.12) / 2), (.232, .06, 2.12 - z1), a.tint('wood')); a.box((x, y, (2.46 + top) / 2), (.232, .06, top - 2.46), a.tint('wood')); a.box((x, y + .06, 2.29), (.25, .03, .36), 'black')      # shuttered, or the legs of the people behind show
         else: a.box((x, y, (z1 + top) / 2), (.232, .06, top - z1), a.tint('wood'))
     for z in (1.95, 2.60): a.box((0, y - .06, z), (W, .07, .11), 'wood_dark')
-    for k in range(int(W / 2.2) + 1): a.box((-W / 2 + k * 2.2, y - .08, (z1 + 2.95) / 2), (.17, .17, 2.95 - z1), 'wood_dark')
+    for k in range(int(W / 2.2) + 1): a.box((-W / 2 + k * 2.2, y - .08, (z1 + 2.70) / 2), (.17, .17, 2.70 - z1), 'wood_dark')      # no higher than the planks: taller posts stood in front of the people on the walkway
     if g:       # the drain: a stone-lined mouth, a trickle, the grille pushed aside
         for s in (-1, 1): a.box((s * .56, .12, .45), (.20, .85, .92), a.tint('stone'), j=.02)
         a.box((0, .12, 1.0), (1.36, .85, .24), a.tint('stone'), j=.02); a.mesh([(-.5, .60, 0), (.5, .60, 0), (.5, .60, .92), (-.5, .60, .92)], [(0, 1, 2, 3)], 'hole')

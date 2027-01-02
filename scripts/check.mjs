@@ -102,6 +102,8 @@ if (STICK) {
   const { spawnSync } = await import('node:child_process'), r = spawnSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'blender/film/framing.py'), dir], { encoding: 'utf8' });
   if (!r.stdout && r.status) err.push('framing.py failed: ' + r.stderr.trim().split('\n').at(-1));
   for (const l of r.stdout.split('\n').filter(Boolean)) (l.startsWith('ERROR') ? err : warn).push(l.replace(/^\w+: /, ''));
+  try { const tmp = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'act-')), k = spawnSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'blender/film/kit.py'), dir, tmp, '--fake-timing'], { encoding: 'utf8' });
+    if (!k.status) for (const [, m] of (await import('../blender/film/acting.mjs')).acting(JSON.parse(fs.readFileSync(path.join(tmp, 'cast.json'), 'utf8')))) warn.push(m); fs.rmSync(tmp, { recursive: true }); } catch (e) { warn.push('acting.mjs failed: ' + e.message); }      // a hand over a face, somebody who freezes
 }
 const back = /\b(years? (earlier|before|ago)|back in \d|earlier that|it all began|flash ?back)\b/i.exec(ep.voiceover); if (back) err.push(`"${back[0]}": the story jumps back in time. Tell it in the order it happens`);
 const scenes = new Set(ep.shots.map(s => s.scene)); if (scenes.size < 3) warn.push(`only ${scenes.size} different scenes`);
